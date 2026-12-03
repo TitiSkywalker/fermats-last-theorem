@@ -7,7 +7,6 @@ import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
 import Definitions.Def_AlgebraicGeometry_ModulesTensorPow
 import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
 import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_pullbackTensorObjIso_hom_app_pullbackLocalSection
 
 universe u

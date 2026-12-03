@@ -1,13 +1,20 @@
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Order.Ring.Archimedean
+import Mathlib.CategoryTheory.Countable
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
+import Mathlib.NumberTheory.ModularForms.Bounds
+import Mathlib.Order.Grade
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Order.ScottTopology
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodLattice
 import Definitions.Def_ModularCurve_PeriodMap
 import Definitions.Def_ModularCurve_PeriodMapBundled
-import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
 import Definitions.Def_Gamma0CoeffCohomology
 import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitive
 import Theorems.Thm_ModularCurve_period_apply_eq_sub_of_hasEquivariantPrimitive
 import Theorems.Thm_HeckeEis_existsUnique_coeffCocycles_sl2z_apply_S_ST_eq
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_isParabolicHom_sum_intCast_mul_edgeIntegral_eq_period
 
 noncomputable section

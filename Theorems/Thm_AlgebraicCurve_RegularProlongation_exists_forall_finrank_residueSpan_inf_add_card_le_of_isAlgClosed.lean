@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_Repartitions
 import Definitions.Def_AlgebraicCurve_IsCurveOver
 import Definitions.Def_AlgebraicCurve_AdelicIndex
 import P2M.Util

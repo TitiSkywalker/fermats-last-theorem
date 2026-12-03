@@ -1,6 +1,10 @@
+import Mathlib.Analysis.Calculus.Deriv.Star
+import Mathlib.Geometry.Manifold.Instances.Real
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.NumberTheory.ModularForms.QExpansion
 import Mathlib
 import Theorems.Thm_UpperHalfPlane_sum_residue_div_card_stabilizer_eq_zero_of_slashInvariant
-import P2M.Util
 
 namespace P2MW.S_UpperHalfPlane_exists_residue_cuspForm_div_sub
 

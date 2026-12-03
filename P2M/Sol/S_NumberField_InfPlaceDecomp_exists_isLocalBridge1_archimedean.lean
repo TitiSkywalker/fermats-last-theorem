@@ -1,3 +1,6 @@
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
 import Definitions.Def_GaloisRep_CompletionBridge
 import Definitions.Def_GaloisRep_ComplexConjugation
@@ -11,7 +14,6 @@ import Theorems.Thm_groupCohomology_exists_isLocalBridge1
 import Theorems.Thm_groupCohomology_isLocalBridge1_apply_eq_zero_iff
 import Theorems.Thm_groupCohomology_isLocalBridge1_mem_continuousH1_and_exists_eq
 import Theorems.Thm_NumberField_InfPlaceDecomp_localBridge_hypotheses_archimedean
-import P2M.Util
 namespace P2MW.S_NumberField_InfPlaceDecomp_exists_isLocalBridge1_archimedean
 set_option autoImplicit false
 set_option maxHeartbeats 3200000

@@ -1,9 +1,17 @@
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Data.Int.Star
+import Mathlib.NumberTheory.NumberField.Ideal.Basic
+import Mathlib.RingTheory.GradedAlgebra.Noetherian
+import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
+import Mathlib.Topology.Algebra.Ring.Compact
+import Mathlib.Topology.Order.WithTop
 import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
+import Definitions.Def_LanglandsTunnell_TateLocalZeta
+import Definitions.Def_NumberField_AdelicLevel
 
 import Theorems.Thm_M4aHerbrand_valuation_norm_adicCompletion_eq_pow_inertiaDeg
 import P2M.Sol.S_IsDedekindDomain_HeightOneSpectrum_finite_residueField_adicCompletionIntegers
-import P2M.Util
 namespace P2MW.S_LanglandsTunnell_TateLocal_image_norm_higherUnitsAt_eq_of_ramificationIdx_eq_one
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000

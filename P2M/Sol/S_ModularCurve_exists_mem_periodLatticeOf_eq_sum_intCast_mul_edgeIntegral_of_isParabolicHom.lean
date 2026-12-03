@@ -1,9 +1,23 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Order.Ring.Archimedean
+import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.StructureSheaf
+import Mathlib.CategoryTheory.Countable
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.Data.Int.Star
+import Mathlib.Data.Seq.Defs
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
+import Mathlib.NumberTheory.ModularForms.Bounds
+import Mathlib.Order.Grade
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Order.ScottTopology
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodOf
-import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
 import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitiveOf
 import Theorems.Thm_ModularCurve_periodOf_apply_eq_sub_of_hasEquivariantPrimitiveOf
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_mem_periodLatticeOf_eq_sum_intCast_mul_edgeIntegral_of_isParabolicHom
 
 set_option autoImplicit false

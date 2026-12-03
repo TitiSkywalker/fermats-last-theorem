@@ -1,5 +1,4 @@
 import Definitions.Def_AlgebraicCurve_ChordalProximity
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
 import P2M.Util
 import P2M.Sol.S_AlgebraicCurve_abs_prox_evalVec_sub_prox_le_of_coordinate_change
 

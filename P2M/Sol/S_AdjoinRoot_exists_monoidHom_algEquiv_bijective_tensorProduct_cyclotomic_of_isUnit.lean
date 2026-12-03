@@ -1,6 +1,22 @@
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Data.Pi.Interval
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
+import Mathlib.Topology.Category.Compactum
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import P2M.Sol.S_AdjoinRoot_isUnit_one_sub_root_pow_of_isUnit_of_not_dvd
-import P2M.Util
 
 namespace P2MW.S_AdjoinRoot_exists_monoidHom_algEquiv_bijective_tensorProduct_cyclotomic_of_isUnit
 

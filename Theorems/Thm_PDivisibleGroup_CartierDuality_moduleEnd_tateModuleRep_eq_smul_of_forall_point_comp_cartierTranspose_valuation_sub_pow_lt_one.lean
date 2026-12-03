@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_PDivisibleGroup_CartierDuality
 import Definitions.Def_HopfAlgebra_CartierDualMap
-import Definitions.Def_EllipticCurve_FrobeniusTrace
 import P2M.Util
 import P2M.Sol.S_PDivisibleGroup_CartierDuality_moduleEnd_tateModuleRep_eq_smul_of_forall_point_comp_cartierTranspose_valuation_sub_pow_lt_one
 

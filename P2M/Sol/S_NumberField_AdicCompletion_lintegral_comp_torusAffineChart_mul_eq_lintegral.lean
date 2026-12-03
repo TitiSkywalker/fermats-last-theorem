@@ -1,6 +1,11 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.CategoryTheory.Bicategory.Product
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import Mathlib
 import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
 
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_NumberField_AdicCompletion_lintegral_comp_torusAffineChart_mul_eq_lintegral

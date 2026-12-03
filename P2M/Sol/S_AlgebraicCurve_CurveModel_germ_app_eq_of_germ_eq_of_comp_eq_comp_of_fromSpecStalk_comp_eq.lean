@@ -1,6 +1,30 @@
 import Definitions.Def_AlgebraicCurve_CurveModel
 import P2M.Sol.S_AlgebraicGeometry_exists_ringHom_functionField_germ_eq_of_base_genericPoint_eq
-import P2M.Util
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.CategoryTheory.Abelian.Basic
+import Mathlib.CategoryTheory.GradedObject
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.CategoryTheory.Groupoid.Grpd.Basic
+import Mathlib.CategoryTheory.Groupoid.VertexGroup
+import Mathlib.CategoryTheory.Limits.SmallComplete
+import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Cartesian.Normal
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.CategoryTheory.Preadditive.CommGrp_
+import Mathlib.Data.FinEnum
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 namespace P2MW.S_AlgebraicCurve_CurveModel_germ_app_eq_of_germ_eq_of_comp_eq_comp_of_fromSpecStalk_comp_eq
 
 set_option autoImplicit false

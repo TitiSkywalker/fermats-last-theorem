@@ -2,7 +2,6 @@ import Mathlib.RingTheory.DedekindDomain.AdicValuation
 import Mathlib.MeasureTheory.Measure.Haar.Basic
 import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
 
 namespace P2MW.S_LanglandsTunnell_TateLocal_measureReal_setOf_valued_le_exp
 set_option maxHeartbeats 4000000

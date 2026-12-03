@@ -1,6 +1,7 @@
 import Mathlib
 import Definitions.Def_NumberField_TateGlobalZeta
 import P2M.Util
+import Lean
 namespace P2MW.S_NumberField_TateGlobal_exists_finset_forall_isUnramifiedCharAt_of_continuous
 
 set_option autoImplicit false

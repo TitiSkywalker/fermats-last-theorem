@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_JqCoeff
-import Mathlib.RingTheory.Algebraic.Basic
 import P2M.Util
 namespace P2MW.S_ModularCurve_coeff_jqModC_neg_one
 

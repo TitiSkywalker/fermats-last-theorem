@@ -1,8 +1,21 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+import Definitions.Def_ModularCurve_FullLevelJacobian
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.GradedAlgebra.Noetherian
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.TotallySplit
+import Definitions.Def_AlgebraicCurve_ConstantReduction
+import Definitions.Def_CuspidalType_IsCuspidalOfType
+import Definitions.Def_HeckeGalois_EichlerShimura
+import Definitions.Def_ModularCurve_JqCoeff
+import Definitions.Def_ModularCurve_XHOperators
 import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_FLTPrelim_Ramification
 import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import P2M.Util
 namespace P2MW.S_ModularCurve_FullLevel_exists_jInvariant_mem_integers
 
 set_option autoImplicit false

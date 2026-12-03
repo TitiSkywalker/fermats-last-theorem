@@ -8,6 +8,7 @@ import Definitions.Def_AutomorphicForm_ProductionPinsCompact
 import Definitions.Def_AutomorphicForm_ArchType
 import Definitions.Def_AdelicDock_LocalEmbedding
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_isBoundedOnSiegelWindows_weightOneLift
 
 set_option autoImplicit false

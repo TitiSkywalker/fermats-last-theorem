@@ -1,7 +1,6 @@
 import Definitions.Def_ModularCurve_GeometricBaseChange
 import Definitions.Def_ModularCurve_ArithmeticGalois
 import Theorems.Thm_ModularCurve_arithmeticRingAut_geomAut
-import P2M.Util
 namespace P2MW.S_ModularCurve_arithmeticGalois_smul_geomAut
 
 open ModularCurve AlgebraicCurve

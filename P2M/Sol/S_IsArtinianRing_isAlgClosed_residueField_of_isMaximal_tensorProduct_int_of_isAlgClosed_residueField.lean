@@ -1,6 +1,22 @@
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.ModelTheory.Basic
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.HopfAlgebra.TensorProduct
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Localization
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Ring.Compact
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import P2M.Sol.S_IsArtinianRing_finite_of_isLocalRing_of_finite_residueField
-import P2M.Util
 namespace P2MW.S_IsArtinianRing_isAlgClosed_residueField_of_isMaximal_tensorProduct_int_of_isAlgClosed_residueField
 
 set_option autoImplicit false

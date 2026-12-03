@@ -1,3 +1,4 @@
+import Mathlib.AlgebraicGeometry.Properties
 import Mathlib
 import Definitions.Def_PDivisibleGroup_Basic
 import Definitions.Def_PDivisibleGroup_Points

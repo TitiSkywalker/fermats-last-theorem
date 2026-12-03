@@ -1,6 +1,7 @@
 import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
 import Definitions.Def_NumberField_AdelicHeight
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_exists_pos_forall_le_adelicHeight_mul_of_mem_centreCutSiegelSet_of_isCompact
 
 set_option autoImplicit false

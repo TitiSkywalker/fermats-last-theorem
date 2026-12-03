@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_QuaternionAlgebra_Order
 import P2M.Util
 import P2M.Sol.S_QuaternionAlgebra_IsOrder_commute_classSetHeckeMatrix_of_subset_primeHeckeSet_of_coprime
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.instAlgebraRatAdicCompletion IsDedekindDomain.HeightOneSpectrum.instModuleRatAdicCompletion

@@ -1,10 +1,11 @@
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Order.Category.FinBddDistLat
 import Mathlib
 import Definitions.Def_HopfAlgebra_CartierDual
 import Definitions.Def_MvFormalGroup_BasicV2
 import Definitions.Def_MvFormalGroup_PointsV2
 import Theorems.Thm_MvFormalGroup_exists_cartierDual_derivation_pow_eq_sum_hasseWitt_smul
 import Theorems.Thm_MvFormalGroup_isCocomm_of_comul_eq_adicEval_toPowerSeries
-import P2M.Util
 namespace P2MW.S_MvFormalGroup_isNilpotent_hasseWittMatrix_nthSeries_of_isLocalRing_cartierDual
 
 set_option autoImplicit false

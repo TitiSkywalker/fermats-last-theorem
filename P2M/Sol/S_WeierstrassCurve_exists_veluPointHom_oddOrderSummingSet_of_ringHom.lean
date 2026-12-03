@@ -1,3 +1,14 @@
+import Mathlib.Algebra.Category.Ring.FilteredColimits
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.NumberTheory.Padics.Complex
 import Mathlib
 import Definitions.Def_WeierstrassCurve_Velu
 import Definitions.Def_WeierstrassCurve_VeluQuotientMap

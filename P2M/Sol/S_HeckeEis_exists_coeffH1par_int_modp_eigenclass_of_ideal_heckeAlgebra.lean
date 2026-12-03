@@ -10,7 +10,6 @@ import Theorems.Thm_HeckeEis_finite_int_heckeAlgebra
 import Theorems.Thm_HeckeEis_exists_coeffH1par_int_modp_eigenclass_of_eigenform
 import P2M.Sol.S_DeligneSerre_exists_eigencharacter_of_annihilator_le
 import P2M.Sol.S_CuspForm_finiteDimensional_cuspForm
-import P2M.Util
 namespace P2MW.S_HeckeEis_exists_coeffH1par_int_modp_eigenclass_of_ideal_heckeAlgebra
 
 set_option autoImplicit false

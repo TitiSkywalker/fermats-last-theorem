@@ -1,8 +1,8 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Data.Int.Star
 import Mathlib
 import Definitions.Def_WeierstrassCurve_DrinfeldBasisRelative
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
 import Theorems.Thm_WeierstrassProjModel_projModelStrCR_isProper
-import P2M.Util
 namespace P2MW.S_WeierstrassProjModel_RelativeGroupLaw_IsDrinfeldBasisOver_exists_comp_fst_schemeKer_eq
 
 set_option autoImplicit false

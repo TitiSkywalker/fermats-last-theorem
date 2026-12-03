@@ -1,3 +1,17 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.MvPolynomial.Division
+import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
+import Mathlib.ModelTheory.Graph
+import Mathlib.ModelTheory.Order
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
 import Definitions.Def_ModularCurve_KatzLevelP
 import Definitions.Def_ModularCurve_KatzLevelPUniversal

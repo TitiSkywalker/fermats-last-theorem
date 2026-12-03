@@ -5,6 +5,7 @@ import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
 import Definitions.Def_AutomorphicForm_CarrierPins
 import Definitions.Def_LanglandsTunnell_ConverseData
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_continuous_and_isCuspidalAlong_and_whittaker3_fnTwist3_eq_chiDetGL_mul
 
 set_option autoImplicit false

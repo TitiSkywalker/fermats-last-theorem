@@ -1,9 +1,14 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_IgusaScheme
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
 import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isLocalization_chartAlg
-import P2M.Util
 namespace P2MW.S_ModularCurve_IgusaScheme_chartAlg_eq_and_mem_iff_and_exists_ringEquiv_quotient_span_natCast
 
 set_option autoImplicit false

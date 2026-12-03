@@ -1,8 +1,9 @@
 import Definitions.Def_M4aLocalCFT_VocabDefs
 import Theorems.Thm_M4aLocalCFT_fieldUnitsDecomp_herbrandQuotient_eq_card
 import Theorems.Thm_M4aLocalCFT_fieldUnitsDecomp_norm_ker_le_derive_range
-import Mathlib
-import P2M.Util
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Tactic.Polynomial.Basic
 namespace P2MW.S_M4aLocalCFT_fieldUnitsDecomp_card_tateH0_eq_card
 
 set_option Elab.async false

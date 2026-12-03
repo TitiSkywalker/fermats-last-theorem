@@ -1,7 +1,10 @@
 import Mathlib.NumberTheory.Zsqrtd.Basic
-import Mathlib.Data.ZMod.Basic
+import Mathlib.Data.ZMod.Defs
+import Mathlib.Algebra.Group.Fin.Basic
+import Mathlib.Data.Nat.ModEq
 import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Tactic.NormNum.GCD
 
 set_option autoImplicit false
 

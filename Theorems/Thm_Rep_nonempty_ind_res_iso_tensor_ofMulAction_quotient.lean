@@ -1,7 +1,6 @@
 import Mathlib
 import P2M.Util
 import P2M.Sol.S_Rep_nonempty_ind_res_iso_tensor_ofMulAction_quotient
-import Definitions.Def_Compat_Mathlib430
 
 set_option autoImplicit false
 

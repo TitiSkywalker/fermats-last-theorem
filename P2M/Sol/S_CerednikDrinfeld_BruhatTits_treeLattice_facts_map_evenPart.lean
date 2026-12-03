@@ -1,3 +1,11 @@
+import Mathlib.Algebra.Ring.Subring.Order
+import Mathlib.Algebra.Ring.Subsemiring.Order
+import Mathlib.Analysis.Normed.Unbundled.AlgebraNorm
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.ModelTheory.Order
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
 import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
@@ -5,9 +13,6 @@ import Definitions.Def_CerednikDrinfeld_MumfordVertexType
 import Theorems.Thm_CerednikDrinfeld_BruhatTits_mem_typePreserving_iff_even_of_det_eq_mul_zpow
 import Theorems.Thm_CerednikDrinfeld_BruhatTits_finite_quotEdge_of_finite_quotVert
 import Theorems.Thm_CerednikDrinfeld_Mumford_fg_of_finite_stabilizer_of_finite_quotVert_of_finite_quotEdge
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_connected_and_colorable_two
-import Theorems.Thm_CerednikDrinfeld_Mumford_vertexType_add_one_of_adj_and_vertexType_smul_and_exists_typeCharacter
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_BruhatTits_treeLattice_facts_map_evenPart
 attribute [-simp] LT.LatticeTree.IntegralHom.mk.sizeOf_spec LT.LatticeTree.Vertex.baseChange_mk LT.LatticeTree.vecMap_apply LT.LatticeTree.vecMap_refl LT.LatticeTree.IntegralHom.mk.injEq LocalGL2.swapUnit_val
 

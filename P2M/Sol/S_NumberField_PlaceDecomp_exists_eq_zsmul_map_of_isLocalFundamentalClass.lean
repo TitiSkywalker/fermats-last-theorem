@@ -6,7 +6,6 @@ import Theorems.Thm_ExtCitation_LocalLevel_isZero_H1_and_natCard_H2_and_span_res
 import P2M.Sol.S_groupCohomology_isZero_H1_and_natCard_H2_and_span_map_of_iso
 import P2M.Sol.S_groupCohomology_bijective_map_top_subtype
 import Theorems.Thm_NumberField_PlaceDecomp_faithfulSMul_decomp
-import P2M.Util
 namespace P2MW.S_NumberField_PlaceDecomp_exists_eq_zsmul_map_of_isLocalFundamentalClass
 attribute [-simp] groupCohomology.Cores.Transversal.mk.sizeOf_spec groupCohomology.Cores.Transversal.mk.injEq IsLocalRing.principalUnits_zero
 

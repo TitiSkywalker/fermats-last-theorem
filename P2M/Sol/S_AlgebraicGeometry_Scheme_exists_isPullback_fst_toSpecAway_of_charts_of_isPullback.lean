@@ -1,4 +1,5 @@
-import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
+import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_isPullback_fst_toSpecAway_of_charts_of_isPullback

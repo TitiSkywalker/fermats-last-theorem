@@ -1,7 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import P2M.Util
 import P2M.Sol.S_WeierstrassCurve_natCard_torsionOrbit_bot_variableChange_eq_jWidthChar
 
 set_option autoImplicit false

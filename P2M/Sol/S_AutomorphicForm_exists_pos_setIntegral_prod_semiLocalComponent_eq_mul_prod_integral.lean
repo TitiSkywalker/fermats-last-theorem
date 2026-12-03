@@ -1,5 +1,6 @@
 import Definitions.Def_AutomorphicForm_TwistedOrbital
 import P2M.Util
+import Lean
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_exists_pos_setIntegral_prod_semiLocalComponent_eq_mul_prod_integral
 

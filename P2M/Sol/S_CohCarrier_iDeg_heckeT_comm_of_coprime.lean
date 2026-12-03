@@ -1,8 +1,5 @@
 import Definitions.Def_CohCarrier_Level
 import Mathlib.Algebra.Field.ZMod
-import Mathlib.RingTheory.Coprime.Lemmas
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 import P2M.Util
 namespace P2MW.S_CohCarrier_iDeg_heckeT_comm_of_coprime
 

@@ -1,6 +1,7 @@
 import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
 import P2M.Util
 import P2M.Sol.S_AlgebraicCurve_ComponentChart_inducesOnChart_arithmeticGalois_of_gaussPresentation_of_mem_inertiaSubgroupIn
+import Definitions.Def_ModularCurve_PhiGen
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ
 

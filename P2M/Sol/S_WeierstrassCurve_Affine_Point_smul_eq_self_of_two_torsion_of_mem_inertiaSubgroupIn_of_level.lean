@@ -1,13 +1,32 @@
 import Mathlib.Algebra.Algebra.Rat
 import Mathlib.RingTheory.Valuation.RamificationGroup
-import Mathlib.RingTheory.Valuation.ValuationSubring
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.Tactic.LinearCombination
 import Theorems.Thm_WeierstrassCurve_valuation_sq_eq_of_two_torsion_of_not_inZeroComponentAt
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 namespace P2MW.S_WeierstrassCurve_Affine_Point_smul_eq_self_of_two_torsion_of_mem_inertiaSubgroupIn_of_level
 
 open scoped Pointwise

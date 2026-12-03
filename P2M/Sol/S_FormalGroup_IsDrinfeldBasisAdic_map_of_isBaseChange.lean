@@ -1,9 +1,36 @@
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
+import Mathlib.Analysis.Normed.Field.Instances
+import Mathlib.CategoryTheory.Action.Continuous
+import Mathlib.CategoryTheory.Limits.Shapes.ConcreteCategory
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.Data.FinEnum
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.ModelTheory.Basic
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Order.Grade
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.AdicCompletion.Topology
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
+import Mathlib.Topology.Category.Compactum
+import Mathlib.Topology.EMetricSpace.Paracompact
+import Mathlib.Topology.ExtremallyDisconnected
+import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
+import Mathlib.Topology.Order.Priestley
+import Mathlib.Topology.Order.ScottTopology
+import Mathlib.Topology.Separation.AlexandrovDiscrete
+import Mathlib.Topology.Separation.Lemmas
+import Mathlib.Topology.Separation.LinearUpperLowerSetTopology
+import Mathlib.Topology.UniformSpace.Uniformizable
 import Mathlib
 import Definitions.Def_FormalGroup_NSeries
 import Definitions.Def_FormalGroup_DrinfeldBasis
 import Definitions.Def_FormalGroup_PointTransport
 import Theorems.Thm_FormalGroup_IsBaseChange_nthSeries_eq_map
-import P2M.Util
 namespace P2MW.S_FormalGroup_IsDrinfeldBasisAdic_map_of_isBaseChange
 
 set_option autoImplicit false

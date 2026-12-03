@@ -1,6 +1,7 @@
 import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
 import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
 import Definitions.Def_NumberField_Completion_Finite
+import Definitions.Def_Mathlib_LinearAlgebra_Countable
 import Definitions.Def_RepTheory_SmoothAdmissibleSchurCommutant
 import Mathlib.Algebra.BigOperators.Group.Finset.Indicator
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
@@ -106,6 +107,7 @@ import Mathlib.Topology.Instances.Matrix
 import Mathlib.Topology.LocallyConstant.Basic
 import Mathlib.Topology.Separation.Hausdorff
 import P2M.Sol.S_BrauerNesbitt_case_irreducible_irreducible
+import Lean
 import Definitions.Def_EllipticCurve_FrobeniusTrace
 import Definitions.Def_FLTPrelim_FreyPackage
 import Definitions.Def_FLTPrelim_GaloisRep

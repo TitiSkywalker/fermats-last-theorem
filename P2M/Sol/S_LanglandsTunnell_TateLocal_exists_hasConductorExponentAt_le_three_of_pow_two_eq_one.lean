@@ -1,7 +1,6 @@
 import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
 import Definitions.Def_RatIdele_Normalizer
 import Mathlib.NumberTheory.Padics.Hensel
-import Mathlib.NumberTheory.Padics.HeightOneSpectrum
 import P2M.Util
 namespace P2MW.S_LanglandsTunnell_TateLocal_exists_hasConductorExponentAt_le_three_of_pow_two_eq_one
 

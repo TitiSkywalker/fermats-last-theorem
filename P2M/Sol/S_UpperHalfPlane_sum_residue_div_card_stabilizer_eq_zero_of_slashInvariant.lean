@@ -1,6 +1,7 @@
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Order.SuccPred.Tree
 import Mathlib
 import P2M.Sol.S_UpperHalfPlane_levelOne_sum_residue_div_card_stabilizer_eq_zero
-import P2M.Util
 namespace P2MW.S_UpperHalfPlane_sum_residue_div_card_stabilizer_eq_zero_of_slashInvariant
 
 open UpperHalfPlane Filter Complex MulAction

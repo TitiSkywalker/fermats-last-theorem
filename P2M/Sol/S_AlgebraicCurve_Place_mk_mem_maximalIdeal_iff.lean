@@ -1,3 +1,6 @@
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Definitions.Def_AlgebraicCurve_Repartitions

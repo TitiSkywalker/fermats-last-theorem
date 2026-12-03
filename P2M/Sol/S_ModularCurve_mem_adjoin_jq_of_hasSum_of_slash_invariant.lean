@@ -1,9 +1,16 @@
 import Definitions.Def_ModularCurve_X0
 import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularForm_HeckeOperator
-import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
-import Mathlib.NumberTheory.Cyclotomic.Basic
-import Mathlib.RingTheory.RootsOfUnity.Complex
+import Mathlib.NumberTheory.ModularForms.SlashActions
+import Mathlib.Data.PNat.Prime
+import Mathlib.Analysis.InnerProductSpace.Convex
+import Mathlib.Analysis.SpecialFunctions.Complex.Log
+import Mathlib.FieldTheory.Finite.Basic
+import Mathlib.NumberTheory.ArithmeticFunction.Moebius
+import Mathlib.NumberTheory.Padics.PadicVal.Basic
+import Mathlib.RingTheory.Norm.Transitivity
+import Mathlib.Tactic.Rify
+import Mathlib.Topology.Algebra.Group.ClosedSubgroup
+import Mathlib.Topology.Algebra.Polynomial
 import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Basic
 import Mathlib.NumberTheory.ModularForms.Discriminant
 import Theorems.Thm_ModularCurve_hasSum_jq_qParam
@@ -11,7 +18,6 @@ import P2M.Sol.S_ModularCurve_coeff_eq_zero_of_hasSum_of_slash_invariant
 import P2M.Sol.S_ModularCurve_hasSum_qParam_mul_laurent
 import P2M.Sol.S_ModularCurve_E4_cube_div_discriminant_smul
 import Theorems.Thm_ModularCurve_exists_aeval_jq_sub_holomorphicAtInfty
-import P2M.Util
 namespace P2MW.S_ModularCurve_mem_adjoin_jq_of_hasSum_of_slash_invariant
 
 set_option autoImplicit false

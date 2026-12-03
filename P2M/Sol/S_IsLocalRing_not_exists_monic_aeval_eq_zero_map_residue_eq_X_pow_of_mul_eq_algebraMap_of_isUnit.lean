@@ -1,10 +1,14 @@
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+import Mathlib.RingTheory.LocalRing.ResidueField.Defs
+import Mathlib.Algebra.GroupWithZero.Units.Equiv
+import Mathlib.GroupTheory.OrderOfElement
+import Mathlib.RingTheory.Finiteness.Cardinality
+import Mathlib.RingTheory.Ideal.Over
+import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
 import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
-import Mathlib.RingTheory.Polynomial.Basic
-import Mathlib.RingTheory.Nakayama
 import Mathlib.RingTheory.Ideal.GoingUp
 import P2M.Util
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
 
 namespace P2MW.S_IsLocalRing_not_exists_monic_aeval_eq_zero_map_residue_eq_X_pow_of_mul_eq_algebraMap_of_isUnit
 

@@ -1,3 +1,7 @@
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.GroupTheory.MonoidLocalization.Order
+import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
+import Mathlib.RingTheory.MvPolynomial
 import Mathlib
 import Definitions.Def_WeierstrassCurve_ProjModel
 import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
@@ -6,7 +10,6 @@ import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
 import Definitions.Def_WeierstrassCurve_FormalGroupLaw
 import Definitions.Def_FormalGroup_NSeries
 import Theorems.Thm_FormalGroup_exists_ringHom_evalSeries_eq
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_originW_eq_evalSeries_formalW_originParam_of_isOriginChartSection
 
 set_option autoImplicit false

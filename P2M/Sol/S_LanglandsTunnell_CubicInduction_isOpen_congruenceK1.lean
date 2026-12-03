@@ -1,6 +1,18 @@
 import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.Order.Grade
+import Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.EMetricSpace.Paracompact
+import Mathlib.Topology.ExtremallyDisconnected
+import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
+import Mathlib.Topology.Order.Priestley
+import Mathlib.Topology.Separation.AlexandrovDiscrete
+import Mathlib.Topology.Separation.Lemmas
+import Mathlib.Topology.Separation.LinearUpperLowerSetTopology
+import Mathlib.Topology.UniformSpace.Uniformizable
 import Theorems.Thm_LanglandsTunnell_CubicInduction_isOpen_localMaximalCompact3
-import P2M.Util
 namespace P2MW.S_LanglandsTunnell_CubicInduction_isOpen_congruenceK1
 
 set_option autoImplicit false

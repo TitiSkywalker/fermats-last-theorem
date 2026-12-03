@@ -1,9 +1,6 @@
 import Mathlib
 import Theorems.Thm_ValuationSubring_smul_eq_self_of_mem_inertiaSubgroupIn_of_pow_eq_one
 import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import P2M.Util
 namespace P2MW.S_IntermediateField_adjoin_isUnramifiedOutside_of_isPrimitiveRoot_pow
 
 set_option autoImplicit false

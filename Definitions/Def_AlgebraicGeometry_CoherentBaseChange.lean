@@ -5,6 +5,10 @@ import Mathlib.LinearAlgebra.Quotient.Defs
 import Mathlib.RingTheory.Finiteness.Defs
 import Mathlib.RingTheory.Spectrum.Prime.Defs
 import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 
 set_option autoImplicit false
 

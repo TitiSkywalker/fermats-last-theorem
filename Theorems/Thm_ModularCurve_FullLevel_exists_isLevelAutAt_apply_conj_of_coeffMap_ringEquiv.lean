@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_LaurentCoeff
 import P2M.Util
 import P2M.Sol.S_ModularCurve_FullLevel_exists_isLevelAutAt_apply_conj_of_coeffMap_ringEquiv
 

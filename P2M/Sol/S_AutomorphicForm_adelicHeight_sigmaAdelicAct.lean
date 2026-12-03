@@ -7,7 +7,6 @@ import Definitions.Def_M4aHerbrand_GenuineDescent
 import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
 import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_fst_apply
 import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_snd_apply
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_adelicHeight_sigmaAdelicAct
 
 set_option autoImplicit false

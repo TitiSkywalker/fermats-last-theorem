@@ -1,19 +1,12 @@
 import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.Algebra.Module.Torsion.Free
 import Mathlib.Data.Complex.Basic
 import Mathlib.RingTheory.AdicCompletion.Basic
 import Mathlib.RingTheory.DiscreteValuationRing.Basic
 import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.RingTheory.Ideal.Quotient.Basic
-import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
-import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
 import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.Localization.FractionRing
 import Mathlib.RingTheory.TensorProduct.Nontrivial
 import P2M.Sol.S_IsLocalRing_exists_fin_points_dvr_iInf_ker_eq_bot
-import P2M.Sol.S_IsLocalRing_of_isDomain_of_module_finite_of_isAdicComplete
-import P2M.Util
 
 namespace P2MW.S_IntegralClosure_exists_extend_ringHom_dvr_finite
 

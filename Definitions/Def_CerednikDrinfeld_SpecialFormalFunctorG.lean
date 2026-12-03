@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
+import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneCharts
 
 set_option autoImplicit false
 

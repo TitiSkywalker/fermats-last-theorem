@@ -3,12 +3,7 @@ import Definitions.Def_ModularCurve_TateSlots
 import Definitions.Def_TateCurve_TorsionParametrization
 import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivX
 import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivY
-import Theorems.Thm_TateCurve_pointX_qExpansion
-import Theorems.Thm_TateCurve_pointY_qExpansion
 import Theorems.Thm_TateCurve_tateTorsionEquiv_add
-import Theorems.Thm_TateCurve_pointX_inv
-import Theorems.Thm_TateCurve_pointX_q_mul
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_chordSlope_nonToricPoint
 
 set_option autoImplicit false

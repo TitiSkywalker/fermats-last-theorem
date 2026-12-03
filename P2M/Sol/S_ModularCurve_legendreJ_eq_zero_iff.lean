@@ -1,3 +1,9 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_LegendreJ
 import P2M.Util

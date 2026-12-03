@@ -1,10 +1,8 @@
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_JacJ1Iface
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
 import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Polarisation_locIsoOnBase_of_forall_locIsoOnBase_pullback_of_isPullback_pi_univ
 
 set_option autoImplicit false

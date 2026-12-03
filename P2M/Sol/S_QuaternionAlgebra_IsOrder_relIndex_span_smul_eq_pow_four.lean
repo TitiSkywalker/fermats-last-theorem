@@ -1,8 +1,12 @@
+import Mathlib.Algebra.DirectSum.Internal
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.GroupTheory.IndexNSmul
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_QuaternionAlgebra_Order
 import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_basis_span_eq
-import Theorems.Thm_QuaternionAlgebra_IsOrder_finrank_eq_four
-import P2M.Util
 namespace P2MW.S_QuaternionAlgebra_IsOrder_relIndex_span_smul_eq_pow_four
 
 set_option autoImplicit false

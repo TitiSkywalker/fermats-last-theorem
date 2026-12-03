@@ -1,3 +1,14 @@
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.NumberTheory.Padics.ProperSpace
+import Mathlib.NumberTheory.Padics.ValuativeRel
+import Mathlib.RingTheory.FilteredAlgebra.Basic
+import Mathlib.Topology.Algebra.ProperAction.Basic
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
+import Mathlib.Topology.Order.Completion
+import Mathlib.Topology.Separation.Lemmas
 import Mathlib
 import Definitions.Def_ExtCitation_LocalLevelResidues
 import Definitions.Def_LocalRing_PrincipalUnits
@@ -10,11 +21,9 @@ import P2M.Sol.S_groupCohomology_isMulCoboundary1_of_filtration
 import P2M.Sol.S_groupCohomology_isMulCoboundary2_of_filtration
 import P2M.Sol.S_groupCohomology_exists_div_mem_of_isMulCocycle1_of_presentation
 import P2M.Sol.S_groupCohomology_exists_div_mem_of_isMulCocycle2_of_presentation
-import Theorems.Thm_ExtCitation_LocalLevel_algEquiv_apply_mem_Rw_iff
 import Theorems.Thm_ExtCitation_LocalLevel_isDiscreteValuationRing_Rw
 import Theorems.Thm_ExtCitation_LocalLevel_exists_ramification_inertia_Rw
 import Theorems.Thm_ExtCitation_LocalLevel_index_principalUnits_Rw
-import P2M.Util
 namespace P2MW.S_ExtCitation_LocalLevel_exists_subgroup_units_forall_isMulCocycle
 
 set_option autoImplicit false

@@ -1,15 +1,24 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Int.Star
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_AtkinLehner
 import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularCurve_LaurentCoeff
 import Theorems.Thm_ModularCurve_functionFieldGeneration
-import Theorems.Thm_ModularCurve_functionFieldGeneration_iff_full_eq
 import Theorems.Thm_ModularCurve_phiIrreducible_all
 import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
 import Theorems.Thm_ModularCurve_minpoly_jqN_eq_toAdjoin
-import Theorems.Thm_ModularCurve_minpoly_jqN_map_eq_prod_slots
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqN_eq_dedekindPsi
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_isFrickeAutFull_of_neZero
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 

@@ -1,8 +1,11 @@
 import Definitions.Def_AlgebraicCurve_SemistableCharts
 import Definitions.Def_AlgebraicCurve_ChordalProximity
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Theorems.Thm_AlgebraicCurve_prox_eq_neg_log_iSup_sub_of_chart
 import Theorems.Thm_AlgebraicCurve_prox_eq_zero_of_far_of_chart
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_ComponentChart_prox_eq_of_chartData_of_minor
 
 set_option autoImplicit false

@@ -1,3 +1,12 @@
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Topology.MetricSpace.Ultra.Pi
 import Mathlib
 import Definitions.Def_TateCurve_QSeries
 import Definitions.Def_TateCurve_TateParameter

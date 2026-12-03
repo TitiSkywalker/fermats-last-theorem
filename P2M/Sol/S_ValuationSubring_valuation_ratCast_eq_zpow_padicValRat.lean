@@ -1,8 +1,13 @@
 import Mathlib.RingTheory.Valuation.ValuationSubring
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
 import P2M.Sol.S_ValuationSubring_valuation_intCast_eq_pow_padicValInt
-import P2M.Util
-import Mathlib
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Quaternion
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic.ENatToNat
 
 namespace P2MW.S_ValuationSubring_valuation_ratCast_eq_zpow_padicValRat
 

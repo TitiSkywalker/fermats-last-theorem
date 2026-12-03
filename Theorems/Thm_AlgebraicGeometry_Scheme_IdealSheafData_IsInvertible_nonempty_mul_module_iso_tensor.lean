@@ -1,7 +1,6 @@
 import Definitions.Def_AlgebraicGeometry_IdealSheafModule
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Definitions.Def_AlgebraicCurve_RelCartier
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_mul_module_iso_tensor
 
 set_option autoImplicit false

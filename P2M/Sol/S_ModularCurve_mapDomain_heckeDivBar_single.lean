@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_HeckeOperator
 import Theorems.Thm_AlgebraicCurve_Divisor_correspondence_single
-import P2M.Util
 namespace P2MW.S_ModularCurve_mapDomain_heckeDivBar_single
 
 open AlgebraicCurve ModularCurve

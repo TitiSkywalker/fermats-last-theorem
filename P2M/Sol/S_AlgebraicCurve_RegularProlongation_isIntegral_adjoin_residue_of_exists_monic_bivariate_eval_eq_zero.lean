@@ -1,3 +1,5 @@
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.FieldTheory.IsRealClosed.Basic
 import Mathlib
 import Definitions.Def_AlgebraicCurve_RegularProlongation
 import P2M.Util

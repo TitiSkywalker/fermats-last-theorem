@@ -1,3 +1,9 @@
+import Mathlib.Algebra.BrauerGroup.Defs
+import Mathlib.Algebra.GroupWithZero.Action.ConjAct
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
 import Mathlib
 import Definitions.Def_ModularCurve_X1HeckeModule
 import Definitions.Def_ModularCurve_XHOperators

@@ -1,3 +1,13 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_ModularCurve_KatzLevelPUniversal
 import P2M.Util

@@ -1,7 +1,10 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.RingTheory.Etale.Finite
 import Mathlib
 import P2M.Sol.S_Algebra_exists_algHom_dualNumber_snd_ne_zero_of_sq_ne
 import P2M.Sol.S_Algebra_isReduced_and_finrank_eq_natCard_algHom_of_forall_isMaximal_sq_eq
-import P2M.Util
 
 namespace P2MW.S_Algebra_isReduced_and_finrank_eq_natCard_algHom_of_forall_dualNumber_snd_eq_zero
 

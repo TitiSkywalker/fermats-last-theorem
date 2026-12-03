@@ -1,9 +1,12 @@
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.Analysis.Complex.UpperHalfPlane.Manifold
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.Order.Category.PartOrdEmb
 import Mathlib
 import Definitions.Def_HeckeEis_BinaryFormRep
 import Definitions.Def_Gamma0CoeffCohomology
 import Definitions.Def_HeckeEis_EichlerIntegral
 import P2M.Sol.S_Complex_exists_hasDerivAt_of_starConvex
-import P2M.Util
 namespace P2MW.S_HeckeEis_exists_isEichlerIntegral
 
 set_option autoImplicit false

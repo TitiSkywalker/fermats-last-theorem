@@ -1,9 +1,14 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.RepresentationTheory.Continuous.TopRep
 import Mathlib
 import Definitions.Def_ModularCurve_MazurPrincipleCore
 import Definitions.Def_GaloisRep_FrobeniusPowerDense
 import P2M.Sol.S_Representation_exists_trace_ne_one_add_det_of_irreducible
 import Theorems.Thm_FrobeniusDensity_frobeniusPowerDense_of_le_ker
-import P2M.Util
 namespace P2MW.S_ModularCurve_not_isEventuallyEisenstein_of_repClauses
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal FrobeniusDensity.liesOver_ratBelow AlgebraicClosure.Rat.isGalois
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec

@@ -1,3 +1,5 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_JqCoeff
 import Definitions.Def_AlgebraicCurve_RatFuncPlaces

@@ -1,7 +1,7 @@
+import Mathlib.RingTheory.Bialgebra.Convolution
 import Mathlib
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
 import Theorems.Thm_AlgebraicGeometry_SchemeHomOver_ext_of_forall_algebraicClosure_point_of_isReduced_of_flat
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_nsmul_eq_one_of_forall_withConv_point
 
 set_option autoImplicit false

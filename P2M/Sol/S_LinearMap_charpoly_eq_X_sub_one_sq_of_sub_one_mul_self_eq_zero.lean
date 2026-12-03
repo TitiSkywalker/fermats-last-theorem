@@ -1,8 +1,6 @@
 import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
 import P2M.Util
+import Mathlib.RingTheory.LocalRing.Basic
 
 namespace P2MW.S_LinearMap_charpoly_eq_X_sub_one_sq_of_sub_one_mul_self_eq_zero
 

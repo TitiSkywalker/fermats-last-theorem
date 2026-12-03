@@ -2,7 +2,6 @@ import Definitions.Def_GaloisRep_LocalConditions
 import Theorems.Thm_GaloisRepAdic_detIsCyclotomic_of_jointly_injective
 import Theorems.Thm_GaloisRepAdic_isOrdinaryAt_of_jointly_injective
 import Theorems.Thm_GaloisRepAdic_isUnramifiedAt_of_jointly_injective
-import P2M.Util
 namespace P2MW.S_GaloisRep_ordinaryCondition_of_injective
 
 theorem solution

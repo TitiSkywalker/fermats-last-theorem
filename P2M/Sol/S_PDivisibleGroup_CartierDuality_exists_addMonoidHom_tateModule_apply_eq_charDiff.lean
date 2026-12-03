@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_PDivisibleGroup_CharacterDifferential
 import Theorems.Thm_PDivisibleGroup_CartierDuality_charElem_mul_and_charDiff_mul_and_lTensor_cotangentMap_charDiff
-import P2M.Util
 namespace P2MW.S_PDivisibleGroup_CartierDuality_exists_addMonoidHom_tateModule_apply_eq_charDiff
 
 set_option autoImplicit false

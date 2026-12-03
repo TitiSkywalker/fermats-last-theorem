@@ -1,6 +1,5 @@
 import Definitions.Def_EllipticCurve_RubinSilverbergFamily
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.Algebra.Polynomial.Eval.Defs
 import P2M.Util
 import P2M.Sol.S_RubinSilverberg_exists_polynomial_rsFamily
 

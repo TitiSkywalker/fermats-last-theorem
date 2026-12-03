@@ -1,5 +1,6 @@
 import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import P2M.Util
+import Mathlib.Algebra.GCDMonoid.PUnit
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_seedDatum_of_nodeCoordinates_nodeEquation
 set_option synthInstance.maxHeartbeats 1600000
 set_option autoImplicit false

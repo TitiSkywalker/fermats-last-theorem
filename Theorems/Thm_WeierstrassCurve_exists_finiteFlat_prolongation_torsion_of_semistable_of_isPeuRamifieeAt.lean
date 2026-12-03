@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FLTPrelim_GaloisRep
 import Definitions.Def_WeierstrassCurve_PeuRamifiee
 import P2M.Util
 import P2M.Sol.S_WeierstrassCurve_exists_finiteFlat_prolongation_torsion_of_semistable_of_isPeuRamifieeAt

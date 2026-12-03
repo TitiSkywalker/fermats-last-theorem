@@ -2,7 +2,6 @@ import Definitions.Def_HeckeGalois_EichlerShimura
 import Definitions.Def_ModularCurve_HeckeProj
 import Definitions.Def_ModularCurve_EisensteinTwoCoeff
 import Definitions.Def_CuspForm_IntegralLattice
-import P2M.Util
 import P2M.Sol.S_CuspForm_eisenstein_injective_of_qCoeff_congr_sigmaPrimeTo
 
 open ModularCurve

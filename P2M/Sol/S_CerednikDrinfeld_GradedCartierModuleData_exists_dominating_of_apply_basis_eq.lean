@@ -1,9 +1,13 @@
+import Mathlib.Algebra.Lie.Prod
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
 import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
 import Theorems.Thm_CerednikDrinfeld_GradedCartierModuleData_isHomogeneousVBasis_map_of_baseChange
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_GradedCartierModuleData_exists_dominating_of_apply_basis_eq
 
 set_option autoImplicit false

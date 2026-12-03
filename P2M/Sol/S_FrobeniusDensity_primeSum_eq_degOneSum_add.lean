@@ -1,4 +1,5 @@
 import Definitions.Def_FrobeniusDensity_PrimeSums
+import Mathlib.Algebra.CharZero.Infinite
 import P2M.Util
 namespace P2MW.S_FrobeniusDensity_primeSum_eq_degOneSum_add
 

@@ -1,6 +1,6 @@
+import Mathlib.CategoryTheory.Sites.Descent.DescentDataPrime
 import Definitions.Def_AlgebraicGeometry_ThetaGroupLaw
 import Theorems.Thm_AlgebraicGeometry_Polarisation_ThetaPt_exists_monoidHom_pt_comp_eq_act_eq_of_isPullback
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Polarisation_ThetaPt_exists_comparison_monoidHom_of_ringHom
 
 set_option autoImplicit false

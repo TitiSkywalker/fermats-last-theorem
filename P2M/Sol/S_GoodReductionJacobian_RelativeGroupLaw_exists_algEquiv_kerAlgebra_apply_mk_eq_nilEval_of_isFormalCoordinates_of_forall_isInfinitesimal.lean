@@ -1,9 +1,18 @@
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Quandle
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.Category.OmegaCompletePartialOrder
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
 import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
 import Theorems.Thm_MvFormalGroup_mem_span_of_forall_nilEval_eq_zero
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_algEquiv_kerAlgebra_apply_mk_eq_nilEval_of_isFormalCoordinates_of_forall_isInfinitesimal
 
 set_option autoImplicit false

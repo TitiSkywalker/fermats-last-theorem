@@ -1,8 +1,20 @@
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Quaternion
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Finset.Functor
+import Mathlib.Data.Nat.Cast.SetInterval
+import Mathlib.Data.Seq.Defs
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.ModelTheory.Basic
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import Mathlib
 import Definitions.Def_ModularCurve_X1
-import Definitions.Def_FLTPrelim_Ramification
 import Theorems.Thm_ModularCurve_exists_mem_qExpFunctionFieldC_single_mul_intSeriesC_mul_eq_of_mem_intFormRatiosC
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_gaussFracForm_mem_laurentBaseChange_qExpFunctionFieldC
 
 set_option autoImplicit false

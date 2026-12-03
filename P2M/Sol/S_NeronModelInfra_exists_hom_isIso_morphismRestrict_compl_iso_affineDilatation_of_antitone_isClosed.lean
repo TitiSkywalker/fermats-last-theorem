@@ -1,9 +1,26 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Artinian
+import Mathlib.AlgebraicGeometry.Fiber
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
+import Mathlib.AlgebraicGeometry.QuasiAffine
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.CategoryTheory.Groupoid.Grpd.Basic
+import Mathlib.CategoryTheory.Groupoid.VertexGroup
+import Mathlib.CategoryTheory.Limits.SmallComplete
+import Mathlib.CategoryTheory.Monoidal.Cartesian.Normal
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import Mathlib
-import Definitions.Def_NeronModelInfra_WeakNeronModel
+import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 import Definitions.Def_RingTheory_AffineDilatation
 import Theorems.Thm_NeronModelInfra_exists_isAffineHom_isIso_morphismRestrict_iso_affineDilatation_of_isClosed
-import Theorems.Thm_AffineDilatation_nonempty_algHom_and_subsingleton_of_isSMulRegular
-import P2M.Util
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.SimpUtil
 namespace P2MW.S_NeronModelInfra_exists_hom_isIso_morphismRestrict_compl_iso_affineDilatation_of_antitone_isClosed
 
 set_option autoImplicit false

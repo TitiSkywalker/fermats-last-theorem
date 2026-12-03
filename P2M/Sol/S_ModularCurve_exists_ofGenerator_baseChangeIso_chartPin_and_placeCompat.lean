@@ -1,12 +1,32 @@
 import Theorems.Thm_AlgebraicCurve_CurveModel_placeOfPoint_ofGenerator_iota0_comap
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.CategoryTheory.Abelian.Basic
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.CategoryTheory.Preadditive.CommGrp_
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.Data.FinEnum
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.HopfAlgebra.TensorProduct
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Theorems.Thm_AlgebraicCurve_CurveModel_placeOfPoint_ofGenerator_iotaInf_comap
-import Mathlib
 import Definitions.Def_ModularCurve_IgusaScheme
 import Definitions.Def_ModularCurve_FibreModel
 import Definitions.Def_ModularCurve_ArithmeticGalois
 import Definitions.Def_ModularCurve_GeometricBaseChange
-import Definitions.Def_AlgebraicCurve_CurveModelConstruction
-import P2M.Util
+import Definitions.Def_FieldTheory_RatAlgClosureGalois
 namespace P2MW.S_ModularCurve_exists_ofGenerator_baseChangeIso_chartPin_and_placeCompat
 set_option autoImplicit false
 

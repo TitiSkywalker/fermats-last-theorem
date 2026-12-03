@@ -1,4 +1,5 @@
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
+import Mathlib.AlgebraicGeometry.Morphisms.Proper
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
 import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
 

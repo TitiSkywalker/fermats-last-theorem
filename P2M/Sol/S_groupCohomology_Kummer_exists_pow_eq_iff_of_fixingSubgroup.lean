@@ -1,7 +1,7 @@
+import Mathlib.Algebra.Order.Ring.Cone
 import Mathlib
 import Definitions.Def_GroupCohomology_Kummer
 import Theorems.Thm_groupCohomology_Kummer_exists_pow_eq_iff_exists_rootOfUnity_coboundary
-import P2M.Util
 namespace P2MW.S_groupCohomology_Kummer_exists_pow_eq_iff_of_fixingSubgroup
 
 set_option autoImplicit false

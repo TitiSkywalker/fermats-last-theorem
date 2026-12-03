@@ -3,7 +3,6 @@ import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Definitions.Def_SheafOfModules_Monoidal
 import Definitions.Def_AlgebraicGeometry_RelPicardThetaBundle
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_RelPicard_nonempty_thetaBundle_iso_of_iso
 
 set_option autoImplicit false

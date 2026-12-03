@@ -1,6 +1,7 @@
 import Definitions.Def_CuspForm_AdelicLift
 import Definitions.Def_CuspidalType_IsCuspidalOfType
 import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+import Definitions.Def_LocalLanglands_CartanDecomposition
 import Definitions.Def_LocalNewvector_ReductionFunctor
 import Theorems.Thm_CuspForm_IsAdelicLiftOf_apply_centralScalar_mul
 import P2M.Util

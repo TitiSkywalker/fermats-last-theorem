@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_X0
 import Definitions.Def_ModularCurve_JqCoeff
 import Definitions.Def_CohCarrier_Level
 import P2M.Util

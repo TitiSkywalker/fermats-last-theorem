@@ -1,3 +1,5 @@
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Order.SuccPred.Tree
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import P2M.Util

@@ -1,5 +1,4 @@
 import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
-import Mathlib.Algebra.MvPolynomial.CommRing
 
 open Polynomial
 open scoped Polynomial.Bivariate

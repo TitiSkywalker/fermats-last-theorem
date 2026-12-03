@@ -1,7 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_ModuliPlace
-import Definitions.Def_AlgebraicCurve_Correspondence
-import P2M.Util
 import P2M.Sol.S_ModularCurve_moduliPlace_restrictAlong_inclusion
 
 set_option autoImplicit false

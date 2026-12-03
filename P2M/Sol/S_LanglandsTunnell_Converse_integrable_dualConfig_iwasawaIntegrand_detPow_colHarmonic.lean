@@ -5,6 +5,7 @@ import Definitions.Def_LanglandsTunnell_ArchBaseChange
 import Mathlib.Analysis.MellinTransform
 import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_Converse_integrable_dualConfig_iwasawaIntegrand_detPow_colHarmonic
 
 set_option autoImplicit false

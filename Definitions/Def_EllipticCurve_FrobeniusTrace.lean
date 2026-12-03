@@ -1,7 +1,7 @@
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.RingTheory.Valuation.RamificationGroup
 import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_Ramification
+import Mathlib.Algebra.Field.ZMod
 
 noncomputable section
 

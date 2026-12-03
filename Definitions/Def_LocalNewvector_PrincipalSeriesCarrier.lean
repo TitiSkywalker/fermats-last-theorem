@@ -1,4 +1,7 @@
 import Definitions.Def_LocalNewvector_ConductorDatum
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.Henselian
 
 set_option autoImplicit false
 

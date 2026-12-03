@@ -1,8 +1,8 @@
-import Definitions.Def_JacJ1Iface
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_isIso_of_isPullback_of_isIso_of_isNilpotent_ker
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_mul_lift_comp_eq_of_exists_mul_lift
 
 set_option autoImplicit false

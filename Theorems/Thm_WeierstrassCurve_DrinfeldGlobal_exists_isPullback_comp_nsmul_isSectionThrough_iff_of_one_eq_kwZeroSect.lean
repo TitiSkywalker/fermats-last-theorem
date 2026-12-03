@@ -4,6 +4,7 @@ import Definitions.Def_WeierstrassCurve_PointChart
 import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
 import P2M.Util
 import P2M.Sol.S_WeierstrassCurve_DrinfeldGlobal_exists_isPullback_comp_nsmul_isSectionThrough_iff_of_one_eq_kwZeroSect
+import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
 attribute [-simp] WeierstrassCurve.DrinfeldGlobal.LevelTransport.mk.injEq WeierstrassCurve.DrinfeldGlobal.LevelTransport.mk.sizeOf_spec
 
 set_option autoImplicit false

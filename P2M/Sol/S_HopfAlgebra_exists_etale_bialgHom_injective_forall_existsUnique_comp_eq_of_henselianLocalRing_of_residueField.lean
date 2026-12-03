@@ -1,7 +1,9 @@
+import Mathlib.Algebra.Category.BialgCat.Monoidal
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
 import P2M.Sol.S_HopfAlgebra_exists_etale_nonempty_bialgEquiv_baseChange_residueField_of_henselianLocalRing
 import P2M.Sol.S_Algebra_Etale_existsUnique_bialgHom_baseChange_residueField_eq_of_moduleFinite_of_henselianLocalRing
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_exists_etale_bialgHom_injective_forall_existsUnique_comp_eq_of_henselianLocalRing_of_residueField
 

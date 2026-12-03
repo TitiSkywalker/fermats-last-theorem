@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_PlaceSpecialization
-import P2M.Util
 import P2M.Sol.S_ModularCurve_PlaceSpecialization_spPic0_inertia_smul
 
 open AlgebraicCurve ModularCurve

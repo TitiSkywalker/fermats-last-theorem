@@ -1,6 +1,10 @@
 import Definitions.Def_WeierstrassCurve_ProjModel
-import Mathlib.AlgebraicGeometry.Morphisms.Proper
-import Mathlib.RingTheory.FiniteType
+import Mathlib.GroupTheory.GroupAction.CardCommute
+import Mathlib.ModelTheory.Order
+import Mathlib.RingTheory.GradedAlgebra.TensorProduct
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Tactic.ENatToNat
 import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
 import P2M.Util
 namespace P2MW.S_WeierstrassProjModel_projModelStrCR_isProper

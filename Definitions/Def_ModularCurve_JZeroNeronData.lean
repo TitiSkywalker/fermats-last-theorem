@@ -1,7 +1,20 @@
+import Mathlib.Algebra.DirectSum.Internal
+import Mathlib.Algebra.Field.Action.ConjAct
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.Data.Num.Lemmas
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import Definitions.Def_ModularCurve_HeckeModule
 import Definitions.Def_ModularCurve_HeckeInputsAll
-import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_ModularCurve_ToricMonodromyPart
 import Definitions.Def_GaloisRep_Flat
 

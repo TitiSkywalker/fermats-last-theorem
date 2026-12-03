@@ -1,8 +1,24 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.NumberTheory.FunctionField
+import Mathlib.Order.Category.Semilat
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.GradedAlgebra.Noetherian
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_ModularCurve_LaurentCoeff
 
 import Theorems.Thm_ModularCurve_linearIndependent_map_prod_of_coe_eq_coeffMap
-import P2M.Util
 namespace P2MW.S_ModularCurve_finrank_adjoin_simple_le_finrank_adjoin_simple_of_coe_eq_coeffMap
 
 set_option autoImplicit false

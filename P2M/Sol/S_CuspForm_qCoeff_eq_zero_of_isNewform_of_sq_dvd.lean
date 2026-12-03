@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Ring.CentroidHom
 import Mathlib
 import Definitions.Def_CuspForm_Newforms
 import Definitions.Def_CuspForm_HeckeULower
@@ -5,10 +6,6 @@ import Theorems.Thm_CuspForm_exists_isNormalizedEigenform_of_forall_heckeTLin_eq
 import Theorems.Thm_CuspForm_exists_ne_zero_gamma0_eleven
 import Theorems.Thm_CuspForm_exists_isNormalizedEigenform
 import Theorems.Thm_CuspForm_isNormalizedEigenform_iff_heckeTLin
-import Theorems.Thm_CuspForm_heckeTLin_heckeULin_comm
-import Theorems.Thm_ModularFormClass_qCoeff_heckeU
-import P2M.Sol.S_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
-import P2M.Util
 namespace P2MW.S_CuspForm_qCoeff_eq_zero_of_isNewform_of_sq_dvd
 
 theorem wc_fcore {N : ℕ} [NeZero N] {f : CuspForm (CongruenceSubgroup.Gamma0 N) 2}

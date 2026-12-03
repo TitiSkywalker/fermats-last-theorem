@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
 import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import P2M.Util
 import P2M.Sol.S_ModularCurve_XHDRModelAtP_exists_opens_sup_eq_top_and_forall_mem_basicOpen_of_crossingChart_of_sections
 
 set_option autoImplicit false

@@ -1,10 +1,12 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
 import P2M.Sol.S_WittVector_ringHom_map_frobenius_of_finite
 import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasKernelOfDegree_comp_X_pow
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_SpecialFormal_Rigidified_exists_isAdmissible_and_isTranslate_of_isTranslate_zero
 
 set_option autoImplicit false

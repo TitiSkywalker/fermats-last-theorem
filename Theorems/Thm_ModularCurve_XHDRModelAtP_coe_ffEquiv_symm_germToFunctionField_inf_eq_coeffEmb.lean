@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
-import P2M.Util
 import P2M.Sol.S_ModularCurve_XHDRModelAtP_coe_ffEquiv_symm_germToFunctionField_inf_eq_coeffEmb
 
 set_option autoImplicit false

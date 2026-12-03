@@ -1,7 +1,9 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
 import Mathlib
 import P2M.Sol.S_MvPowerSeries_finite_flat_exists_basis_substAlgHom_of_finite_quotient
 import Theorems.Thm_MvPowerSeries_span_range_X_eq_ker_constantCoeff
-import P2M.Util
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.SimpUtil
 
 namespace P2MW.S_MvPowerSeries_finite_and_finrank_quotient_span_range_subst_eq_mul
 attribute [-instance] instTopologicallyFGOfFiniteType

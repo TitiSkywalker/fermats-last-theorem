@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_InvariantBaseChange
 import P2M.Sol.S_IsRegularLocalRing_exists_ringEquiv_adicCompletion_of_isInvariant_of_card_inertia_eq_of_isUnramifiedAt_off
-import P2M.Util
 
 namespace P2MW.S_IsRegularLocalRing_exists_ringEquiv_adicCompletion_of_isInvariant_of_isLocalization_atPrime_of_isUnramifiedAt_off
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal

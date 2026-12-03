@@ -1,7 +1,6 @@
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_Smooth_of_comp_of_smooth_of_surjective
 import P2M.Sol.S_AlgebraicGeometry_SmoothOfRelativeDimension_of_comp_of_smoothOfRelativeDimension_of_surjective
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_SmoothOfRelativeDimension_of_comp_of_surjective_of_field
 

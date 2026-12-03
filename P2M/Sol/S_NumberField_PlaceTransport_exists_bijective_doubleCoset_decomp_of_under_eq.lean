@@ -1,3 +1,5 @@
+import Mathlib.GroupTheory.DoubleCoset
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_NumberField_PlaceTransport
 import Definitions.Def_NumberField_PlaceDecompositionAction
@@ -5,7 +7,6 @@ import Definitions.Def_NumberField_PlaceAbove
 import Theorems.Thm_NumberField_PlaceTransport_orbit_eq_setOf_under_eq
 import Theorems.Thm_NumberField_PlaceTransport_stabilizer_eq_decomp
 import Theorems.Thm_NumberField_PlaceTransport_under_smul
-import P2M.Util
 namespace P2MW.S_NumberField_PlaceTransport_exists_bijective_doubleCoset_decomp_of_under_eq
 
 set_option autoImplicit false

@@ -1,4 +1,14 @@
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.AlgebraicGeometry.Group.Abelian
+import Mathlib.CategoryTheory.Groupoid.Grpd.Basic
+import Mathlib.CategoryTheory.Groupoid.VertexGroup
+import Mathlib.CategoryTheory.Pi.Monoidal
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 
 set_option autoImplicit false
 

@@ -1,21 +1,16 @@
 import Mathlib.RingTheory.Ideal.GoingUp
 import Mathlib.RingTheory.Ideal.MinimalPrime.Localization
-import Mathlib.RingTheory.Ideal.AssociatedPrime.Localization
-import Mathlib.RingTheory.Artinian.Module
+import Mathlib.Algebra.Category.Ring.Basic
+import Mathlib.Algebra.Category.Grp.Basic
+import Mathlib.Algebra.Ring.TransferInstance
+import Mathlib.Data.ZMod.Basic
+import Mathlib.RingTheory.EssentialFiniteness
+import Mathlib.Algebra.Group.Units.Opposite
+import Mathlib.Order.Filter.EventuallyConst
+import Mathlib.RingTheory.SimpleModule.Basic
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Algebra.Algebra.Tower
-import Mathlib.RingTheory.HopkinsLevitzki
-import Mathlib.RingTheory.Ideal.NatInt
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.RingTheory.TensorProduct.Maps
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.RingTheory.Noetherian.Basic
 import P2M.Util
-import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
-import Mathlib.RingTheory.Finiteness.Defs
-import Mathlib.RingTheory.Ideal.Maps
-import Mathlib.Data.Complex.Basic
 
 namespace P2MW.S_Ideal_exists_ringHom_integralClosure_comap_eq_of_isMaximal
 

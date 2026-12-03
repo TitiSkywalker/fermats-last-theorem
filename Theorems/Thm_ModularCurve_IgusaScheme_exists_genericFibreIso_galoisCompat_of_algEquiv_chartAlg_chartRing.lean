@@ -2,10 +2,8 @@ import Mathlib
 import Definitions.Def_ModularCurve_IgusaScheme
 import Definitions.Def_ModularCurve_X0ModL
 import Definitions.Def_ModularCurve_ReductionModL
-import Definitions.Def_ModularCurve_ArithmeticGalois
 import Definitions.Def_ModularCurve_FibreModel
 import Definitions.Def_AlgebraicCurve_CurveModelConstruction
-import P2M.Util
 import P2M.Sol.S_ModularCurve_IgusaScheme_exists_genericFibreIso_galoisCompat_of_algEquiv_chartAlg_chartRing
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

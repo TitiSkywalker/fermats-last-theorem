@@ -1,8 +1,11 @@
+import Mathlib.Algebra.Lie.Graded
+import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.NumberTheory.SumTwoSquares
 import Definitions.Def_AlgebraicGeometry_GradedOAlgebraToProj
 import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Theorems.Thm_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_exists_pow_eq_zero_of_preimage_basicOpen_eq_bot
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_denseRange
 
 set_option autoImplicit false

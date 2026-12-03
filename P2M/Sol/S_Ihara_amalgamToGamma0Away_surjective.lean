@@ -2,11 +2,7 @@ import Definitions.Def_Gamma0Away
 import Definitions.Def_IharaIota
 import Definitions.Def_IharaAmalgam
 import Definitions.Def_IharaAmalgamMap
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 import Mathlib.Algebra.Field.ZMod
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Linarith
 import P2M.Util
 namespace P2MW.S_Ihara_amalgamToGamma0Away_surjective
 

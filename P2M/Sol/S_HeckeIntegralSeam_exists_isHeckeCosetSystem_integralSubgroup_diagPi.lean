@@ -1,7 +1,6 @@
 import Definitions.Def_LocalLanglands_HeckeCosetLocal
 import Definitions.Def_LocalLanglands_HeckeCosetSystem
 import Theorems.Thm_LocalGL2_finite_image_integralSubgroup_mul_singleton
-import P2M.Util
 namespace P2MW.S_HeckeIntegralSeam_exists_isHeckeCosetSystem_integralSubgroup_diagPi
 
 set_option autoImplicit false

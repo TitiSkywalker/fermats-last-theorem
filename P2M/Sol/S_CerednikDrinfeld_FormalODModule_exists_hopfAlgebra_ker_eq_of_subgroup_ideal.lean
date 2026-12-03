@@ -1,9 +1,20 @@
+import Mathlib.Algebra.Category.CoalgCat.ComonEquivalence
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.AdicCompletion.LocalRing
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_PointsV2
 import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 import Theorems.Thm_MvFormalGroup_algHom_apply_eq_adicEval_of_forall_apply_X_mem_radical
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_exists_hopfAlgebra_ker_eq_of_subgroup_ideal
 
 set_option autoImplicit false

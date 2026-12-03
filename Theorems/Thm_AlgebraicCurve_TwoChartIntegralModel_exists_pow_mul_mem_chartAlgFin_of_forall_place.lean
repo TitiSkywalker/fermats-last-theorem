@@ -1,10 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicGeometry_TwoChartCech
-import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
 import P2M.Util
 import P2M.Sol.S_AlgebraicCurve_TwoChartIntegralModel_exists_pow_mul_mem_chartAlgFin_of_forall_place
 

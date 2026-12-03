@@ -1,6 +1,20 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.StructureSheaf
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.Seq.Defs
+import Mathlib.GroupTheory.MonoidLocalization.Order
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.Category.Semilat
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.WittVector.Isocrystal
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_ProlongationTuple
-import P2M.Util
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_mem_integers_linearIndependent_residue_pair_of_finiteDimensional
 
 set_option synthInstance.maxHeartbeats 1600000

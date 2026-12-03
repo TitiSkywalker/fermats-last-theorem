@@ -1,5 +1,4 @@
 import Mathlib.Algebra.Module.LocalizedModule.Basic
-import Mathlib.LinearAlgebra.Prod
 import P2M.Util
 
 namespace P2MW.S_IharaLemma_square_localized

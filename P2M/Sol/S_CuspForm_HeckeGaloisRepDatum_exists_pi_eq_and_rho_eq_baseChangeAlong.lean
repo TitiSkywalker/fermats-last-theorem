@@ -1,7 +1,13 @@
 import Definitions.Def_CuspForm_HeckeGaloisRepDatum
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.RingTheory.Bialgebra.Equiv
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Polynomial.Basic
 import Theorems.Thm_GaloisRepAdic_charpoly_baseChangeAlong
 import Theorems.Thm_ResidualGaloisRep_IsAbsolutelyIrreducible_baseChangeAlong
-import P2M.Util
 namespace P2MW.S_CuspForm_HeckeGaloisRepDatum_exists_pi_eq_and_rho_eq_baseChangeAlong
 
 open scoped TensorProduct

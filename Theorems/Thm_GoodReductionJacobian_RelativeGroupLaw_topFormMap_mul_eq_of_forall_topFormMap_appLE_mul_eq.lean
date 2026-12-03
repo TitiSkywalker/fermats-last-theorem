@@ -5,7 +5,6 @@ import Definitions.Def_AlgebraicGeometry_ModulesDet
 import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
 import Definitions.Def_AlgebraicGeometry_KaehlerModule
 import Definitions.Def_NeronModelInfra_TopFormOrder
-import P2M.Util
 import P2M.Sol.S_GoodReductionJacobian_RelativeGroupLaw_topFormMap_mul_eq_of_forall_topFormMap_appLE_mul_eq
 
 set_option autoImplicit false

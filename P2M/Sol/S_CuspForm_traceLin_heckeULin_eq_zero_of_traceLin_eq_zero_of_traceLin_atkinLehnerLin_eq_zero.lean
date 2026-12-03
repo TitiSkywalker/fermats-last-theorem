@@ -1,9 +1,9 @@
+import Mathlib.Algebra.Ring.CentroidHom
 import Mathlib
 import Definitions.Def_CuspForm_LevelLoweringTrace
 import Definitions.Def_CuspForm_AtkinLehnerOperator
 import Definitions.Def_ModularForm_HeckeOperatorForms
 import Theorems.Thm_CuspForm_atkinLehnerLin_atkinLehnerLin
-import P2M.Util
 namespace P2MW.S_CuspForm_traceLin_heckeULin_eq_zero_of_traceLin_eq_zero_of_traceLin_atkinLehnerLin_eq_zero
 
 set_option autoImplicit false

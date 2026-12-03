@@ -1,7 +1,9 @@
 import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_CerednikDrinfeld_QMIsogeny
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.LinearAlgebra.RootSystem.Hom
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import P2M.Sol.S_AlgebraicGeometry_isClosedImmersion_of_isProper_of_forall_dualNumber_comp_eq
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_isClosedImmersion_formalCoordinates_kerAlgebra_of_isIsogenyOfHeight_of_isAlgClosed
 
 set_option autoImplicit false

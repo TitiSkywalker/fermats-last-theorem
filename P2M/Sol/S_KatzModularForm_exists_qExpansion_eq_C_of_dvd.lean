@@ -1,3 +1,9 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.Data.Num.Lemmas
+import Mathlib.Order.Category.PartOrdEmb
 import Mathlib
 import Definitions.Def_ModularForm_KatzLevelOne
 import P2M.Util

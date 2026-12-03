@@ -1,5 +1,4 @@
 import Definitions.Def_GaloisRep_ResidualEquiv
-import Mathlib.LinearAlgebra.Charpoly.Basic
 import P2M.Util
 import P2M.Sol.S_ResidualGaloisRep_isEquiv_of_isAbsolutelyIrreducible_of_charpoly_eq
 

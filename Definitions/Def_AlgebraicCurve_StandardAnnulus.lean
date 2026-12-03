@@ -1,6 +1,17 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
+import Mathlib.Order.Category.Semilat
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Topology.Algebra.Ring.Compact
+import Std.Sat.CNF.Basic
 import Definitions.Def_ModularCurve_FinitePlaceLift
 import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
 import Definitions.Def_AlgebraicCurve_SemistableCharts
 
 namespace AlgebraicCurve.GaussReduction

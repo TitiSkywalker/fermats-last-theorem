@@ -1,5 +1,4 @@
 import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Mathlib.FieldTheory.Galois.Basic
 import P2M.Util
 import P2M.Sol.S_M4aHerbrand_idelicNormCoset_index_eq_ideleClassTateCard
 

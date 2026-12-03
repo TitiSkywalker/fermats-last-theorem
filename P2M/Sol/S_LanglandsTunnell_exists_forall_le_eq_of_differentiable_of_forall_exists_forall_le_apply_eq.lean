@@ -1,7 +1,4 @@
 import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Analytic.Uniqueness
-import Mathlib.Topology.Baire.Lemmas
-import Mathlib.Topology.Baire.CompleteMetrizable
 import P2M.Util
 
 namespace P2MW.S_LanglandsTunnell_exists_forall_le_eq_of_differentiable_of_forall_exists_forall_le_apply_eq

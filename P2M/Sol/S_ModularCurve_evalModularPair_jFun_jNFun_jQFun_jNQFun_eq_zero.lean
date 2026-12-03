@@ -1,8 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
 import Definitions.Def_MDivRepresents
-import P2M.Util
 namespace P2MW.S_ModularCurve_evalModularPair_jFun_jNFun_jQFun_jNQFun_eq_zero
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000

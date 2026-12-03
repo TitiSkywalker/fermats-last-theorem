@@ -1,8 +1,16 @@
 import Definitions.Def_CuspForm_AdelicLiftGamma1
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Data.Rat.Star
+import Mathlib.Data.Seq.Defs
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.Probability.Kernel.Defs
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Order.WithTop
 import Definitions.Def_CuspForm_PrimitiveFormGamma1
 import Definitions.Def_LocalNewvector_AdelicSpanCarrier
 import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
-import P2M.Util
 namespace P2MW.S_CuspForm_IsAdelicLiftOfGamma1_exists_hasNebentypus_isAdelicLiftOfGamma1_of_mem_span_of_apply_mul_finEmbed_eq_inv_mul
 
 set_option autoImplicit false

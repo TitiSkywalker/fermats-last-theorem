@@ -1,10 +1,20 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Azumaya.Defs
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.ModelTheory.Order
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RiemannForm
 import Definitions.Def_JacJ1Iface
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_SheafOfModules_MonoidalV2
+import Definitions.Def_SheafOfModules_Monoidal
+import P2M.Sol.S_PresheafOfModules_isMonoidal_inverseImage_W_toPresheaf
 import Theorems.Thm_AlgebraicGeometry_RiemannForm_translation_comp_schemeNsmul_of_nsmul_eq_zero
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_RiemannForm_isRiemannForm_tensorUnit_zero
 
 set_option autoImplicit false

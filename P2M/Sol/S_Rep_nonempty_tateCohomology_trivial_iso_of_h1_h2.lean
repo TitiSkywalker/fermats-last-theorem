@@ -1,3 +1,6 @@
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
 import Definitions.Def_GroupCohomology_TateDimensionShift
@@ -8,8 +11,6 @@ import Theorems.Thm_Rep_natCard_tateCohomology_zero_trivial_int
 import P2M.Sol.S_groupCohomology_subsingleton_H1_trivial_int
 import Theorems.Thm_Rep_isZero_tateCohomology_res_of_forall_isPGroup
 import P2M.Sol.S_Rep_nonempty_groupCohomology_res_iso_res_range
-import Theorems.Thm_Rep_nonempty_tateCohomology_iso_of_shortExact_of_isZero
-import P2M.Util
 namespace P2MW.S_Rep_nonempty_tateCohomology_trivial_iso_of_h1_h2
 attribute [-simp] Representation.TateResCor.cosetDecomp_apply Rep.coe_tateHneg1Res_apply Representation.TateResCor.coe_tateHneg1Cores_apply Representation.TateResCor.tateH0Res_mk Rep.coe_tateHneg1Cores_apply Rep.tateH0Res_mk Representation.TateResCor.coe_cosetNormInvariants_apply Rep.tateH0Cores_mk Representation.TateResCor.coinvariantsCores_mk Representation.TateResCor.coinvariantsTransfer_mk Representation.TateResCor.tateH0Cores_mk Representation.TateResCor.coe_tateHneg1Res_apply
 

@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodOf
 import Definitions.Def_ModularCurve_PeriodHomPair
-import P2M.Util
 namespace P2MW.S_ModularCurve_periodAlongOf_eq_neg_conj_periodAlongOf_J_smul
 
 set_option autoImplicit false

@@ -1,6 +1,4 @@
 import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_FreyPackage_GaloisRep
-import Mathlib.RingTheory.Valuation.RamificationGroup
 import Mathlib.RingTheory.Valuation.LocalSubring
 
 set_option autoImplicit false

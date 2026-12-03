@@ -1,6 +1,17 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.CategoryTheory.Subobject.Lattice
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Num.Lemmas
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import P2M.Sol.S_Ideal_finite_quotient_of_isMaximal_of_finiteType_of_finite_quotient
-import P2M.Util
 
 namespace P2MW.S_Algebra_FiniteType_exists_isMaximal_and_finite_quotient_of_int
 

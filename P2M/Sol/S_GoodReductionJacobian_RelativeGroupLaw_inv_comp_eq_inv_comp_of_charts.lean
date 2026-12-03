@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_one_comp_eq_one_comp_of_charts
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_inv_comp_eq_inv_comp_of_charts
 
 set_option autoImplicit false

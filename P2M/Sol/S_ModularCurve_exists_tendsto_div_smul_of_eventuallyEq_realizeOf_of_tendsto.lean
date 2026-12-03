@@ -1,7 +1,35 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.GroupWithZero.Action.ConjAct
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Order
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RepresentationTheory.Invariants
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.ProperAction.Basic
+import Mathlib.Topology.Order.ScottTopology
+import Mathlib.Topology.Separation.AlexandrovDiscrete
 import Mathlib
 import Definitions.Def_ModularCurve_ComplexPlaceDictionaryOf
 import Theorems.Thm_ModularCurve_realizeOf_eq_div
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_tendsto_div_smul_of_eventuallyEq_realizeOf_of_tendsto
 
 set_option autoImplicit false

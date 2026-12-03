@@ -1,14 +1,16 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Quaternion
+import Mathlib.Data.Seq.Defs
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RepresentationTheory.Continuous.TopRep
 import Mathlib
 import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_ModularCurve_PeriodMap
 import Definitions.Def_Gamma0CoeffCohomology
 import Definitions.Def_ProjectiveLineMatrixAction
 import Definitions.Def_IharaIota
 import P2M.Sol.S_Int_exists_modEq_and_modEq_and_isCoprime
-import P2M.Sol.S_Function_exists_eq_apply_sub_of_sum_range_minimalPeriod_eq_zero
 import Theorems.Thm_HeckeEis_sum_repr_sub_coeffHeckeFun_mem_coeffCoboundaries
 import Theorems.Thm_HeckeEis_exists_iota0_inv_mul_mem_heckeUpper
-import P2M.Util
 namespace P2MW.S_HeckeEis_coeffHeckeFun_projLineAlphaAdj_apply_iota0_infty_eq_heckeOperatorHom
 
 set_option autoImplicit false

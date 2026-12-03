@@ -1,8 +1,30 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.BooleanRing
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.ProperAction.Basic
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_ModularCurve_LevelNFunctionField
 import P2M.Sol.S_WLight_levelN_structure_package
-import P2M.Sol.S_WLight_frickeFunction_modularity_package
-import P2M.Util
 namespace P2MW.S_ModularCurve_LevelN_slash_eq_self_of_mem_Gamma_of_mul_eq
 
 set_option autoImplicit false

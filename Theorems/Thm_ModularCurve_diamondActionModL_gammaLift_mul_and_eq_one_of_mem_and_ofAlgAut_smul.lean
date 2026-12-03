@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDifferentialsModL
-import P2M.Util
 import P2M.Sol.S_ModularCurve_diamondActionModL_gammaLift_mul_and_eq_one_of_mem_and_ofAlgAut_smul
 
 set_option autoImplicit false

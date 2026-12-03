@@ -1,8 +1,8 @@
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
 import Mathlib
 import P2M.Sol.S_HopfAlgebra_antipode_antipode
 import Theorems.Thm_HopfAlgebra_map_antipode_comul_of_isCocomm
 import P2M.Sol.S_HopfAlgebra_signTwist_coassoc_linearTerm_padicInt
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_signTwist_comul_coassoc_padicInt
 

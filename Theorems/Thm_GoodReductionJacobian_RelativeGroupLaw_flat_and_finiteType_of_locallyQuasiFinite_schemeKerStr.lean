@@ -2,6 +2,7 @@ import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
 import Mathlib
 import P2M.Util
 import P2M.Sol.S_GoodReductionJacobian_RelativeGroupLaw_flat_and_finiteType_of_locallyQuasiFinite_schemeKerStr
+import Lean
 
 set_option autoImplicit false
 

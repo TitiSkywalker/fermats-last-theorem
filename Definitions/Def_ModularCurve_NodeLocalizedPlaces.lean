@@ -1,4 +1,5 @@
 import Definitions.Def_ModularCurve_ProlongationTuple
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
 import Definitions.Def_ModularCurve_NodeDescent
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000

@@ -1,5 +1,6 @@
 import Mathlib.RepresentationTheory.Basic
 import P2M.Util
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
 
 namespace P2MW.S_Representation_existsUnique_mem_centralizer_apply_eq_of_forall_commute
 

@@ -1,10 +1,12 @@
 import Definitions.Def_WeierstrassCurve_ProjModel
-import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import Mathlib.RingTheory.RingHom.Smooth
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.ModelTheory.Graph
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Tactic.ENatToNat
 import Mathlib.RingTheory.MvPolynomial.Ideal
-import Mathlib.RingTheory.RingHom.LocallyStandardSmooth
-import Mathlib.RingTheory.Smooth.StandardSmooth
-import Mathlib.Algebra.MvPolynomial.PDeriv
 import P2M.Util
 namespace P2MW.S_WeierstrassProjModel_projModelStrCR_smooth_of_zChartBridge_of_yChartSmooth
 

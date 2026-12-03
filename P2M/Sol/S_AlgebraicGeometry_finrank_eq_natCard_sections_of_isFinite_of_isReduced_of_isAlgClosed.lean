@@ -1,6 +1,18 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Ring.Subring.Order
+import Mathlib.Algebra.Ring.Subsemiring.Order
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.ModelTheory.Graph
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 import Mathlib
 import P2M.Sol.S_AlgHom_natCard_eq_finrank_of_isReduced_of_isAlgClosed
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_finrank_eq_natCard_sections_of_isFinite_of_isReduced_of_isAlgClosed
 

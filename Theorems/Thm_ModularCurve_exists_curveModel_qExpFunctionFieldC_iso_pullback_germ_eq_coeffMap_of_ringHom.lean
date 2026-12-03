@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_LaurentCoeff
 import Definitions.Def_AlgebraicCurve_CurveModel
 import P2M.Util
 import P2M.Sol.S_ModularCurve_exists_curveModel_qExpFunctionFieldC_iso_pullback_germ_eq_coeffMap_of_ringHom

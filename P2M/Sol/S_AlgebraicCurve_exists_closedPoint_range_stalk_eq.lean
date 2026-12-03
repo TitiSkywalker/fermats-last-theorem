@@ -1,9 +1,20 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.AlgebraicGeometry.ValuativeCriterion
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.CategoryTheory.Groupoid.Grpd.Basic
+import Mathlib.CategoryTheory.Groupoid.VertexGroup
+import Mathlib.CategoryTheory.Limits.SmallComplete
+import Mathlib.CategoryTheory.Monoidal.Cartesian.Normal
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.ModelTheory.Graph
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 import Mathlib
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Definitions.Def_AlgebraicCurve_CurveModel
 import P2M.Sol.S_AlgebraicGeometry_valuationRing_stalk_of_smoothOfRelativeDimension_one
 import P2M.Sol.S_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_exists_closedPoint_range_stalk_eq
 
 universe u

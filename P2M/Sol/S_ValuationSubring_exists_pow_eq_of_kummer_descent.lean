@@ -1,16 +1,8 @@
 import Mathlib.RingTheory.Henselian
 import Mathlib.FieldTheory.Galois.Infinite
 import Mathlib.RingTheory.Valuation.Integral
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.Algebra.Polynomial.FieldDivision
-import Mathlib.RingTheory.Algebraic.Basic
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.RingTheory.Coprime.Lemmas
 import Mathlib.Algebra.Algebra.Rat
-import Mathlib.RingTheory.Valuation.Basic
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 import P2M.Util
 
 namespace P2MW.S_ValuationSubring_exists_pow_eq_of_kummer_descent

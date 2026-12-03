@@ -1,7 +1,11 @@
+import Mathlib.ModelTheory.Graph
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_SheafOfModules_MonoidalV2
-import P2M.Util
+import Definitions.Def_SheafOfModules_Monoidal
+import P2M.Sol.S_PresheafOfModules_isMonoidal_inverseImage_W_toPresheaf
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_nonempty_iso_tensorUnit_of_field_monoidalV2
 
 set_option autoImplicit false

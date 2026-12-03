@@ -1,3 +1,4 @@
+import Mathlib.Algebra.CharP.MixedCharZero
 import Mathlib
 import Definitions.Def_M4aHerbrand_SIdeleClassGroup
 import Definitions.Def_NumberField_PlaceTransport
@@ -5,7 +6,6 @@ import Definitions.Def_M4aHerbrand_GenuineDescent
 import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
 import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_snd_apply
 import Theorems.Thm_NumberField_PlaceTransport_orbit_eq_setOf_under_eq
-import P2M.Util
 namespace P2MW.S_M4aHerbrand_mem_iff_mem_of_under_eq_of_smul_unitIdelesTrivialOn
 
 set_option autoImplicit false

@@ -1,3 +1,6 @@
+import Mathlib.AlgebraicGeometry.Morphisms.Proper
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
 import Definitions.Def_AlgebraicGeometry_OModulePresheafIdealFiltration
@@ -7,7 +10,6 @@ import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_idealPowQu
 import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_supportedIn_idealPowQuot
 import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_idealPow
 import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_eq_zero_of_forall_res_basicOpen_eq_zero
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_forall_of_forall_idealAnnihilates
 
 set_option autoImplicit false

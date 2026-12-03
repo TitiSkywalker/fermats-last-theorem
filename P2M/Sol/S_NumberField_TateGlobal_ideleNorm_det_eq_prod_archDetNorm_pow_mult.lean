@@ -1,5 +1,6 @@
 import Definitions.Def_NumberField_TateGlobalZeta
 import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
+import Lean
 import P2M.Util
 namespace P2MW.S_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
 attribute [-instance] instCountableOfNumberField_definitions

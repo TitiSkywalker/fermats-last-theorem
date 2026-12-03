@@ -1,3 +1,7 @@
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.RepresentationTheory.Coinduced
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.DedekindDomain.SInteger
 import Mathlib
 import Definitions.Def_NumberField_PlaceAbove
 import Definitions.Def_NumberField_PlaceDecompositionAction

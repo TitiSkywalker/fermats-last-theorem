@@ -1,8 +1,12 @@
 import Definitions.Def_CerednikDrinfeld_MumfordPeriod
-import Definitions.Def_CerednikDrinfeld_JPrimeTorsionDatum
-import Definitions.Def_ValuationSubring_CompletionDecompositionAction
+import Definitions.Def_HeckeGalois_EichlerShimura
 import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_FLTPrelim_Ramification
+import Mathlib.NumberTheory.RamificationInertia.Galois
+import Mathlib.RepresentationTheory.Rep.Basic
+import Definitions.Def_ValuationSubring_CompletionDecompositionAction
+import Mathlib.Algebra.Lie.Derivation.Basic
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
 import Definitions.Def_Compat_Mathlib430
 
 set_option autoImplicit false

@@ -1,9 +1,15 @@
+import Mathlib.Data.Int.Star
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.RingTheory.IntegralClosure.IntegralRestrict
+import Mathlib.Topology.ContinuousMap.CompactlySupported
+import Mathlib.Topology.Hom.Open
+import Mathlib.Topology.Order.Hom.Esakia
 import Mathlib
 import Definitions.Def_ExtCitation_LocalLevelResidues
 import Definitions.Def_ExtCitation_InertiaKummerCharacter
 import Theorems.Thm_ExtCitation_LocalLevel_norm_sum_smul_eq_of_linearIndependent_resw
 import Theorems.Thm_ExtCitation_LocalLevel_finrank_le_of_forall_resw_pow_eq
-import P2M.Util
 namespace P2MW.S_ExtCitation_LocalLevel_exists_mem_inertiaSubgroupIn_apply_ne_of_pow_eq_prime
 
 set_option autoImplicit false

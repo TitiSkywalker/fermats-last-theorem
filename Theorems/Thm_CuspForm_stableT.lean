@@ -1,6 +1,7 @@
 import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
 import P2M.Util
 import P2M.Sol.S_CuspForm_stableT
+import Definitions.Def_FLTPrelim_Modularity
 attribute [-instance] WeierstrassCurve.Affine.Point.instFinite
 
 set_option autoImplicit false

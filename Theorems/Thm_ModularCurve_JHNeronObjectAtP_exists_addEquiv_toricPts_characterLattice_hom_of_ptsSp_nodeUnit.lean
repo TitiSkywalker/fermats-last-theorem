@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JHNeronObjectAtP
 import Definitions.Def_ModularCurve_CharacterLatticePairings
-import P2M.Util
 import P2M.Sol.S_ModularCurve_JHNeronObjectAtP_exists_addEquiv_toricPts_characterLattice_hom_of_ptsSp_nodeUnit
 
 set_option autoImplicit false

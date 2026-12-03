@@ -1,3 +1,6 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
 import Mathlib
 import Definitions.Def_NumberField_SIdeleModule
 import Definitions.Def_NumberField_SArchIdeleModule
@@ -9,7 +12,6 @@ import Definitions.Def_NumberField_InfinitePlaceTransport
 
 import Theorems.Thm_NumberField_PlaceTransport_under_smul
 import Theorems.Thm_NumberField_PlaceTransport_orbit_eq_setOf_under_eq
-import P2M.Util
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_NumberField_SArchIdele_toSIdeleClass_mk_comp_diagS_eq_one_and_exists_of_eq_one
 

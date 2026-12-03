@@ -1,3 +1,26 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Combinatorics.SimpleGraph.Extremal.Turan
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.FieldTheory.PerfectClosure
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.HahnSeries.Multiplication
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_CohCarrier_Inst
 import Definitions.Def_CohCarrier_Lower
@@ -6,7 +29,6 @@ import Theorems.Thm_CohCarrier_index_GammaHUpper_of_prime
 import P2M.Sol.S_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
 import P2M.Sol.S_ModularCurve_surjective_specialLinearGroup_map_zmod
 import P2M.Sol.S_Module_End_forall_isSemisimple_and_isReduced_adjoin_of_commute
-import P2M.Util
 namespace P2MW.S_CohCarrier_exists_squarefree_aeval_heckeTL_mem_parabolicHoms
 
 set_option autoImplicit false

@@ -1,6 +1,9 @@
 import Definitions.Def_AlgebraicGeometry_OModulePresheafLerayBicomplex
-import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverOf
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.CategoryTheory.Bicategory.Product
+import Mathlib.ModelTheory.Bundled
+import Mathlib.Topology.Category.Compactum
+import Std.Tactic.BVDecide.Normalize.Prop
 import Definitions.Def_AlgebraicGeometry_DoubleComplex
 
 set_option autoImplicit false

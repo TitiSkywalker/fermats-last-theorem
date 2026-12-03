@@ -1,5 +1,6 @@
 import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_jacquetWhittaker3_mul_eq_modulus_det_cpow_mul_jacquetWhittaker3
 
 set_option autoImplicit false

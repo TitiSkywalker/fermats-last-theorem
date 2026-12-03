@@ -1,5 +1,4 @@
 import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Data.Set.Card
 import P2M.Util
 
 namespace P2MW.S_FrobeniusDensity_ncard_conj_gen_ne_zero_iff

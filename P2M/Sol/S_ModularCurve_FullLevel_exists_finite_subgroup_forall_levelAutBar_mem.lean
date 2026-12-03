@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_FullLevelJacobian
 import Theorems.Thm_ModularCurve_FullLevel_levelAutBar_mul
 import Theorems.Thm_ModularCurve_FullLevel_levelAutBar_pow_inv_eq_levelAutBar_of_diag_conj
-import P2M.Util
 namespace P2MW.S_ModularCurve_FullLevel_exists_finite_subgroup_forall_levelAutBar_mem
 
 set_option autoImplicit false

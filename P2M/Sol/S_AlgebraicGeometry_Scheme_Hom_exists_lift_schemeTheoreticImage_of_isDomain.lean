@@ -1,6 +1,10 @@
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Hom_exists_lift_schemeTheoreticImage_of_isReduced
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Scheme_Hom_exists_lift_schemeTheoreticImage_of_isDomain
 

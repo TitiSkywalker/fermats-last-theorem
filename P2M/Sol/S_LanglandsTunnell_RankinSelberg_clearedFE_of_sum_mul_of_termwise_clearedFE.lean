@@ -1,9 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Polynomial.Laurent
 import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import P2M.Util
 

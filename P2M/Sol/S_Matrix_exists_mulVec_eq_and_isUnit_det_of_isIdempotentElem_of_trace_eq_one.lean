@@ -1,6 +1,22 @@
+import Mathlib.Algebra.Category.Ring.FilteredColimits
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.CategoryTheory.Abelian.Basic
+import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.CategoryTheory.Preadditive.CommGrp_
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.GroupTheory.Nilpotent
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.RepresentationTheory.Continuous.TopRep
 import Mathlib
 import P2M.Sol.S_Matrix_det_eq_zero_of_isIdempotentElem_of_trace_eq_one
-import P2M.Util
 namespace P2MW.S_Matrix_exists_mulVec_eq_and_isUnit_det_of_isIdempotentElem_of_trace_eq_one
 
 set_option autoImplicit false

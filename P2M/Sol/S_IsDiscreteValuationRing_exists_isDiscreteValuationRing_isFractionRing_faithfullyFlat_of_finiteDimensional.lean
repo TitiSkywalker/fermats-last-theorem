@@ -1,6 +1,5 @@
 import Mathlib
 import P2M.Sol.S_ValuationSubring_exists_isDiscreteValuationRing_dominates_of_finiteDimensional
-import P2M.Util
 
 namespace P2MW.S_IsDiscreteValuationRing_exists_isDiscreteValuationRing_isFractionRing_faithfullyFlat_of_finiteDimensional
 

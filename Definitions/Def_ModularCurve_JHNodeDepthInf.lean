@@ -1,5 +1,9 @@
 import Mathlib
-import Definitions.Def_ModularCurve_JHNodeDepth
+import Definitions.Def_AlgebraicCurve_SemistableCharts
+import Definitions.Def_ModularCurve_JHPlaceSpecialization
+import Definitions.Def_AlgebraicCurve_RegularProlongation
+import Definitions.Def_ModularCurve_FinitePlaceLift
+import Definitions.Def_ModularCurve_JHNeronObjectAtP
 
 set_option autoImplicit false
 

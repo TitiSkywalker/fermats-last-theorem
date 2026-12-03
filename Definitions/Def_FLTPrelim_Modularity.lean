@@ -1,10 +1,5 @@
 import Mathlib.NumberTheory.ModularForms.QExpansion
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.NumberTheory.ModularForms.ArithmeticSubgroups
 import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
-import Mathlib.Data.Finite.Card
-import Mathlib.Data.ZMod.Basic
 
 set_option autoImplicit false
 

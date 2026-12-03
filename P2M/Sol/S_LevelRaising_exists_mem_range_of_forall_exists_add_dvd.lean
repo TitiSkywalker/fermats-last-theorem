@@ -1,9 +1,7 @@
 import Mathlib.LinearAlgebra.Matrix.Charpoly.LinearMap
-import Mathlib.Algebra.Polynomial.AlgebraMap
-import Mathlib.RingTheory.Ideal.Operations
 import Mathlib.Algebra.Field.ZMod
 import P2M.Util
-import Mathlib.RingTheory.Finiteness.Defs
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
 
 namespace P2MW.S_LevelRaising_exists_mem_range_of_forall_exists_add_dvd
 

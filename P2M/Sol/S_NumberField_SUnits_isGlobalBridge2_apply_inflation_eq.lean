@@ -1,3 +1,4 @@
+import Mathlib.Order.Category.CompleteLat
 import Mathlib
 import Definitions.Def_GaloisRep_CompletionBridge
 import Definitions.Def_ExtEndgame_ProductionDatum
@@ -6,10 +7,8 @@ import Definitions.Def_NumberField_SUnitsModule
 import Definitions.Def_M4aHerbrand_SIdeleClassGroup
 import Definitions.Def_GroupCohomology_GaloisUnitsInflation
 import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_GroupCohomology_LocalBridge
 import Definitions.Def_GroupCohomology_GlobalBridge
 import Theorems.Thm_NumberField_SUnits_exists_ihom_extension_fixed_of_sLevel_of_injective
-import P2M.Util
 namespace P2MW.S_NumberField_SUnits_isGlobalBridge2_apply_inflation_eq
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000

@@ -1,6 +1,5 @@
 import Mathlib.CategoryTheory.Subfunctor.Basic
 import Mathlib.AlgebraicGeometry.Morphisms.Finite
-import Mathlib.AlgebraicGeometry.PullbackCarrier
 import Definitions.Def_AlgebraicGeometry_RelEffCartierDivFunctor
 
 set_option autoImplicit false

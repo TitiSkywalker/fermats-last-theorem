@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_FormalOmega_DrinfeldDatum_isQuadrupleOf_iff_of_line_eq_span_node
 

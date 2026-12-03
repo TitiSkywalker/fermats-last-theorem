@@ -1,3 +1,10 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Data.Int.Star
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.RingTheory.Valuation.LocalSubring
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_AlgebraicCurve_RegularProlongation
 import P2M.Util

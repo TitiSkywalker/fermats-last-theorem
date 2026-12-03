@@ -1,9 +1,12 @@
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.LinearAlgebra.SymplecticGroup
+import Mathlib.NumberTheory.NumberField.Completion.Ramification
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib
 import Definitions.Def_CuspForm_AdelicLiftGamma1
 import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_AdelicDock_LocalEmbedding
 import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
-import P2M.Util
 namespace P2MW.S_CuspForm_IsAdelicLiftOfGamma1_apply_centralScalar_mul_eq_of_forall_snd_eq_one_of_archCoord_pos
 
 set_option autoImplicit false

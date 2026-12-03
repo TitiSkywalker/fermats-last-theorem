@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_TateCurve_TorsionParametrization
-import P2M.Util
 import P2M.Sol.S_TateCurve_tateTorsionEquiv_add
 
 open scoped NNReal

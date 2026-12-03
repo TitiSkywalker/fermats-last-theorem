@@ -1,7 +1,10 @@
+import Mathlib.Data.FinEnum
+import Mathlib.Data.Int.Star
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_GroupCohomology_CyclicCarry
 import Theorems.Thm_groupCohomology_carryFun_mem_cocycles2
-import P2M.Util
 namespace P2MW.S_groupCohomology_exists_carry_H2pi_eq
 
 set_option autoImplicit false

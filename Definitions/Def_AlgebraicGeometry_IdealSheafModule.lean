@@ -1,4 +1,5 @@
 import Definitions.Def_SheafOfModules_Monoidal
+import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree
 import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
 
 set_option autoImplicit false

@@ -1,8 +1,5 @@
 import Definitions.Def_EllipticCurve_FrobeniusEndo
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.GroupTheory.Perm.Cycle.Type
 import Theorems.Thm_FrobeniusEndo_dvd_kerDeg_of_det_frobPencilEnd_eq_zero
-import P2M.Util
 namespace P2MW.S_FrobeniusEndo_det_frobPencilEnd_eq_zero_iff_dvd_kerDeg
 
 p2m_open "WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point FrobeniusEndo P2MW.S_FrobeniusEndo_det_frobPencilEnd_eq_zero_iff_dvd_kerDeg.FrobeniusEndo"

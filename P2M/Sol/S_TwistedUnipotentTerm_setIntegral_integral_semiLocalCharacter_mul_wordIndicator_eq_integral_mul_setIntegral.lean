@@ -1,5 +1,6 @@
 import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
 import P2M.Util
+import Lean
 namespace P2MW.S_TwistedUnipotentTerm_setIntegral_integral_semiLocalCharacter_mul_wordIndicator_eq_integral_mul_setIntegral
 
 set_option autoImplicit false

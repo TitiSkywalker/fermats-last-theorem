@@ -1,9 +1,23 @@
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Algebra.QuaternionBasis
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.NumberTheory.Padics.RingHoms
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import Definitions.Def_QuaternionAlgebra_EichlerOrder
 import Definitions.Def_QuaternionAlgebra_ReducedNorm
 import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
 import Theorems.Thm_QuaternionAlgebra_sq_sub_trd_mul_add_nrd
-import P2M.Util
 namespace P2MW.S_QuaternionAlgebra_isMaximalOrder_of_forall_prime_ne_of_range_eq
 
 set_option autoImplicit false

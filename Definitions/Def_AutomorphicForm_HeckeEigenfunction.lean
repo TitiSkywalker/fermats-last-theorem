@@ -1,7 +1,10 @@
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_AutomorphicForm_HeckeEigensystem
+import Definitions.Def_AutomorphicForm_AdelicLsXi
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Definitions.Def_NumberField_AdelicHaar
+import Mathlib
 import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AbstractHeckeOperator
 
 set_option autoImplicit false
 

@@ -1,8 +1,9 @@
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Theorems.Thm_AlgebraicCurve_Place_exists_of_valuationSubring_of_finiteDimensional
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_exists_pow_mul_mem_chartAlgFin_of_forall_place
 
 set_option autoImplicit false

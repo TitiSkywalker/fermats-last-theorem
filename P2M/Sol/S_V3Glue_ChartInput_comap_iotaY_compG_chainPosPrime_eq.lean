@@ -1,3 +1,5 @@
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ResolvedModelGlueComponents
 import P2M.Util

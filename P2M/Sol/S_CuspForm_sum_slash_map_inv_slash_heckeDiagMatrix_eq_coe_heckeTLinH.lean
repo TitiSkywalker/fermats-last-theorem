@@ -1,8 +1,16 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.CharP.Pi
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Order.Ring.Archimedean
+import Mathlib.Analysis.Complex.UnitDisc.Basic
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.NumberTheory.Pell
+import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 import Mathlib
 import Definitions.Def_ModularCurve_FullLevelJacobian
 import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
 import Theorems.Thm_CuspForm_stableT
-import P2M.Util
 namespace P2MW.S_CuspForm_sum_slash_map_inv_slash_heckeDiagMatrix_eq_coe_heckeTLinH
 
 set_option autoImplicit false

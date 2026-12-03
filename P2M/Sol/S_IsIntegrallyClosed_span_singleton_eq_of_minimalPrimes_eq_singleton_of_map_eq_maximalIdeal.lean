@@ -1,6 +1,7 @@
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 import Mathlib
 import P2M.Sol.S_IsIntegrallyClosed_mem_minimalPrimes_of_mem_associatedPrimes
-import P2M.Util
 
 namespace P2MW.S_IsIntegrallyClosed_span_singleton_eq_of_minimalPrimes_eq_singleton_of_map_eq_maximalIdeal
 

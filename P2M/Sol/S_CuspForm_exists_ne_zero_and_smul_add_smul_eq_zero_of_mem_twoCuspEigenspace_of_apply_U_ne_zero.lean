@@ -1,3 +1,21 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.GroupWithZero.Action.ConjAct
+import Mathlib.Algebra.Quandle
+import Mathlib.Analysis.Complex.UnitDisc.Basic
+import Mathlib.Data.Int.Star
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.NumberTheory.Pell
+import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.GradedAlgebra.Noetherian
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_CuspForm_TwoCuspLattice
 import Theorems.Thm_CuspForm_stableT
@@ -5,13 +23,10 @@ import Theorems.Thm_CuspForm_stableU
 import Theorems.Thm_CuspForm_stableD
 import Theorems.Thm_ModularFormClass_qCoeff_heckeU
 import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import Theorems.Thm_ModularForm_mdifferentiable_heckeU
 import Theorems.Thm_ModularForm_periodic_heckeU_comp_ofComplex
-import Theorems.Thm_CuspFormClass_isZeroAt_heckeU
 import Theorems.Thm_ModularForm_AtkinLehnerDatum_exists_mem_Gamma0_alGL_mul_eq
 import Theorems.Thm_ModularForm_alSlash_add_heckeU_slash_eq_self_of_mem_GammaH
 import Theorems.Thm_ModularForm_AtkinLehnerDatum_nonempty_of_prime_of_dvd_of_not_sq_dvd
-import P2M.Util
 namespace P2MW.S_CuspForm_exists_ne_zero_and_smul_add_smul_eq_zero_of_mem_twoCuspEigenspace_of_apply_U_ne_zero
 
 set_option autoImplicit false

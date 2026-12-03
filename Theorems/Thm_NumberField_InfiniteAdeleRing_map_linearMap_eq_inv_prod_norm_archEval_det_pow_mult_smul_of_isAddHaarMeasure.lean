@@ -1,5 +1,4 @@
 import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_AdelicLevel
 import P2M.Util
 import P2M.Sol.S_NumberField_InfiniteAdeleRing_map_linearMap_eq_inv_prod_norm_archEval_det_pow_mult_smul_of_isAddHaarMeasure
 

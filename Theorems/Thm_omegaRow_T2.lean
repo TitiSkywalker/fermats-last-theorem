@@ -3,9 +3,7 @@ import Definitions.Def_ModularCurve_EigenformIdeal
 import Definitions.Def_ModularCurve_HeckeModule
 import Definitions.Def_AlgebraicCurve_Differentials
 import Definitions.Def_CuspForm_IntegralStructure
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
-import P2M.Util
 import P2M.Sol.S_omegaRow_T2
 attribute [-simp] ModularCurve.jqNModC_one
 

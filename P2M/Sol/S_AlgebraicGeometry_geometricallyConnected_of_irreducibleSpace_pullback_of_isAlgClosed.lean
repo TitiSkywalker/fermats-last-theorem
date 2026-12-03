@@ -1,8 +1,8 @@
+import Mathlib.Algebra.Category.CommBialgCat
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_GeometricallyIrreducible_of_irreducibleSpace_of_isAlgClosed
 import P2M.Sol.S_AlgebraicGeometry_GeometricallyIrreducible_geometricallyConnected
 import P2M.Sol.S_AlgebraicGeometry_GeometricallyConnected_descendsAlong_surjective
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_geometricallyConnected_of_irreducibleSpace_pullback_of_isAlgClosed
 

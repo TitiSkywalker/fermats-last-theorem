@@ -2,6 +2,7 @@ import Definitions.Def_AutomorphicForm_PeterssonIntegral
 import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
 import Definitions.Def_AutomorphicForm_HeckeEigenfunction
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_exists_norm_a_le_absNorm_rpow_and_norm_b_le_of_smoothCuspRealizationAt_of_peterssonPairing
 
 set_option autoImplicit false

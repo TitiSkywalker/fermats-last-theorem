@@ -1,10 +1,7 @@
 import Definitions.Def_ModularCurve_IgusaScheme
-import Definitions.Def_GaloisRep_Flat
 import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
 import Mathlib.AlgebraicGeometry.Morphisms.Flat
 import Mathlib.RingTheory.Flat.TorsionFree
-import Mathlib.RingTheory.DedekindDomain.Basic
-import P2M.Util
 namespace P2MW.S_ModularCurve_IgusaScheme_flat_igusaTo
 
 set_option autoImplicit false

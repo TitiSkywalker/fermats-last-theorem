@@ -1,8 +1,28 @@
+import Mathlib.Algebra.Azumaya.Defs
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.ModelTheory.Bundled
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import Definitions.Def_QuaternionAlgebra_Order
 import Definitions.Def_CerednikDrinfeld_ShimuraCurve
 import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
-import P2M.Util
 namespace P2MW.S_QuaternionAlgebra_IsOrder_exists_linearEquiv_apply_eq_mulVec_map_of_finrank_eq_two
 
 set_option autoImplicit false

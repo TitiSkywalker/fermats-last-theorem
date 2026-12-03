@@ -1,8 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_TwoChartCech
-import Mathlib.RingTheory.Adjoin.Polynomial.Basic
-import Mathlib.RingTheory.Finiteness.Defs
-import Mathlib.RingTheory.Finiteness.Basic
-import Mathlib.Algebra.Polynomial.AlgebraMap
 import P2M.Util
 namespace P2MW.S_TwoChartCech_Sections_finite_H1_of_chartFinite
 

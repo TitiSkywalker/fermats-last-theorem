@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_SupersingularNodePlaces
 import Definitions.Def_ModularCurve_CoeffSemilinearAut
 import Theorems.Thm_ModularCurve_pow_mem_ssJSet_iff_of_perfectField
-import P2M.Util
 namespace P2MW.S_ModularCurve_arithFrobC_smul_mem_ssPlaces_univ
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 1600000

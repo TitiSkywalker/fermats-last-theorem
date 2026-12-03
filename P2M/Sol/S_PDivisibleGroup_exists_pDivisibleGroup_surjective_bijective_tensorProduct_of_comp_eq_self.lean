@@ -1,8 +1,8 @@
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
 import Mathlib
 import Definitions.Def_PDivisibleGroup_Points
 import P2M.Sol.S_HopfAlgebra_exists_hopfAlgebra_surjective_injective_comp_eq_and_comul_mem_and_antipode_mem
 import P2M.Sol.S_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
-import P2M.Util
 namespace P2MW.S_PDivisibleGroup_exists_pDivisibleGroup_surjective_bijective_tensorProduct_of_comp_eq_self
 
 set_option autoImplicit false

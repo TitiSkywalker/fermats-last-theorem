@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_PDivisibleGroup_Basic
 import Theorems.Thm_PDivisibleGroup_Tower_nsmulAlgHom_apply_eq_zero_iff_transition_apply_eq_zero_zmodp
 import Theorems.Thm_PDivisibleGroup_Hopf_exists_verschiebung_algHom_zmodp
-import P2M.Util
 namespace P2MW.S_PDivisibleGroup_Tower_eq_of_frobenius_comp_eq_zmodp
 attribute [-simp] HopfAlgebra.canAlgHom_tmul HopfAlgebra.canMap_tmul
 

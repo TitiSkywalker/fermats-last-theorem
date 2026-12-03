@@ -4,7 +4,6 @@ import Theorems.Thm_ModularCurve_Period_CuspForm_periodHom_ne_zero_of_ne_zero
 import Theorems.Thm_ModularCurve_periodMap_eq_periodHom
 import Theorems.Thm_ModularCurve_periodMap_add
 import Theorems.Thm_ModularCurve_periodMap_smul
-import P2M.Util
 namespace P2MW.S_ModularCurve_periodMap_injective
 
 set_option autoImplicit false

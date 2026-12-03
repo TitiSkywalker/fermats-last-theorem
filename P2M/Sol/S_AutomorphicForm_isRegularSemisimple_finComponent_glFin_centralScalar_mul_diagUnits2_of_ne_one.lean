@@ -4,6 +4,7 @@ import Definitions.Def_NumberField_AdelicLevel
 import Definitions.Def_AutomorphicForm_LocalOrbitalBase
 import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_isRegularSemisimple_finComponent_glFin_centralScalar_mul_diagUnits2_of_ne_one
 
 set_option autoImplicit false

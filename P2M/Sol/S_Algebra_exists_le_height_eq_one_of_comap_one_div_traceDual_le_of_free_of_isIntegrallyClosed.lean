@@ -1,6 +1,19 @@
+import Mathlib.Algebra.Azumaya.Defs
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.RingTheory.DedekindDomain.Different
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.Ideal.AssociatedPrime.Localization
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import P2M.Sol.S_IsIntegrallyClosed_height_eq_one_of_mem_associatedPrimes
-import P2M.Util
 
 namespace P2MW.S_Algebra_exists_le_height_eq_one_of_comap_one_div_traceDual_le_of_free_of_isIntegrallyClosed
 

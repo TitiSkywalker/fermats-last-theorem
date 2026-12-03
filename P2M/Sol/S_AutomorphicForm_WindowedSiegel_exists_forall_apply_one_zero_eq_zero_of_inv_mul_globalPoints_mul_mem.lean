@@ -1,4 +1,9 @@
 import Definitions.Def_NumberField_AdelicHeight
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.ModelTheory.Basic
+import Mathlib.Order.Category.FinBddDistLat
+import Mathlib.Topology.Order.LowerUpperTopology
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_WindowedSiegel_exists_forall_apply_one_zero_eq_zero_of_inv_mul_globalPoints_mul_mem
 

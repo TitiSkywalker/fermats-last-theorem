@@ -1,3 +1,4 @@
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_CerednikDrinfeld_SpecialFormalModule

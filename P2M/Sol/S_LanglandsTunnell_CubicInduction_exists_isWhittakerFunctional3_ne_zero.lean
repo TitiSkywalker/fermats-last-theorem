@@ -1,5 +1,6 @@
 import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
 import P2M.Util
+import Lean
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_isWhittakerFunctional3_ne_zero
 

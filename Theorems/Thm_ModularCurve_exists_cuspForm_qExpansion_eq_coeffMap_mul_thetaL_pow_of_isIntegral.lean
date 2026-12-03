@@ -1,7 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_MazurStepThreeInputs
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_LaurentCoeff
 import Definitions.Def_ModularCurve_QExpansionDiff
 import P2M.Util
 import P2M.Sol.S_ModularCurve_exists_cuspForm_qExpansion_eq_coeffMap_mul_thetaL_pow_of_isIntegral

@@ -1,13 +1,7 @@
 import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_NumberField_AdelicLevel
 import Mathlib.RingTheory.Complex
-import Mathlib.RingTheory.Norm.Transitivity
 import Definitions.Def_NumberField_AdelicBox
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.MeasureTheory.Function.Jacobian
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib.Analysis.Normed.Ring.Units
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_exists_integral_archEntries_mul_indicator_eq_mul_integral_of_isCompact_of_isOpen
 

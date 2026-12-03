@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_NumberField_PlaceDecompositionAction
 import Theorems.Thm_NumberField_PlaceDecomp_faithfulSMul_decomp
 import Theorems.Thm_NumberField_PlaceDecomp_decompositionSubgroup_fixedPoints_eq_top
-import P2M.Util
 namespace P2MW.S_NumberField_PlaceDecomp_exists_mulEquiv_decompositionSubgroup_fixedPoints
 
 set_option autoImplicit false

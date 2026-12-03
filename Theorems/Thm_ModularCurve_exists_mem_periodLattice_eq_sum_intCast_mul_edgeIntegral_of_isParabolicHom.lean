@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_PeriodLattice
 import Definitions.Def_ModularCurve_PeriodMap
 import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
-import P2M.Util
 import P2M.Sol.S_ModularCurve_exists_mem_periodLattice_eq_sum_intCast_mul_edgeIntegral_of_isParabolicHom
 
 open UpperHalfPlane MeasureTheory

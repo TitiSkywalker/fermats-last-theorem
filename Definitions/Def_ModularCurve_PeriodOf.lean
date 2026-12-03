@@ -1,8 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodLattice
 import Definitions.Def_ModularCurve_PeriodMap
-import Definitions.Def_ModularCurve_PeriodMapBundled
-import Definitions.Def_CuspForm_Petersson
 
 set_option autoImplicit false
 

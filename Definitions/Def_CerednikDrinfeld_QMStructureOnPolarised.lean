@@ -1,4 +1,5 @@
 import Definitions.Def_CerednikDrinfeld_QMCanonicalPol
+import Definitions.Def_CerednikDrinfeld_QMFineModuli
 
 set_option autoImplicit false
 

@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_LanglandsTunnell_OctahedralDatum
 import Definitions.Def_LanglandsTunnell_IsGaloisAttachmentOf
 import Definitions.Def_GaloisRep_ModThreeCyclotomic
+import Definitions.Def_FreyPackage_DetCyclotomic
 
 set_option autoImplicit false
 

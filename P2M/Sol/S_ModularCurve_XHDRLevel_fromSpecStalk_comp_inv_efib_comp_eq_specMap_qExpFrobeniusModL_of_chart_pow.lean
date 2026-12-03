@@ -1,7 +1,10 @@
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.ModelTheory.Graph
+import Mathlib.Topology.Category.Compactum
+import Mathlib.Topology.Category.TopCat.GrothendieckTopology
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
 import Theorems.Thm_ModularCurve_exists_coeffMap_eq_coe_of_mem_chartAlg_twoChartIntegralModel_qExpFunctionFieldC
-import P2M.Util
 namespace P2MW.S_ModularCurve_XHDRLevel_fromSpecStalk_comp_inv_efib_comp_eq_specMap_qExpFrobeniusModL_of_chart_pow
 
 set_option autoImplicit false

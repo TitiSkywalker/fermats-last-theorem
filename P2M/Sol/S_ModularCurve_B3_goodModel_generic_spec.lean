@@ -1,3 +1,9 @@
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.LinearAlgebra.RootSystem.Defs
 import Mathlib
 import Definitions.Def_ModularCurve_TatePoint
 import Definitions.Def_ModularCurve_SpecialisationVocab

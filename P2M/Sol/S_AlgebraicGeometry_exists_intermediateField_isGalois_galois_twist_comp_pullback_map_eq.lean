@@ -1,7 +1,32 @@
+import Mathlib.AlgebraicGeometry.Artinian
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
+import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
+import Mathlib.AlgebraicGeometry.Sites.Fpqc
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Kernels
+import Mathlib.CategoryTheory.Limits.Shapes.Preorder.HasIterationOfShape
+import Mathlib.CategoryTheory.Presentable.LocallyPresentable
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.Data.FinEnum
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.Henselian
+import Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
+import Mathlib.Topology.Compactness.Paracompact
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.ExtremallyDisconnected
+import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
+import Mathlib.Topology.Order.LawsonTopology
+import Mathlib.Topology.Order.Priestley
+import Mathlib.Topology.Separation.AlexandrovDiscrete
+import Mathlib.Topology.Separation.Connected
+import Mathlib.Topology.Separation.Lemmas
+import Mathlib.Topology.Separation.LinearUpperLowerSetTopology
+import Mathlib.Topology.UniformSpace.Uniformizable
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_exists_intermediateField_finiteDimensional_comp_pullback_map_eq_of_isAlgebraic
-import P2M.Sol.S_AlgebraicGeometry_eq_of_pullback_map_eq_pullback_map_of_isSeparated
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_exists_intermediateField_isGalois_galois_twist_comp_pullback_map_eq
 

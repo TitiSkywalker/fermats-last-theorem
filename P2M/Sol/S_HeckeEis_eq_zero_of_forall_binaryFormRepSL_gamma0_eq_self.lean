@@ -1,3 +1,16 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.FinEnum
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.ModelTheory.Basic
+import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_HeckeEis_BinaryFormRep
 import P2M.Util

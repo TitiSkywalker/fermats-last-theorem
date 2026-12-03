@@ -1,10 +1,10 @@
+import Mathlib.Algebra.Order.Ring.Cone
 import Mathlib
 import Definitions.Def_HeckeEis_BinaryFormRep
 import Definitions.Def_Gamma0CoeffCohomology
 import Definitions.Def_HeckeEis_EichlerIntegral
 import Theorems.Thm_HeckeEis_IsEichlerIntegral_slash
 import Theorems.Thm_HeckeEis_IsEichlerIntegral_exists_sub_eq_const
-import P2M.Util
 namespace P2MW.S_HeckeEis_isEquivariantPrimitiveWith_of_isEichlerIntegral
 
 set_option autoImplicit false

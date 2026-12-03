@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_WeierstrassCurve_VeluPointMap2
 import Theorems.Thm_WeierstrassCurve_veluGx_ne_zero_of_two_torsion
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_veluPointMap2_surjective_of_isAlgClosed
 
 set_option autoImplicit false

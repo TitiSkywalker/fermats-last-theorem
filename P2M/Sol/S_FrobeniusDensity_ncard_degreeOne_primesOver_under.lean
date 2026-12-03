@@ -1,11 +1,4 @@
 import Theorems.Thm_FrobeniusDensity_stabilizer_eq_zpowers_arithFrobAt
-import Definitions.Def_FrobeniusDensity_BadPrimes
-import Mathlib.NumberTheory.RamificationInertia.Galois
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.FieldTheory.Fixed
-import Mathlib.GroupTheory.GroupAction.Quotient
-import Mathlib.Tactic.Group
-import P2M.Util
 namespace P2MW.S_FrobeniusDensity_ncard_degreeOne_primesOver_under
 
 set_option autoImplicit false

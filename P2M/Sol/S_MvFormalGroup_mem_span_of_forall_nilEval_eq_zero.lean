@@ -1,7 +1,18 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.ModelTheory.Basic
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.Category.Semilat
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.PicardGroup
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
 import P2M.Sol.S_MvPowerSeries_isNoetherianRing_of_finite
-import P2M.Util
 namespace P2MW.S_MvFormalGroup_mem_span_of_forall_nilEval_eq_zero
 
 set_option autoImplicit false

@@ -1,5 +1,4 @@
 import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
 import P2M.Util
 

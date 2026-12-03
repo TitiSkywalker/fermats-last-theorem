@@ -1,14 +1,10 @@
 import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
 import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
-import Mathlib.Analysis.Fourier.FourierTransform
 import Mathlib.Algebra.Module.ZLattice.Basic
-import Mathlib.Algebra.Module.ZLattice.Covolume
 import Mathlib.Algebra.Module.ZLattice.Summable
 import Mathlib.LinearAlgebra.BilinearForm.DualLattice
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.MeasureTheory.Measure.Haar.Unique
 import P2M.Util
+import Mathlib.Analysis.CStarAlgebra.Classes
 
 namespace P2MW.S_ZLattice_summable_fourierIntegral_mul_fourierChar_dualSubmodule
 

@@ -1,8 +1,15 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_GaloisRep_GlobalUnramifiedAt
 import P2M.Sol.S_NumberField_exists_lift_mem_inertia_integralClosure
 import Theorems.Thm_ValuationSubring_exists_liesOverPrime_mem_inertiaSubgroupIn
-import P2M.Util
 namespace P2MW.S_GlobalGaloisRep_IsUnramifiedAt_algebraIsUnramifiedAt_of_ker_le_fixingSubgroup
 
 open scoped NumberField

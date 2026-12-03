@@ -1,3 +1,4 @@
+import Mathlib.Data.Rat.Star
 import Mathlib
 import Definitions.Def_QuaternionAlgebra_EichlerOrder
 import Theorems.Thm_QuaternionAlgebra_forall_tensorProduct_adicCompletion_isUnit_iff_forall_normForm_eq_zero
@@ -5,7 +6,6 @@ import P2M.Sol.S_QuadraticForm_forall_quaternary_normForm_eq_zero_iff_forall_ter
 import P2M.Sol.S_Rat_forall_not_ternary_isotropic_iff_mem_of_forall_isotropic_of_neg
 import P2M.Sol.S_Rat_exists_ternary_isotropic_adicCompletion_of_intCast_notMem
 import P2M.Sol.S_Rat_exists_sq_eq_adicCompletion_of_eight_dvd_sub_one
-import P2M.Util
 namespace P2MW.S_QuaternionAlgebra_isDefiniteRamifiedExactlyAt_neg_one_neg_of_mod_four_eq_three
 
 set_option autoImplicit false

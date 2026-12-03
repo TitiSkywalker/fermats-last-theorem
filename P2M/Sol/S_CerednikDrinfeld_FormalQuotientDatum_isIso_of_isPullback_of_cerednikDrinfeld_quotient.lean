@@ -1,6 +1,5 @@
 import Definitions.Def_CerednikDrinfeld_FormalQuotientDatum
 import Theorems.Thm_AlgebraicGeometry_Scheme_nilpPoints_existsUnique_hom_comp_eq_of_natural
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalQuotientDatum_isIso_of_isPullback_of_cerednikDrinfeld_quotient
 
 set_option autoImplicit false

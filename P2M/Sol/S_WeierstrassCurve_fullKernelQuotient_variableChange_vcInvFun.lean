@@ -1,9 +1,9 @@
+import Mathlib.Data.Pi.Interval
 import Mathlib
 import Definitions.Def_WeierstrassCurve_FullKernelQuotient
 import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
 import Definitions.Def_WeierstrassCurve_VeluVariableChange
 import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_fullKernelQuotient_variableChange_vcInvFun
 
 set_option autoImplicit false

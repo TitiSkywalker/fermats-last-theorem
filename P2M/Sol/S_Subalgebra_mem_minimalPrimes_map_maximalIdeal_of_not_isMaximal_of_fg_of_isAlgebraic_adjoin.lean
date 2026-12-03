@@ -1,6 +1,28 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.ModelTheory.Basic
+import Mathlib.Order.Category.FinBddDistLat
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.Bialgebra.Equiv
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import P2M.Sol.S_Ring_DimensionLEOne_of_finiteType_of_trdeg_le_one
-import P2M.Util
 namespace P2MW.S_Subalgebra_mem_minimalPrimes_map_maximalIdeal_of_not_isMaximal_of_fg_of_isAlgebraic_adjoin
 
 set_option autoImplicit false

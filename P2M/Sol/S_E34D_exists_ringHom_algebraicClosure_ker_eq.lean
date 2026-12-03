@@ -1,6 +1,7 @@
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.Algebra.Field.ZMod
 import P2M.Util
+import Mathlib.RingTheory.TwoSidedIdeal.Operations
 
 namespace P2MW.S_E34D_exists_ringHom_algebraicClosure_ker_eq
 set_option autoImplicit false

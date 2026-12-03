@@ -1,6 +1,6 @@
+import Mathlib.Algebra.Category.GrpWithZero
 import Mathlib
 import P2M.Sol.S_IsIntegrallyClosed_exists_algebraMap_eq_of_forall_height_eq_one
-import P2M.Util
 
 namespace P2MW.S_IsIntegrallyClosed_mem_range_of_isPrime_span_of_forall_height_eq_one_of_notMem
 

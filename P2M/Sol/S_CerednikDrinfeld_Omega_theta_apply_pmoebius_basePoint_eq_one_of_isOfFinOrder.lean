@@ -1,14 +1,7 @@
 import Definitions.Def_CerednikDrinfeld_ThetaMer
 import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
-import Definitions.Def_CerednikDrinfeld_MumfordQuotient
 import Theorems.Thm_CerednikDrinfeld_Omega_theta_smul_eq_one_of_isOfFinOrder
 import Theorems.Thm_CerednikDrinfeld_Omega_crossRatio_swap
-import Theorems.Thm_CerednikDrinfeld_Omega_crossRatio_pmoebius
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
-import Mathlib.Tactic.Group
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Omega_theta_apply_pmoebius_basePoint_eq_one_of_isOfFinOrder
 
 set_option autoImplicit false

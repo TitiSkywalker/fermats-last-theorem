@@ -1,7 +1,22 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicGeometry.Sites.Pretopology
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.LinearAlgebra.ExteriorPower.Basis
+import Mathlib.ModelTheory.Graph
+import Mathlib.ModelTheory.Order
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Topology.Category.Compactum
+import Mathlib.Topology.Category.LightProfinite.Basic
+import Mathlib.Topology.Sheaves.LocallySurjective
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ModulesDet
 import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_isFrameOn_sheafificationAdjunction_unit_iotaMulti
 
 set_option autoImplicit false

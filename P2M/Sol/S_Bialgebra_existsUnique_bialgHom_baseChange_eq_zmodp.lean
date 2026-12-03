@@ -1,8 +1,10 @@
+import Mathlib.Algebra.Category.CoalgCat.ComonEquivalence
+import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.Algebra.Lie.Derivation.Basic
+import Mathlib.RingTheory.Coalgebra.CoassocSimps
 import Mathlib
 import P2M.Sol.S_Algebra_FormallyEtale_existsUnique_algHom_baseChange_eq_of_module_finite_free_zmodp
-import P2M.Sol.S_AlgHom_eq_of_forall_sub_mem_of_le_jacobson_of_formallyUnramified
-import P2M.Sol.S_IsAdicComplete_of_module_finite_free_span_natCast
-import P2M.Util
 
 namespace P2MW.S_Bialgebra_existsUnique_bialgHom_baseChange_eq_zmodp
 

@@ -1,3 +1,6 @@
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
 import Mathlib
 import Definitions.Def_PDivisibleGroup_Basic
 import Definitions.Def_MvFormalGroup_BasicV2
@@ -8,7 +11,6 @@ import P2M.Sol.S_IsAdicComplete_of_module_finite_free_span_natCast
 import Theorems.Thm_MvFormalGroup_algHom_apply_eq_adicEval_of_forall_apply_X_mem_radical
 import P2M.Sol.S_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
 import Theorems.Thm_MvFormalGroup_free_and_finrank_quotient_span_nthSeries_sub_C_eq_pow_of_nontrivial
-import P2M.Util
 namespace P2MW.S_MvFormalGroup_exists_hopfAlgebra_presentation_comul_eq_of_cocycle_of_powerDefect
 attribute [-instance] instTopologicallyFGOfFiniteType
 

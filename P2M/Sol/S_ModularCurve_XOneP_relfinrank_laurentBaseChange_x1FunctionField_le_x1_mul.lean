@@ -1,9 +1,15 @@
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Algebra.Polynomial.Homogenize
+import Mathlib.FieldTheory.PerfectClosure
+import Mathlib.FieldTheory.Relrank
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
+import Mathlib.NumberTheory.FunctionField
+import Mathlib.Order.Category.Semilat
 import Mathlib
 import Definitions.Def_ModularCurve_LaurentCoeff
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_FLTPrelim_Modularity
 import Theorems.Thm_CuspForm_exists_basis_gamma1_qCoeff_slash_mem_range_intCast
-import P2M.Util
 namespace P2MW.S_ModularCurve_XOneP_relfinrank_laurentBaseChange_x1FunctionField_le_x1_mul
 
 set_option autoImplicit false

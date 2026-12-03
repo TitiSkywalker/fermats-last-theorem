@@ -1,5 +1,4 @@
 import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
 import P2M.Util
 import P2M.Sol.S_AutomorphicForm_isArchSmoothAt_reflectedLowering_and_archCasimirAt_eq_and_reflectedLowering_reflectedLowering_eq_smul
 

@@ -1,6 +1,9 @@
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
+import Mathlib.AlgebraicGeometry.Sites.Fpqc
+import Mathlib.CategoryTheory.ExtremalEpi
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
-import P2M.Util
 namespace P2MW.S_ModularCurve_XHDRModelAtP_exists_schemeHomOver_comp_w_inv_placeOfPoint_eq
 
 set_option autoImplicit false

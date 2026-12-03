@@ -1,7 +1,5 @@
 import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
-import Definitions.Def_GroupCohomology_RelationModule
-import Definitions.Def_GroupCohomology_RelationHomDefect
 import P2M.Util
 import P2M.Sol.S_Rep_isZero_tateCohomology_ihom_free
 set_option autoImplicit false

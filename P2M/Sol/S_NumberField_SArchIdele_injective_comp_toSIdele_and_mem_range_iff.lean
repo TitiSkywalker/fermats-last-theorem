@@ -9,7 +9,6 @@ import Definitions.Def_NumberField_InfinitePlaceTransport
 
 import Theorems.Thm_NumberField_PlaceTransport_under_smul
 import Theorems.Thm_NumberField_PlaceTransport_orbit_eq_setOf_under_eq
-import P2M.Util
 namespace P2MW.S_NumberField_SArchIdele_injective_comp_toSIdele_and_mem_range_iff
 
 set_option autoImplicit false

@@ -1,9 +1,19 @@
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.AlgebraicGeometry.EllipticCurve.IsomOfJ
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.FinEnum
+import Mathlib.ModelTheory.Basic
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib
 import Definitions.Def_WeierstrassCurve_Velu
 import Definitions.Def_WeierstrassCurve_VeluOrderTwo
 import Theorems.Thm_WeierstrassCurve_veluQuotient2_j
-import Theorems.Thm_WeierstrassCurve_isElliptic_veluQuotient2_of_isElliptic
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_eq_of_veluQuotient2_j_eq_of_not_isIntegral_j
 set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 400000

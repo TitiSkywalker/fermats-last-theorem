@@ -1,8 +1,12 @@
+import Mathlib.AlgebraicGeometry.QuasiAffine
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_locallyTrivial_of_qcqs
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_Hom_isIso_of_isIso_app_of_iSup_eq_top
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_isIso_restrict_preimage_basicOpen_of_forall_exists_pow_smul_eq_app
 
 set_option autoImplicit false

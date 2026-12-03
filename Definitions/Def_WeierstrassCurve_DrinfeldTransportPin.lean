@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
 
 set_option autoImplicit false
 

@@ -1,5 +1,4 @@
 import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_Omega_exists_eq_sub_pow_mul_and_apply_ne_zero_of_mem_holOn_of_finite_setOf_eq_zero
 

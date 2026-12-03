@@ -1,5 +1,4 @@
 import Definitions.Def_WeierstrassCurve_ProjModel_ThirdLawCharts
-import Mathlib.RingTheory.Noetherian.Defs
 import P2M.Util
 import P2M.Sol.S_WeierstrassProjModel_kw_lrThird_toE3_compat_of_isDomain
 

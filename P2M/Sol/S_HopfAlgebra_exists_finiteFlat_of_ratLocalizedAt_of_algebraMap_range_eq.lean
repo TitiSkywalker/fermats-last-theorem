@@ -1,7 +1,15 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.ModelTheory.Graph
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_GaloisRep_Flat
 import P2M.Sol.S_HopfAlgebra_exists_finiteFlat_cocomm_withConvEquiv_of_ringEquiv
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_exists_finiteFlat_of_ratLocalizedAt_of_algebraMap_range_eq
 
 set_option maxHeartbeats 4800000

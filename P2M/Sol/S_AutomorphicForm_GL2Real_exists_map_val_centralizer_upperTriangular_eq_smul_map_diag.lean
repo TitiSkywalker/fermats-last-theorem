@@ -1,6 +1,7 @@
 import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
 import Definitions.Def_AutomorphicForm_TwistedOrbital
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_GL2Real_exists_map_val_centralizer_upperTriangular_eq_smul_map_diag
 set_option autoImplicit false
 open MeasureTheory

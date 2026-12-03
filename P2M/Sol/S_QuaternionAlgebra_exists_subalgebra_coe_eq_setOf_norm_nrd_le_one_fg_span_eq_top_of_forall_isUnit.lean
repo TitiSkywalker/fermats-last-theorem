@@ -1,8 +1,13 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.Topology.MetricSpace.Ultra.Pi
 import Mathlib
 import Definitions.Def_QuaternionAlgebra_Order
 import Definitions.Def_QuaternionAlgebra_ReducedNorm
 import Theorems.Thm_QuaternionAlgebra_norm_trd_le_one_of_forall_isUnit_of_norm_nrd_le_one
-import P2M.Util
 namespace P2MW.S_QuaternionAlgebra_exists_subalgebra_coe_eq_setOf_norm_nrd_le_one_fg_span_eq_top_of_forall_isUnit
 
 set_option autoImplicit false

@@ -1,7 +1,5 @@
 import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 import P2M.Util
-import Mathlib.NumberTheory.ModularForms.Basic
 
 namespace P2MW.S_CuspForm_eq_zero_of_gamma0_one_weight_two
 

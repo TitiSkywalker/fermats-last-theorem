@@ -5,6 +5,7 @@ import Definitions.Def_NumberField_IdeleProductMeasure
 import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
 import Definitions.Def_NumberField_AdelicFourier
 import P2M.Util
+import Lean
 namespace P2MW.S_UnramifiedWhittaker_integral_mul_zetaIntegrand_sPartMeasure_ne_zero_of_nonneg_of_le_re
 
 set_option autoImplicit false

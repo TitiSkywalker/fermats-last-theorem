@@ -1,6 +1,6 @@
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_MultCoveringLink
-import P2M.Util
 namespace P2MW.S_ModularCurve_MultCovering_linkMatrixInv_mul
 set_option autoImplicit false
 

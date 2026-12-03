@@ -1,5 +1,4 @@
 import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
 import P2M.Util
 
 namespace P2MW.S_LT_TwistedNorm_exists_eq_inv_mul_mul_map_iff_norm_eq_of_diagonal

@@ -1,7 +1,9 @@
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.GroupTheory.Schreier
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
 import P2M.Sol.S_ModularGroup_exists_mulEquiv_freeProduct_quotient_center
 import P2M.Sol.S_Monoid_CoprodI_finrank_addMonoidHom_add_card_orbitRelQuotient_le_index_add_one
-import P2M.Util
 
 namespace P2MW.S_Matrix_SpecialLinearGroup_finrank_addMonoidHom_add_card_orbitRelQuotient_S_ST_le_index_add_one
 

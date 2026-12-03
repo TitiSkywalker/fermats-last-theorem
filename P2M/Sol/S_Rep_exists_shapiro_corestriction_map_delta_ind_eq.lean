@@ -1,8 +1,15 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.CategoryTheory.IsoCat
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import P2M.Sol.S_groupCohomology_exists_corestriction_map_map_res_eq_map_norm
-import P2M.Sol.S_groupCohomology_coindIso_hom_eq_map_subtype_comp_map_eval_one
 import P2M.Sol.S_groupCohomology_map_delta_eq_delta_map
-import P2M.Util
 
 namespace P2MW.S_Rep_exists_shapiro_corestriction_map_delta_ind_eq
 set_option autoImplicit false

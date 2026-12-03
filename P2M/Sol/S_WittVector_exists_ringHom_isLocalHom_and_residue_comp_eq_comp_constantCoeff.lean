@@ -1,13 +1,14 @@
 import Mathlib.RingTheory.WittVector.DiscreteValuationRing
-import Mathlib.RingTheory.WittVector.Complete
 import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Algebra.Lie.Basic
 import Mathlib.RingTheory.Henselian
 import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib.RingTheory.WittVector.Teichmuller
 import P2M.Util
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.SimpUtil
 
 namespace P2MW.S_WittVector_exists_ringHom_isLocalHom_and_residue_comp_eq_comp_constantCoeff
 

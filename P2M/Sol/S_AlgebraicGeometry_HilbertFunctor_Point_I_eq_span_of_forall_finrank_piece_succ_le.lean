@@ -1,7 +1,31 @@
+import Mathlib.Algebra.Azumaya.Defs
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.RingTheory.WittVector.Isocrystal
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_HilbertFunctor
 import Theorems.Thm_AlgebraicGeometry_HilbertFunctor_exists_linearEquiv_baseChange_piece_map
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_HilbertFunctor_Point_I_eq_span_of_forall_finrank_piece_succ_le
 
 set_option autoImplicit false

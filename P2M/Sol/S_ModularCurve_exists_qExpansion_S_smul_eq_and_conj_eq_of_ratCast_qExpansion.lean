@@ -1,3 +1,15 @@
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.FinEnum
+import Mathlib.Data.Seq.Defs
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.ModelTheory.Basic
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.Topology.Algebra.ProperAction.Basic
+import Mathlib.Topology.Instances.ZMod
 import Mathlib
 import P2M.Sol.S_WLight_frickeFunction_modularity_package
 import P2M.Sol.S_WLight_levelN_structure_package
@@ -8,7 +20,6 @@ import P2M.Sol.S_WLight_exists_qExpansion_coeff_mem_of_mdifferentiable_levelFrac
 import P2M.Sol.S_WLight_linearIndependent_complex_of_qExpansion_rational
 import P2M.Sol.S_ModularCurve_surjective_specialLinearGroup_map_zmod
 import P2M.Sol.S_ModularFunction_exists_mdifferentiable_sigmaTransport_of_frickeQuotient
-import P2M.Util
 
 namespace P2MW.S_ModularCurve_exists_qExpansion_S_smul_eq_and_conj_eq_of_ratCast_qExpansion
 

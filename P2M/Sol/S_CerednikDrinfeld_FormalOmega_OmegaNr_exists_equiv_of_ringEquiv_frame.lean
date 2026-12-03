@@ -1,4 +1,11 @@
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.ModelTheory.Basic
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_OmegaNr_exists_equiv_of_ringEquiv_frame
 

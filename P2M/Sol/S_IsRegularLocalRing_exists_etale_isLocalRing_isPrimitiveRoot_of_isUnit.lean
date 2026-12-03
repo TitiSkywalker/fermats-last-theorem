@@ -1,9 +1,9 @@
+import Mathlib.Algebra.Category.CommBialgCat
 import Mathlib
 import Theorems.Thm_AdjoinRoot_exists_isLocalRing_etale_residueField_algEquiv_of_isAdicComplete
 import P2M.Sol.S_IsRegularLocalRing_of_etale_of_isLocalRing_of_maximalIdeal_eq_span_pair
 import P2M.Sol.S_IsRegularLocalRing_isDomain
 import P2M.Sol.S_IsAdicComplete_exists_isPrimitiveRoot_of_residueField
-import P2M.Util
 
 namespace P2MW.S_IsRegularLocalRing_exists_etale_isLocalRing_isPrimitiveRoot_of_isUnit
 

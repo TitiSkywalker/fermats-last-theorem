@@ -1,3 +1,4 @@
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RigKerDualNumber
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverH1BaseChange

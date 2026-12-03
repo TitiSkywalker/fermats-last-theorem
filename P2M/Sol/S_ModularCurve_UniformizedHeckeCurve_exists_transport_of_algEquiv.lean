@@ -1,8 +1,8 @@
 import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_CerednikDrinfeld_QMModuliProps
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+import Definitions.Def_CerednikDrinfeld_Ribbon
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.Spectrum.Prime.IsOpenComapC
 import Definitions.Def_AlgebraicCurve_Correspondence
 import P2M.Util
 namespace P2MW.S_ModularCurve_UniformizedHeckeCurve_exists_transport_of_algEquiv

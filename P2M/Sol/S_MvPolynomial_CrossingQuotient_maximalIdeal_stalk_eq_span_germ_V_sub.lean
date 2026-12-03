@@ -1,3 +1,9 @@
+import Mathlib.Algebra.Quaternion
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.NumberTheory.Padics.Complex
 import Mathlib
 import Definitions.Def_MvPolynomial_CrossingResolutionScheme
 import P2M.Util

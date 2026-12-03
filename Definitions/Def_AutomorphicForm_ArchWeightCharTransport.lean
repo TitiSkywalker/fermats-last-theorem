@@ -1,4 +1,8 @@
 import Definitions.Def_AutomorphicForm_ArchWeightChar
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.LinearAlgebra.SymplecticGroup
 
 open AutomorphicForm AutomorphicForm.WindowedSiegel NumberField IsDedekindDomain Matrix
 open NumberField.InfinitePlace NumberField.InfinitePlace.Completion

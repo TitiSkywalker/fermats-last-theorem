@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_UVCrossingModel
 import P2M.Sol.S_MvPowerSeries_ringKrullDim_fin_eq_of_isDiscreteValuationRing
 import P2M.Sol.S_MvPowerSeries_isNoetherianRing_fin
-import P2M.Util
 namespace P2MW.S_ModularCurve_UVCrossingModel_two_le_ringKrullDim
 attribute [-instance] instTopologicallyFGOfFiniteType
 

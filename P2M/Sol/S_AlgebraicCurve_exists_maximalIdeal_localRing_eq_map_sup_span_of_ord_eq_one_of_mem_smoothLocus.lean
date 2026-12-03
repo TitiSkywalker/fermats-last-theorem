@@ -1,9 +1,11 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib
 import Definitions.Def_AlgebraicCurve_SemistableModel
 import Definitions.Def_AlgebraicCurve_RegularProlongation
 import Definitions.Def_AlgebraicCurve_IsCurveOver
 import Theorems.Thm_AlgebraicCurve_SemistableModel_isPrincipalIdealRing_stalk_quotient_map_maximalIdeal_of_mem_smoothLocus
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_exists_maximalIdeal_localRing_eq_map_sup_span_of_ord_eq_one_of_mem_smoothLocus
 
 set_option autoImplicit false

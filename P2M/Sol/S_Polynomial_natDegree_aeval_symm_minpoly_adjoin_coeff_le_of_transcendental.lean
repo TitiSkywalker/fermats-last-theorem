@@ -1,7 +1,23 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.GradedAlgebra.Noetherian
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.RingTheory.Valuation.LocalSubring
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import P2M.Sol.S_Subalgebra_isIntegrallyClosed_adjoin_singleton_of_transcendental
 import P2M.Sol.S_Polynomial_natDegree_le_of_aeval_mul_inv_pow_mem_adjoin_inv
-import P2M.Util
 
 namespace P2MW.S_Polynomial_natDegree_aeval_symm_minpoly_adjoin_coeff_le_of_transcendental
 

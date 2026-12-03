@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
 import P2M.Util
 import P2M.Sol.S_GoodReductionJacobian_RelativeGroupLaw_isFinite_and_flat_of_surjective_of_isFinite_pullback_snd

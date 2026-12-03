@@ -1,8 +1,23 @@
+import Mathlib.Algebra.Group.Action.Sigma
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.GroupTheory.FreeGroup.Reduce
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.ModelTheory.Order
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import P2M.Sol.S_Monoid_CoprodI_isTree_cosetGraph
 import P2M.Sol.S_Subgroup_card_orbitRelQuotient_mul_card_eq_index
 import P2M.Sol.S_SimpleGraph_exists_walkConnected_transversal_of_preconnected
-import P2M.Util
 
 namespace P2MW.S_Monoid_CoprodI_nonempty_freeGroupBasis_fin_kuroshRank
 

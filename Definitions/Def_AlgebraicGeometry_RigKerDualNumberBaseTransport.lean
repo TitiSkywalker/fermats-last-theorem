@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
 import Definitions.Def_AlgebraicGeometry_RelSubPicGroup
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
 import Definitions.Def_AlgebraicGeometry_RigKerDualNumber
 
 set_option autoImplicit false

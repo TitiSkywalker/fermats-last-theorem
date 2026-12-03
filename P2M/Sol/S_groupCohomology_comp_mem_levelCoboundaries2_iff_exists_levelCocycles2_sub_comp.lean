@@ -1,9 +1,9 @@
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_GroupCohomology_ContinuousH2
 import Definitions.Def_GroupCohomology_ContinuousH2Map
 import Definitions.Def_GroupCohomology_ContinuousH1
 import Theorems.Thm_groupCohomology_levelCoboundaries2_le_levelCocycles2
-import P2M.Util
 namespace P2MW.S_groupCohomology_comp_mem_levelCoboundaries2_iff_exists_levelCocycles2_sub_comp
 
 set_option autoImplicit false

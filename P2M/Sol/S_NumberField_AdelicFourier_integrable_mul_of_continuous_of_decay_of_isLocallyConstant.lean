@@ -1,8 +1,11 @@
-import Definitions.Def_NumberField_AdelicFourier
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.NumberTheory.NumberField.AdeleRing
 import Definitions.Def_NumberField_AdelicBox
 import Mathlib.Algebra.Module.ZLattice.Summable
-import Mathlib.MeasureTheory.Integral.Bochner.Set
 import P2M.Util
+import Mathlib.Algebra.Order.Star.Real
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.Normed.Algebra.Spectrum
 
 namespace P2MW.S_NumberField_AdelicFourier_integrable_mul_of_continuous_of_decay_of_isLocallyConstant
 

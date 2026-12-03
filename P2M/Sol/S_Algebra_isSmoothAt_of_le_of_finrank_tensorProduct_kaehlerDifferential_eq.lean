@@ -1,6 +1,15 @@
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Algebra.Ring.Subring.Order
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.GroupTheory.MonoidLocalization.Order
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.RingTheory.HopfAlgebra.Quotient
+import Mathlib.RingTheory.WittVector.Isocrystal
+import Mathlib.Topology.Category.Compactum
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import P2M.Sol.S_Algebra_Smooth_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
-import P2M.Util
 
 namespace P2MW.S_Algebra_isSmoothAt_of_le_of_finrank_tensorProduct_kaehlerDifferential_eq
 

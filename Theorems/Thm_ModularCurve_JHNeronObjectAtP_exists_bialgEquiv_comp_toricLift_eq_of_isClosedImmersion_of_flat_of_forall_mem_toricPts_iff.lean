@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import P2M.Util
 import P2M.Sol.S_ModularCurve_JHNeronObjectAtP_exists_bialgEquiv_comp_toricLift_eq_of_isClosedImmersion_of_flat_of_forall_mem_toricPts_iff
 
 set_option autoImplicit false

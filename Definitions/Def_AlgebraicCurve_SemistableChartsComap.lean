@@ -1,4 +1,8 @@
 import Definitions.Def_AlgebraicCurve_SemistableCharts
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Tactic.ENatToNat
 
 set_option maxHeartbeats 200000
 set_option synthInstance.maxHeartbeats 20000

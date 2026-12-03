@@ -1,5 +1,6 @@
 import Definitions.Def_AutomorphicForm_TwistedOrbital
 import Definitions.Def_LocalLanglands_LocalHeckeInstance
+import Definitions.Def_LocalLanglands_CartanDecomposition
 import Theorems.Thm_AutomorphicForm_IsOrbitalIntegralOn_unique_of_isRegularSemisimple
 import Theorems.Thm_LocalGL2_iwasawa_decomposition_diag
 import P2M.Util

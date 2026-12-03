@@ -1,6 +1,13 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.RingTheory.AdicCompletion.Completeness
+import Mathlib.RingTheory.AdicCompletion.Noetherian
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import P2M.Sol.S_PowerSeries_quotient_span_X_sub_C_pow_of_irreducible
-import P2M.Util
 
 namespace P2MW.S_PowerSeries_isAdicComplete_quotient_span_X_sub_C_of_irreducible
 set_option autoImplicit false

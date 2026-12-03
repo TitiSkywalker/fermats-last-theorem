@@ -1,3 +1,11 @@
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
+import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
+import Mathlib.AlgebraicGeometry.Sites.Fpqc
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.CategoryTheory.ExtremalEpi
+import Mathlib.Order.Category.OmegaCompletePartialOrder
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_QMModuliProps
 import P2M.Util

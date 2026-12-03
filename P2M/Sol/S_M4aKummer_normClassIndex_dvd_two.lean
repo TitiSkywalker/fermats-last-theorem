@@ -1,10 +1,26 @@
+import Mathlib.Algebra.CharP.Pi
+import Mathlib.Algebra.Divisibility.Finite
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Algebra.Order.Ring.Units
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.AperiodicOrder.Delone.Basic
+import Mathlib.Analysis.Quaternion
+import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Order
+import Mathlib.Geometry.Euclidean.Sphere.Basic
+import Mathlib.LinearAlgebra.Dimension.Torsion.Finite
+import Mathlib.NumberTheory.Cyclotomic.CyclotomicCharacter
+import Mathlib.NumberTheory.FunctionField
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.Order.Category.OmegaCompletePartialOrder
+import Mathlib.RingTheory.Etale.Finite
+import Mathlib.RingTheory.Polynomial.UniversalFactorizationRing
+import Mathlib.Topology.Algebra.Group.TopologicalAbelianization
+import Mathlib.Topology.MetricSpace.Ultra.Pi
 import Mathlib
 import Definitions.Def_HeckeCharacter_FiniteOrder
 import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
 import Definitions.Def_NumberField_Completion_HenselianLocalRing
-import Definitions.Def_NarrowRayClassGroup
 import Theorems.Thm_HeckeCharacter_ideleFirstIneqDataAt_of_isCyclic
-import P2M.Util
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_M4aKummer_normClassIndex_dvd_two

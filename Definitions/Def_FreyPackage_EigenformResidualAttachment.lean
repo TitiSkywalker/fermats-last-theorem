@@ -1,9 +1,12 @@
 import Mathlib.RepresentationTheory.Basic
 import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.FieldTheory.Galois.Basic
-import Definitions.Def_FLTPrelim_ModularRep
+import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_FLTPrelim_FreyPackage
+import Definitions.Def_FLTPrelim_GaloisRep
+import Mathlib.Data.Finite.Card
+import Mathlib.NumberTheory.ModularForms.QExpansion
 import Definitions.Def_EllipticCurve_FrobeniusTrace
+import Definitions.Def_FLTPrelim_Ramification
 
 set_option autoImplicit false
 

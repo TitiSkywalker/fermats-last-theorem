@@ -1,5 +1,6 @@
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 import P2M.Util
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
 
 namespace P2MW.S_Matrix_charpoly_of_uString
 

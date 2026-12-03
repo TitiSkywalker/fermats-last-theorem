@@ -1,7 +1,8 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
 import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_mul_heq
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_equivOfVariableChangeEq_symm_conj_vcInvFun
 
 set_option autoImplicit false

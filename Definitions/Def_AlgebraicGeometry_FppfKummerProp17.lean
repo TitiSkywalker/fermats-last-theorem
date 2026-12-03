@@ -1,4 +1,4 @@
-import Mathlib.Algebra.Exact
+import Mathlib.Algebra.Exact.Basic
 import Mathlib.Algebra.Category.Grp.Ulift
 import Mathlib.CategoryTheory.Sites.LocallySurjective
 import Mathlib.RingTheory.AdjoinRoot
@@ -6,7 +6,13 @@ import Mathlib.RingTheory.Flat.Rank
 import Mathlib.AlgebraicGeometry.Morphisms.Flat
 import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 import Definitions.Def_AlgebraicGeometry_FppfCohomologyLES
+import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
+import Mathlib.RingTheory.DedekindDomain.Basic
 import Definitions.Def_AlgebraicGeometry_FppfGmRepresentable
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 
 namespace ModularCurve
 

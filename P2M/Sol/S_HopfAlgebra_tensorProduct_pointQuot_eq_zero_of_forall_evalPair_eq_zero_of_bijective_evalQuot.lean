@@ -1,3 +1,9 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.ModelTheory.Order
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import Definitions.Def_HopfAlgebra_CharacterClosure
 import P2M.Util

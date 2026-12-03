@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_GaloisRep_Flat
 import Theorems.Thm_HopfAlgebra_eq_of_forall_algHom_algebraicClosure_apply_eq_of_flat_ratLocalizedAt
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_tensorProduct_eq_of_forall_lift_apply_eq_of_flat_ratLocalizedAt
 
 set_option autoImplicit false

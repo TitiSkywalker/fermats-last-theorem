@@ -1,7 +1,6 @@
 import Mathlib.FieldTheory.Perfect
 import Definitions.Def_ModularCurve_SupersingularModuli
-import Mathlib
-import Definitions.Def_WeierstrassCurve_RatPointHom
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
 import P2M.Util
 namespace P2MW.S_ModularCurve_pow_mem_ssJSet_iff
 

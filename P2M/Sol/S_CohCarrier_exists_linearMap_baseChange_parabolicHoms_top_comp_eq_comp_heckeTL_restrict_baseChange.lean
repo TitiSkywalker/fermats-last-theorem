@@ -1,13 +1,11 @@
 import Definitions.Def_CohCarrier_Inst
 import Definitions.Def_ModularCurve_PeriodMap
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.RingTheory.TensorProduct.Free
 import Theorems.Thm_CohCarrier_heckeT_mem_parabolicHoms
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
 import Theorems.Thm_CohCarrier_heckeT_comm_of_prime
 import Theorems.Thm_ModularCurve_Period_exists_basis_parabolicHoms_castAddHom_comp
 import Theorems.Thm_CohCarrier_heckeT_comp_coeff
-import P2M.Util
 namespace P2MW.S_CohCarrier_exists_linearMap_baseChange_parabolicHoms_top_comp_eq_comp_heckeTL_restrict_baseChange
 attribute [-instance] CohCarrier.GammaHLower_finiteIndex
 attribute [-simp] CohCarrier.uMat_apply_10 CohCarrier.rightQuotEquivOfDvd_apply CohCarrier.uMat_apply_11 CohCarrier.uMat_apply_01 CohCarrier.uMat_apply_00 CohCarrier.coe_uElt

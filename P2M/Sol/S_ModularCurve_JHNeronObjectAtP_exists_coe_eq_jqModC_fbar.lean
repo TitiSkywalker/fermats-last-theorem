@@ -1,8 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
 import Theorems.Thm_ModularCurve_modularFunctionFieldFullC_le_qExpFunctionFieldC_gamma0
-import P2M.Util
 namespace P2MW.S_ModularCurve_JHNeronObjectAtP_exists_coe_eq_jqModC_fbar
 
 set_option autoImplicit false

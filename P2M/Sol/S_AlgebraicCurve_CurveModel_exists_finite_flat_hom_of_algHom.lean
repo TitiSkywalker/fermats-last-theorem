@@ -2,7 +2,6 @@ import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
 import Mathlib.AlgebraicGeometry.Birational.RationalMap
 import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
 import Mathlib.AlgebraicGeometry.ValuativeCriterion
-import Mathlib.AlgebraicGeometry.Noetherian
 import Mathlib.RingTheory.Flat.TorsionFree
 import Definitions.Def_AlgebraicCurve_CurveModel
 import Definitions.Def_AlgebraicCurve_Correspondence

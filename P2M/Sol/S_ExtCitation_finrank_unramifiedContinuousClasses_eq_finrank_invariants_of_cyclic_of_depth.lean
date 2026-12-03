@@ -1,6 +1,7 @@
+import Mathlib.Algebra.Category.ModuleCat.Simple
+import Mathlib.Order.Category.Semilat
 import Mathlib
 import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_ExtCitation_LocalLevelSubgroupsPD
 import Definitions.Def_GroupCohomology_LocallyConstantClasses
 import P2M.Sol.S_groupCohomology_cocycles1_forall_apply_mul_right_eq_iff_apply_eq_zero
@@ -11,7 +12,6 @@ import Theorems.Thm_groupCohomology_finrank_inflationImage_le_finrank_invariants
 import Theorems.Thm_groupCohomology_finrank_inflationImage_eq_finrank_invariants_of_norm_eq_zero
 import P2M.Sol.S_Submodule_exists_mem_forall_of_finset_of_directed
 import P2M.Sol.S_Representation_norm_eq_zero_of_dvd_card
-import P2M.Util
 namespace P2MW.S_ExtCitation_finrank_unramifiedContinuousClasses_eq_finrank_invariants_of_cyclic_of_depth
 
 set_option autoImplicit false

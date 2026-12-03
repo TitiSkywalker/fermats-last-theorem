@@ -1,6 +1,9 @@
-import Definitions.Def_ModularCurve_AtkinLehner
+import Definitions.Def_ModularCurve_LaurentCoeff
+import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+import Mathlib.Data.Nat.Squarefree
+import Mathlib.RingTheory.LaurentSeries
+import Mathlib.RingTheory.PowerSeries.PiTopology
 import Theorems.Thm_AlgebraicCurve_Place_exists_ord_mul_eq_order_of_hasRamBound
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_Place_exists_ord_mul_eq_order_of_algHom_laurentSeries
 
 set_option autoImplicit false

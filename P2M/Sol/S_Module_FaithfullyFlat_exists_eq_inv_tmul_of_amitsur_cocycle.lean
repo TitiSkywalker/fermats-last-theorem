@@ -1,7 +1,10 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.PiTensorProduct
 import Mathlib
 import P2M.Sol.S_Module_FaithfullyFlat_isBaseChange_eqLocus_of_descentDatum
 import P2M.Sol.S_Module_Invertible_of_invertible_tensorProduct_of_faithfullyFlat
-import P2M.Util
 
 namespace P2MW.S_Module_FaithfullyFlat_exists_eq_inv_tmul_of_amitsur_cocycle
 set_option maxHeartbeats 1600000

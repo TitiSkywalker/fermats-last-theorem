@@ -1,9 +1,11 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.RingTheory.IntegralClosure.GoingDown
 import Mathlib
 import P2M.Sol.S_RingTheory_Sequence_IsWeaklyRegular_isZero_tor_one_quotient_ofList
 import P2M.Sol.S_Module_flat_of_isLocalHom_of_finite_of_isZero_tor_one_residueField
 import P2M.Sol.S_IsIntegrallyClosed_height_eq_one_of_mem_associatedPrimes
 import P2M.Sol.S_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
-import P2M.Util
 
 namespace P2MW.S_Module_free_of_isIntegrallyClosed_of_finite_of_isRegularLocalRing_of_ringKrullDim_le_two
 

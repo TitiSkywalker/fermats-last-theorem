@@ -1,10 +1,23 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.NumberTheory.SumTwoSquares
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Subsemiring
+import Mathlib.RingTheory.GradedAlgebra.Noetherian
 import Mathlib
 import Definitions.Def_GaloisRep_Flat
 import Theorems.Thm_GaloisRep_mem_ratLocalizedAt_iff
 import P2M.Sol.S_HopfAlgebra_isUnit_withConv_algHom
 import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
 import Theorems.Thm_HopfAlgebra_rational_separating_dense_algHom_algebraicClosure_of_forall_ringEquiv_apply_eq
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_ringHom_ratLocalizedAt_eq_of_forall_sub_mem_span_of_natCard_algHom_eq_of_ne_two
 
 open scoped TensorProduct

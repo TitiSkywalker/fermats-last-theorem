@@ -1,7 +1,6 @@
 import Definitions.Def_AlgebraicCurve_Correspondence
 import Theorems.Thm_AlgebraicCurve_SemilinearAut_restrict_smul
 import Theorems.Thm_AlgebraicCurve_SemilinearAut_inertiaDeg_smul
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_SemilinearAut_pushforward_smul
 
 open AlgebraicCurve AlgebraicCurve.SemilinearAut

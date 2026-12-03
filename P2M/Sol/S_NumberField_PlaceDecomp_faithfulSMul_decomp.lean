@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_NumberField_PlaceDecompositionAction
 import Theorems.Thm_NumberField_PlaceDecomp_smul_algebraMap
-import P2M.Util
 namespace P2MW.S_NumberField_PlaceDecomp_faithfulSMul_decomp
 
 set_option autoImplicit false

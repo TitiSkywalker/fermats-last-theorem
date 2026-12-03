@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_isIso_of_isFrameOn_of_iSup_eq_top
 
 set_option autoImplicit false

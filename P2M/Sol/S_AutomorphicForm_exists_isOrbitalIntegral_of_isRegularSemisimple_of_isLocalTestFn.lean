@@ -2,7 +2,6 @@ import Definitions.Def_AutomorphicForm_LocalOrbitalBase
 import P2M.Sol.S_MeasureTheory_exists_isLocallyConstant_integral_subgroup_mul_eq_one
 import Mathlib.Topology.Algebra.Group.OpenMapping
 import Mathlib.Topology.Baire.LocallyCompactRegular
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_exists_isOrbitalIntegral_of_isRegularSemisimple_of_isLocalTestFn
 
 set_option autoImplicit false

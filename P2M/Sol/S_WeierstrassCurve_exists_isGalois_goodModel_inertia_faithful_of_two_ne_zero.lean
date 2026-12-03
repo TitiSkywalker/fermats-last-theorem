@@ -1,7 +1,20 @@
+import Mathlib.Algebra.BrauerGroup.Defs
+import Mathlib.Algebra.Group.Action.Pointwise.Finset
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Data.FinEnum
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.RingTheory.Etale.Field
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.Valuation.RamificationGroup
 import Mathlib
 import Definitions.Def_WeierstrassCurve_HasseInvariant
 import Theorems.Thm_WeierstrassCurve_exists_variableChange_eq_legendreCurve_of_isUnit_two
-import P2M.Util
 
 namespace P2MW.S_WeierstrassCurve_exists_isGalois_goodModel_inertia_faithful_of_two_ne_zero
 

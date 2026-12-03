@@ -1,10 +1,13 @@
+import Mathlib.Algebra.GCDMonoid.PUnit
+import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.FieldTheory.PerfectClosure
 import Mathlib
 import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+import Definitions.Def_FieldTheory_RatAlgClosureGalois
 import P2M.Sol.S_AlgebraicGeometry_exists_unique_eq_pullback_map_of_forall_galois_twist_comp_eq
 import P2M.Sol.S_AlgebraicGeometry_isReduced_of_smooth_over_field
 import P2M.Sol.S_AlgebraicGeometry_eq_of_forall_specMap_comp_eq_of_flat_of_isReduced_of_isSeparated
-import P2M.Util
 namespace P2MW.S_ModularCurve_JHNeronObjectAtP_exists_abqFibre_descent_zmodp
 
 set_option autoImplicit false

@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
 import Definitions.Def_LanglandsTunnell_HonestLDatum
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_integrableOn_and_differentiable_and_boundedOnStrips_rs22GlobalIntegral_of_isUniformlySiegelBounded
 
 set_option autoImplicit false

@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_CuspForm_HeckeAlgebra
 import Definitions.Def_GaloisRep_Residual
-import P2M.Util
 import P2M.Sol.S_ResidualGaloisRep_det_eq_natCast_of_isFrobeniusAt_of_charpoly_frobenius_eq
 attribute [-instance] AlgebraicClosure.Rat.isGalois FrobeniusDensity.isMaximal_ratPrimeIdeal FrobeniusDensity.liesOver_ratBelow
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec WeierstrassCurve.reducePoint_zero WeierstrassCurve.Affine.Point.galoisRep_apply

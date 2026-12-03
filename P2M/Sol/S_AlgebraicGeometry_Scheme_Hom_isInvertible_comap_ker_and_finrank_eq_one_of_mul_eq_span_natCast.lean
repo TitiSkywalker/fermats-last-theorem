@@ -1,8 +1,16 @@
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicGeometry.AffineTransitionLimit
+import Mathlib.AlgebraicGeometry.IdealSheaf.IrreducibleComponent
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.FinEnum
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.ModelTheory.Graph
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_AlgebraicCurve_RelCartier
 import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_ideal_comap_of_le
 import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_isFinite_and_finrank_subschemeIota_comp_eq_of_map_germ_eq_maximalIdeal
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Hom_isInvertible_comap_ker_and_finrank_eq_one_of_mul_eq_span_natCast
 
 set_option autoImplicit false

@@ -1,4 +1,5 @@
 import Definitions.Def_AlgebraicCurve_FrobeniusEndo
+import Definitions.Def_AlgebraicCurve_Correspondence
 
 set_option autoImplicit false
 

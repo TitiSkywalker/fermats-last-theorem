@@ -2,8 +2,6 @@ import Mathlib
 import P2M.Sol.S_Rep_exists_hom_injective_finiteIndex_of_finrank_invariants_eq
 import P2M.Sol.S_Rep_nonempty_tensor_trivial_zmod_iso_of_injective_of_finiteIndex
 import P2M.Sol.S_Rep_eq_of_additive_of_forall_nonempty_res_iso
-import P2M.Sol.S_Rep_finrank_hom_eq_add_of_shortExact_of_card_coprime
-import P2M.Util
 
 namespace P2MW.S_Rep_nonempty_tensor_trivial_zmod_iso_of_finrank_invariants_eq
 

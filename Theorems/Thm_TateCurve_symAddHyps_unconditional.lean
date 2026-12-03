@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_TateCurve_XMultAlignment
-import P2M.Util
 import P2M.Sol.S_TateCurve_symAddHyps_unconditional
 
 open scoped NNReal

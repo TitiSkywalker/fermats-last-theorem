@@ -1,3 +1,7 @@
+import Mathlib.AlgebraicGeometry.Sites.AffineEtale
+import Mathlib.CategoryTheory.Category.Cat.CartesianClosed
+import Mathlib.ModelTheory.Graph
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_PresheafOfModules_InternalHom
 import Definitions.Def_SheafOfModules_Monoidal

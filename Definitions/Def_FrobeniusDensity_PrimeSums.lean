@@ -1,6 +1,9 @@
 import Definitions.Def_FrobeniusDensity_BadPrimes
-import Mathlib.NumberTheory.NumberField.DedekindZeta
-import Mathlib.RingTheory.DedekindDomain.Factorization
+import Mathlib.Analysis.BoxIntegral.Box.Basic
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Factorial.DoubleFactorial
+import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+import Mathlib.MeasureTheory.Integral.ExpDecay
 
 set_option autoImplicit false
 

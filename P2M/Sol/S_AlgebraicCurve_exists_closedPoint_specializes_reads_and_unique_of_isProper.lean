@@ -1,8 +1,16 @@
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicGeometry.ValuativeCriterion
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.CategoryTheory.Groupoid.Grpd.Basic
+import Mathlib.CategoryTheory.Groupoid.VertexGroup
+import Mathlib.CategoryTheory.Limits.SmallComplete
+import Mathlib.CategoryTheory.Monoidal.Cartesian.Normal
+import Mathlib.ModelTheory.Graph
 import Mathlib
 import Definitions.Def_AlgebraicCurve_SemistableModel
 import Definitions.Def_AlgebraicCurve_RegularProlongation
 import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
 import P2M.Util
 namespace P2MW.S_AlgebraicCurve_exists_closedPoint_specializes_reads_and_unique_of_isProper
 

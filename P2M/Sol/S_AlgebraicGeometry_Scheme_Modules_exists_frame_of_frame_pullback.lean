@@ -1,9 +1,16 @@
+import Mathlib.Algebra.Category.Grp.Zero
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_bijective_unit_app_of_le_opensRange
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_bijective_smul_unit_app_of_bijective_smul
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_unit_app_comp_pullbackComp_inv
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_exists_frame_of_frame_pullback
 
 set_option autoImplicit false

@@ -1,7 +1,13 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.PiTensorProduct
 import Mathlib
 import Definitions.Def_Algebra_DescentCofaces
 import P2M.Sol.S_Module_Invertible_of_invertible_tensorProduct_of_faithfullyFlat
-import P2M.Util
 namespace P2MW.S_Module_FaithfullyFlat_exists_submodule_isBaseChange_of_cocycle
 
 set_option autoImplicit false

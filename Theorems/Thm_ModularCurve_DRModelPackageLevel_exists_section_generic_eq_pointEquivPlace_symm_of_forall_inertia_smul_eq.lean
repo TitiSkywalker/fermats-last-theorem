@@ -1,8 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_DRModelPackageLevel
-import Definitions.Def_ModularCurve_ArithmeticGalois
 import Definitions.Def_ModularCurve_NodeDepth
-import P2M.Util
 import P2M.Sol.S_ModularCurve_DRModelPackageLevel_exists_section_generic_eq_pointEquivPlace_symm_of_forall_inertia_smul_eq
 
 set_option autoImplicit false

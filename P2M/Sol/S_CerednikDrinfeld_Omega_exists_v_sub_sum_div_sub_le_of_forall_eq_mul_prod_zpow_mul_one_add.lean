@@ -1,8 +1,6 @@
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Theorems.Thm_CerednikDrinfeld_Omega_exists_v_sub_sub_mul_le_mul_sq_of_mem_affinoid_zero
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_v_sub_sum_div_sub_le_of_forall_eq_mul_prod_zpow_mul_one_add
 
 set_option autoImplicit false

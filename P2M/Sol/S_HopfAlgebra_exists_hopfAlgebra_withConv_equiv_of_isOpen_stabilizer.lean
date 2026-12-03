@@ -1,11 +1,7 @@
 import Mathlib.FieldTheory.KrullTopology
-import Mathlib.FieldTheory.Galois.Basic
 import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib.RingTheory.Bialgebra.Convolution
 import Mathlib.FieldTheory.Galois.Infinite
-import Mathlib.RingTheory.TensorProduct.Maps
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.Algebra.Algebra.Pi
 import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_exists_hopfAlgebra_withConv_equiv_of_isOpen_stabilizer

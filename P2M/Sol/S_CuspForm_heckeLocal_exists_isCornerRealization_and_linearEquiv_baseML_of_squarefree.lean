@@ -9,6 +9,7 @@ import Mathlib.Algebra.CharP.Basic
 import Mathlib.Algebra.Squarefree.Basic
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import Definitions.Def_CuspForm_HeckeModuleCornerRealization
+import Definitions.Def_HeckeModule_IharaDataAt
 import Definitions.Def_CuspForm_AuxLevelHeckeModuleBase
 import Definitions.Def_GaloisRep_Flat
 import Definitions.Def_GaloisRep_ResidualEquiv

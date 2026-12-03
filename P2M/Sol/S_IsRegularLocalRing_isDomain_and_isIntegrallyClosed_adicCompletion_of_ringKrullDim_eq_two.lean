@@ -1,10 +1,10 @@
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
 import Mathlib
 import Definitions.Def_AdicCompletionLocalRing
 import P2M.Sol.S_AdicCompletion_isNoetherianRing_of_isNoetherianRing
 import P2M.Sol.S_IsRegularLocalRing_isDomain
 import P2M.Sol.S_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
 import P2M.Sol.S_IsLocalRing_ringKrullDim_adicCompletion_maximalIdeal_eq
-import P2M.Util
 
 namespace P2MW.S_IsRegularLocalRing_isDomain_and_isIntegrallyClosed_adicCompletion_of_ringKrullDim_eq_two
 

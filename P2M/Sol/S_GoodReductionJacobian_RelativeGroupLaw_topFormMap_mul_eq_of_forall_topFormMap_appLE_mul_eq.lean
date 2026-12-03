@@ -1,12 +1,13 @@
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
+import Mathlib.ModelTheory.Graph
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Definitions.Def_PresheafOfModules_ExteriorPower
 import Definitions.Def_AlgebraicGeometry_ModulesDet
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+import P2M.Util
 import Definitions.Def_AlgebraicGeometry_KaehlerModule
 import Definitions.Def_NeronModelInfra_TopFormOrder
 import Theorems.Thm_NeronModelInfra_TopFormOrder_topFormMap_topFormMap
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_topFormMap_mul_eq_of_forall_topFormMap_appLE_mul_eq
 
 set_option autoImplicit false

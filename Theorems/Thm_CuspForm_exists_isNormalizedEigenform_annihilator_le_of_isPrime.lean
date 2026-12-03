@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_CuspForm_HeckeAlgebra
-import P2M.Util
 import P2M.Sol.S_CuspForm_exists_isNormalizedEigenform_annihilator_le_of_isPrime
 
 theorem CuspForm.exists_isNormalizedEigenform_annihilator_le_of_isPrime {N : ℕ} [NeZero N]

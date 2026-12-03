@@ -1,10 +1,19 @@
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
 import Mathlib
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Definitions.Def_AlgebraicCurve_Repartitions
 import Definitions.Def_AlgebraicCurve_IsCurveOver
 import Definitions.Def_AlgebraicCurve_AdelicIndex
 import Theorems.Thm_AlgebraicCurve_ell_le_ell_sub_single_add_deg
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_exists_injective_ell_sub_sum_single_eq_zero_of_card_le
 
 set_option autoImplicit false

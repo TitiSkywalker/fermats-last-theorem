@@ -1,9 +1,16 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Data.FinEnum
+import Mathlib.Data.Num.Lemmas
+import Mathlib.ModelTheory.Basic
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
 import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
 import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_mul_heq
 import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_one_heq
-import P2M.Util
 
 namespace P2MW.S_WeierstrassCurve_Affine_Point_some_variableChange_eq_or_eq_neg_of_smul_eq_self_of_mod_twelve_of_charP
 

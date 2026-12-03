@@ -1,14 +1,21 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Topology.Algebra.IsUniformGroup.DiscreteSubgroup
+import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
 import Definitions.Def_RepTheory_SmoothVectors
 import Definitions.Def_RepTheory_GL2CongruenceSubgroup
 import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_IntegralSubgroupOpen
 import Definitions.Def_LocalLanglands_IntegralSubgroupCompact
 import Definitions.Def_LocalNewvector_CongruenceSubgroupK1
 import Definitions.Def_LocalNewvector_ConductorDatum
 import Definitions.Def_LocalNewvector_CharConductor
 import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
 import Theorems.Thm_LocalNewvector_PSCarrier_finrank_fixedSubmodule_padicK1
-import P2M.Util
 namespace P2MW.S_LocalNewvector_PSCarrier_fixedSubmodule_padicK1_zero_le_of_stable
 
 set_option Elab.async false

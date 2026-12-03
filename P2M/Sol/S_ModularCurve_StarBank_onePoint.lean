@@ -1,6 +1,4 @@
 import Definitions.Def_ModularCurve_JqCoeff
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Nat.Choose.Basic
 import P2M.Util
 namespace P2MW.S_ModularCurve_StarBank_onePoint
 

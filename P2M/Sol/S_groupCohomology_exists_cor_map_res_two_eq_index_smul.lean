@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_GroupCohomology_Corestriction2
 import Theorems.Thm_groupCohomology_Cores_cores_map_res_eq_index_smul
-import P2M.Util
 
 namespace P2MW.S_groupCohomology_exists_cor_map_res_two_eq_index_smul
 

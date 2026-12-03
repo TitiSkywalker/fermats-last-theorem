@@ -1,13 +1,18 @@
+import Mathlib.Algebra.CharP.Pi
+import Mathlib.Data.Seq.Defs
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.NumberTheory.NumberField.Completion.Ramification
+import Mathlib.Probability.Kernel.Defs
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.Topology.Order.WithTop
 import Definitions.Def_CuspForm_AdelicLift
 import Definitions.Def_CuspForm_AdelicLiftGamma1
 import Definitions.Def_CuspForm_PrimitiveFormGamma1
 import Definitions.Def_LocalNewvector_AdelicSpanCarrier
 import Definitions.Def_AutomorphicForm_FnTwist
 import Definitions.Def_HeckeCharacter_FiniteOrder
-import Definitions.Def_LocalNewvector_ConductorDatum
 import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
 import Theorems.Thm_CuspForm_IsAdelicLiftOf_apply_mul_finEmbed_levelZero_eq_of_mem_span_fnTwist_of_fixed
-import P2M.Util
 namespace P2MW.S_CuspForm_IsAdelicLiftOf_exists_hasNebentypus_isAdelicLiftOfGamma1_of_mem_span_fnTwist_of_fixed
 attribute [-simp] AutomorphicForm.rightTranslationEmbed_smul_apply
 

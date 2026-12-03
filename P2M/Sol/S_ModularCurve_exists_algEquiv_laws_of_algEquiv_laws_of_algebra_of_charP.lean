@@ -1,8 +1,13 @@
+import Mathlib.Algebra.BrauerGroup.Defs
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.RingTheory.LinearDisjoint
+import Mathlib.Topology.ContinuousMap.CompactlySupported
+import Mathlib.Topology.Hom.Open
+import Mathlib.Topology.Order.Hom.Esakia
 import Mathlib
 import Definitions.Def_ModularCurve_XHDifferentialsModL
 import Theorems.Thm_ModularCurve_modularFunctionFieldFullC_le_qExpFunctionFieldC_gamma0
 import Theorems.Thm_ModularCurve_exists_monoidHom_gamma0_algEquiv_qExpFunctionFieldC_zmod
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_algEquiv_laws_of_algEquiv_laws_of_algebra_of_charP
 attribute [-simp] CohCarrier.frickeH1L_apply CohCarrier.frickeMat_apply_10 CohCarrier.frickeEquiv_symm_apply CohCarrier.frickeMat_apply_01 CohCarrier.coe_frickeHom CohCarrier.frickeMat_apply_00 CohCarrier.frickeMat_apply_11 CohCarrier.frickeEquiv_apply CohCarrier.frickeH1_apply
 

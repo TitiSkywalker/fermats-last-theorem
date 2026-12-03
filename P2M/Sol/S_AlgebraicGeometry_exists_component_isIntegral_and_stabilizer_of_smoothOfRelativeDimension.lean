@@ -1,9 +1,17 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Ring.Subring.Order
+import Mathlib.AlgebraicGeometry.Artinian
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.RepresentationTheory.Maschke
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Topology.Order.Completion
 import Mathlib
 import P2M.Sol.S_Algebra_IsStandardSmoothOfRelativeDimension_exists_etale_aeval
 import P2M.Sol.S_Algebra_Etale_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
 import P2M.Sol.S_AlgebraicGeometry_not_isDomain_stalk_of_mem_irreducibleComponents_of_ne
 import P2M.Sol.S_AlgebraicGeometry_isReduced_of_smooth_of_field
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_exists_component_isIntegral_and_stabilizer_of_smoothOfRelativeDimension
 

@@ -1,7 +1,8 @@
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Category.TopCat.GrothendieckTopology
 import Mathlib
 import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_nsmul_pow_eq_one_of_isInfinitesimal
 import P2M.Sol.S_AlgebraicGeometry_Smooth_exists_span_eq_top_and_forall_exists_lift_away_of_isNilpotent
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_natural_forall_eq_nsmul_pow_of_isFormalCoordinates
 
 set_option autoImplicit false

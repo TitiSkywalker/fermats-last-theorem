@@ -2,8 +2,6 @@ import Mathlib
 import Definitions.Def_GaloisRep_Flat
 import Definitions.Def_TateCurve_TateParameter
 import Definitions.Def_TateCurve_TorsionParametrization
-import Definitions.Def_FLTPrelim_GaloisRep
-import P2M.Util
 import P2M.Sol.S_TateCurve_exists_finiteFlat_prolongation_torsion_padicInt_of_dvd_valuation
 attribute [-instance] PadicInt.KummerCarrier.instFreeA PadicInt.KummerCarrier.instFiniteA
 attribute [-simp] WeierstrassCurve.Universal.halveX_zero WeierstrassCurve.Universal.specialize_X_one WeierstrassCurve.Universal.coeff_halve WeierstrassCurve.Universal.specialize_X_two WeierstrassCurve.Universal.halveCoeff_zero WeierstrassCurve.Universal.specialize_X_four WeierstrassCurve.Universal.coeff_halveX WeierstrassCurve.Universal.specialize_X_three WeierstrassCurve.Universal.specialize_X_zero

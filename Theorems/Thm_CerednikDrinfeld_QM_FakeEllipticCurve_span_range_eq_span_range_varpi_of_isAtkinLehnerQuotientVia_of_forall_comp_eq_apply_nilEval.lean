@@ -1,5 +1,4 @@
 import Definitions.Def_CerednikDrinfeld_QMRigidification
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_QM_FakeEllipticCurve_span_range_eq_span_range_varpi_of_isAtkinLehnerQuotientVia_of_forall_comp_eq_apply_nilEval
 attribute [-instance] MvFormalGroup.Points.instNeg MvFormalGroup.Points.instZero MvFormalGroup.Points.instAdd MvFormalGroup.Points.instAddCommGroup MvFormalGroup.Points.instAddGroup

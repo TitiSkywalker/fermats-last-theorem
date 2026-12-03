@@ -1,9 +1,9 @@
+import Mathlib.ModelTheory.Graph
 import Mathlib
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularCurve_X1Diamond
 import Theorems.Thm_ModularCurve_exists_monoidHom_diamondAut_mem_x1x0FunctionFieldC_iff
 import Theorems.Thm_ModularCurve_exists_isDiamondAut
-import P2M.Util
 namespace P2MW.S_ModularCurve_algEquiv_apply_eq_self_of_coe_mem_laurentBaseChange_qExpFunctionFieldC_gamma0_of_coe_eq_baseChangeAut_diamondAut
 
 set_option autoImplicit false

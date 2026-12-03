@@ -1,3 +1,15 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.RingTheory.MvPowerSeries.Inverse
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import Definitions.Def_MvFormalGroup_BasicV2
 import Definitions.Def_MvFormalGroup_EndRingV2
@@ -5,7 +17,6 @@ import Definitions.Def_MvFormalGroup_NegV2
 import Theorems.Thm_MvFormalGroup_exists_subst_eq_X_of_linearPart_eq_one
 import P2M.Sol.S_MvPowerSeries_coeff_sumElim_single_subst_add_sum_X_mul_eq
 import P2M.Sol.S_MvPowerSeries_coeff_sumElim_zero_subst_add_sum_X_mul_eq
-import P2M.Util
 namespace P2MW.S_MvFormalGroup_Hom_exists_subst_eq_X_and_coeff_subst_eq_zero_of_not_dvd
 
 set_option autoImplicit false

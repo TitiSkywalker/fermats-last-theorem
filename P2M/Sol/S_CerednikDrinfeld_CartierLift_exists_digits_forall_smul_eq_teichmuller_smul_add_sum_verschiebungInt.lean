@@ -1,3 +1,6 @@
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.WittVector.Compare
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_CartierModule
@@ -11,7 +14,6 @@ import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
 import Theorems.Thm_MvFormalGroup_CartierModule_exists_sum_verschiebungInt_iterate_smul_eq_sum_homothety_teichmuellerDigit_add
 import P2M.Sol.S_WittVector_exists_forall_ghostComponent_eq_of_sub_frobeniusLift_mem
 import P2M.Sol.S_WittVector_coeff_eq_coeff_of_forall_ghostComponent_eq
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_CartierLift_exists_digits_forall_smul_eq_teichmuller_smul_add_sum_verschiebungInt
 
 set_option autoImplicit false

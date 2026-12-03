@@ -1,3 +1,16 @@
+import Mathlib.AlgebraicGeometry.ValuativeCriterion
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.Analysis.Quaternion
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.Order.Category.OmegaCompletePartialOrder
+import Mathlib.RingTheory.WittVector.Isocrystal
+import Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.ExtremallyDisconnected
+import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
+import Mathlib.Topology.Order.Priestley
+import Mathlib.Topology.Separation.Lemmas
+import Mathlib.Topology.UniformSpace.Uniformizable
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
@@ -5,7 +18,6 @@ import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_coe_nsmul_eq_comp_sch
 import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_exists_relChart_differentiableOn_appLE_of_analyticChart
 import P2M.Sol.S_Algebra_ker_smul_top_sup_span_kaehlerDifferentialD_eq_top_of_bijOn_of_differentiableOn
 import P2M.Sol.S_Complex_contDiffOn_one_of_differentiableOn_pi
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_relAn_relCov_of_isLocalHom_family_of_differentiableOn_near_zero
 attribute [-instance] PresheafOfModules.ExteriorPower.instModulePresheafAb
 attribute [-simp] AlgebraicGeometry.Scheme.Hom.kaehlerPresheaf_obj PresheafOfModules.exteriorPower_map_ιMulti PresheafOfModules.ExteriorPower.appₗ_apply AlgebraicGeometry.Scheme.Modules.exteriorPower_obj RegularLocalRingQuotientAscent.dualNumberFst_apply

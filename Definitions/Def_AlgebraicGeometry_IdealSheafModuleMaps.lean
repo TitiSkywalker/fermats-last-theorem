@@ -1,4 +1,11 @@
 import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Kernels
+import Mathlib.CategoryTheory.Enriched.Limits.HasConicalTerminal
+import Mathlib.CategoryTheory.Monad.Comonadicity
+import Mathlib.CategoryTheory.Sites.LocalSite
+import Mathlib.CategoryTheory.Triangulated.HomologicalFunctor
+import Mathlib.Topology.Category.TopCat.GrothendieckTopology
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
+import Mathlib.Topology.Category.Compactum
+import Mathlib.Topology.Category.TopCat.GrothendieckTopology
 import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackageLevelCrossingFrame
-import P2M.Util
+import Definitions.Def_ModularCurve_DRResolvedModelPackageLevel
+import Definitions.Def_AlgebraicCurve_RelCartier
+import Definitions.Def_ModularCurve_DRModelPackageLevel
+import Definitions.Def_ModularCurve_X0MqResolvedTable
 namespace P2MW.S_ModularCurve_DRLevel_isClosed_singleton_bcMap_residue_apply
 
 set_option autoImplicit false

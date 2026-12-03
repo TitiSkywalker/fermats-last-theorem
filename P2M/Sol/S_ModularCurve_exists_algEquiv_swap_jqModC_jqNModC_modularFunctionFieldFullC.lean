@@ -1,3 +1,4 @@
+import Mathlib.Order.SuccPred.Tree
 import Mathlib
 import Definitions.Def_ModularCurve_X0
 import Definitions.Def_ModularCurve_LaurentCoeff
@@ -7,8 +8,6 @@ import Definitions.Def_ModularCurve_X0ModL
 import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
 import Theorems.Thm_ModularCurve_ModularPolynomialData_evalSymm_of_one_lt
 import Theorems.Thm_ModularCurve_modularFunctionFieldC_eq_modularFunctionFieldFullC
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_algEquiv_swap_jqModC_jqNModC_modularFunctionFieldFullC
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 

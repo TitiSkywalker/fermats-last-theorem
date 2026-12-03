@@ -1,9 +1,10 @@
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
 import Mathlib
 import Definitions.Def_LocalLanglands_CartanDecomposition
 import Definitions.Def_LocalLanglands_HeckeCosetLocal
 import Definitions.Def_LocalLanglands_HeckePair
 import Theorems.Thm_LocalGL2_exists_cartanRel_cartanDiag
-import P2M.Util
 namespace P2MW.S_LocalGL2_mem_doubleCoset_diagPi_zpow_mul_localRepInf_zpow_iff_of_upperTriangular
 
 set_option autoImplicit false

@@ -8,6 +8,7 @@ import Definitions.Def_NumberField_AdelicBox
 import Definitions.Def_NumberField_AdelicHaar
 import Definitions.Def_NumberField_TateGlobalZeta
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_conj_map_includeRight_mem_twistedCommutant_of_map_conj_eq_smul_map_toTensorGL_localHaar
 
 set_option autoImplicit false

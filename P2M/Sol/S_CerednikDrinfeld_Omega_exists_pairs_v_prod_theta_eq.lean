@@ -1,10 +1,8 @@
 import Definitions.Def_CerednikDrinfeld_ThetaMer
 import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
-import Definitions.Def_CerednikDrinfeld_MumfordQuotient
 import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
 import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 import Theorems.Thm_CerednikDrinfeld_Omega_exists_pairs_v_prod_theta_eq_forall_ne_pmoebius
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_pairs_v_prod_theta_eq
 attribute [-simp] LT.LatticeTree.IntegralHom.mk.sizeOf_spec LT.LatticeTree.Vertex.baseChange_mk LT.LatticeTree.vecMap_apply LT.LatticeTree.vecMap_refl LT.LatticeTree.IntegralHom.mk.injEq CerednikDrinfeld.Mumford.walkOverlap_nil_right CerednikDrinfeld.Mumford.walkOverlap_nil_left LocalGL2.swapUnit_val
 

@@ -1,7 +1,13 @@
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.FinEnum
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
 import Mathlib
 import Definitions.Def_AdicCompletionLocalRing
 import P2M.Sol.S_AdicCompletion_isNoetherianRing_and_exists_isLocalRing_maximalIdeal_eq_map_of_isMaximal
-import P2M.Util
 
 namespace P2MW.S_AdicCompletion_exists_isLocalRing_and_existsUnique_lift_of_isArtinianRing
 

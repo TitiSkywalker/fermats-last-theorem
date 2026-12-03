@@ -1,8 +1,8 @@
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_FLTPrelim_Modularity
 import Theorems.Thm_CuspForm_IsNormalizedEigenform_qCoeff_eq_of_forall_prime_qCoeff_eq
 import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
-import P2M.Util
 namespace P2MW.S_CuspForm_IsNormalizedEigenform_eq_of_forall_prime_qCoeff_eq
 
 open ModularFormClass

@@ -1,16 +1,19 @@
-import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
+import Mathlib.Algebra.Polynomial.Eval.SMul
+import Mathlib.Analysis.Complex.LocallyUniformLimit
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Analysis.Meromorphic.Order
+import Mathlib.Analysis.PSeries
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import Mathlib.LinearAlgebra.Complex.Determinant
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import Mathlib.RingTheory.Localization.Module
+import Mathlib.Topology.Algebra.InfiniteSum.UniformOn
+import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 import Mathlib.NumberTheory.ModularForms.QExpansion
 import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
 import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.NumberTheory.ModularForms.CuspFormSubmodule
-import Mathlib.NumberTheory.ModularForms.LevelOne.Basic
-import Mathlib.Geometry.Manifold.Notation
-import Mathlib.FieldTheory.IntermediateField.Basic
-import Mathlib.RingTheory.PowerSeries.Order
 import P2M.Util
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Basic
+import Mathlib.Analysis.Normed.Algebra.Spectrum
 
 namespace P2MW.S_WLight_qExpansion_sigmaTransport_package
 

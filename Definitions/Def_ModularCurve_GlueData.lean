@@ -1,5 +1,6 @@
 import Definitions.Def_ModularCurve_JZeroSemistableSpecialization
 import Definitions.Def_ModularCurve_PlaceSpecialization
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
 
 set_option autoImplicit false
 

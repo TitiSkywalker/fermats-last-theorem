@@ -1,3 +1,16 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_AlgebraicCurve_PlaceEvaluation
 import P2M.Util

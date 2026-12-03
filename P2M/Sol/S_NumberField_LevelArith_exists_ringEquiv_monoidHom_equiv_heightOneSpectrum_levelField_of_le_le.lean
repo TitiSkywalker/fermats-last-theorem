@@ -1,9 +1,9 @@
+import Mathlib.NumberTheory.FunctionField
+import Mathlib.RingTheory.GradedAlgebra.Noetherian
 import Mathlib
 import Definitions.Def_NumberField_LevelArithmeticModP
-import Definitions.Def_NumberField_PlaceDecompositionAction
 
 import Theorems.Thm_NumberField_LevelArith_levelGal_surjective_and_ker
-import P2M.Util
 namespace P2MW.S_NumberField_LevelArith_exists_ringEquiv_monoidHom_equiv_heightOneSpectrum_levelField_of_le_le
 
 set_option autoImplicit false

@@ -1,7 +1,14 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.MvPolynomial.Comap
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.Sites.Descent.DescentDataPrime
+import Mathlib.ModelTheory.Graph
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.RingTheory.Nullstellensatz
 import Mathlib
 import Definitions.Def_MvPolynomial_CrossingResolutionScheme
 import Theorems.Thm_MvPolynomial_CrossingQuotient_exists_algEquiv_quotient_span_U_and_span_V_polynomial
-import P2M.Util
 namespace P2MW.S_MvPolynomial_CrossingQuotient_Resolution_comap_iota_vanishingIdeal_closure_lines
 
 set_option autoImplicit false

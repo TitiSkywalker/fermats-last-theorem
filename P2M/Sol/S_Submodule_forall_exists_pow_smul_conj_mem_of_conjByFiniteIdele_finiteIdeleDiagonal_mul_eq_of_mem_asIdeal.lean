@@ -1,10 +1,12 @@
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.NumberTheory.Padics.HeightOneSpectrum
 import Mathlib
 import Definitions.Def_QuaternionAlgebra_Order
 import Definitions.Def_Submodule_FiniteAdeleBox
 import Definitions.Def_Submodule_LocalBox
 import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_basis_span_eq
 import Theorems.Thm_Submodule_mem_localBox_conjByFiniteIdele_iff
-import P2M.Util
 namespace P2MW.S_Submodule_forall_exists_pow_smul_conj_mem_of_conjByFiniteIdele_finiteIdeleDiagonal_mul_eq_of_mem_asIdeal
 
 set_option autoImplicit false

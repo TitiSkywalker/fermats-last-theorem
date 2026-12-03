@@ -1,15 +1,27 @@
 import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
 import Mathlib.Algebra.Module.LocalizedModule.Exact
-import Mathlib.Algebra.Module.LocalizedModule.Submodule
-import Mathlib.RingTheory.Flat.Localization
-import Mathlib.RingTheory.Flat.EquationalCriterion
-import Mathlib.RingTheory.Ideal.Colon
 import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_isInvertible_I
-import P2M.Sol.S_Module_rankAtStalk_eq_of_forall_localizedModule_equiv
-import P2M.Sol.S_Module_finitePresentation_of_rankAtStalk_eq
-import P2M.Util
+import Mathlib.CategoryTheory.Groupoid.VertexGroup
+import Mathlib.CategoryTheory.Limits.SmallComplete
+import Mathlib.CategoryTheory.Monoidal.Cartesian.Normal
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
+import Mathlib.Topology.Compactness.Paracompact
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.ExtremallyDisconnected
+import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
+import Mathlib.Topology.Order.LawsonTopology
+import Mathlib.Topology.Order.Priestley
+import Mathlib.Topology.Separation.AlexandrovDiscrete
+import Mathlib.Topology.Separation.Lemmas
+import Mathlib.Topology.Separation.LinearUpperLowerSetTopology
+import Mathlib.Topology.UniformSpace.Uniformizable
 namespace P2MW.S_AlgebraicGeometry_RelEffCartierDiv_exists_I_eq_mul
 attribute [-instance] AlgebraicGeometry.RelEffCartierDiv.isIso_subschemeIota_snd_of_degree_one AlgebraicGeometry.isIso_ker_graphOver_subschemeIota_snd AlgebraicGeometry.isClosedImmersion_graphOver
 attribute [-simp] AlgebraicGeometry.graphOver_fst_assoc AlgebraicGeometry.RelEffCartierDiv.toPoint_comp AlgebraicGeometry.RelEffCartierDiv.toPoint_comp_assoc AlgebraicGeometry.graphOver_fst AlgebraicGeometry.RelEffCartierDiv.ofPoint_I AlgebraicGeometry.graphOver_snd AlgebraicGeometry.graphOver_snd_assoc

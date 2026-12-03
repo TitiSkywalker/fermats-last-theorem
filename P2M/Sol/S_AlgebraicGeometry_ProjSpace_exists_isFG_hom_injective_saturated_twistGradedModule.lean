@@ -1,3 +1,9 @@
+import Mathlib.ModelTheory.Graph
+import Mathlib.Order.Category.CompleteLat
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ProjSpaceCover
 import Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule

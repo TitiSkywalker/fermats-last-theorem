@@ -1,10 +1,23 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.ModelTheory.Basic
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.WittVector.Compare
+import Mathlib.RingTheory.WittVector.Domain
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
-import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
 import P2M.Sol.S_WittVector_exists_forall_ghostComponent_eq_of_sub_frobeniusLift_mem
 import P2M.Sol.S_WittVector_coeff_eq_coeff_of_forall_ghostComponent_eq
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_GradedCartierModuleData_exists_bijective_map_eq_of_hasStructureConstants_of_torsionFree
 
 set_option autoImplicit false

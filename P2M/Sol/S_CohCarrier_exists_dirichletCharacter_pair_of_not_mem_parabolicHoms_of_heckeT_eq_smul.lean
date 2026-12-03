@@ -1,3 +1,36 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Complex.UnitDisc.Basic
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.Combinatorics.SimpleGraph.Extremal.Turan
+import Mathlib.Data.FinEnum
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
+import Mathlib.NumberTheory.DirichletCharacter.Basic
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.NumberTheory.Pell
+import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+import Mathlib.RingTheory.HahnSeries.Multiplication
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_CohCarrier_Inst
 import Definitions.Def_CohCarrier_Lower
@@ -6,7 +39,6 @@ import Theorems.Thm_CohCarrier_index_GammaHUpper_of_prime
 import P2M.Sol.S_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
 import P2M.Sol.S_ModularCurve_surjective_specialLinearGroup_map_zmod
 import P2M.Sol.S_Module_End_exists_common_eigenvector_of_commute
-import P2M.Util
 namespace P2MW.S_CohCarrier_exists_dirichletCharacter_pair_of_not_mem_parabolicHoms_of_heckeT_eq_smul
 
 set_option autoImplicit false

@@ -1,8 +1,23 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.AlgebraicGeometry.EllipticCurve.IsomOfJ
+import Mathlib.AlgebraicGeometry.EllipticCurve.Jacobian.Basic
+import Mathlib.GroupTheory.Focal
+import Mathlib.LinearAlgebra.FreeModule.ModN
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.NumberTheory.FLT.Polynomial
+import Mathlib.Order.Filter.Cocardinal
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.DedekindDomain.SInteger
+import Mathlib.RingTheory.HahnSeries.Multiplication
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
 import Definitions.Def_PeriodPair_Uniformization
 import Theorems.Thm_PeriodPair_discriminant_ne_zero
 import Theorems.Thm_PeriodPair_isUniformization_toPoint
-import P2M.Util
 namespace P2MW.S_PeriodPair_exists_scale_lattice_subset_and_sublatticeIndex_eq_natCard_ker
 
 set_option autoImplicit false

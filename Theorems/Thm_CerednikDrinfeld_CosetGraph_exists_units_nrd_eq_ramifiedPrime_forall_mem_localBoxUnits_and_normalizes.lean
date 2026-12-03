@@ -1,6 +1,5 @@
 import Definitions.Def_QuaternionAlgebra_EichlerOrder
 import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_Submodule_LocalBox
 import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_CosetGraph_exists_units_nrd_eq_ramifiedPrime_forall_mem_localBoxUnits_and_normalizes

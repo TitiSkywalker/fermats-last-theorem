@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
 import Definitions.Def_ModularCurve_JHNeronObjectAtP
 import Definitions.Def_PDivisibleGroup_Points
-import P2M.Util
 namespace P2MW.S_ModularCurve_JHNeronObjectAtP_specMap_nsmulAlgHom_comp_eq_comp_schemeNsmul_of_forall_point_mul
 
 set_option autoImplicit false

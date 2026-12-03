@@ -1,3 +1,7 @@
+import Mathlib.AlgebraicGeometry.Geometrically.Integral
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_XHDifferentialsModL
 import Definitions.Def_ModularCurve_XHOperators

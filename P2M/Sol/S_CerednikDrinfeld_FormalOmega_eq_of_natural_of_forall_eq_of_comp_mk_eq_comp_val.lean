@@ -1,8 +1,10 @@
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneCharts
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.RingTheory.HopfAlgebra.TensorProduct
 import P2M.Sol.S_CerednikDrinfeld_Onr_isDiscreteValuationRing_equalizer_and_irreducible
 import P2M.Sol.S_CerednikDrinfeld_Onr_faithfullyFlat
 import P2M.Sol.S_AlgebraicGeometry_existsUnique_specMap_comp_eq_of_faithfullyFlat
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_eq_of_natural_of_forall_eq_of_comp_mk_eq_comp_val
 
 set_option autoImplicit false

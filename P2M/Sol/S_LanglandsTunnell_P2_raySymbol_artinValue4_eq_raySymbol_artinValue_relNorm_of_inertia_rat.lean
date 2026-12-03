@@ -1,8 +1,16 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.NumberTheory.FunctionField
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.RingTheory.Etale.Finite
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.RingTheory.Unramified.LocalStructure
 import Definitions.Def_LanglandsTunnell_C4Character
 import Definitions.Def_LanglandsTunnell_ArtinFrobenius
 import P2M.Sol.S_AlgebraicCurve_relNorm_eq_pow_of_isMaximal_of_isSeparable
 import Theorems.Thm_LanglandsTunnell_artinValue4_eq_artinValue_under_pow
-import P2M.Util
 namespace P2MW.S_LanglandsTunnell_P2_raySymbol_artinValue4_eq_raySymbol_artinValue_relNorm_of_inertia_rat
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec

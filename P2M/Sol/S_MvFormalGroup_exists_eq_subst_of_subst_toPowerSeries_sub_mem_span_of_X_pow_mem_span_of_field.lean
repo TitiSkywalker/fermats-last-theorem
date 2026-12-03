@@ -1,12 +1,12 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.NumberTheory.NumberField.CMField
 import Mathlib
 import Definitions.Def_MvFormalGroup_BasicV2
 import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_TwoCocycle
-import Definitions.Def_MvFormalGroup_EndRingV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 import P2M.Sol.S_MvPowerSeries_finite_flat_exists_basis_substAlgHom_of_finite_quotient
-import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_finite_and_finrank_kerAlgebra_varpi
-import P2M.Util
 namespace P2MW.S_MvFormalGroup_exists_eq_subst_of_subst_toPowerSeries_sub_mem_span_of_X_pow_mem_span_of_field
 attribute [-instance] instTopologicallyFGOfFiniteType
 

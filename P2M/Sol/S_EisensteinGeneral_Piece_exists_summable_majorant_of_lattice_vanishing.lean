@@ -1,13 +1,6 @@
 import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
-import Mathlib.NumberTheory.NumberField.Discriminant.Defs
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.Algebra.Module.ZLattice.Basic
 import Mathlib.Algebra.Module.ZLattice.Summable
-import Mathlib.Analysis.SpecialFunctions.Log.Summable
-import Mathlib.Analysis.Complex.LocallyUniformLimit
 import P2M.Util
 
 namespace P2MW.S_EisensteinGeneral_Piece_exists_summable_majorant_of_lattice_vanishing

@@ -1,3 +1,17 @@
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.Algebra.Ring.BooleanRing
+import Mathlib.CategoryTheory.Abelian.Basic
+import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.CategoryTheory.Preadditive.CommGrp_
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_LaurentSeries_HeckeU
 

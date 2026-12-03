@@ -1,5 +1,5 @@
 import Mathlib.NumberTheory.RatFunc.Ostrowski
-import Mathlib.RingTheory.DedekindDomain.Factorization
+import Mathlib.RingTheory.Extension.Basic
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import P2M.Util
 namespace P2MW.S_AlgebraicCurve_RationalFunctionField_exists_forall_ne_ofHeightOneSpectrum

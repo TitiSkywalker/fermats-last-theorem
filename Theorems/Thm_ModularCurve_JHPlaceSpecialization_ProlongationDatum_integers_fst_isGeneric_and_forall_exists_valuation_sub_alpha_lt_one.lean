@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JHNeronObjectAtP
 import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import P2M.Util
 import P2M.Sol.S_ModularCurve_JHPlaceSpecialization_ProlongationDatum_integers_fst_isGeneric_and_forall_exists_valuation_sub_alpha_lt_one
 
 set_option autoImplicit false

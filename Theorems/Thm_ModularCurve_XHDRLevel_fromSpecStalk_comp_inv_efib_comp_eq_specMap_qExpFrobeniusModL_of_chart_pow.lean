@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
-import P2M.Util
 import P2M.Sol.S_ModularCurve_XHDRLevel_fromSpecStalk_comp_inv_efib_comp_eq_specMap_qExpFrobeniusModL_of_chart_pow
 
 set_option autoImplicit false

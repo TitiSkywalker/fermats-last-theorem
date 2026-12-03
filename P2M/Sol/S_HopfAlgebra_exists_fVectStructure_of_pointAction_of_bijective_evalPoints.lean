@@ -1,8 +1,9 @@
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
 import Mathlib
 import Definitions.Def_HopfAlgebra_FVectStructure
 import P2M.Sol.S_HopfAlgebra_exists_bialgHom_forall_comp_eq_of_equivariant_of_forall_fixed_mem_range
 import P2M.Sol.S_AlgHom_eq_of_forall_comp_eq_of_injective_lift_pi
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_exists_fVectStructure_of_pointAction_of_bijective_evalPoints
 
 set_option autoImplicit false

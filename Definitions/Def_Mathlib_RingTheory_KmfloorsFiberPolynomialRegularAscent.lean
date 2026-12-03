@@ -1,3 +1,8 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Polynomial.Basis
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.ModelTheory.Order
+import Mathlib.RingTheory.Etale.StandardEtale
 import Mathlib
 import Definitions.Def_Mathlib_RingTheory_RegularLocalRingFlatLocalAscent
 import Definitions.Def_Mathlib_RingTheory_SmoothFieldFiberRegularStalksStandardSmoothReduction

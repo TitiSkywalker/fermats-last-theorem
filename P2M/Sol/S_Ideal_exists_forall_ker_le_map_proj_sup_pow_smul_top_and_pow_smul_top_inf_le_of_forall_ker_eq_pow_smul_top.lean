@@ -1,6 +1,9 @@
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.Data.FinEnum
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import P2M.Sol.S_Ideal_exists_forall_pow_smul_top_inf_ker_le_pow_smul_ker_of_forall_ker_eq_pow_smul_top
-import P2M.Util
 
 namespace P2MW.S_Ideal_exists_forall_ker_le_map_proj_sup_pow_smul_top_and_pow_smul_top_inf_le_of_forall_ker_eq_pow_smul_top
 

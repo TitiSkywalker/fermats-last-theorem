@@ -1,6 +1,21 @@
+import Mathlib.Algebra.Category.Ring.FilteredColimits
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.CategoryTheory.Limits.Shapes.ConcreteCategory
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.Data.FinEnum
+import Mathlib.GroupTheory.Nilpotent
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.NumberTheory.Padics.PadicIntegers
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import P2M.Sol.S_HopfAlgebra_antipode_antipode
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_signTwist_antipode_mul_comul_padicInt
 

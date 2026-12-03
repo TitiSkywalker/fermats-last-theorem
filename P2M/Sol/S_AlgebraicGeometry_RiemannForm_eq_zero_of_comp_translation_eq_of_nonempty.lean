@@ -1,8 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RiemannForm
-import Definitions.Def_JacJ1Iface
 import P2M.Sol.S_AlgebraicGeometry_eq_of_specMap_comp_eq_of_field
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_RiemannForm_eq_zero_of_comp_translation_eq_of_nonempty
 
 set_option autoImplicit false

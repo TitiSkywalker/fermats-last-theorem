@@ -1,3 +1,10 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.Topology.Algebra.Nonarchimedean.Completion
+import Mathlib.Topology.Order.ScottTopology
+import Mathlib.Topology.Order.WithTop
 import Mathlib
 import Definitions.Def_PadicComplex_GaloisAction
 import Definitions.Def_PDivisibleGroup_CharacterDifferential
@@ -6,7 +13,6 @@ import Theorems.Thm_PDivisibleGroup_nonempty_basis_cotangentModule_of_hasDimensi
 import Theorems.Thm_PDivisibleGroup_CartierDuality_exists_addMonoidHom_tateModule_apply_eq_charDiff
 import Theorems.Thm_PDivisibleGroup_bijective_pointsMap_val_integralClosure_and_exists_tateModule_equiv
 import Theorems.Thm_PadicAlgCl_ringOfIntegers_finite_and_isDiscreteValuationRing_and_isAdicComplete
-import P2M.Util
 namespace P2MW.S_PDivisibleGroup_CartierDuality_exists_addMonoidHom_tateModule_padicComplex_smul_eq_and_norm_sub_le_of_ringOfIntegers
 
 set_option autoImplicit false

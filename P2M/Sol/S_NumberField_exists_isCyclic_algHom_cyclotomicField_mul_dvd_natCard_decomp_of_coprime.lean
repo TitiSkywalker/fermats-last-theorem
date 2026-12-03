@@ -1,9 +1,9 @@
+import Mathlib.NumberTheory.Cyclotomic.Gal
+import Mathlib.Order.Category.Semilat
 import Mathlib
 import Theorems.Thm_NumberField_PlaceDecomp_exists_restrict_decomp_surjective_of_tower
 import P2M.Sol.S_IsDedekindDomain_HeightOneSpectrum_under_under_ringOfIntegers
-import Definitions.Def_NumberField_PlaceDecompositionAction
 import Definitions.Def_NumberField_ArchimedeanIdeleModule
-import P2M.Util
 namespace P2MW.S_NumberField_exists_isCyclic_algHom_cyclotomicField_mul_dvd_natCard_decomp_of_coprime
 set_option autoImplicit false
 set_option maxHeartbeats 800000

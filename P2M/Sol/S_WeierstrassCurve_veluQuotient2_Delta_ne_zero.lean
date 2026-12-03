@@ -1,9 +1,10 @@
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
 import Mathlib
 import Definitions.Def_WeierstrassCurve_VeluOrderTwo
 import Theorems.Thm_WeierstrassCurve_veluQuotient2_Delta_eq
 import Theorems.Thm_WeierstrassCurve_veluGx_ne_zero_of_two_torsion
 import Theorems.Thm_WeierstrassCurve_velu2QuadDisc_ne_zero_of_two_torsion
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_veluQuotient2_Delta_ne_zero
 
 open WeierstrassCurve WeierstrassCurve.Affine in

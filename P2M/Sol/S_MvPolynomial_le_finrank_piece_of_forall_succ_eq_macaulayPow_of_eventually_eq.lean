@@ -1,10 +1,6 @@
 import Mathlib
 import Theorems.Thm_MvPolynomial_finrank_piece_succ_le_macaulayPow
 import Theorems.Thm_Nat_macaulayPow_lt_macaulayPow_of_lt
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Definitions.Def_AlgebraicGeometry_HilbertFunctor
-import Definitions.Def_Nat_MacaulayPow
-import P2M.Util
 namespace P2MW.S_MvPolynomial_le_finrank_piece_of_forall_succ_eq_macaulayPow_of_eventually_eq
 
 set_option autoImplicit false

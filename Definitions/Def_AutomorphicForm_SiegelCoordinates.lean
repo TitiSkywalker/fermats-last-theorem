@@ -1,4 +1,9 @@
 import Definitions.Def_AutomorphicForm_WindowedSiegelSet
+import Mathlib.Analysis.Quaternion
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 
 open NumberField Matrix
 

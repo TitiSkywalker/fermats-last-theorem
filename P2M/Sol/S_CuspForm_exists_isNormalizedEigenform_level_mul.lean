@@ -1,12 +1,31 @@
 import Mathlib.NumberTheory.ModularForms.QExpansion
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_ModularForm_HeckeOperator
 import Theorems.Thm_CuspForm_exists_degeneracy_Gamma0
 import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
 import P2M.Sol.S_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
-import P2M.Util
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.Basic
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.CategoryTheory.Preadditive.CommGrp_
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Probability.Kernel.Defs
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 namespace P2MW.S_CuspForm_exists_isNormalizedEigenform_level_mul
 
 open ModularFormClass UpperHalfPlane

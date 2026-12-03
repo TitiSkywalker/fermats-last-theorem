@@ -1,7 +1,16 @@
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
+import Mathlib.RingTheory.AdicCompletion.Completeness
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.RingHom.Flat
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import P2M.Sol.S_AdicCompletion_isNoetherianRing_of_isNoetherianRing
 import P2M.Sol.S_AdicCompletion_exists_ringEquiv_of_forall_quotient_mk_comp_surjective_of_forall_ker_eq_pow
-import P2M.Util
 
 namespace P2MW.S_AdicCompletion_exists_ringHom_comp_algebraMap_eq_and_flat_of_flat_of_finiteType
 

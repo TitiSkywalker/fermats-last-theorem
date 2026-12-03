@@ -1,8 +1,11 @@
+import Mathlib.AlgebraicGeometry.Geometrically.Integral
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.ModelTheory.Order
 import Mathlib
 import Definitions.Def_AlgebraicCurve_CurveModel
 import P2M.Sol.S_AlgebraicGeometry_GeometricallyIrreducible_of_irreducibleSpace_of_isAlgClosed
 import P2M.Sol.S_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_preimage_singleton_eq
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_CurveModel_irreducibleSpace_and_topologicalKrullDim_pullback_eq_one
 
 set_option autoImplicit false

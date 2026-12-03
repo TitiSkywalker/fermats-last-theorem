@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_NumberField_TateGlobalZeta
 import Definitions.Def_LanglandsTunnell_ConverseData
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_HeckeTate_exists_archRootNumber_induced_of_finrank_eq_two
 
 set_option autoImplicit false

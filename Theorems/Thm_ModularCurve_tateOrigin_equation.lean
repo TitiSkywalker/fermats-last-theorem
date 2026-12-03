@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_TateOrigin
-import Definitions.Def_ModularCurve_TateFormal
 import P2M.Util
 import P2M.Sol.S_ModularCurve_tateOrigin_equation
 attribute [-instance] ModularCurve.instIsElliptic_tateBase

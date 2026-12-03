@@ -1,5 +1,6 @@
 import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
 import P2M.Util
+import Lean
 import P2M.Sol.S_LanglandsTunnell_CubicInduction_mem_span_rightTranslate_radicalP12_sub_of_forall_apply_mul_diagonal3
 
 set_option autoImplicit false

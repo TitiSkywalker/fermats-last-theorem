@@ -1,6 +1,5 @@
 import Definitions.Def_AlgebraicCurve_SemistableCharts
 import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_Repartitions
 import Definitions.Def_AlgebraicCurve_SemistableModel
 import P2M.Util
 import P2M.Sol.S_AlgebraicCurve_SemistableModel_exists_smul_div_pow_mem_integers_of_isPreconnected_of_fintype_mem_range

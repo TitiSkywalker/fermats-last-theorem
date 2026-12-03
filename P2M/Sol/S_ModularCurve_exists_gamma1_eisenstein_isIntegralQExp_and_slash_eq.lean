@@ -1,9 +1,13 @@
+import Mathlib.Analysis.SpecialFunctions.RegularizedHypergeometric
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.Probability.Kernel.Defs
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_EisensteinSeries_EisensteinG
 import Theorems.Thm_EisensteinSeries_exists_modularForm_coe_eq_eisensteinG
 import Theorems.Thm_EisensteinSeries_qExpansion_eisensteinG_coeff
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_gamma1_eisenstein_isIntegralQExp_and_slash_eq
 
 set_option autoImplicit false

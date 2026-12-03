@@ -1,8 +1,9 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import Definitions.Def_SheafOfModules_Monoidal
 import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
 import Definitions.Def_AlgebraicGeometry_ModulesIhomSections
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsFrameOn_exists_isFrameOn_dual
 
 set_option autoImplicit false

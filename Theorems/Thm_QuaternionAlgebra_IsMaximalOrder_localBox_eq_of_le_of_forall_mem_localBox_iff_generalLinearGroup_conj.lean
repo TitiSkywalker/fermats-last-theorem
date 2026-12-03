@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_Submodule_FiniteAdeleBox
 import P2M.Util
 import P2M.Sol.S_QuaternionAlgebra_IsMaximalOrder_localBox_eq_of_le_of_forall_mem_localBox_iff_generalLinearGroup_conj
 

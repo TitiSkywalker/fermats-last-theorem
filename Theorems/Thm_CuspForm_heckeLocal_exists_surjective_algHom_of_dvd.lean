@@ -1,5 +1,4 @@
 import Definitions.Def_CuspForm_HeckeLocal
-import P2M.Util
 import P2M.Sol.S_CuspForm_heckeLocal_exists_surjective_algHom_of_dvd
 
 theorem CuspForm.heckeLocal.exists_surjective_algHom_of_dvd

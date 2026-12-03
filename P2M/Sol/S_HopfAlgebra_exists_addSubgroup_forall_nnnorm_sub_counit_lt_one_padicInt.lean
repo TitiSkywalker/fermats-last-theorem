@@ -1,8 +1,25 @@
+import Mathlib.Algebra.Category.CoalgCat.ComonEquivalence
+import Mathlib.Algebra.Group.Translate
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.NumberTheory.Padics.PadicIntegers
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.Coalgebra.GroupLike
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_FLTPrelim_Ramification
 import Theorems.Thm_ValuationSubring_valuation_sub_lt_one_of_mem_inertiaSubgroupIn
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_exists_addSubgroup_forall_nnnorm_sub_counit_lt_one_padicInt
 
 set_option autoImplicit false

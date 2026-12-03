@@ -1,4 +1,10 @@
 import Definitions.Def_MvFormalGroup_BasicV2
+import Mathlib.Data.Fintype.Order
+import Mathlib.Algebra.EuclideanDomain.Basic
+import Mathlib.Algebra.EuclideanDomain.Field
+import Mathlib.Data.Matrix.Mul
+import Mathlib.Data.Nat.Prime.Defs
+import Mathlib.SetTheory.Ordinal.Basic
 
 set_option autoImplicit false
 

@@ -1,6 +1,15 @@
 import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
 import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Field.Action.ConjAct
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Dynamics.Ergodic.Action.Regular
+import Mathlib.MeasureTheory.Category.MeasCat
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.Topology.Category.LightProfinite.Basic
+import Mathlib.Topology.Category.TopCat.Monoidal
 import Definitions.Def_NumberField_Completion_Finite
+import Definitions.Def_Mathlib_LinearAlgebra_Countable
 import P2M.Util
 namespace P2MW.S_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
 

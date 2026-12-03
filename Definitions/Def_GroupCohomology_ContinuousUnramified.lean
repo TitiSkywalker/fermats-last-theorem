@@ -1,3 +1,6 @@
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.RingTheory.IntegralClosure.IntegralRestrict
 import Mathlib
 import Definitions.Def_ExtEndgame_ProductionDatum
 import Definitions.Def_GroupCohomology_ContinuousH1

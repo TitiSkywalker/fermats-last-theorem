@@ -1,8 +1,11 @@
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 import Definitions.Def_AlgebraicCurve_CurveModelSmooth
 import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_algEquiv_tensor_chartAlg
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_smoothOfRelativeDimension_one_pullback_snd_toBase_of_charZero
 
 set_option autoImplicit false

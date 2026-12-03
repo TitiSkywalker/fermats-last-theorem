@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Category.Grp.Zero
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
@@ -5,7 +6,6 @@ import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
 import Definitions.Def_AlgebraicGeometry_ModulesIhomSections
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_nonempty_pullback_iso_unit
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_ideal_zeroSchemeIdeal_eq_span_of_app_eq_smul
 
 set_option autoImplicit false

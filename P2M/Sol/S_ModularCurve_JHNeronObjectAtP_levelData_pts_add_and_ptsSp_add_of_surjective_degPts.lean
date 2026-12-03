@@ -1,7 +1,7 @@
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.DifferentialObject
 import Mathlib
 import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_AlgebraicCurve_GluedPic0Functoriality
-import P2M.Util
 namespace P2MW.S_ModularCurve_JHNeronObjectAtP_levelData_pts_add_and_ptsSp_add_of_surjective_degPts
 
 set_option autoImplicit false

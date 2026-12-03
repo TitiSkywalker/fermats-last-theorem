@@ -1,8 +1,8 @@
+import Mathlib.Algebra.Category.GrpWithZero
 import Mathlib
 import Definitions.Def_TwistedNormClasses
 import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
 import Theorems.Thm_LT_TwistedNorm_sigmaConjClasses_mk_eq_of_normClassMap_eq_mk_of_mem_centralCell
-import P2M.Util
 namespace P2MW.S_LT_TwistedNorm_exists_eq_scalar_mul_inv_mul_map_of_apply_one_zero_eq_zero_of_normClassMap_eq_mk
 
 set_option autoImplicit false

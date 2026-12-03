@@ -1,3 +1,18 @@
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.GroupWithZero.Action.ConjAct
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Algebra.Quandle
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Quaternion
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.Data.Seq.Defs
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.Topology.Algebra.ProperAction.Basic
+import Mathlib.Topology.Order.UpperLowerSetTopology
+import Mathlib.Topology.Separation.AlexandrovDiscrete
 import Mathlib
 import Definitions.Def_ModularCurve_ComplexPlaceDictionaryOf
 import Definitions.Def_ModularCurve_X1
@@ -8,7 +23,6 @@ import Theorems.Thm_ModularCurve_exists_modularForm_mul_qExpansion_eq_of_mem_lau
 import Theorems.Thm_ModularCurve_realizeOf_eq_div
 import Theorems.Thm_AlgebraicCurve_Place_exists_of_orderMap
 import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_isBigO_slash_realizeOf_mul_deriv_realizeOf_of_forall_ordDifferential_nonneg
 
 set_option autoImplicit false

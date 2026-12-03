@@ -1,7 +1,8 @@
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.RingTheory.PiTensorProduct
 import Definitions.Def_LocalNewvector_CharConductor
 import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
 import P2M.Sol.S_LocalNewvector_mem_of_isLocallyConstant_of_borelInvariant_of_rightTranslate_stable
-import P2M.Util
 namespace P2MW.S_LocalNewvector_PSCarrier_exists_forall_stable_iff_of_hasCharConductor_of_ratio_eq_natCast
 attribute [-instance] FLT.SpectralSide.instCompactSpaceMatrix
 attribute [-simp] LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv

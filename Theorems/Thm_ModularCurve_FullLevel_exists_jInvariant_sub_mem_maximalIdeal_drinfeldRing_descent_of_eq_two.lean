@@ -1,9 +1,6 @@
 import Definitions.Def_ModularCurve_FullLevelSemistableCovering
 import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_AlgebraicCurve_SemistableModel
-import P2M.Util
 import P2M.Sol.S_ModularCurve_FullLevel_exists_jInvariant_sub_mem_maximalIdeal_drinfeldRing_descent_of_eq_two
 
 set_option autoImplicit false

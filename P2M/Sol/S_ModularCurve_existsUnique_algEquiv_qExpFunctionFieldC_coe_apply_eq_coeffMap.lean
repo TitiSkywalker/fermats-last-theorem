@@ -1,8 +1,32 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Algebra.Quandle
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.ModelTheory.Order
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_LaurentCoeff
 import Definitions.Def_ModularCurve_X0ModL
-import P2M.Util
 namespace P2MW.S_ModularCurve_existsUnique_algEquiv_qExpFunctionFieldC_coe_apply_eq_coeffMap
 
 set_option autoImplicit false

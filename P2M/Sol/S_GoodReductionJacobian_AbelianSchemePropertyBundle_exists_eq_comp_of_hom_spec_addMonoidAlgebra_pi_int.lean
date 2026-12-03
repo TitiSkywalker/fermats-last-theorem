@@ -1,7 +1,9 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicGeometry.AlgClosed.Basic
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
 import Mathlib
 import Definitions.Def_JacJ1Iface
 import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_eq_comp_of_hom_spec_laurentPolynomial
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_eq_comp_of_hom_spec_addMonoidAlgebra_pi_int
 
 set_option autoImplicit false

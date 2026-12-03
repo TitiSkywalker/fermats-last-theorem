@@ -1,6 +1,5 @@
 import Definitions.Def_LanglandsTunnell_SylowH
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.NumberTheory.NumberField.Basic
+import Mathlib.Algebra.Ring.Action.ConjAct
 
 set_option autoImplicit false
 

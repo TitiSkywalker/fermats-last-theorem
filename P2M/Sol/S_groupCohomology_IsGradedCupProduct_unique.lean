@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_GroupCohomology_CochainCup
 import Definitions.Def_GroupCohomology_IsGradedCupProduct
 import Theorems.Thm_groupCohomology_d_cochainCup_apply
-import P2M.Util
 namespace P2MW.S_groupCohomology_IsGradedCupProduct_unique
 
 set_option autoImplicit false

@@ -1,6 +1,7 @@
 import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
 import Definitions.Def_AutomorphicForm_TransversalMeasure
 import P2M.Util
+import Lean
 import P2M.Sol.S_TwistedUnipotentTerm_setIntegral_integral_semiLocalCharacter_mul_wordIndicator_twist_eq_of_mem_integralUnits
 
 set_option autoImplicit false

@@ -1,8 +1,19 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
+import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
+import Mathlib.AlgebraicGeometry.Sites.Fpqc
+import Mathlib.Analysis.Normed.Algebra.TrivSqZeroExt
+import Mathlib.CategoryTheory.ExtremalEpi
+import Mathlib.GroupTheory.MonoidLocalization.Order
+import Mathlib.LinearAlgebra.RootSystem.Hom
+import Mathlib.RingTheory.AdicCompletion.LocalRing
+import Mathlib.RingTheory.PicardGroup
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_QMModuli
 import Definitions.Def_MvFormalGroup_PointsV2
 import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_mvFormalGroup_kernelOfReduction_of_smooth
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_trace_eq_of_smooth_of_isCommutative_of_forall_injective_trace_eq
 
 set_option autoImplicit false

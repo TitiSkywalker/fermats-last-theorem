@@ -1,4 +1,14 @@
 import Definitions.Def_LocalLanglands_HeckeCosetSystem
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.ModelTheory.Order
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import P2M.Util
 namespace P2MW.S_HeckeIntegralSeam_IsHeckeCosetSystem_sum_apply_mul_prod_ofFn_eq_of_mem
 

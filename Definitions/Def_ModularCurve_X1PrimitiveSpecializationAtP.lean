@@ -1,3 +1,4 @@
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
 import Mathlib
 import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_EllipticCurve_FrobeniusTrace

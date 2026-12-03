@@ -1,7 +1,20 @@
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
+import Mathlib.AlgebraicGeometry.Morphisms.Proper
+import Mathlib.AlgebraicTopology.SimplicialComplex.Basic
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.CategoryTheory.GradedObject
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.ModelTheory.DirectLimit
+import Mathlib.Order.Category.Semilat
+import Mathlib.RingTheory.Bialgebra.Equiv
 import Mathlib
 import Definitions.Def_Mathlib_Algebra_IsDirectLimit
 import Theorems.Thm_Algebra_exists_finitePresentation_tensorProduct_algEquiv_of_isDirectLimit
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_isAffine_of_locallyOfFinitePresentation
 

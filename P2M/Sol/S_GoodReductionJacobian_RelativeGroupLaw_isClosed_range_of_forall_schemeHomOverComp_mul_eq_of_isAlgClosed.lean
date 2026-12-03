@@ -1,8 +1,27 @@
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.AlgebraicGeometry.AlgClosed.Basic
+import Mathlib.AlgebraicGeometry.Artinian
+import Mathlib.AlgebraicGeometry.Morphisms.Etale
+import Mathlib.AlgebraicGeometry.QuasiAffine
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.FinEnum
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.Bialgebra.Equiv
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
 import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_iso_hom_comp_eq_and_comp_hom_eq_mul
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_isClosed_range_of_forall_schemeHomOverComp_mul_eq_of_isAlgClosed
 
 set_option autoImplicit false

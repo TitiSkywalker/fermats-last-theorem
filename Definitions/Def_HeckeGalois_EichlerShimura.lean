@@ -1,9 +1,5 @@
 import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Mathlib.Algebra.MvPolynomial.CommRing
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Dimension.Finrank
 
 set_option autoImplicit false
 

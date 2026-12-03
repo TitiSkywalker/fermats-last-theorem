@@ -1,3 +1,9 @@
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.NumberTheory.Cyclotomic.CyclotomicCharacter
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.NumberTheory.Padics.ValuativeRel
+import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import Mathlib
 import Definitions.Def_PadicComplex_GaloisAction
 import Definitions.Def_PadicComplex_TateTrace
@@ -7,7 +13,6 @@ import Theorems.Thm_PadicComplex_exists_isTateTrace_cyclotomicTower
 import P2M.Sol.S_PadicComplex_forall_smul_eq_self_iff_mem_closure
 import Theorems.Thm_PadicComplex_bijOn_towerClosure_smul_sub_mul_of_isTateTrace
 import Theorems.Thm_PadicComplex_exists_eq_smul_sub_of_continuous_cocycle_fixingSubgroup_sup_cyclotomicTower
-import P2M.Util
 
 namespace P2MW.S_PadicComplex_exists_eq_cyclotomicCharacter_zpow_mul_smul_sub_of_continuous_cocycle
 

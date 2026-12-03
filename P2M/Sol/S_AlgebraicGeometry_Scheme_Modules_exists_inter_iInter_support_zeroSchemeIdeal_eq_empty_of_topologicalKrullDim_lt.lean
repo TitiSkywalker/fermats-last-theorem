@@ -1,7 +1,21 @@
+import Mathlib.Algebra.Module.Submodule.Union
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.AlgebraicGeometry.Artinian
+import Mathlib.Analysis.AperiodicOrder.Delone.Basic
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.CategoryTheory.ConnectedComponents
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Geometry.Euclidean.Sphere.Basic
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.SetTheory.ZFC.PSet
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Topology.Order.Completion
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_exists_inter_iInter_support_zeroSchemeIdeal_eq_empty_of_topologicalKrullDim_lt
 
 set_option autoImplicit false

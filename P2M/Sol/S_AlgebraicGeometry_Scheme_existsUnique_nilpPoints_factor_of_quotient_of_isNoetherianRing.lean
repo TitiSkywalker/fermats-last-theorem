@@ -1,7 +1,25 @@
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Cover.Directed
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
+import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
+import Mathlib.AlgebraicGeometry.Sites.Fpqc
+import Mathlib.CategoryTheory.ExtremalEpi
+import Mathlib.CategoryTheory.GradedObject
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.ModelTheory.Graph
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
 import Theorems.Thm_AlgebraicGeometry_Scheme_existsUnique_nilpPoints_factor_of_quotient_of_isAffine_of_isAffine_of_isNoetherianRing
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_existsUnique_nilpPoints_factor_of_quotient_of_isNoetherianRing
 
 set_option autoImplicit false

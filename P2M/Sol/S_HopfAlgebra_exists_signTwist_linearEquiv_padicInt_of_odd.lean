@@ -1,3 +1,6 @@
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.RingTheory.HopfAlgebra.GroupLike
+import Mathlib.RingTheory.PiTensorProduct
 import Mathlib
 import Definitions.Def_GaloisRep_Flat
 import P2M.Sol.S_HopfAlgebra_antipode_antipode
@@ -5,7 +8,6 @@ import Theorems.Thm_HopfAlgebra_map_antipode_comul_of_isCocomm
 import P2M.Sol.S_HopfAlgebra_signTwist_comul_coassoc_padicInt
 import P2M.Sol.S_HopfAlgebra_signTwist_comul_mul_padicInt
 import P2M.Sol.S_HopfAlgebra_signTwist_antipode_mul_comul_padicInt
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_exists_signTwist_linearEquiv_padicInt_of_odd
 

@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_ComponentGroupOrder
 import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
-import P2M.Util
 namespace P2MW.S_ModularCurve_natCard_componentGroup_eq_natAbs_det
 
 open ModularCurve Module

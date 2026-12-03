@@ -9,6 +9,7 @@ import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 import Mathlib.Analysis.Complex.RealDeriv
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_su2Derivs_stable_and_hasDerivAt_and_exists_sum_hasCircleWeightAt_of_finiteDimensional
 
 set_option autoImplicit false

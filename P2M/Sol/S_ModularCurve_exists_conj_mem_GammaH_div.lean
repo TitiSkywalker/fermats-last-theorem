@@ -1,7 +1,8 @@
+import Mathlib.Algebra.CharP.Pi
+import Mathlib.Data.Seq.Defs
 import Mathlib
 import Definitions.Def_ModularCurve_XH
 import Definitions.Def_ModularCurve_XHDifferentialsModL
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_conj_mem_GammaH_div
 
 set_option autoImplicit false

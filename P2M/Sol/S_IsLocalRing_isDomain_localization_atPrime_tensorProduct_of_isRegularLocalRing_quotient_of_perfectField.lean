@@ -1,8 +1,9 @@
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
 import Mathlib
 import P2M.Sol.S_isRegularLocalRing_localization_atPrime_of_isStandardSmooth
 import Theorems.Thm_Algebra_FormallySmooth_of_maximalIdeal_eq_span_of_perfectField
-import P2M.Sol.S_IsRegularLocalRing_isDomain
-import P2M.Util
 
 namespace P2MW.S_IsLocalRing_isDomain_localization_atPrime_tensorProduct_of_isRegularLocalRing_quotient_of_perfectField
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply

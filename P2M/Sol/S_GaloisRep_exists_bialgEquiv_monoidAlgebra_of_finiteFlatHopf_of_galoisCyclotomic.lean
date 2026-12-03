@@ -1,3 +1,10 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.GradedAlgebra.Noetherian
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import Mathlib
 import Definitions.Def_GaloisRep_Flat
 import Definitions.Def_HopfAlgebra_CartierDual
@@ -6,7 +13,6 @@ import Theorems.Thm_GaloisRep_exists_algEquiv_pi_of_finiteFlatHopf_of_galoisTriv
 import Theorems.Thm_CartierDual_exists_bialgEquiv_bidual
 import Theorems.Thm_CartierDual_exists_bialgEquiv_monoidAlgebra_of_points
 import Theorems.Thm_GaloisRep_cartierDual_points_of_galoisCyclotomic
-import P2M.Util
 namespace P2MW.S_GaloisRep_exists_bialgEquiv_monoidAlgebra_of_finiteFlatHopf_of_galoisCyclotomic
 
 set_option autoImplicit false

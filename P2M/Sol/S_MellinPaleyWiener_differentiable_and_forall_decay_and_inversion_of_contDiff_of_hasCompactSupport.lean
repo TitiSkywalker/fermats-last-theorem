@@ -1,6 +1,27 @@
 import P2M.Sol.S_Complex_differentiableOn_integral_of_continuousOn_of_forall_differentiableOn
-import Mathlib
-import P2M.Util
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.Fourier.FourierTransformDeriv
+import Mathlib.Analysis.Fourier.Inversion
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.Analysis.Quaternion
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.MeasureTheory.Category.MeasCat
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Algebra.ProperAction.Basic
 
 namespace P2MW.S_MellinPaleyWiener_differentiable_and_forall_decay_and_inversion_of_contDiff_of_hasCompactSupport
 

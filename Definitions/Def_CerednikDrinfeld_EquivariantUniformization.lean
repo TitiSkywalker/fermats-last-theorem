@@ -1,5 +1,4 @@
 import Definitions.Def_CerednikDrinfeld_MumfordUniformization
-import Definitions.Def_Compat_Mathlib430
 
 set_option autoImplicit false
 

@@ -27,6 +27,7 @@ import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
 
 import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_godementWhittaker3_iotaGL_eq_of_pureTensor
 
 set_option autoImplicit false

@@ -1,10 +1,8 @@
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_FLTPrelim_Ramification
 import P2M.Sol.S_ValuationSubring_valuation_intCast_eq_one_of_not_dvd
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
-import P2M.Util
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
 namespace P2MW.S_WeierstrassCurve_map_residueField_discr_ne_zero_of_isGoodPrimeFor
 
 set_option autoImplicit false

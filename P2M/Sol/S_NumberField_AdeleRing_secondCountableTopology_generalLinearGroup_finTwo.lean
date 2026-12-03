@@ -1,6 +1,5 @@
 import Mathlib.NumberTheory.NumberField.AdeleRing
 import P2M.Sol.S_NumberField_AdeleRing_secondCountableTopology
-import P2M.Util
 
 namespace P2MW.S_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions

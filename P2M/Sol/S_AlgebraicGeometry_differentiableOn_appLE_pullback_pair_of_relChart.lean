@@ -1,9 +1,23 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Quandle
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.ModelTheory.Order
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.CompletePartialOrder
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
 import Theorems.Thm_AlgebraicGeometry_IsAffineOpen_isOpen_and_exists_differentiableOn_appLE_of_forall_section
 import Theorems.Thm_AlgebraicGeometry_Scheme_Pullback_isAffineOpen_and_exists_algEquiv_tensor_sections_fst_preimage_inf_snd_preimage
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_differentiableOn_appLE_pullback_pair_of_relChart
 

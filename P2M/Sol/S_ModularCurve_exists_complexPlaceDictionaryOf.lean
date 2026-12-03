@@ -1,3 +1,11 @@
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.Topology.Algebra.ProperAction.Basic
+import Mathlib.Topology.Algebra.RestrictedProduct.Basic
+import Mathlib.Topology.Order.UpperLowerSetTopology
+import Mathlib.Topology.Separation.AlexandrovDiscrete
 import Mathlib
 import Definitions.Def_ModularCurve_ComplexPlaceDictionaryOf
 import Definitions.Def_ModularCurve_X1
@@ -6,7 +14,6 @@ import Theorems.Thm_ModularCurve_exists_modularForm_mul_qExpansion_eq_of_mem_lau
 import Theorems.Thm_ModularCurve_realizeOf_eq_div
 import Theorems.Thm_AlgebraicCurve_Place_exists_of_orderMap
 import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_complexPlaceDictionaryOf
 
 set_option autoImplicit false

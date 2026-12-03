@@ -1,3 +1,8 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.Algebra.Ring.Subring.Order
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.Category.OmegaCompletePartialOrder
 import Mathlib
 import Definitions.Def_DrinfeldCurve_CoordRing
 import Definitions.Def_DrinfeldCurve_FunctionField
@@ -5,7 +10,6 @@ import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Definitions.Def_AlgebraicCurve_Correspondence
 import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
 import Theorems.Thm_DrinfeldCurve_exists_muAction_eq_and_algebraMap_eq_of_mem_quotField_of_forall_place
-import P2M.Util
 namespace P2MW.S_DrinfeldCurve_coe_algEquiv_mem_range_algebraMap_of_forall_place_quotField
 
 set_option autoImplicit false

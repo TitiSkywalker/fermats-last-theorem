@@ -1,7 +1,7 @@
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
 import Mathlib
 import Definitions.Def_MvPolynomial_CrossingResolutionScheme
 import Theorems.Thm_MvPolynomial_CrossingQuotient_minimalPrimes_span_algebraMap_eq_pair
-import P2M.Util
 namespace P2MW.S_MvPolynomial_CrossingQuotient_Resolution_eq_iota_apply_of_specializes_of_notMem_preimage_basicOpen
 
 set_option autoImplicit false

@@ -1,3 +1,7 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Data.Seq.Defs
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.PiTensorProduct
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
 import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
@@ -8,7 +12,6 @@ import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_exists_r
 import Theorems.Thm_AlgebraicGeometry_SmallExtension_IsFibreReading_appLE_of_comp_eq
 import Theorems.Thm_AlgebraicGeometry_SmallExtension_isFibreReading_zero_add_mul_neg_restrict_and_exists_isFibreReading
 import P2M.Sol.S_P2mOS_defect_transport_cases
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_SmallExtension_exists_isPicObstructionCocycle_pullback_eq_unitPullback
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_neg AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
 

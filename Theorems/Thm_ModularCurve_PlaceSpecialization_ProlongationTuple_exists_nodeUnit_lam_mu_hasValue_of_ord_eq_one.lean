@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import P2M.Util
 import P2M.Sol.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_nodeUnit_lam_mu_hasValue_of_ord_eq_one
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000

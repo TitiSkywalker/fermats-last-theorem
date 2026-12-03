@@ -1,16 +1,12 @@
 import Definitions.Def_TaylorWiles_Primes
+import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
+import Mathlib.RingTheory.Flat.TorsionFree
 import Definitions.Def_FieldTheory_RatAlgClosureGalois
 import Mathlib.RingTheory.Invariant.Profinite
 import Mathlib.FieldTheory.Galois.Profinite
-import Mathlib.FieldTheory.Galois.Infinite
-import Mathlib.FieldTheory.KrullTopology
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.FieldTheory.Normal.Closure
-import Mathlib.Topology.Algebra.MulAction
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
+import Mathlib.Algebra.Lie.Basic
 import P2M.Util
+import Mathlib.Algebra.Ring.Action.ConjAct
 namespace P2MW.S_NumberField_exists_isFrobenius_lift_arithFrobAt
 
 open scoped NumberField Pointwise

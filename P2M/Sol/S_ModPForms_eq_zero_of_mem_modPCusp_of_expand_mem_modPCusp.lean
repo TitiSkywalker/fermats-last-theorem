@@ -1,9 +1,24 @@
 import Definitions.Def_CuspForm_ModPForms
 import Definitions.Def_CuspForm_IntegralStructure
 import Definitions.Def_ModularForm_HeckeOperatorForms
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.FinEnum
+import Mathlib.Data.Int.Star
+import Mathlib.Data.NNRat.BigOperators
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.ModelTheory.Basic
+import Mathlib.NumberTheory.SumTwoSquares
+import Mathlib.RepresentationTheory.Continuous.TopRep
 import Theorems.Thm_ModularFormClass_qCoeff_heckeT
 import Theorems.Thm_CuspForm_intLattice_fg
-import P2M.Util
 namespace P2MW.S_ModPForms_eq_zero_of_mem_modPCusp_of_expand_mem_modPCusp
 
 set_option autoImplicit false

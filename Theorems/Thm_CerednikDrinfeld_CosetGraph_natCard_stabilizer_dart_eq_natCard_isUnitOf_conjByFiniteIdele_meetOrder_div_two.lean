@@ -1,7 +1,6 @@
 import Definitions.Def_QuaternionAlgebra_EichlerOrder
 import Definitions.Def_QuaternionAlgebra_ClassSetHecke
 import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_Submodule_LocalBox
 import Definitions.Def_CerednikDrinfeld_MumfordPeriod
 import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
 import P2M.Util

@@ -1,6 +1,8 @@
+import Mathlib.Algebra.Lie.Derivation.Basic
+import Mathlib.RingTheory.HopfAlgebra.GroupLike
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import P2M.Sol.S_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_of_hopfIdeal_of_commRing
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_map_ker_counit
 

@@ -1,7 +1,14 @@
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Topology.Order.UpperLowerSetTopology
+import Mathlib.Topology.Separation.AlexandrovDiscrete
 import Mathlib
 import Definitions.Def_EisensteinSeries_WeierstrassZeta
 import Theorems.Thm_EisensteinSeries_hasSum_weierstrassZeta_sub_mul_G2
-import P2M.Util
 namespace P2MW.S_EisensteinSeries_weierstrassZeta_add_one_and_add_tau_and_smul
 
 set_option autoImplicit false

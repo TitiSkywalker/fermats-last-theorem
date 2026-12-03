@@ -1,5 +1,4 @@
 import Definitions.Def_CuspForm_HeckeLocal
-import P2M.Util
 import P2M.Sol.S_CuspForm_heckeLocal_exists_surjective_algHom_apply_pi_T_eq_of_dvd
 attribute [-simp] FreyPackage.ModMCarrier.coe_rescaleLin_apply ModularForm.AtkinLehnerDatum.mk.injEq ModularForm.AtkinLehnerDatum.alGL_coe ModularForm.AtkinLehnerDatum.mk.sizeOf_spec ModularForm.AtkinLehnerDatum.sqUnitSL_coe ModularForm.AtkinLehnerDatum.det_sqUnit ModularForm.AtkinLehnerDatum.det_mat
 

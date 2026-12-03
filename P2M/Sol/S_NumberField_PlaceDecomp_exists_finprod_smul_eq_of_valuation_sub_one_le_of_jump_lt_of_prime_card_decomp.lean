@@ -1,3 +1,17 @@
+import Mathlib.Algebra.BrauerGroup.Defs
+import Mathlib.Algebra.Group.Action.Pointwise.Finset
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Combinatorics.SimpleGraph.Extremal.Turan
+import Mathlib.FieldTheory.PerfectClosure
+import Mathlib.ModelTheory.Graph
+import Mathlib.Order.Category.OmegaCompletePartialOrder
+import Mathlib.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
+import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
+import Mathlib.Topology.Category.Profinite.Nobeling.Span
+import Mathlib.Topology.Order.WithTop
 import Mathlib
 import Definitions.Def_NumberField_PlaceDecompositionAction
 import Definitions.Def_DedekindDomain_Completion_BaseChange
@@ -10,7 +24,6 @@ import Theorems.Thm_IsDiscreteValuationRing_addVal_coe_eq_lowerRamificationCard_
 import P2M.Sol.S_IsDiscreteValuationRing_exists_adjoin_singleton_eq_top_of_isSeparable_residueField
 import Theorems.Thm_NumberField_PlaceDecomp_forall_smul_eq_iff_mem_range_adicCompletionSemialgHom
 import P2M.Sol.S_IsDedekindDomain_HeightOneSpectrum_map_subtype_inertiaSubgroup_valuationSubring_eq_inertia
-import P2M.Util
 namespace P2MW.S_NumberField_PlaceDecomp_exists_finprod_smul_eq_of_valuation_sub_one_le_of_jump_lt_of_prime_card_decomp
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000

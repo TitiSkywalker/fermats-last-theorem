@@ -1,3 +1,6 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.GroupTheory.FiniteIndexNormalSubgroup
 import Mathlib
 import Definitions.Def_GroupCohomology_ContinuousH2
 import Definitions.Def_GroupCohomology_LevelSubgroup

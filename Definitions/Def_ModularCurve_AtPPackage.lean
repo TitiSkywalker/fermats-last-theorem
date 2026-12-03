@@ -1,7 +1,9 @@
 import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_ModularCurve_DeligneRapoport
-import Definitions.Def_ModularCurve_EigenformIdeal
-import Definitions.Def_ModularCurve_MultiplicativeType
+import Mathlib.Algebra.GradedMonoid
+import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+import Mathlib.Combinatorics.Matroid.Init
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.MeasureTheory.Integral.Bochner.L1
 
 set_option autoImplicit false
 

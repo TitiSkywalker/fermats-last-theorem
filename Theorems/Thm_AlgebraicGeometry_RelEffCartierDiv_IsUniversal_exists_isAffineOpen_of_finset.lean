@@ -1,5 +1,4 @@
 import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import Definitions.Def_AlgebraicGeometry_RelEffCartierDivFunctor
 import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_RelEffCartierDiv_IsUniversal_exists_isAffineOpen_of_finset

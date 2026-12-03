@@ -1,7 +1,6 @@
 import Definitions.Def_ModularCurve_ProlongationTuple
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
 import Definitions.Def_ModularCurve_DegeneracyTower
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import P2M.Util
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_mem_integersFst_towerSubstBar_and_coe_residueFst_eq
 
 set_option synthInstance.maxHeartbeats 1600000

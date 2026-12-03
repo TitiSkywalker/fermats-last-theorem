@@ -1,9 +1,18 @@
+import Mathlib.Algebra.CharP.Pi
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Topology.Algebra.RestrictedProduct.Basic
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_ModularCurve_ComplexPlaceDictionary
 import Definitions.Def_ModularCurve_HeckeOperator
 import Theorems.Thm_ModularCurve_exists_modularForm_mul_qExpansion_eq_of_mem_laurentBaseChange
 import Theorems.Thm_ModularCurve_realize_eq_div
-import P2M.Util
 namespace P2MW.S_ModularCurve_ComplexPlaceDictionary_restrictAlong_pt_heckeAlphaBar
 attribute [-simp] ModularCurve.jqNModC_one ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 

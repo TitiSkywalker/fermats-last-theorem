@@ -1,4 +1,11 @@
 import Definitions.Def_WeierstrassCurve_ModularityProps
+import Definitions.Def_EllipticCurve_FrobeniusTrace
+import Definitions.Def_FLTPrelim_ModularRep
+import Definitions.Def_FLTPrelim_Ramification
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.Data.Finite.Card
+import Mathlib.NumberTheory.FLT.Basic
+import Mathlib.Tactic.ModCases
 
 set_option autoImplicit false
 

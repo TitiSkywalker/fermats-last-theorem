@@ -1,10 +1,9 @@
+import Mathlib.CategoryTheory.Functor.Functorial
 import Mathlib
 import Definitions.Def_GroupCohomology_ContinuousUnramified
 import Definitions.Def_GroupCohomology_ContinuousDuality
-import Definitions.Def_DualSelmer_ExtConditions
 import Definitions.Def_GroupCohomology_LocalInvariant
 import Theorems.Thm_IntermediateField_IsUnramifiedOutside_normalClosure
-import P2M.Util
 namespace P2MW.S_groupCohomology_cupCochain_mem_levelCocyclesS2_and_theta1_eq_localInv_locRes2S
 
 set_option autoImplicit false

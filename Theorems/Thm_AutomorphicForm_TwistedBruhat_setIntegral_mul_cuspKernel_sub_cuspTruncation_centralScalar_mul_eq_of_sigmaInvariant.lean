@@ -1,5 +1,4 @@
 import Definitions.Def_AutomorphicForm_TwistedCuspKernel
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
 import P2M.Util
 import P2M.Sol.S_AutomorphicForm_TwistedBruhat_setIntegral_mul_cuspKernel_sub_cuspTruncation_centralScalar_mul_eq_of_sigmaInvariant
 

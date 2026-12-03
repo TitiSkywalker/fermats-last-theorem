@@ -1,3 +1,8 @@
+import Mathlib.Algebra.Homology.DifferentialObject
+import Mathlib.Algebra.Homology.HomotopyCategory.Shift
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
 import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
@@ -5,7 +10,6 @@ import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Definitions.Def_AlgebraicGeometry_CechPicardObstruction
 import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_hom_app_comp_pullbackUnitIso_hom
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq
 
 set_option autoImplicit false

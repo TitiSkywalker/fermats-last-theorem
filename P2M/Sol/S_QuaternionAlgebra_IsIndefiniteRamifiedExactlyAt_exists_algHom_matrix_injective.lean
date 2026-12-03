@@ -1,9 +1,12 @@
+import Mathlib.Algebra.QuaternionBasis
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import Definitions.Def_QuaternionAlgebra_ReducedNorm
 import Definitions.Def_QuaternionAlgebra_Order
 import Definitions.Def_CerednikDrinfeld_ShimuraCurve
 import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
-import P2M.Util
 namespace P2MW.S_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_exists_algHom_matrix_injective
 
 set_option autoImplicit false

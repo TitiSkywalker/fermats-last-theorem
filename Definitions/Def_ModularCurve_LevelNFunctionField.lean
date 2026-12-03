@@ -1,3 +1,5 @@
+import Mathlib.NumberTheory.ModularForms.Discriminant
+import Mathlib.RingTheory.LittleWedderburn
 import Mathlib
 import Definitions.Def_PeriodPair_Uniformization
 

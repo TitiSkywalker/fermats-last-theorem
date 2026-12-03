@@ -1,3 +1,5 @@
+import Mathlib.Algebra.GCDMonoid.PUnit
+import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularCurve_JqCoeff
@@ -6,9 +8,6 @@ import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_WeierstrassCurve_ReductionMap
 import Theorems.Thm_ModularCurve_exists_transcendental_finiteDimensional_qExpFunctionFieldC_residueField
 import Theorems.Thm_ValuationSubring_exists_liesOverPrime_algebraicClosure_rat
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_transcendental_finiteDimensional_qExpFunctionFieldC_of_isAlgClosed
 
 set_option autoImplicit false

@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
 import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_JacJ1Iface
 import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_RelPicard_surjective_toBase_of_representsRelSubPic_algEquivZeroCut
 

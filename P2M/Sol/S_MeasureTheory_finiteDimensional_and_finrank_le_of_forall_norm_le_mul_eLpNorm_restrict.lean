@@ -1,6 +1,8 @@
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import P2M.Sol.S_MeasureTheory_Lp_finiteDimensional_and_finrank_le_of_forall_ae_norm_le_mul_norm
-import P2M.Util
 namespace P2MW.S_MeasureTheory_finiteDimensional_and_finrank_le_of_forall_norm_le_mul_eLpNorm_restrict
 
 set_option autoImplicit false

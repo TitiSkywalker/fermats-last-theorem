@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_JZeroNeronTorsionSheafV4
 import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_ModularCurve_JZeroTateModule
 import P2M.Util
 import P2M.Sol.S_ModularCurve_tateHeckeRep_eq_zero_of_forall_closure_inertia_smul_sub_eq_zero

@@ -1,3 +1,16 @@
+import Mathlib.Algebra.Homology.HomotopyCategory.HomComplex
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.ModelTheory.Order
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.Topology.Compactness.DeltaGeneratedSpace
+import Mathlib.Topology.Homotopy.LocallyContractible
+import Mathlib.Topology.Order.Completion
+import Mathlib.Topology.Order.WithTop
 import Mathlib
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Definitions.Def_AlgebraicCurve_IsCurveOver
@@ -10,7 +23,6 @@ import Theorems.Thm_AlgebraicCurve_dCoordGenerates_of_isCurveOver
 import P2M.Sol.S_AlgebraicCurve_essFiniteType_of_transcendental_of_finiteDimensional
 import Theorems.Thm_AlgebraicCurve_exists_isPrimitiveAlong_of_forall_ordDifferential_nonneg
 import Theorems.Thm_AlgebraicCurve_isPrimitiveAlong_comp_extChartAt_of_hasDerivAt_readDifferential
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_exists_meromorphicOrderAt_eq_of_forall_pathIntegral_eq_two_pi_I_mul
 
 set_option autoImplicit false

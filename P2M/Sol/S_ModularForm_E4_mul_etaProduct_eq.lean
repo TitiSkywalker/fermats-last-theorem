@@ -1,14 +1,13 @@
+import Mathlib.RingTheory.PowerSeries.Expand
 import Mathlib
 import Definitions.Def_ModularCurve_X0
 import Theorems.Thm_ModularCurve_hasSum_coeff_etaProd_pow
 import P2M.Sol.S_ModularCurve_hasSum_qParam_mul
 import Theorems.Thm_ModularCurve_Gamma0_index
-import Theorems.Thm_ModularCurve_dedekindPsi_prime_pow
 import Theorems.Thm_ModularCurve_hasSum_coeff_eisenstein4_qParam
 import P2M.Sol.S_CuspForm_exists_gamma0_four_apply_eq_eta_pow_mul
 import P2M.Sol.S_ModularForm_exists_gamma0_qExpansion_eq_of_levelOne
 import P2M.Sol.S_ModularForm_sturm_bound_Gamma0
-import P2M.Util
 
 namespace P2MW.S_ModularForm_E4_mul_etaProduct_eq
 attribute [-instance] ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.PhiGen.instNeZeroPhiGenCosetA

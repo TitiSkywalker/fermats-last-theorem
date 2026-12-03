@@ -3,6 +3,7 @@ import Definitions.Def_NarrowRayClassGroup
 import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
 import Mathlib
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_HeckeEigensystem_hasProd_rsEulerPoly_contragredient_fibre_eq_prod_twist_of_isBaseChangeOf
 
 set_option autoImplicit false

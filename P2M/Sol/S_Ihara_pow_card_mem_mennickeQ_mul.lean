@@ -1,19 +1,13 @@
 import Definitions.Def_SchurMultiplierTrivial
 import Mathlib.GroupTheory.NoncommCoprod
 import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.Data.ZMod.Basic
-import Mathlib.NumberTheory.Basic
-import Mathlib.GroupTheory.Perm.Cycle.Type
-import Mathlib.Data.Nat.Factorization.Induction
+import Mathlib.RingTheory.Ideal.Quotient.Defs
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Tactic.LinearCombination
 import Mathlib.GroupTheory.Transfer
-import Mathlib.GroupTheory.Abelianization.Defs
 import Definitions.Def_IharaMennickeCarrier
 import Theorems.Thm_Ihara_mennickeQ_le_commutator_sup_mennickeQ_mul
-import Theorems.Thm_Ihara_mennickeLemma21
 import Theorems.Thm_Ihara_normalClosure_mennickeA_eq_top
-import P2M.Util
 namespace P2MW.S_Ihara_pow_card_mem_mennickeQ_mul
 
 namespace Ihara

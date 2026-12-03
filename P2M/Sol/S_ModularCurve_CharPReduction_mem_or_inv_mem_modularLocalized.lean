@@ -1,18 +1,7 @@
 import Definitions.Def_ModularCurve_CharPReduction
-import Definitions.Def_ModularCurve_X0
 import Mathlib.FieldTheory.Relrank
 import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_mul_eq_zero
 import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.FieldTheory.IntermediateField.Algebraic
-import Mathlib.RingTheory.AlgebraTower
-import Mathlib.RingTheory.Algebraic.Basic
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-import Mathlib.Algebra.Polynomial.Div
-import Mathlib.Algebra.Ring.Subring.Basic
-import Mathlib.Algebra.BigOperators.Fin
-import P2M.Util
 namespace P2MW.S_ModularCurve_CharPReduction_mem_or_inv_mem_modularLocalized
 
 p2m_open "ModularCurve P2MW.S_ModularCurve_CharPReduction_mem_or_inv_mem_modularLocalized.ModularCurve ModularCurve.CharPReduction"

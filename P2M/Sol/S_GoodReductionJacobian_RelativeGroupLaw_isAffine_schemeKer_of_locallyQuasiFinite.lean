@@ -1,7 +1,21 @@
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+import Mathlib.CategoryTheory.Countable
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.Order.Grade
+import Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
+import Mathlib.Topology.Compactness.Paracompact
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.ExtremallyDisconnected
+import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
+import Mathlib.Topology.Order.LawsonTopology
+import Mathlib.Topology.Order.Priestley
+import Mathlib.Topology.Separation.AlexandrovDiscrete
+import Mathlib.Topology.Separation.Connected
+import Mathlib.Topology.Separation.Lemmas
+import Mathlib.Topology.Separation.LinearUpperLowerSetTopology
+import Mathlib.Topology.UniformSpace.Uniformizable
 import Theorems.Thm_AlgebraicGeometry_isAffine_of_locallyQuasiFinite_of_isSeparated_of_ringKrullDim_le_one
-import Mathlib
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_isAffine_schemeKer_of_locallyQuasiFinite
 
 set_option autoImplicit false

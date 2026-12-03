@@ -1,9 +1,7 @@
 import Definitions.Def_RepTheory_LevelDensity
 import Definitions.Def_RepTheory_TestFunctionActionHom
 import Theorems.Thm_Representation_span_range_eq_top_of_isIrreducible
-import Mathlib.Topology.Algebra.Group.Quotient
 import Mathlib.Analysis.Complex.Polynomial.Basic
-import P2M.Util
 namespace P2MW.S_TestFunctionAction_isLevelDenseAction_heckeSmul
 
 set_option autoImplicit false

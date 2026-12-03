@@ -7,7 +7,6 @@ import Theorems.Thm_ModularCurve_tateCurve_pointX_C_eq_tateToricPoint_fst
 import Theorems.Thm_ModularCurve_tateCurve_pointY_C_eq_tateToricPoint_snd
 import Theorems.Thm_ModularCurve_tateCurve_curve_X_pow_eq_tateBase
 import P2M.Sol.S_HahnSeries_isAlgClosed_rat
-import P2M.Util
 namespace P2MW.S_ModularCurve_toricPoint_add_toricPoint_of_charZero
 
 set_option linter.unusedSectionVars false

@@ -1,9 +1,9 @@
+import Mathlib.Algebra.Lie.Derivation.Basic
 import Mathlib
 import Definitions.Def_CohCarrier_Inst
 import Definitions.Def_IharaLemma_IdempotentSplitting
 import Definitions.Def_ModularCurve_PeriodMap
 import Theorems.Thm_CohCarrier_heckeT_sub_smul_mem_parabolicHoms_gammaH_of_modEq_one
-import P2M.Util
 namespace P2MW.S_CohCarrier_mem_parabolicHoms_of_mem_cornerSubmodule_H1_gammaH_of_notMem
 attribute [-instance] CohCarrier.GammaHLower_finiteIndex
 attribute [-simp] CohCarrier.uMat_apply_10 CohCarrier.rightQuotEquivOfDvd_apply CohCarrier.uMat_apply_11 CohCarrier.uMat_apply_01 CohCarrier.uMat_apply_00 CohCarrier.coe_uElt

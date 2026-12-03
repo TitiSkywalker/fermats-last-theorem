@@ -1,6 +1,35 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.FinEnum
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.ModelTheory.Order
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.HahnSeries.Multiplication
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.LittleWedderburn
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import P2M.Sol.S_Matrix_span_image_map_eq_top_of_span_eq_top
-import P2M.Util
 
 namespace P2MW.S_Matrix_span_range_map_eq_top_of_exists_odd_of_forall_exists_mulVec_ne_smul
 

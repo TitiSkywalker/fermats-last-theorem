@@ -1,15 +1,5 @@
 import Definitions.Def_NumberField_AdelicHaar
-import Mathlib.RingTheory.Norm.Basic
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.MeasureTheory.Measure.Haar.Basic
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Analysis.Normed.Ring.Units
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 import P2M.Util
-import Mathlib.RingTheory.Norm.Defs
 
 namespace P2MW.S_NumberField_InfiniteAdeleRing_exists_isHaarMeasure_lintegral_eq_setLIntegral_inv_abs_norm_mixedSpace
 

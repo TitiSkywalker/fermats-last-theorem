@@ -1,7 +1,25 @@
 import Definitions.Def_ModularCurve_JZeroHeightForm
-import Definitions.Def_ModularCurve_JZeroHeightFormPositivity
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.NumberTheory.Height.MvPolynomial
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Category.LightProfinite.Basic
 import P2M.Sol.S_Height_inv_finrank_mul_logHeight_inclusion
-import P2M.Util
 namespace P2MW.S_ModularCurve_JZero_exists_absLogHeight_minors_le
 
 set_option autoImplicit false

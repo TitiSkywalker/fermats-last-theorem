@@ -1,10 +1,8 @@
 import Mathlib
 import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_PlacesOf
 import Definitions.Def_AlgebraicCurve_Correspondence
 import Definitions.Def_AlgebraicCurve_CechH1PushPull
 import P2M.Sol.S_AlgebraicCurve_germToFunctionField_app_eq_of_fromSpecStalk_comp_eq
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_germToFunctionField_trace_eq_traceFunAlong_germToFunctionField
 
 set_option autoImplicit false

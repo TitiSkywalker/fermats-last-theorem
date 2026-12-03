@@ -1,6 +1,5 @@
 import Definitions.Def_AlgebraicGeometry_TwoChartCech
 import Mathlib.Algebra.Polynomial.Laurent
-import Mathlib.Algebra.Algebra.Subalgebra.Prod
 
 set_option autoImplicit false
 

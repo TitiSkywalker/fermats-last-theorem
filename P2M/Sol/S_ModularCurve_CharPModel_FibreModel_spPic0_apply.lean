@@ -1,5 +1,5 @@
 import Definitions.Def_ModularCurve_SpecializationMap
-import P2M.Util
+import Mathlib.Algebra.Category.Grp.AB
 namespace P2MW.S_ModularCurve_CharPModel_FibreModel_spPic0_apply
 
 p2m_open "ModularCurve ModularCurve.CharPModel AlgebraicCurve"

@@ -1,3 +1,9 @@
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Data.Int.Star
+import Mathlib.LinearAlgebra.Matrix.Nonsingular
+import Mathlib.Order.Category.CompleteLat
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
 import Definitions.Def_CuspForm_ModPForms
 import Definitions.Def_Gamma0HeckeOperatorHom
@@ -24,7 +30,6 @@ import Theorems.Thm_ModularFormClass_qCoeff_heckeT
 import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
 import P2M.Sol.S_Module_exists_ne_zero_forall_baseChange_eq_smul_of_algHom
 import P2M.Sol.S_Module_End_isNilpotent_of_mem_adjoin_of_forall_eigenvector_apply_eq_zero
-import P2M.Util
 namespace P2MW.S_ModPForms_exists_isEigensystemH1_binaryFormRepSL_of_isModPEigen
 
 set_option autoImplicit false

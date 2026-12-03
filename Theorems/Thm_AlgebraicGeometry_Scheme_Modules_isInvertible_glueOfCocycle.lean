@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
 import Definitions.Def_AlgebraicGeometry_ModulesGlueOfCocycle
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_isInvertible_glueOfCocycle
 
 set_option autoImplicit false

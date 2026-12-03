@@ -1,7 +1,20 @@
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Complex.UnitDisc.Basic
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.GroupTheory.FiniteAbelian.Basic
+import Mathlib.GroupTheory.Schreier
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
+import Mathlib.ModelTheory.Order
+import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+import Mathlib.NumberTheory.Pell
+import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodMap
 import Theorems.Thm_ModularCurve_Period_exists_parabolicHoms_int_castAddHom_comp_eq_of_forall_isOfFinOrder
-import P2M.Util
 
 namespace P2MW.S_ModularCurve_exists_addMonoidHom_exp_eq_of_norm_eq_one_of_trace_sq_le_four_of_finiteIndex
 

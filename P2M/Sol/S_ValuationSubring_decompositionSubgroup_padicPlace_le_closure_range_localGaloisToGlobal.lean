@@ -1,6 +1,26 @@
 import Definitions.Def_GaloisRep_CompletionBridge
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.CategoryTheory.Countable
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.NumberTheory.Padics.ValuativeRel
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
+import Mathlib.Topology.Algebra.ProperAction.Basic
+import Mathlib.Topology.Category.Compactum
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.ExtremallyDisconnected
+import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
+import Mathlib.Topology.Order.Priestley
+import Mathlib.Topology.Order.UpperLowerSetTopology
+import Mathlib.Topology.Separation.AlexandrovDiscrete
+import Mathlib.Topology.Separation.Lemmas
 import P2M.Sol.S_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
-import P2M.Util
 namespace P2MW.S_ValuationSubring_decompositionSubgroup_padicPlace_le_closure_range_localGaloisToGlobal
 
 set_option autoImplicit false

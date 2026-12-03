@@ -1,6 +1,19 @@
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
+import Mathlib.AlgebraicGeometry.QuasiAffine
+import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.GradedObject
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.ModelTheory.Graph
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_isAffineOpen_of_dense_of_ringKrullDim_le_one
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_isAffine_of_locallyQuasiFinite_of_isSeparated_of_ringKrullDim_le_one
 
 set_option autoImplicit false

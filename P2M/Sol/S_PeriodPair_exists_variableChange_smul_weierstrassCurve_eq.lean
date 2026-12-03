@@ -1,7 +1,7 @@
+import Mathlib.AlgebraicGeometry.EllipticCurve.IsomOfJ
 import Mathlib
 import Definitions.Def_PeriodPair_Uniformization
 import Theorems.Thm_PeriodPair_jLattice_surjective
-import P2M.Util
 namespace P2MW.S_PeriodPair_exists_variableChange_smul_weierstrassCurve_eq
 
 set_option autoImplicit false

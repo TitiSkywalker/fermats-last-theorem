@@ -1,7 +1,6 @@
 import Definitions.Def_ModularCurve_X0
 import Definitions.Def_ModularCurve_EtaQuotient
 import Definitions.Def_ModularCurve_TateFormal
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 
 set_option autoImplicit false
 

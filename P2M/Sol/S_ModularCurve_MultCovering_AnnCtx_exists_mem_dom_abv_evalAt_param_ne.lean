@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_MultCoveringAnnuli
-import P2M.Util
 namespace P2MW.S_ModularCurve_MultCovering_AnnCtx_exists_mem_dom_abv_evalAt_param_ne
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000

@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
 import Definitions.Def_WeierstrassCurve_PointChart
-import Definitions.Def_ModularCurve_KatzLevelP
 import Definitions.Def_ModularCurve_LevelRelabelling
 import P2M.Util
 import P2M.Sol.S_WeierstrassCurve_DrinfeldGlobal_exists_isSectionThrough_mul_of_isLevelPStructure_of_nsmul_eq_one

@@ -1,9 +1,12 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.Order.Category.FinBddDistLat
+import Mathlib.Topology.Algebra.Localization
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
 import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
 import Definitions.Def_CerednikDrinfeld_DrinfeldQuadrupleRelations
 import P2M.Sol.S_Module_Invertible_bijective_localizedModule_map_of_not_range_le
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_DrinfeldDatum_mem_stratum_iff_of_semilinear
 
 set_option autoImplicit false

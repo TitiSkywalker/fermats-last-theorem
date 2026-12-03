@@ -1,7 +1,14 @@
+import Mathlib.Algebra.Module.ZLattice.Basic
+import Mathlib.CategoryTheory.Galois.Basic
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Topology.Category.Born
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_QMModuli
 import Theorems.Thm_AlgebraicGeometry_exists_finset_forall_norm_appLE_sub_lt_imp_false_of_ne_of_isSeparated
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_exists_finset_forall_pointEquiv_eq_coe_mem_ball_of_differentiableOn_appLE_of_isSeparated
 
 set_option autoImplicit false

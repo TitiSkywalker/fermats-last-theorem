@@ -1,5 +1,9 @@
 import Definitions.Def_CuspForm_HeckeAlgebra
-import P2M.Util
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 namespace P2MW.S_CuspForm_heckeAlgebra_exists_surjective_ringHom_of_dvd
 
 set_option autoImplicit false

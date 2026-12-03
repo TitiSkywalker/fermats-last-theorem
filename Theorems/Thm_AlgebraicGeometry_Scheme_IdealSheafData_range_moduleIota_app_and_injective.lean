@@ -1,5 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_range_moduleIota_app_and_injective
 
 set_option autoImplicit false

@@ -1,7 +1,8 @@
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.NumberTheory.Padics.PadicIntegers
 import Mathlib
-import Definitions.Def_GaloisRep_Flat
 import P2M.Sol.S_AlgHom_liftEquiv_symm_withConv_mul
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_exists_withConv_equiv_padicInt_of_algEquiv_baseChange_padic
 

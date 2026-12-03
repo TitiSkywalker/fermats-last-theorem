@@ -1,6 +1,8 @@
 import Definitions.Def_WeierstrassCurve_ProjModel_ThirdLawCharts
 import P2M.Util
 import P2M.Sol.S_WeierstrassProjModel_kw_lrThird_u3_class_eq_addMap_of_delta_ne_zero
+import Lean
+import Mathlib
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra WeierstrassProjModel
 attribute [local instance] MvPolynomial.gradedAlgebra WeierstrassProjModel.kw_pbac_awayAlgebra in

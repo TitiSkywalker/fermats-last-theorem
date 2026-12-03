@@ -1,9 +1,13 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ProjSpace
 import Definitions.Def_AlgebraicGeometry_ProjSpaceCover
 import Definitions.Def_AlgebraicGeometry_ProjTwistDatum
 import Theorems.Thm_AlgebraicGeometry_ProjSpace_exists_linearEquiv_baseChange_cochain_twist_of_isPullback
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_ProjSpace_subsingleton_HSucc_twist_of_subsingleton_HSucc_twist_baseChange_field
 
 set_option autoImplicit false

@@ -1,7 +1,25 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Azumaya.Defs
+import Mathlib.Algebra.Lie.Derivation.Basic
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.NumberTheory.Padics.RingHoms
+import Mathlib.RingTheory.Bialgebra.Equiv
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.RingTheory.WittVector.Isocrystal
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import P2M.Sol.S_Submodule_natCard_quotient_pow_smul_top_linear_of_finite_quotient
 import P2M.Sol.S_CharacterModule_natCard_quotient_ideal_smul_top_eq_natCard_torsionBySet
-import P2M.Util
 
 namespace P2MW.S_Submodule_natCard_torsionBySet_pow_linear_of_finite_torsionBy
 

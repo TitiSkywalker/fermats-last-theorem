@@ -1,3 +1,4 @@
+import Mathlib.ModelTheory.Graph
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Definitions.Def_PresheafOfModules_InternalHom
@@ -5,7 +6,6 @@ import P2M.Sol.S_PresheafOfModules_isMonoidal_inverseImage_W_toPresheaf
 import Definitions.Def_SheafOfModules_Monoidal
 import Definitions.Def_AlgebraicGeometry_ModulesTensorPow
 import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_isFrameOn
 
 universe u

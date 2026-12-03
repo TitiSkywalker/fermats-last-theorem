@@ -1,4 +1,6 @@
 import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.RingTheory.PiTensorProduct
 
 set_option autoImplicit false
 

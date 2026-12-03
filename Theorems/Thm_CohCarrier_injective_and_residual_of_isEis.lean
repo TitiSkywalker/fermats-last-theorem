@@ -1,5 +1,4 @@
 import Definitions.Def_CohCarrier_Tower
-import Mathlib.Algebra.Module.LocalizedModule.Basic
 import P2M.Util
 import P2M.Sol.S_CohCarrier_injective_and_residual_of_isEis
 

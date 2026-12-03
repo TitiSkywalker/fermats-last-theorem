@@ -3,7 +3,6 @@ import Definitions.Def_CerednikDrinfeld_DrinfeldUpperHalfPlane
 import Theorems.Thm_CerednikDrinfeld_Omega_crossRatio_pmoebius
 import Theorems.Thm_CerednikDrinfeld_Omega_theta_pmoebius_eq_mul
 import Theorems.Thm_CerednikDrinfeld_Omega_theta_pmoebius_pmoebius
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Omega_theta_pmoebius_mul_basePoint
 
 set_option autoImplicit false

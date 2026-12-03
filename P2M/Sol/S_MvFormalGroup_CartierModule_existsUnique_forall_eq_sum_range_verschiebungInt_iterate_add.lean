@@ -1,3 +1,5 @@
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_CartierModule

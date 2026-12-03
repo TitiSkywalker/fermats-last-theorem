@@ -1,4 +1,24 @@
 import Definitions.Def_FLTPrelim_Modularity
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Algebra.Quandle
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Complex.UnitDisc.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.GroupTheory.MonoidLocalization.Order
+import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
+import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
+import Mathlib.NumberTheory.Pell
+import Mathlib.NumberTheory.SumTwoSquares
+import Mathlib.Order.Category.CompleteLat
+import Mathlib.RingTheory.HahnSeries.Multiplication
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Definitions.Def_ModularForm_HeckeOperatorForms
 import P2M.Sol.S_CuspForm_finiteDimensional_cuspForm
 import Theorems.Thm_ModularFormClass_qCoeff_heckeT
@@ -7,20 +27,6 @@ import Theorems.Thm_CuspForm_heckeTLin_comm
 import Theorems.Thm_CuspForm_heckeTLin_heckeULin_comm
 import P2M.Sol.S_DeligneSerre_exists_charZero_eigenvector_of_residual_character
 import P2M.Sol.S_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.RingTheory.DedekindDomain.Dvr
-import Mathlib.FieldTheory.IntermediateField.Basic
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.LinearAlgebra.Eigenspace.Minpoly
-import Mathlib.LinearAlgebra.Matrix.Charpoly.LinearMap
-import Mathlib.FieldTheory.AlgebraicClosure
-import Mathlib.RingTheory.Algebraic.Integral
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.RingTheory.Localization.Integral
-import P2M.Util
 namespace P2MW.S_CuspForm_exists_eigenform_qCoeff_congr_of_heckeT_sub_mem
 
 set_option autoImplicit false

@@ -1,8 +1,6 @@
 import Definitions.Def_ModularCurve_ShimuraCovering
+import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 import Definitions.Def_ModularCurve_GeometricBaseChange
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Mathlib.FieldTheory.Fixed
-import Mathlib.FieldTheory.Galois.Basic
 import P2M.Util
 namespace P2MW.S_ModularCurve_laurentBaseChange_deck_galois_package
 set_option autoImplicit false

@@ -1,11 +1,13 @@
+import Mathlib.Algebra.Category.CoalgCat.Basic
+import Mathlib.RingTheory.Bialgebra.Convolution
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FLTPrelim_GaloisRep
 import Definitions.Def_PadicInt_KummerCarrier
 import Theorems.Thm_PadicInt_KummerCarrier_bialgebra_axioms
 import Theorems.Thm_PadicInt_KummerCarrier_exists_antipode
 import Theorems.Thm_PadicInt_KummerCarrier_evalAt_bijective_convHom
-import P2M.Util
 
 namespace P2MW.S_PadicInt_exists_finiteFlat_kummerHopf_withConv_aeval
 

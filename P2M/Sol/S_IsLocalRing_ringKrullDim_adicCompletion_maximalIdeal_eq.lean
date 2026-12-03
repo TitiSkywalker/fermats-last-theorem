@@ -1,8 +1,12 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.CategoryTheory.Subobject.Lattice
+import Mathlib.Order.Category.CompleteLat
+import Mathlib.RingTheory.IntegralClosure.GoingDown
+import Mathlib.RingTheory.WittVector.IsPoly
 import Mathlib
 import P2M.Sol.S_AdicCompletion_isNoetherianRing_of_isNoetherianRing
 import P2M.Sol.S_IsLocalRing_exists_isLocalRing_adicCompletion_isAdicComplete_map_maximalIdeal_eq
 import P2M.Sol.S_IsLocalRing_faithfullyFlat_adicCompletion_maximalIdeal
-import P2M.Util
 
 namespace P2MW.S_IsLocalRing_ringKrullDim_adicCompletion_maximalIdeal_eq
 

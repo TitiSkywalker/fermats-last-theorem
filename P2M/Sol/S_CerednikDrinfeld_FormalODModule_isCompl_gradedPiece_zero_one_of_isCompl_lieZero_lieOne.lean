@@ -1,3 +1,6 @@
+import Mathlib.Algebra.CharP.Pi
+import Mathlib.Order.Category.FinBddDistLat
+import Mathlib.RingTheory.WittVector.DiscreteValuationRing
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_CartierModule
@@ -7,7 +10,6 @@ import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
 import Theorems.Thm_MvFormalGroup_CartierModule_tangent_surjective
 import Theorems.Thm_MvFormalGroup_CartierModule_tangent_eq_zero_iff_exists_verschiebung_eq
 import Theorems.Thm_MvFormalGroup_CartierModule_existsUnique_forall_eq_sum_range_verschiebung_iterate_add
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_isCompl_gradedPiece_zero_one_of_isCompl_lieZero_lieOne
 attribute [-simp] MvPowerSeries.blockPermEmbed_apply
 

@@ -2,6 +2,14 @@ import Definitions.Def_FLTPrelim_Modularity
 import Mathlib.NumberTheory.ModularForms.Discriminant
 import Definitions.Def_CuspForm_AtkinLehnerOperator
 import Definitions.Def_ModularCurve_X0
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Data.FinEnum
+import Mathlib.Data.Seq.Defs
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.SimpleRing.Principal
 import Theorems.Thm_ModularForm_exists_levelOne_coe_eq_zpow_smul_add_heckeU_slash_fricke
 import Theorems.Thm_ModularCurve_exists_modularForm_coe_eq_discriminant_slash_heckeDiagMatrix
 import Theorems.Thm_ModularForm_levelOne_weight_fourteen_qCoeff_eq_zero
@@ -9,7 +17,6 @@ import Theorems.Thm_ModularFormClass_qCoeff_heckeU
 import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
 import Theorems.Thm_ModularCurve_qCoeff_discriminant_prime_sq_eq_sq_sub_pow_eleven
 import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
-import P2M.Util
 namespace P2MW.S_ModularForm_dvd_succ_mul_qCoeff_zero_of_dvd_qCoeff
 
 set_option autoImplicit false

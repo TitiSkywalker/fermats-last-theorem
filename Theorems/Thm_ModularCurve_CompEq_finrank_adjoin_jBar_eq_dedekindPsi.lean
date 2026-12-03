@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_MazurStepThreeInputs
 import Mathlib.FieldTheory.Relrank
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
 import P2M.Util
 import P2M.Sol.S_ModularCurve_CompEq_finrank_adjoin_jBar_eq_dedekindPsi
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA

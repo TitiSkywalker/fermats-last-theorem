@@ -1,6 +1,5 @@
 import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
 import Definitions.Def_AlgebraicGeometry_ModulesIhomSections
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_ofUnitSection_sectionDual_app
 
 set_option autoImplicit false

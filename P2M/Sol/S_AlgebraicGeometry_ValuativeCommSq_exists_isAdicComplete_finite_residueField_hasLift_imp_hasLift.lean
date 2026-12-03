@@ -1,6 +1,23 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.AlgebraicGeometry.ValuativeCriterion
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.ModelTheory.Graph
+import Mathlib.RingTheory.AdicCompletion.Noetherian
+import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Subsemiring
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Theorems.Thm_IsDiscreteValuationRing_adicCompletion_isDomain_isDiscreteValuationRing_isAdicComplete
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_ValuativeCommSq_exists_isAdicComplete_finite_residueField_hasLift_imp_hasLift
 

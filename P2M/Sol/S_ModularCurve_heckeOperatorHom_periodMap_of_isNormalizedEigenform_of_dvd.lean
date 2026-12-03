@@ -1,11 +1,15 @@
 import Definitions.Def_ModularCurve_PeriodMapBundled
 import Definitions.Def_Gamma0HeckeOperatorHom
+import Mathlib.Data.FinEnum
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.ModelTheory.Basic
+import Mathlib.RingTheory.FilteredAlgebra.Basic
+import Mathlib.Topology.Order.UpperLowerSetTopology
+import Mathlib.Topology.Separation.AlexandrovDiscrete
 import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_FLTPrelim_Modularity
 import Theorems.Thm_ModularCurve_periodMap_heckeULin
 import Theorems.Thm_ModularCurve_periodMap_smul
 import Theorems.Thm_CuspForm_isNormalizedEigenform_iff_heckeTLin
-import P2M.Util
 namespace P2MW.S_ModularCurve_heckeOperatorHom_periodMap_of_isNormalizedEigenform_of_dvd
 
 set_option Elab.async false

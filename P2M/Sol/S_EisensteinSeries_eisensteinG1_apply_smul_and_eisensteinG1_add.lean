@@ -1,7 +1,10 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Seq.Defs
+import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Transform
 import Mathlib
 import Definitions.Def_EisensteinSeries_WeierstrassZeta
 import Theorems.Thm_EisensteinSeries_weierstrassZeta_add_one_and_add_tau_and_smul
-import P2M.Util
 namespace P2MW.S_EisensteinSeries_eisensteinG1_apply_smul_and_eisensteinG1_add
 
 set_option autoImplicit false

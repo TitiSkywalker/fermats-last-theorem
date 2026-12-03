@@ -1,6 +1,22 @@
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.AlgebraicGeometry.Morphisms.Affine
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.ModelTheory.Graph
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import P2M.Sol.S_Algebra_bijective_tensorProduct_lift_of_forall_iff_mem_range_of_galois
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_isPullback_of_quotient_of_galois_of_finite_action
 
 set_option autoImplicit false

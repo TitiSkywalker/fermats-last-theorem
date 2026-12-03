@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_LaurentCoeff
 import Definitions.Def_AlgebraicCurve_Repartitions
 import P2M.Util
 import P2M.Sol.S_ModularCurve_twelve_mul_genusFF_laurentBaseChange_gamma1_add_six_mul_natCard_doubleCoset_eq_index_add_twelve

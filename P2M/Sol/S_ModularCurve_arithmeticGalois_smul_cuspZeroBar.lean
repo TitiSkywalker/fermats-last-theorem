@@ -1,7 +1,7 @@
 import Definitions.Def_ModularCurve_CuspidalClass
 import Theorems.Thm_ModularCurve_arithmeticGalois_smul_mem_qIntegersBar_iff
 import Theorems.Thm_ModularCurve_arithmeticGalois_smul_geomAut
-import P2M.Util
+import Mathlib.Algebra.Ring.Action.ConjAct
 namespace P2MW.S_ModularCurve_arithmeticGalois_smul_cuspZeroBar
 
 open ModularCurve AlgebraicCurve

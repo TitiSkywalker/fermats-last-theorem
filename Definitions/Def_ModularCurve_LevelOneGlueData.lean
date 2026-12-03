@@ -1,5 +1,9 @@
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
 import Mathlib
-import Definitions.Def_ModularCurve_JZeroSemistableSpecialization
+import Definitions.Def_AlgebraicCurve_GluedPic0
+import Definitions.Def_HeckeGalois_EichlerShimura
+import Definitions.Def_ModularCurve_ArithmeticGalois
+import Definitions.Def_ModularCurve_JqCoeff
 import Definitions.Def_ModularCurve_PlaceSpecialization
 
 set_option autoImplicit false

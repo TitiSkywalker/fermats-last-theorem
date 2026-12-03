@@ -1,8 +1,8 @@
+import Mathlib.AlgebraicGeometry.IdealSheaf.IrreducibleComponent
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_ModularCurve_DRResolvedModelPackageLevel
-import Definitions.Def_AlgebraicCurve_RelCartier
 import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_ideal_comap_of_le
-import P2M.Util
 namespace P2MW.S_ModularCurve_DRResolvedModelPackageLevel_isInvertible_comap_comp_subschemeIota
 
 set_option autoImplicit false

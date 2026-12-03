@@ -12,6 +12,8 @@ import Definitions.Def_NumberField_AdelicBox
 import Definitions.Def_AutomorphicForm_WhittakerCoefficient
 import Definitions.Def_NumberField_StandardGlobalAddChar
 import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+import Definitions.Def_AbstractHeckeOperator
+import Definitions.Def_AutomorphicForm_HeckeEigensystem
 import P2M.Util
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext

@@ -1,3 +1,4 @@
+import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
 import Mathlib
 import Definitions.Def_ModularCurve_KatzLevelP
 

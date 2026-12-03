@@ -1,6 +1,6 @@
+import Mathlib.Order.Category.PartOrdEmb
 import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_zeroSchemeIdeal_comp_le
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_zeroSchemeIdeal_comp_eq_of_isIso
 
 set_option autoImplicit false

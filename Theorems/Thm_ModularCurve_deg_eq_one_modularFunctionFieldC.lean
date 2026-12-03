@@ -3,5 +3,7 @@ import Definitions.Def_ModularCurve_JqCoeff
 import P2M.Util
 import P2M.Sol.S_ModularCurve_deg_eq_one_modularFunctionFieldC
 import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
+import Definitions.Def_ModularCurve_FibrePoly
+import Mathlib
 
 open AlgebraicCurve ModularCurve

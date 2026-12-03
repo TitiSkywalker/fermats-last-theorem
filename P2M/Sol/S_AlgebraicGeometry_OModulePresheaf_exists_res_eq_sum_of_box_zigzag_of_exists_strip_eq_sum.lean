@@ -1,3 +1,5 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Topology.Category.TopCat.GrothendieckTopology
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
 import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
@@ -5,7 +7,6 @@ import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverOf
 import Definitions.Def_AlgebraicGeometry_OModulePresheafLerayBicomplex
 import Theorems.Thm_AlgebraicGeometry_Scheme_OrderedAffineCoverOf_ker_d_zero_eq_range_aug
 import Theorems.Thm_AlgebraicGeometry_Scheme_OrderedAffineCoverOf_aug_injective
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_exists_res_eq_sum_of_box_zigzag_of_exists_strip_eq_sum
 
 set_option autoImplicit false

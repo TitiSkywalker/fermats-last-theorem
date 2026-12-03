@@ -8,6 +8,7 @@ import Mathlib.LinearAlgebra.Dimension.Free
 import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.RingTheory.Artinian.Module
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_CuspidalConstituent_exists_forall_le_archTypeSubmoduleAt_of_isSimple_of_le_iSup
 
 set_option autoImplicit false

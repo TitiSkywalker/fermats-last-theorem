@@ -1,6 +1,17 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.RingTheory.WittVector.Isocrystal
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import P2M.Sol.S_LinearMap_exists_forall_mem_pow_smul_top_of_range_le_pow_smul
-import P2M.Util
 
 namespace P2MW.S_LinearMap_exists_forall_exists_mkQ_comp_eq_factor_comp
 

@@ -3,6 +3,7 @@ import Definitions.Def_NumberField_AdelicFourier
 import Definitions.Def_NumberField_AdelicBox
 import Definitions.Def_AutomorphicForm_WhittakerCoefficient
 import P2M.Util
+import Lean
 import P2M.Sol.S_NumberField_AdelicFourier_comp_mul_algebraMap_mem_pureTensorSet
 
 open NumberField NumberField.AdelicFourier NumberField.AdelicBox AutomorphicForm IsDedekindDomain MeasureTheory

@@ -1,6 +1,5 @@
 import Mathlib.RingTheory.HopkinsLevitzki
 import Mathlib.RingTheory.Ideal.Quotient.Index
-import Mathlib.RingTheory.LocalRing.ResidueField.Defs
 import P2M.Util
 
 namespace P2MW.S_IsArtinianRing_finite_of_finite_residueField

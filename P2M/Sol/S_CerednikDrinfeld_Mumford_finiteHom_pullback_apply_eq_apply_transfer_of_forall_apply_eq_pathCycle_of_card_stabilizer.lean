@@ -1,3 +1,6 @@
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Algebra.Ring.Subring.Order
+import Mathlib.GroupTheory.Transfer
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
 import Definitions.Def_AlgebraicCurve_TotallyDegenerateCovering_Hom

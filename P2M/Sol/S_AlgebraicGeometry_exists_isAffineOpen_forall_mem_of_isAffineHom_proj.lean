@@ -1,6 +1,10 @@
+import Mathlib.AlgebraicGeometry.Morphisms.Affine
+import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import P2M.Sol.S_HomogeneousIdeal_exists_homogeneous_pos_mem_forall_notMem
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_isAffineHom_proj
 

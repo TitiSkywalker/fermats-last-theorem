@@ -1,4 +1,10 @@
 import Definitions.Def_AlgebraicCurve_SemistableCharts
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.Int.Star
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Tactic.ENatToNat
 import P2M.Util
 namespace P2MW.S_AlgebraicCurve_ComponentChart_abv_evalAt_sub_eq_of_ord_residue_eq_one
 

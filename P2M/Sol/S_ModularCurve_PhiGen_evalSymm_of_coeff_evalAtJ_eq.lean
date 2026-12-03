@@ -6,10 +6,6 @@ import Theorems.Thm_ModularCurve_PhiGen_phiProd_conj_coeff_eq_zero_of_le
 import Theorems.Thm_ModularCurve_PhiGen_splits_of_coeff_evalAtJ_eq
 import Theorems.Thm_ModularCurve_ModularPolynomialData_transposeToAdjoin_monic_of_qExpansion
 import Theorems.Thm_ModularCurve_PhiGen_evalSymm_of_splits
-import Theorems.Thm_ModularCurve_dedekindPsi_prime
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import P2M.Util
 namespace P2MW.S_ModularCurve_PhiGen_evalSymm_of_coeff_evalAtJ_eq
 
 noncomputable section

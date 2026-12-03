@@ -1,6 +1,5 @@
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_map_germ_ideal_eq_and_ext_and_support_dichotomy
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_le_of_forall_mem_support_exists_specializes_map_germ_le
 

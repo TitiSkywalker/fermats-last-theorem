@@ -1,6 +1,17 @@
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.ModelTheory.Order
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
 import Definitions.Def_Dieudonne_WittVectorHom
 import Theorems.Thm_Deformation_convPow_prime_apply_coeff_of_mem_wittHom
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_convPow_apply_eq_zero_of_mem_adjoin_coeff_wittHom
 
 set_option autoImplicit false

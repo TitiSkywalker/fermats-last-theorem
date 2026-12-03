@@ -1,12 +1,18 @@
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Coalgebra.CoassocSimps
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_GaloisRep_Residual
 import Definitions.Def_GaloisRep_ResidualEquiv
-import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_TaylorWiles_Primes
 import Theorems.Thm_ResidualGaloisRep_charpoly_eq_of_charpoly_frobenius_eq
 import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_of_isAbsolutelyIrreducible_of_charpoly_eq
 import Theorems.Thm_ResidualGaloisRep_isEquiv_of_isAbsolutelyIrreducible_of_charpoly_eq
-import P2M.Util
 namespace P2MW.S_GaloisRep_exists_conj_of_charpoly_frobenius_eq_of_absolutelyIrreducible
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 

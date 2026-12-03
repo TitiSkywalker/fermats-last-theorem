@@ -3,9 +3,6 @@ import Mathlib.RingTheory.Adjoin.FG
 import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
 import Mathlib.RingTheory.LocalProperties.IntegrallyClosed
 import Mathlib.RingTheory.DiscreteValuationRing.TFAE
-import Mathlib.RingTheory.FiniteType
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.RingTheory.Localization.Submodule
 import P2M.Util
 
 namespace P2MW.S_Subalgebra_mem_of_isIntegral_of_fg_of_forall_isPrincipal_maximalIdeal_localization_atPrime

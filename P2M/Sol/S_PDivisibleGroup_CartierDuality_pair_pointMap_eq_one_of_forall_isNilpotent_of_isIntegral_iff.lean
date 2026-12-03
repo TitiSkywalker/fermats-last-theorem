@@ -1,9 +1,12 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Analysis.Quaternion
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_PDivisibleGroup_CartierDuality
 import P2M.Sol.S_HopfAlgebra_algebra_etale_of_module_finite_of_charZero
 import P2M.Sol.S_Algebra_Etale_eq_of_forall_algHom_apply_eq
 import P2M.Sol.S_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
-import P2M.Util
 namespace P2MW.S_PDivisibleGroup_CartierDuality_pair_pointMap_eq_one_of_forall_isNilpotent_of_isIntegral_iff
 
 set_option autoImplicit false

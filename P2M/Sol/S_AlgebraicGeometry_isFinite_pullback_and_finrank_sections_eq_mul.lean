@@ -1,7 +1,25 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.AlgebraicGeometry.Morphisms.Finite
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.CategoryTheory.Preadditive.CommGrp_
+import Mathlib.Data.FinEnum
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
 import P2M.Sol.S_AlgebraicGeometry_exists_algEquiv_globalSections_pullback_spec_tensorProduct
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_isFinite_pullback_and_finrank_sections_eq_mul
 
 set_option autoImplicit false

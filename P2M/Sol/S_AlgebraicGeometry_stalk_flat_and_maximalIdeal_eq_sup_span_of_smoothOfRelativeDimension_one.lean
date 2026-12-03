@@ -1,6 +1,21 @@
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.CategoryTheory.GradedObject
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.Order.Category.Semilat
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import P2M.Sol.S_Algebra_IsStandardSmoothOfRelativeDimension_isDiscreteValuationRing_localization_atPrime
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_stalk_flat_and_maximalIdeal_eq_sup_span_of_smoothOfRelativeDimension_one
 

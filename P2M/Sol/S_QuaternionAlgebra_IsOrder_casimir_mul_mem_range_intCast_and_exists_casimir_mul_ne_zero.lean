@@ -1,10 +1,19 @@
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Quandle
+import Mathlib.Algebra.QuaternionBasis
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.ModelTheory.Order
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import Definitions.Def_QuaternionAlgebra_Order
 import Definitions.Def_QuaternionAlgebra_ReducedNorm
 import Definitions.Def_QuaternionAlgebra_EichlerOrder
 import P2M.Sol.S_QuaternionAlgebra_commute_iff_exists_eq_smul_one_add_smul
 import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_int_trd_eq_and_nrd_eq
-import P2M.Util
 namespace P2MW.S_QuaternionAlgebra_IsOrder_casimir_mul_mem_range_intCast_and_exists_casimir_mul_ne_zero
 
 set_option autoImplicit false

@@ -2,8 +2,6 @@ import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
 import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Definitions.Def_AlgebraicCurve_CurveModel
 import Definitions.Def_AlgebraicCurve_IsCurveOver
 import P2M.Util

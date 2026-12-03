@@ -1,7 +1,23 @@
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.ModelTheory.Order
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Etale.QuasiFinite
+import Mathlib.RingTheory.HopfAlgebra.Quotient
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import P2M.Sol.S_IsIntegrallyClosedIn_of_isReduced_quotient_span_singleton
 import P2M.Sol.S_IsIntegrallyClosed_of_isIntegrallyClosedIn_of_isLocalization
-import P2M.Util
 
 namespace P2MW.S_Algebra_TensorProduct_isDomain_and_isIntegrallyClosed_of_isReduced_fibre
 

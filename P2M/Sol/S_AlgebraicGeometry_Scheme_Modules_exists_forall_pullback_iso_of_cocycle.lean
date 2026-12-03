@@ -1,6 +1,5 @@
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_toDescentData_essSurj_of_openCover
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_exists_forall_pullback_iso_of_cocycle
 

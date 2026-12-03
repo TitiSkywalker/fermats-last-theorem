@@ -6,8 +6,6 @@ Adapted from the Imperial College London FLT formalization
 -/
 import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.Algebra.GroupWithZero.Action.Basic
-import Mathlib.Algebra.Module.ZMod
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 
 set_option autoImplicit false

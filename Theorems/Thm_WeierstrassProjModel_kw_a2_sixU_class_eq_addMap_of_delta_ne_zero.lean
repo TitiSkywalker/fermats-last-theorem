@@ -1,6 +1,7 @@
 import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
 import P2M.Util
 import P2M.Sol.S_WeierstrassProjModel_kw_a2_sixU_class_eq_addMap_of_delta_ne_zero
+import Mathlib
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra WeierstrassProjModel
 attribute [local instance] MvPolynomial.gradedAlgebra WeierstrassProjModel.kw_pbac_awayAlgebra in

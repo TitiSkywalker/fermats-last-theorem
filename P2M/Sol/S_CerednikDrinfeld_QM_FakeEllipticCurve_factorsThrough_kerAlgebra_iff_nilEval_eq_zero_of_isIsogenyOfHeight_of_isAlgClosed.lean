@@ -1,8 +1,15 @@
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.Category.FinBddDistLat
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_CerednikDrinfeld_QMIsogeny
 import Theorems.Thm_MvFormalGroup_nilEval_eq_adicEval_of_pow_succ_eq_bot
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_factorsThrough_kerAlgebra_iff_nilEval_eq_zero_of_isIsogenyOfHeight_of_isAlgClosed
 
 set_option autoImplicit false

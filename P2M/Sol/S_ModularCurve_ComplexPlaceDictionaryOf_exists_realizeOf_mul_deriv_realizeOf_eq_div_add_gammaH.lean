@@ -1,3 +1,15 @@
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.Quaternion
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Int.Star
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.Topology.Algebra.ProperAction.Basic
+import Mathlib.Topology.Algebra.RestrictedProduct.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_ComplexPlaceDictionaryOf
 import Definitions.Def_ModularCurve_X1
@@ -6,7 +18,6 @@ import Definitions.Def_ModularCurve_CanonicalDivisor
 import Definitions.Def_AlgebraicCurve_PlacesOverDVR
 import Theorems.Thm_ModularCurve_exists_modularForm_mul_qExpansion_eq_of_mem_laurentBaseChange_qExpFunctionFieldC
 import Theorems.Thm_ModularCurve_realizeOf_eq_div
-import P2M.Util
 namespace P2MW.S_ModularCurve_ComplexPlaceDictionaryOf_exists_realizeOf_mul_deriv_realizeOf_eq_div_add_gammaH
 
 set_option autoImplicit false

@@ -1,6 +1,9 @@
+import Mathlib.Algebra.Lie.Derivation.Basic
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
+import Mathlib.Topology.Algebra.Group.Matrix
 import Mathlib
 import Theorems.Thm_groupCohomology_subsingleton_H1_specialLinearGroup_fin_two_traceZero_algebra_of_charP_three
-import P2M.Util
 namespace P2MW.S_groupCohomology_subsingleton_H1_dual_traceZero_of_toMatrix_eq_conj_specialLinearGroup_map
 
 set_option autoImplicit false

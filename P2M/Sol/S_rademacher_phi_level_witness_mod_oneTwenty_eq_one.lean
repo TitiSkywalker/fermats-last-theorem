@@ -1,7 +1,6 @@
 import Definitions.Def_NumberTheory_DedekindSum
 import Theorems.Thm_dedekindSum_add_dedekindSum
 import Theorems.Thm_dedekindSum_one_left
-import P2M.Util
 namespace P2MW.S_rademacher_phi_level_witness_mod_oneTwenty_eq_one
 
 set_option autoImplicit false

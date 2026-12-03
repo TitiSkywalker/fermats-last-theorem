@@ -1,8 +1,14 @@
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.PowerSeries.Expand
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_TateSlots
 import Definitions.Def_ModularCurve_KatzLevelPCusps
 import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivX_eq_zero_of_lt_min_and_coeff_eq_and_order_eq_min
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_powerSeries_map_residue_ne_zero_ofPowerSeries_eq_tateToricPoint_sub_nonToricPoint
 
 set_option autoImplicit false

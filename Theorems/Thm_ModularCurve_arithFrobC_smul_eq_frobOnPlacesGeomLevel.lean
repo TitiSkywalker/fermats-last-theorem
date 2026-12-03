@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_CoeffSemilinearAut
 import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
-import P2M.Util
 import P2M.Sol.S_ModularCurve_arithFrobC_smul_eq_frobOnPlacesGeomLevel
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000

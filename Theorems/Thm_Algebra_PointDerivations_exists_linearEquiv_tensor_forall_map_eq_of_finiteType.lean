@@ -1,5 +1,6 @@
 import Definitions.Def_CerednikDrinfeld_QMModuli
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+import Mathlib.RingTheory.Spectrum.Prime.IsOpenComapC
 import Definitions.Def_Algebra_PointDerivations
 import P2M.Util
 import P2M.Sol.S_Algebra_PointDerivations_exists_linearEquiv_tensor_forall_map_eq_of_finiteType

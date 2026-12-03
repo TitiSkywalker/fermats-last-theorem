@@ -1,7 +1,6 @@
 import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 import Theorems.Thm_CerednikDrinfeld_FormalODModule_IsSpecial_map
 import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_map
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_SpecialFormal_Rigidified_IsAdmissible_map_ringHom
 
 set_option autoImplicit false

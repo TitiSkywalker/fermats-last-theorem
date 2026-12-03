@@ -1,10 +1,12 @@
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.RingTheory.Coalgebra.GroupLike
 import Mathlib
 import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_GaloisRep_Flat
 import P2M.Sol.S_ValuationSubring_exists_dvr_subring_of_forall_mem_decompositionSubgroup
 import P2M.Sol.S_AlgHom_liftEquiv_symm_withConv_mul
-import P2M.Sol.S_HopfAlgebra_isUnit_withConv_algHom
-import P2M.Util
 namespace P2MW.S_GaloisRep_finiteFlat_point_eq_one_of_pow_prime_pow_of_forall_dvr
 
 set_option autoImplicit false

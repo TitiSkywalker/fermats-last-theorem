@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_DescentCharacter
 import Theorems.Thm_AlgebraicGeometry_DescentCharacter_isBaseScalar_pullback_map
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_DescentCharacter_hasValue_one_of_isBaseScalar
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_neg AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
 

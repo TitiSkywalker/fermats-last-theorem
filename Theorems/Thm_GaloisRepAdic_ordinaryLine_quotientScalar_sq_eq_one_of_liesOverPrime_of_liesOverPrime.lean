@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_GaloisRep_Adic
-import Definitions.Def_FLTPrelim_Ramification
 import P2M.Util
 import P2M.Sol.S_GaloisRepAdic_ordinaryLine_quotientScalar_sq_eq_one_of_liesOverPrime_of_liesOverPrime
 

@@ -1,7 +1,27 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.FinEnum
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import Definitions.Def_AlgebraicCurve_PlaceEvaluation
 import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_exists_place_evalAt_eq_of_section_of_ker_eq_span
 
 set_option autoImplicit false

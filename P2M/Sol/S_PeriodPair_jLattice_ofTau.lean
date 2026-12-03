@@ -1,7 +1,7 @@
+import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
 import Mathlib
 import Definitions.Def_PeriodPair_Uniformization
 import Theorems.Thm_PeriodPair_discriminant_ne_zero
-import P2M.Util
 namespace P2MW.S_PeriodPair_jLattice_ofTau
 
 set_option autoImplicit false

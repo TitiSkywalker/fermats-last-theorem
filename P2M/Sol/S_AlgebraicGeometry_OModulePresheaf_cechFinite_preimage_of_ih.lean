@@ -1,9 +1,8 @@
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.Topology.Category.Compactum
 import Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
 import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_cechFinite_pushforward_iff
-import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
-import Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme
-import Mathlib.RingTheory.Finiteness.Basic
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_cechFinite_preimage_of_ih
 
 set_option autoImplicit false

@@ -1,6 +1,6 @@
+import Mathlib.RingTheory.Smooth.Field
 import Mathlib
 import P2M.Sol.S_Algebra_Etale_quotient_tensorProduct_of_flat_of_map_maximalIdeal_eq_of_isSeparable
-import P2M.Util
 namespace P2MW.S_IsLocalRing_existsUnique_algHom_residue_eq_of_flat_of_map_maximalIdeal_eq_of_isNilpotent_maximalIdeal
 
 set_option autoImplicit false

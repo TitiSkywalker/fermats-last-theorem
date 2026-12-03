@@ -2,7 +2,6 @@ import Definitions.Def_Dieudonne_ModpRealization
 import Definitions.Def_Dieudonne_WittHomColimit
 import Definitions.Def_GaloisRep_Flat
 import Definitions.Def_GaloisRep_RatLocalizedAtResidue
-import P2M.Util
 import P2M.Sol.S_Deformation_DieudonneModule_natCard_quot_range_verschiebung_sup_iSup_range_map_eq_natCard_primitives_quot_of_pow_eq_one
 open scoped TensorProduct
 

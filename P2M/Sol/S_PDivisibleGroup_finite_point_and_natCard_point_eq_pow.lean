@@ -1,10 +1,10 @@
+import Mathlib.ModelTheory.Graph
 import Mathlib
 import Definitions.Def_PDivisibleGroup_Basic
 import Definitions.Def_EllipticCurve_TateModule
 import Definitions.Def_PDivisibleGroup_Points
 import P2M.Sol.S_HopfAlgebra_algebra_etale_of_module_finite_of_charZero
 import P2M.Sol.S_AlgHom_natCard_eq_finrank_of_isReduced_of_isAlgClosed
-import P2M.Util
 namespace P2MW.S_PDivisibleGroup_finite_point_and_natCard_point_eq_pow
 
 set_option autoImplicit false

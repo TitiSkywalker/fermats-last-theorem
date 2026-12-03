@@ -1,9 +1,18 @@
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_ModularForm_HeckeOperator
 import Theorems.Thm_CuspForm_qCoeff_zero
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
-import P2M.Util
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.Basic
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.CategoryTheory.Preadditive.CommGrp_
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 namespace P2MW.S_CuspForm_isNormalizedEigenform_iff_coeffHecke
 
 set_option autoImplicit false

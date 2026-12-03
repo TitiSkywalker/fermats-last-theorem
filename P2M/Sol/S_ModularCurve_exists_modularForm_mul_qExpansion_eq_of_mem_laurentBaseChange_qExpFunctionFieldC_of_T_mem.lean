@@ -1,6 +1,19 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Probability.Kernel.Defs
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_LaurentCoeff
 import P2M.Util
 namespace P2MW.S_ModularCurve_exists_modularForm_mul_qExpansion_eq_of_mem_laurentBaseChange_qExpFunctionFieldC_of_T_mem
 

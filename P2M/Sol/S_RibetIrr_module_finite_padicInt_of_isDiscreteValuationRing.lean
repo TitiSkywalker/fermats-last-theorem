@@ -1,11 +1,7 @@
 import Mathlib.NumberTheory.Padics.PadicIntegers
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
 import Mathlib.RingTheory.AdicCompletion.Noetherian
 import Mathlib.RingTheory.Ideal.Quotient.Index
-import Mathlib.RingTheory.LocalRing.ResidueField.Defs
-import Mathlib.Algebra.BigOperators.Intervals
 import P2M.Util
-import Mathlib.RingTheory.Finiteness.Defs
 
 namespace P2MW.S_RibetIrr_module_finite_padicInt_of_isDiscreteValuationRing
 

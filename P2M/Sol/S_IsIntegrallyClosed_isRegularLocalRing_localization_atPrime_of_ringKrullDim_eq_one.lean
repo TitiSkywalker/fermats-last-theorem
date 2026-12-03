@@ -1,6 +1,6 @@
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
 import Mathlib
 import Theorems.Thm_IsRegularLocalRing_of_isIntegrallyClosed_of_ringKrullDim_eq_one
-import P2M.Util
 namespace P2MW.S_IsIntegrallyClosed_isRegularLocalRing_localization_atPrime_of_ringKrullDim_eq_one
 
 universe u

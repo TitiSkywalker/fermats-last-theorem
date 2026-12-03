@@ -1,6 +1,4 @@
 import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.RingTheory.TensorProduct.Finite
 import P2M.Util
 import P2M.Sol.S_CuspidalType_IsCuspidalOfType_baseChange
 

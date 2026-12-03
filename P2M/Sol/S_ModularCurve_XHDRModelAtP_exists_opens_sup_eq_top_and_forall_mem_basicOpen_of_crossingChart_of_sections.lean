@@ -1,7 +1,33 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.AlgebraicGeometry.Morphisms.Etale
+import Mathlib.AlgebraicGeometry.QuasiAffine
+import Mathlib.CategoryTheory.Countable
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.ModelTheory.Order
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RepresentationTheory.Maschke
+import Mathlib.RingTheory.GradedAlgebra.Noetherian
+import Mathlib.RingTheory.RegularLocalRing.Polynomial
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
+import Mathlib.Topology.Algebra.Ring.Compact
+import Mathlib.Topology.Compactness.Paracompact
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.ExtremallyDisconnected
+import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
+import Mathlib.Topology.Order.LawsonTopology
+import Mathlib.Topology.Order.Priestley
+import Mathlib.Topology.Separation.AlexandrovDiscrete
+import Mathlib.Topology.Separation.Lemmas
+import Mathlib.Topology.Separation.LinearUpperLowerSetTopology
+import Mathlib.Topology.UniformSpace.Uniformizable
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
 import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import P2M.Util
 namespace P2MW.S_ModularCurve_XHDRModelAtP_exists_opens_sup_eq_top_and_forall_mem_basicOpen_of_crossingChart_of_sections
 
 set_option autoImplicit false

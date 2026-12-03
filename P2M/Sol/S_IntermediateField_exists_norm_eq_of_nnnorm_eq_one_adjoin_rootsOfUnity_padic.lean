@@ -1,3 +1,4 @@
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90
 import Mathlib
 import Definitions.Def_ExtCitation_LocalLevelResidues
 import Definitions.Def_LocalRing_PrincipalUnits
@@ -11,7 +12,6 @@ import P2M.Sol.S_groupCohomology_subsingleton_H1_ofMulDistribMulAction
 import Theorems.Thm_groupCohomology_carryFun_mem_cocycles2
 import Theorems.Thm_groupCohomology_carry_H2pi_eq_zero_iff
 import Theorems.Thm_ExtCitation_LocalLevel_exists_valuation_units_Kw
-import P2M.Util
 
 namespace P2MW.S_IntermediateField_exists_norm_eq_of_nnnorm_eq_one_adjoin_rootsOfUnity_padic
 

@@ -1,9 +1,7 @@
 import Mathlib
 import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Definitions.Def_ModularCurve_QExpReductionModL
 import Definitions.Def_ModularCurve_XH
-import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_GaloisRep_Flat
 import P2M.Util
 import P2M.Sol.S_ModularCurve_exists_abelianSchemePropertyBundle_model_jH

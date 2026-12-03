@@ -6,7 +6,6 @@ import Definitions.Def_GroupCohomology_CochainCup
 import Definitions.Def_GroupCohomology_IsGradedCupProduct
 import Definitions.Def_GroupCohomology_IsTateCupProduct
 import Theorems.Thm_Rep_IsTateCupProduct_cup_mk_right_eq_tateMap
-import P2M.Util
 namespace P2MW.S_Rep_IsTateCupProduct_cup_neg_one_mk
 
 set_option autoImplicit false

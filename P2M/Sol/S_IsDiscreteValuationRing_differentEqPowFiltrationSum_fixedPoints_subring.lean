@@ -1,12 +1,27 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.GroupTheory.MonoidLocalization.Order
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.GradedAlgebra.Noetherian
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
 import Mathlib
-import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
+import Definitions.Def_Mathlib_RingTheory_Valuation_LowerRamificationGroup
 import Definitions.Def_Mathlib_RingTheory_Invariant_FixedSubringLocal
 import Definitions.Def_Mathlib_RingTheory_Invariant_FixedSubringGaloisGroup
 import Definitions.Def_DifferentFiltrationFormula
 import Definitions.Def_DifferentFiltrationMonogenicDischarge
 import P2M.Sol.S_FixedPoints_isDiscreteValuationRing_subring
 import P2M.Sol.S_IsDiscreteValuationRing_exists_adjoin_singleton_eq_top_of_isSeparable_residueField
-import P2M.Util
 namespace P2MW.S_IsDiscreteValuationRing_differentEqPowFiltrationSum_fixedPoints_subring
 
 set_option autoImplicit false

@@ -1,3 +1,7 @@
+import Mathlib.CategoryTheory.Triangulated.HomologicalFunctor
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LongExactSequence
+import Mathlib.RepresentationTheory.Homological.GroupHomology.LongExactSequence
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
 

@@ -1,7 +1,5 @@
 import Definitions.Def_TateCurve_XMultSeparation
 import Theorems.Thm_TateCurve_symAdd_sum_allParams_unconditional
-import Theorems.Thm_TateCurve_diffHyp_unconditional
-import P2M.Util
 namespace P2MW.S_TateCurve_symAddHyps_unconditional
 
 open TateCurve

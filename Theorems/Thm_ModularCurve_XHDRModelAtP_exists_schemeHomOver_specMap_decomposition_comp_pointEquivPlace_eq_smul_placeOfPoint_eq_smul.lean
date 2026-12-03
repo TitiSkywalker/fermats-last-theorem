@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
 import Definitions.Def_AlgebraicGeometry_SchemeFrobenius
-import P2M.Util
 import P2M.Sol.S_ModularCurve_XHDRModelAtP_exists_schemeHomOver_specMap_decomposition_comp_pointEquivPlace_eq_smul_placeOfPoint_eq_smul
 
 set_option autoImplicit false

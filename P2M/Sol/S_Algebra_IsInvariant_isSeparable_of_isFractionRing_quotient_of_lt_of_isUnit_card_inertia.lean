@@ -1,8 +1,19 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.DedekindDomain.Instances
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.Localization.AtPrime.Extension
 import Mathlib
 import P2M.Sol.S_Ideal_isSeparable_quotient_of_forall_prime_not_dvd_card_inertia
 import P2M.Sol.S_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
-import P2M.Sol.S_IsRegularLocalRing_isDomain
-import P2M.Util
 
 namespace P2MW.S_Algebra_IsInvariant_isSeparable_of_isFractionRing_quotient_of_lt_of_isUnit_card_inertia
 

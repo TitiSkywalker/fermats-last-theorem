@@ -1,8 +1,10 @@
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.RingTheory.HopfAlgebra.GroupLike
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_HopfAlgebra_CartierDual
 import Theorems.Thm_CartierDual_exists_algHomEquiv_groupLike
 import P2M.Sol.S_AlgHom_natCard_eq_finrank_of_isReduced_of_isAlgClosed
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_isLocalRing_of_isReduced_cartierDual_of_finrank_eq_prime_pow
 
 set_option autoImplicit false

@@ -1,7 +1,15 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.RingTheory.FormalGroup.Basic
+import Mathlib.RingTheory.MvPowerSeries.Inverse
+import Mathlib.RingTheory.MvPowerSeries.Rename
+import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
 import Mathlib
 import P2M.Sol.S_MvPowerSeries_exists_powerSeries_subst_eq_zero_of_sub_drinfeld_mem_pow
 import P2M.Sol.S_MvPowerSeries_exists_eq_X_sub_subst_mul_add_subst_of_constantCoeff_eq_zero
-import P2M.Util
 
 namespace P2MW.S_MvPowerSeries_isReduced_quotient_span_of_sub_drinfeld_mem_pow
 

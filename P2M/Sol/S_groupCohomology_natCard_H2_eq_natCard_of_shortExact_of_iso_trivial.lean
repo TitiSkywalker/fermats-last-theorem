@@ -1,9 +1,9 @@
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import P2M.Sol.S_groupCohomology_subsingleton_H1_trivial_int
 import P2M.Sol.S_groupCohomology_natCard_H2_trivial_int
 import P2M.Sol.S_groupCohomology_finite_H2_of_shortExact
 import P2M.Sol.S_groupCohomology_natCard_H2_mul_of_shortExact
-import P2M.Util
 
 namespace P2MW.S_groupCohomology_natCard_H2_eq_natCard_of_shortExact_of_iso_trivial
 

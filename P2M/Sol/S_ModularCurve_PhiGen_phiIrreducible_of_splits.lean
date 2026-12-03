@@ -5,15 +5,7 @@ import Theorems.Thm_ModularCurve_coeffMap_qExpand
 import Theorems.Thm_ModularCurve_coeffEmb_qExpand
 import Theorems.Thm_ModularCurve_transcendental_jq
 import Theorems.Thm_ModularCurve_dedekindPsi_prime
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
-import Mathlib.FieldTheory.Minpoly.Field
 import Mathlib.NumberTheory.Cyclotomic.Basic
-import Mathlib.RingTheory.Polynomial.GaussLemma
-import Mathlib.RingTheory.Polynomial.RationalRoot
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.LinearCombination
-import P2M.Util
 namespace P2MW.S_ModularCurve_PhiGen_phiIrreducible_of_splits
 
 noncomputable section

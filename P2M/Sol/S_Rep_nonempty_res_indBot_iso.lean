@@ -1,9 +1,14 @@
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Quandle
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.ModelTheory.Graph
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
 import Definitions.Def_GroupCohomology_TateDimensionShift
 import Definitions.Def_GroupCohomology_TateResCor
 import P2M.Util
-import Definitions.Def_Compat_Mathlib430
 namespace P2MW.S_Rep_nonempty_res_indBot_iso
 
 set_option autoImplicit false

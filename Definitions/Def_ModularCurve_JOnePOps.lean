@@ -1,3 +1,9 @@
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.Basic
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.CategoryTheory.Preadditive.CommGrp_
 import Mathlib
 import Definitions.Def_ModularCurve_JOnePGeom
 import Definitions.Def_Compat_Mathlib430

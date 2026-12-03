@@ -1,3 +1,4 @@
+import Mathlib.LinearAlgebra.RootSystem.Defs
 import Mathlib
 import Definitions.Def_ModularCurve_JqCoeff
 import Definitions.Def_ModularCurve_LaurentCoeff
@@ -6,7 +7,6 @@ import Theorems.Thm_ModularCurve_exists_eq_coeffMap_div_coeffMap_of_mem_modularF
 import Theorems.Thm_ModularCurve_isIntegralElem_coeffMap_of_isIntegral_adjoin_jq
 import Theorems.Thm_ModularCurve_exists_coeffMap_eq_of_isIntegralElem_of_exists_eq_div
 import P2M.Sol.S_ModularCurve_exists_int_ne_zero_isIntegral_adjoin_int_of_isIntegral_adjoin_rat
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_ne_zero_coeffMap_eq_mul_of_isModPFormFn
 set_option autoImplicit false
 

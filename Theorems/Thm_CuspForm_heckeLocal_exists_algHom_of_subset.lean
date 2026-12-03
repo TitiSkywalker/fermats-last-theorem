@@ -1,5 +1,4 @@
 import Definitions.Def_CuspForm_HeckeLocal
-import P2M.Util
 import P2M.Sol.S_CuspForm_heckeLocal_exists_algHom_of_subset
 
 theorem CuspForm.heckeLocal.exists_algHom_of_subset

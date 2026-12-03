@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_WeierstrassCurve_VeluOrderTwo
 import Theorems.Thm_WeierstrassCurve_Delta_eq_veluGx_sq_mul_velu2QuadDisc
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_veluGx_ne_zero_of_two_torsion
 
 open WeierstrassCurve WeierstrassCurve.Affine in

@@ -1,18 +1,19 @@
 import Definitions.Def_ModularCurve_ModularUnit
 import Definitions.Def_ModularCurve_AtkinLehner
-import Definitions.Def_ModularCurve_LaurentCoeff
 import Definitions.Def_ModularForm_HeckeOperator
 import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Basic
 import Theorems.Thm_ModularCurve_hasSum_modularUnitSeries_qParam
 import Theorems.Thm_ModularCurve_hasSum_smul_modularUnitSeries_inv_qParam
 import Theorems.Thm_ModularCurve_exists_isFrickeAutFull_of_neZero
-import Theorems.Thm_ModularCurve_hasSum_jq_qParam
-import P2M.Sol.S_ModularCurve_E4_cube_div_discriminant_smul
-import P2M.Sol.S_ModularCurve_hasSum_qParam_mul_laurent
-import P2M.Sol.S_ModularCurve_laurent_qParam_coeff_unique
-import Theorems.Thm_ModularCurve_coeffEmb_qExpand
-import P2M.Util
+import Mathlib.Analysis.Complex.UnitDisc.Basic
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.NumberTheory.Pell
+import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Topology.Category.Compactum
 namespace P2MW.S_ModularCurve_coe_frickeInvolutionFull_modularUnitSeries_of_neZero
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ

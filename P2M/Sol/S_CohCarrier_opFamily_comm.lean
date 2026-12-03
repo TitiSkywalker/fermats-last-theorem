@@ -3,7 +3,6 @@ import Theorems.Thm_CohCarrier_heckeT_comm_of_prime
 import Theorems.Thm_CohCarrier_heckeT_diamondRaw_comm
 import Theorems.Thm_CohCarrier_diamondRaw_comm
 import Theorems.Thm_CohCarrier_exists_gamma0_lift_dvd
-import P2M.Util
 namespace P2MW.S_CohCarrier_opFamily_comm
 attribute [-instance] CohCarrier.GammaHLower_finiteIndex
 attribute [-simp] CohCarrier.uMat_apply_10 CohCarrier.rightQuotEquivOfDvd_apply CohCarrier.uMat_apply_11 CohCarrier.uMat_apply_01 CohCarrier.uMat_apply_00 CohCarrier.coe_uElt

@@ -1,3 +1,12 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.RepresentationTheory.Maschke
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import Definitions.Def_ModularCurve_KatzLevelPUniversal
 import P2M.Util

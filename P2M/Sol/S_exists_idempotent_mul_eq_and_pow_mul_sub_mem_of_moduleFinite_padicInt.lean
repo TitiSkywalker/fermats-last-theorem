@@ -1,6 +1,19 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Data.Int.Star
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.NumberTheory.Padics.RingHoms
+import Mathlib.Order.Category.FinBddDistLat
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.WittVector.Isocrystal
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import P2M.Sol.S_HenselianLocalRing_existsUnique_isIdempotentElem_mk_eq_of_moduleFinite
-import P2M.Util
 
 namespace P2MW.S_exists_idempotent_mul_eq_and_pow_mul_sub_mem_of_moduleFinite_padicInt
 

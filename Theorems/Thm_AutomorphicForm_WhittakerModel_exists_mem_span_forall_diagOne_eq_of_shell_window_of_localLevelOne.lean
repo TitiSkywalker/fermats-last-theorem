@@ -1,8 +1,6 @@
 import Mathlib
 import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
 import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AdelicDock_LocalEmbedding
 import P2M.Util
 import P2M.Sol.S_AutomorphicForm_WhittakerModel_exists_mem_span_forall_diagOne_eq_of_shell_window_of_localLevelOne
 

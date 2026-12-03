@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Category.GrpWithZero
 import Mathlib
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Definitions.Def_AlgebraicGeometry_KwPthPowerKerDExpansionEngine

@@ -1,8 +1,21 @@
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Quandle
+import Mathlib.Algebra.Ring.Subring.Order
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.HopfAlgebra.Quotient
+import Mathlib.RingTheory.Smooth.Field
+import Mathlib.Topology.Algebra.Localization
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import P2M.Sol.S_Algebra_exists_isStandardSmooth_surjective_localizationAway_basis_kaehlerDifferential_of_basis_residueField
 import Theorems.Thm_Algebra_exists_notMem_map_ker_eq_bot_of_surjective_of_isSmoothAt_of_finrank_le
 import P2M.Sol.S_Module_FinitePresentation_exists_notMem_basis_localizedModule_of_basis_residueField_tensor
-import P2M.Util
 
 namespace P2MW.S_Algebra_exists_smooth_surjective_localizationAway_basis_kaehlerDifferential_comap_eq_span
 

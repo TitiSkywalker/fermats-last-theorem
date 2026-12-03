@@ -1,10 +1,11 @@
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.CategoryTheory.Sites.Point.Monoidal
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Definitions.Def_SheafOfModules_Monoidal
 import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
 import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullbackSection_transposeSection_eq_zero_iff
 
 section E6Coev

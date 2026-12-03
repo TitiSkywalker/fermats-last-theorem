@@ -1,6 +1,7 @@
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.ModelTheory.Graph
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_SmoothOfRelativeDimension_isDiscreteValuationRing_stalk_of_isClosed
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_SmoothOfRelativeDimension_isDiscreteValuationRing_stalk_of_section
 

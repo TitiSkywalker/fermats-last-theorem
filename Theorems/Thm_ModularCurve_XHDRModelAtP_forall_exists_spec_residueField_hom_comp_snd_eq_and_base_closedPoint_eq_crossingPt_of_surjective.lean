@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
-import P2M.Util
 import P2M.Sol.S_ModularCurve_XHDRModelAtP_forall_exists_spec_residueField_hom_comp_snd_eq_and_base_closedPoint_eq_crossingPt_of_surjective
 
 set_option autoImplicit false

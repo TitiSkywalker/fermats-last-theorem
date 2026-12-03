@@ -1,3 +1,29 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.MonCat.FilteredColimits
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.CategoryTheory.Preadditive.CommGrp_
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.Seq.Defs
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.GroupTheory.Nilpotent
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_ModularForm_HeckeOperator
 import Definitions.Def_FLTPrelim_Modularity
@@ -5,7 +31,6 @@ import Definitions.Def_CuspForm_PrimitiveFormGamma1
 import Theorems.Thm_CuspFormClass_isZeroAt_heckeU
 import Theorems.Thm_ModularForm_mdifferentiable_heckeU
 import Theorems.Thm_ModularFormClass_qCoeff_heckeU
-import P2M.Util
 namespace P2MW.S_CuspForm_exists_gamma1_coe_eq_heckeU_of_dvd
 
 set_option autoImplicit false

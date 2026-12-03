@@ -1,8 +1,11 @@
 import Definitions.Def_CuspForm_HeckeAlgebra
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Complex.UnitDisc.Basic
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.NumberTheory.Pell
+import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 import Definitions.Def_GaloisRep_Adic
-import Definitions.Def_FLTPrelim_Modularity
 import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_rat
-import P2M.Util
 namespace P2MW.S_CuspForm_qCoeff_eq_apOfModel_of_charpoly_frobenius
 
 set_option autoImplicit false

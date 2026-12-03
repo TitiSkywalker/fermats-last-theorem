@@ -1,10 +1,32 @@
+import Mathlib.Algebra.Field.Shrink
+import Mathlib.Algebra.GroupWithZero.Shrink
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.Normed.Module.Shrink
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.CategoryTheory.Preadditive.CommGrp_
+import Mathlib.CategoryTheory.Preadditive.Schur
+import Mathlib.GroupTheory.Nilpotent
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.Bialgebra.Equiv
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
+import Mathlib.Topology.Instances.Shrink
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
 import Definitions.Def_AlgebraicGeometry_FppfCohomologyLES
 import Theorems.Thm_AlgebraicGeometry_Scheme_fppfKummerRow_of_epi_zsmul
 import Theorems.Thm_AlgebraicGeometry_Scheme_fppfKummerRow_naturality
 import Theorems.Thm_AlgebraicGeometry_Scheme_fppfCohomology_kernel_zsmul_eq_zero
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_shrink_fppfKummerRow_of_epi_zsmul
 
 set_option autoImplicit false

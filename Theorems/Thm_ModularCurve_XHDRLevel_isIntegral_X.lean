@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
-import P2M.Util
 import P2M.Sol.S_ModularCurve_XHDRLevel_isIntegral_X
 
 set_option autoImplicit false

@@ -1,8 +1,14 @@
 import Definitions.Def_GaloisRep_Adic
 import Theorems.Thm_ValuationSubring_exists_forall_pow_prime_pow_apply_eq_self_of_wild
-import Mathlib.RingTheory.Filtration
-import Mathlib.FieldTheory.Normal.Closure
-import P2M.Util
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
 namespace P2MW.S_GaloisRepAdic_exists_pow_prime_pow_eq_one_of_wild
 
 set_option autoImplicit false

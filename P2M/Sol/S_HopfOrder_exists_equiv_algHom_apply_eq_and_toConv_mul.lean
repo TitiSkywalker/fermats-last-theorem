@@ -1,3 +1,5 @@
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.RingTheory.GradedAlgebra.TensorProduct
 import Mathlib
 import Definitions.Def_HopfAlgebra_HopfOrderData
 import P2M.Util

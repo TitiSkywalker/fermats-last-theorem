@@ -1,4 +1,12 @@
-import Definitions.Def_ModularCurve_PeriodMapBundled
+import Mathlib.Algebra.GradedMonoid
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Combinatorics.Matroid.Init
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Definitions.Def_ModularCurve_PeriodMap
+import Mathlib.Analysis.Complex.UpperHalfPlane.FunctionsBoundedAtInfty
+import Mathlib.Analysis.InnerProductSpace.Defs
+import Mathlib.LinearAlgebra.SesquilinearForm.Basic
+import Mathlib.MeasureTheory.Integral.Bochner.L1
 import P2M.Util
 import P2M.Sol.S_ModularCurve_Period_IsEquivariantPrimitive_isParabolicHom_periodHom
 

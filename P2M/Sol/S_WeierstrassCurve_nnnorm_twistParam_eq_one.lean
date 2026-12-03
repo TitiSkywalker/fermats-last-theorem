@@ -1,8 +1,5 @@
 import Definitions.Def_TateCurve_QSeries
 import P2M.Util
-import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
-import Mathlib.Analysis.Normed.Ring.Ultra
-import Mathlib.Tactic
 
 namespace P2MW.S_WeierstrassCurve_nnnorm_twistParam_eq_one
 

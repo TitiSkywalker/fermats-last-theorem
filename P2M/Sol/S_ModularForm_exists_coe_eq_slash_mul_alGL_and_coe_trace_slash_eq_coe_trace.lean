@@ -1,9 +1,13 @@
+import Mathlib.Algebra.CharP.Pi
+import Mathlib.Algebra.GroupWithZero.Action.ConjAct
+import Mathlib.Data.Seq.Defs
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.LinearAlgebra.RootSystem.Defs
 import Mathlib
 import Definitions.Def_CohCarrier_Level
 import Definitions.Def_ModularForm_AtkinLehnerDatum
 import Theorems.Thm_ModularForm_AtkinLehnerDatum_exists_mem_Gamma0_alGL_mul_eq
 import P2M.Sol.S_SlashInvariantForm_coe_trace_slash_eq_coe_trace_of_coe_eq_slash
-import P2M.Util
 namespace P2MW.S_ModularForm_exists_coe_eq_slash_mul_alGL_and_coe_trace_slash_eq_coe_trace
 
 set_option autoImplicit false

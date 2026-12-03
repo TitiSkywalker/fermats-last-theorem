@@ -1,3 +1,5 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
 import Mathlib
 import Definitions.Def_WeierstrassCurve_VeluQuotientMap
 

@@ -1,3 +1,6 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.LinearAlgebra.RootSystem.Defs
 import Mathlib
 import Definitions.Def_Dieudonne_DatumAndHonda
 import Definitions.Def_Dieudonne_WittVectorHom

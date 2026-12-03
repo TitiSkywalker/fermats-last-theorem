@@ -1,11 +1,20 @@
 import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
 import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
 import Definitions.Def_EllipticCurve_PointReduction
 import P2M.Sol.S_WeierstrassCurve_exists_valuation_eq_exp_of_not_le_one
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import P2M.Sol.S_WeierstrassCurve_valuation_le_one_of_equation
 import Theorems.Thm_WeierstrassCurve_reducePoint_some
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_reducePoint_some_add_some_of_not_le_one
 
 set_option autoImplicit false

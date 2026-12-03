@@ -1,5 +1,4 @@
 import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.LinearAlgebra.Matrix.Notation
 import P2M.Util
 
 namespace P2MW.S_ModularCurve_exists_smul_one_add_smul_eq_diagonal_mul_of_mem_Gamma0

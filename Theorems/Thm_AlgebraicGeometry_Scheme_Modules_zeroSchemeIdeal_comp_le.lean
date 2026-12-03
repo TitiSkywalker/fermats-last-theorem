@@ -1,5 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_zeroSchemeIdeal_comp_le
 
 set_option autoImplicit false

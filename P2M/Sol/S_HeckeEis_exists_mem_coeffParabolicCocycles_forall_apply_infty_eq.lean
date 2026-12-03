@@ -1,3 +1,11 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Quaternion
+import Mathlib.Data.Seq.Defs
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.PiTensorProduct
 import Mathlib
 import Definitions.Def_Gamma0HeckeOperatorHom
 import Definitions.Def_ModularCurve_PeriodMap
@@ -6,7 +14,6 @@ import Definitions.Def_ProjectiveLineMatrixAction
 import Definitions.Def_IharaIota
 import P2M.Sol.S_Int_exists_modEq_and_modEq_and_isCoprime
 import P2M.Sol.S_Function_exists_eq_apply_sub_of_sum_range_minimalPeriod_eq_zero
-import P2M.Util
 namespace P2MW.S_HeckeEis_exists_mem_coeffParabolicCocycles_forall_apply_infty_eq
 
 set_option autoImplicit false

@@ -1,6 +1,5 @@
 import Mathlib
 import P2M.Sol.S_ModularCurve_exists_qExpansion_comp_smul_coeff_eq_and_eq_apply_of_gamma_invariant
-import P2M.Util
 
 namespace P2MW.S_ModularCurve_exists_qExpansion_slash_coeff_eq_and_eq_apply_of_gamma_of_even
 

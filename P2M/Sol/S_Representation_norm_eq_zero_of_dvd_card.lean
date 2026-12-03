@@ -1,8 +1,13 @@
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.FinEnum
+import Mathlib.ModelTheory.Basic
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_GroupCohomology_LocallyConstantClasses
 import Theorems.Thm_groupCohomology_inflationImage_antitone
 import Theorems.Thm_groupCohomology_finiteDimensional_inflationImage
-import P2M.Util
 
 namespace P2MW.S_Representation_norm_eq_zero_of_dvd_card
 

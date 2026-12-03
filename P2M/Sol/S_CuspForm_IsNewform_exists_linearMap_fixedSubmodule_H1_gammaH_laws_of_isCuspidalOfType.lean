@@ -7,6 +7,8 @@ import Definitions.Def_LocalNewvector_ReductionFunctor
 import Definitions.Def_CohCarrier_Level
 import Definitions.Def_NumberField_AdelicLevel
 import Definitions.Def_ModularCurve_PeriodOf
+import Definitions.Def_CuspForm_Petersson
+import Definitions.Def_ModularCurve_PeriodMapBundled
 import Definitions.Def_ModularCurve_FullLevelJacobian
 import Definitions.Def_ModularForm_HeckeOperator
 import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH

@@ -1,4 +1,4 @@
-import Definitions.Def_AlgebraicGeometry_IdealSheafHom
+import Mathlib.AlgebraicGeometry.IdealSheaf.Basic
 import Definitions.Def_AlgebraicCurve_UniversalDivisor
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite

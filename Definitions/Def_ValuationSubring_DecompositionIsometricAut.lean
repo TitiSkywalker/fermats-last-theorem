@@ -1,8 +1,8 @@
 import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Order.SuccPred.Tree
 import Definitions.Def_ValuationSubring_CompletionRatClosure
 import Definitions.Def_ValuationSubring_CompletionDecompositionAction
-import Mathlib.FieldTheory.Fixed
-import Mathlib.Topology.Algebra.Field
 
 set_option autoImplicit false
 

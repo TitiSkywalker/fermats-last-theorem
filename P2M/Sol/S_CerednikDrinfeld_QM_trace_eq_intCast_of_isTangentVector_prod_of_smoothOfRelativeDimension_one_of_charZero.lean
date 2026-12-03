@@ -1,9 +1,17 @@
+import Mathlib.Algebra.Azumaya.Defs
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Algebra.Quandle
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.Category.OmegaCompletePartialOrder
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_QMModuli
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawProd
-import Definitions.Def_QuaternionAlgebra_Order
 import Theorems.Thm_CerednikDrinfeld_QM_finrank_eq_of_range_iff_isTangentVector_of_smoothOfRelativeDimension
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_trace_eq_intCast_of_isTangentVector_prod_of_smoothOfRelativeDimension_one_of_charZero
 
 set_option autoImplicit false

@@ -1,10 +1,20 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.AlgebraicGeometry.Morphisms.Separated
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Meromorphic.Order
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Definitions.Def_AlgebraicCurve_IsCurveOver
 import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_CurveModel
 import P2M.Sol.S_Manifold_forall_eq_zero_or_forall_eventually_ne_zero_of_analyticAt_extChartAt_of_isConnected
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_Place_forall_not_le_preimage_or_finite_setOf_of_differentiableAt_appLE_of_isSeparated
 
 set_option autoImplicit false

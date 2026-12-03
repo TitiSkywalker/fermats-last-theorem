@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_MultCoveringFamily
 import Definitions.Def_ModularCurve_MultCoveringAnnuli
-import P2M.Util
 import P2M.Sol.S_ModularCurve_MultCovering_ord_nodeSrc_zeroChart_residue_of_digits
 attribute [-simp] AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring
 

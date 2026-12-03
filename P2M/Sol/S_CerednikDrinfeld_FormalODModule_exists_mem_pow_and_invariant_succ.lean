@@ -1,10 +1,15 @@
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Nilpotent.GeometricallyReduced
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_PointsV2
 import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_levelCoaction_of_subgroup_ideal_of_ne_zero
 import P2M.Sol.S_HopfAlgebra_exists_eq_coaction_sub_tmul_one_of_cocycle
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_exists_mem_pow_and_invariant_succ
 
 set_option autoImplicit false

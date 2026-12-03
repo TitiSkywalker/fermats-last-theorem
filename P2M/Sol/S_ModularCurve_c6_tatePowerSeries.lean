@@ -1,4 +1,5 @@
 import Definitions.Def_ModularCurve_TateFormal
+import Definitions.Def_ModularCurve_X0
 import Definitions.Def_ModularCurve_LaurentCoeff
 import P2M.Util
 namespace P2MW.S_ModularCurve_c6_tatePowerSeries

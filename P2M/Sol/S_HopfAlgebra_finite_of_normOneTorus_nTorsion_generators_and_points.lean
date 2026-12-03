@@ -1,7 +1,12 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+import Mathlib.RingTheory.WittVector.Isocrystal
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
-import Definitions.Def_GaloisRep_Flat
 import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_finite_of_normOneTorus_nTorsion_generators_and_points
 

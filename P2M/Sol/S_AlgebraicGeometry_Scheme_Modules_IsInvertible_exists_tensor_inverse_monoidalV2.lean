@@ -1,9 +1,12 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Definitions.Def_PresheafOfModules_InternalHom
-import Definitions.Def_SheafOfModules_MonoidalV2
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
-import P2M.Util
+import Definitions.Def_SheafOfModules_Monoidal
+import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
+import Definitions.Def_PresheafOfModules_PullbackMonoidal
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_tensor_inverse_monoidalV2
 
 section LinkageInlined_5b3a613b

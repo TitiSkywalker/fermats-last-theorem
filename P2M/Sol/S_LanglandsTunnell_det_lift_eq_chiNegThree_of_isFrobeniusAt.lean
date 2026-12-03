@@ -1,10 +1,16 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.Int.Star
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_GaloisRep_ModThreeCyclotomic
 import Definitions.Def_LanglandsTunnell_ExplicitLift
 import Definitions.Def_ModularForm_EisensteinChiNegThree
-import Definitions.Def_EllipticCurve_FrobeniusTrace
 import Theorems.Thm_ValuationSubring_IsFrobeniusAt_apply_eq_pow_of_pow_eq_one
-import P2M.Util
 namespace P2MW.S_LanglandsTunnell_det_lift_eq_chiNegThree_of_isFrobeniusAt
 
 set_option autoImplicit false

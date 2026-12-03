@@ -1,6 +1,13 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.CategoryTheory.Groupoid.Grpd.Basic
+import Mathlib.CategoryTheory.Groupoid.VertexGroup
+import Mathlib.CategoryTheory.Limits.SmallComplete
+import Mathlib.CategoryTheory.Monoidal.Cartesian.Normal
+import Mathlib.ModelTheory.Graph
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
-import P2M.Util
 namespace P2MW.S_ModularCurve_XHDRModelAtP_coe_ffEquiv_symm_germToFunctionField_inf_eq_coeffEmb
 
 set_option autoImplicit false

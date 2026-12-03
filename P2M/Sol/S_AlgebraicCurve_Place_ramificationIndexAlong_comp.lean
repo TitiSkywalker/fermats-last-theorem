@@ -1,6 +1,5 @@
 import Definitions.Def_AlgebraicCurve_Correspondence
 import Theorems.Thm_AlgebraicCurve_Place_restrictAlong_restrictAlong
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_Place_ramificationIndexAlong_comp
 
 set_option autoImplicit false

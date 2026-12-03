@@ -1,6 +1,5 @@
 import Definitions.Def_AlgebraicCurve_Correspondence
 import Theorems.Thm_AlgebraicCurve_SemilinearAut_correspondence_smul
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_SemilinearAut_pic0_correspondence_smul
 
 open AlgebraicCurve AlgebraicCurve.SemilinearAut

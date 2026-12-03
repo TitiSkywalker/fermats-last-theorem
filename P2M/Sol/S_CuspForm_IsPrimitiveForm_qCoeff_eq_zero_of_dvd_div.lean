@@ -1,9 +1,11 @@
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Probability.Kernel.Defs
 import Mathlib
 import Definitions.Def_ModularForm_HeckeOperator
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_CuspForm_PrimitiveFormGamma1
 import Theorems.Thm_CuspForm_exists_gamma1_div_coe_eq_heckeU_of_dvd_div
-import P2M.Util
 namespace P2MW.S_CuspForm_IsPrimitiveForm_qCoeff_eq_zero_of_dvd_div
 
 set_option autoImplicit false

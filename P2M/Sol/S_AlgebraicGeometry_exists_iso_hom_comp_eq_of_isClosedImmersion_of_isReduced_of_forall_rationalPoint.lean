@@ -1,6 +1,26 @@
+import Mathlib.Algebra.GradedMonoid
+import Mathlib.Algebra.Quandle
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
+import Mathlib.AlgebraicGeometry.Geometrically.Integral
+import Mathlib.AlgebraicGeometry.Morphisms.Proper
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.Abelian.Basic
+import Mathlib.CategoryTheory.GradedObject
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.CategoryTheory.Preadditive.CommGrp_
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RingTheory.LittleWedderburn
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_eq_of_isClosed_of_forall_rationalPoint_mem_iff
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_exists_iso_hom_comp_eq_of_isClosedImmersion_of_isReduced_of_forall_rationalPoint
 

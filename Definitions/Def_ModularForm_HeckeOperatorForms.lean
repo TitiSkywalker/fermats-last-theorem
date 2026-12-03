@@ -1,6 +1,13 @@
 import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 import Definitions.Def_ModularForm_HeckeOperator
 import Theorems.Thm_ModularForm_heckeT_slash_eq_self_of_mem_Gamma0
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.Algebra.Ring.BooleanRing
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.Probability.Kernel.Defs
+import Mathlib.RingTheory.LittleWedderburn
 import Theorems.Thm_ModularForm_heckeU_slash_eq_self_of_mem_Gamma0
 import Theorems.Thm_ModularForm_mdifferentiable_heckeT
 import Theorems.Thm_ModularForm_mdifferentiable_heckeU

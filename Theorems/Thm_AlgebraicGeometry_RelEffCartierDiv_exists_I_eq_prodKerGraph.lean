@@ -1,5 +1,4 @@
 import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSum
 import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_RelEffCartierDiv_exists_I_eq_prodKerGraph

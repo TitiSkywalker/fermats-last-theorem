@@ -1,10 +1,10 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import P2M.Sol.S_MeasureTheory_integral_abs_det_div_sq_mul_comp_moebius_real
 import P2M.Sol.S_AutomorphicForm_LocalIntertwining_tendsto_integral_sq_rpow_sub_one_mul_realAtom_nhdsGT_one_half
-import P2M.Util
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 namespace P2MW.S_AutomorphicForm_LocalIntertwining_bounded_and_tendsto_integral_moebiusShift_sub_integral_realAtom
 

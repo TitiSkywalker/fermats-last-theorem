@@ -1,6 +1,27 @@
+import Mathlib.AlgebraicGeometry.Artinian
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.AlgebraicGeometry.QuasiAffine
+import Mathlib.AlgebraicGeometry.Sites.Proetale
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.CategoryTheory.Sigma.Basic
+import Mathlib.CategoryTheory.SmallObject.Construction
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
+import Mathlib.Topology.Compactness.Paracompact
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.ExtremallyDisconnected
+import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
+import Mathlib.Topology.Order.LawsonTopology
+import Mathlib.Topology.Order.Priestley
+import Mathlib.Topology.Separation.AlexandrovDiscrete
+import Mathlib.Topology.Separation.Lemmas
+import Mathlib.Topology.Separation.LinearUpperLowerSetTopology
+import Mathlib.Topology.UniformSpace.Uniformizable
 import Mathlib
 import P2M.Sol.S_Algebra_FinitePresentation_of_faithfullyFlat_of_finitePresentation
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_LocallyOfFinitePresentation_of_comp_of_flat_of_surjective
 
 set_option autoImplicit false

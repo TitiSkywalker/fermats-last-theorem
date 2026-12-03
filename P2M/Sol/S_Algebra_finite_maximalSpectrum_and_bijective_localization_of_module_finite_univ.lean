@@ -3,15 +3,9 @@ import Mathlib.RingTheory.Noetherian.Defs
 import Mathlib.RingTheory.Idempotents
 import Mathlib.RingTheory.Spectrum.Prime.Topology
 import Mathlib.RingTheory.Artinian.Module
-import Mathlib.RingTheory.Artinian.Instances
 import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.RingTheory.Localization.AtPrime.Basic
-import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.Tactic.LinearCombination
 import P2M.Sol.S_IsAdicComplete_of_module_finite
 import P2M.Sol.S_IsLocalRing_isAdicComplete_of_module_finite
-import P2M.Util
 
 namespace P2MW.S_Algebra_finite_maximalSpectrum_and_bijective_localization_of_module_finite_univ
 

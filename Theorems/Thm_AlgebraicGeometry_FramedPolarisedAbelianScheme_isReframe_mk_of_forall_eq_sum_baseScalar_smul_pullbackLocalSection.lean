@@ -1,5 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_ThetaReframe
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_isReframe_mk_of_forall_eq_sum_baseScalar_smul_pullbackLocalSection
 
 set_option autoImplicit false

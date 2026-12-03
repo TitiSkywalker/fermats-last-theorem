@@ -1,4 +1,17 @@
 import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Quaternion
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
 import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_SpecialFormal_ModuliPackage_GPoint_eq_of_forall_map_eq_of_span_eq_top
 

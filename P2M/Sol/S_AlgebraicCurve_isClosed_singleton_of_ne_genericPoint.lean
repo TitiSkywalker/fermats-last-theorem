@@ -1,8 +1,20 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import P2M.Sol.S_Algebra_IsStandardSmoothOfRelativeDimension_isDiscreteValuationRing_localization_atPrime
-import P2M.Util
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_CurveModel
 
 namespace P2MW.S_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
 

@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_EisensteinTwoCoeff
-import Mathlib.Data.Nat.Prime.Basic
 import P2M.Util
 namespace P2MW.S_ModularCurve_eisensteinTwoCoeff_mul_level
 set_option autoImplicit false

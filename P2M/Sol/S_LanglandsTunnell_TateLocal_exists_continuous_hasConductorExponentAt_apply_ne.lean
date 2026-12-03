@@ -1,8 +1,5 @@
 import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
 import Theorems.Thm_LanglandsTunnell_TateLocal_exists_continuous_hasConductorExponentAt
-import Mathlib.Algebra.Module.CharacterModule
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import P2M.Util
 namespace P2MW.S_LanglandsTunnell_TateLocal_exists_continuous_hasConductorExponentAt_apply_ne
 
 set_option autoImplicit false

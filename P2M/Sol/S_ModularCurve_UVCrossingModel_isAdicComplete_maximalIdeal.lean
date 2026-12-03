@@ -1,9 +1,15 @@
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_UVCrossingModel
 import P2M.Sol.S_MvPowerSeries_isAdicComplete_maximalIdeal
 import P2M.Sol.S_IsLocalRing_isAdicComplete_map_maximalIdeal_quotient
 import P2M.Sol.S_MvPowerSeries_isNoetherianRing_fin
-import P2M.Util
 namespace P2MW.S_ModularCurve_UVCrossingModel_isAdicComplete_maximalIdeal
 
 set_option autoImplicit false

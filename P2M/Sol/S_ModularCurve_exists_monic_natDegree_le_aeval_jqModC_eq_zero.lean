@@ -1,6 +1,10 @@
 import Definitions.Def_ModularCurve_X0ModL
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Definitions.Def_ModularCurve_PhiGen
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_monic_natDegree_le_aeval_jqModC_eq_zero
 set_option autoImplicit false
 open Polynomial IntermediateField

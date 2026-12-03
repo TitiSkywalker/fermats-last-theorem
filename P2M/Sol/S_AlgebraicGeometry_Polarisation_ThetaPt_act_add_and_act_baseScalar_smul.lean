@@ -1,6 +1,8 @@
-import Definitions.Def_AlgebraicGeometry_ThetaGroupLaw
-import Definitions.Def_AlgebraicGeometry_ThetaLevelGroup
-import P2M.Util
+import Definitions.Def_AlgebraicGeometry_ThetaGroupAction
+import Mathlib.Algebra.Group.Translate
+import Mathlib.Data.FinEnum
+import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
+import Definitions.Def_AlgebraicGeometry_PolarisedAbelianSchemeOfType
 namespace P2MW.S_AlgebraicGeometry_Polarisation_ThetaPt_act_add_and_act_baseScalar_smul
 
 set_option autoImplicit false

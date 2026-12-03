@@ -1,5 +1,18 @@
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.Data.FinEnum
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.Order.Category.Semilat
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.Tactic.ENatToNat
 import Mathlib
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+import Definitions.Def_MvPolynomial_CrossingResolution
+import Definitions.Def_MvPolynomial_CrossingQuotient
 import P2M.Util
 namespace P2MW.S_MvPolynomial_CrossingQuotient_exists_section_basicOpen_sup_mul_eq_of_mul_eq
 

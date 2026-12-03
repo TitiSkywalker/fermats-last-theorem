@@ -3,7 +3,6 @@ import Definitions.Def_ModularCurve_NodeLocalized
 import Definitions.Def_ModularCurve_SupersingularNodes
 import Definitions.Def_ModularCurve_SupersingularModuli
 import Definitions.Def_ModularCurve_CuspidalClass
-import Definitions.Def_ModularCurve_ArithmeticGalois
 import Definitions.Def_AlgebraicCurve_GluedPic0
 import P2M.Util
 import P2M.Sol.S_ModularCurve_pointEval_kroneckerRemainder

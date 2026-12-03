@@ -1,7 +1,6 @@
 import Definitions.Def_ModularCurve_ModularUnit
 import Definitions.Def_ModularCurve_JqCoeff
 import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_X0
 import Definitions.Def_ModularCurve_PhiGen
 import Mathlib.NumberTheory.Cyclotomic.Basic
 import P2M.Util

@@ -1,3 +1,12 @@
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.Algebra.Ring.BooleanRing
+import Mathlib.CategoryTheory.Limits.Shapes.ConcreteCategory
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_Polynomial_DeuringPolynomial
 import P2M.Util

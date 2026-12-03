@@ -1,6 +1,7 @@
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import P2M.Sol.S_ModularCurve_XOneP_exists_intCast_sub_mem_maximalIdeal_of_isCyclotomicExtension
-import P2M.Util
 
 namespace P2MW.S_ModularCurve_XOneP_algebraMap_smul_eq_of_isCyclotomicExtension_of_charP
 

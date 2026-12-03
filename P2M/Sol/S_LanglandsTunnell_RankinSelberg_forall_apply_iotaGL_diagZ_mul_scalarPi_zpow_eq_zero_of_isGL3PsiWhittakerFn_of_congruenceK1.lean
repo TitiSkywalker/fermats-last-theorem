@@ -6,6 +6,7 @@ import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
 import Definitions.Def_LanglandsTunnell_RSCarrier
 
 import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
+import Lean
 import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
 import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
 import P2M.Util

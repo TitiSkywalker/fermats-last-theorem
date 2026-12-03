@@ -1,6 +1,11 @@
 import Mathlib.NumberTheory.NumberField.AdeleRing
 import Mathlib.NumberTheory.NumberField.FinitePlaces
 import Definitions.Def_Mathlib_LinearAlgebra_Countable
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.RingTheory.LaurentSeries
+import Mathlib.Topology.Category.Compactum
+import Mathlib.Topology.Category.UniformSpace
 import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
 import P2M.Util
 

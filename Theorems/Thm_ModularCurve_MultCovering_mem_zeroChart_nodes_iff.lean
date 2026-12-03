@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_MultCoveringCharts
-import P2M.Util
 import P2M.Sol.S_ModularCurve_MultCovering_mem_zeroChart_nodes_iff
 
 set_option autoImplicit false

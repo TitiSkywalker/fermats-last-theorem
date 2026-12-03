@@ -1,7 +1,35 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Quandle
+import Mathlib.Algebra.Ring.Subring.Order
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.ModelTheory.Order
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.NumberTheory.Padics.HeightOneSpectrum
+import Mathlib.NumberTheory.Padics.RingHoms
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_Submodule_LocalBox
 import Theorems.Thm_Submodule_mem_localBox_iff_exists_eq_sum_basis_tmul
-import P2M.Util
 namespace P2MW.S_Submodule_exists_mem_add_one_tmul_pow_mul_of_mem_localBox
 
 set_option autoImplicit false

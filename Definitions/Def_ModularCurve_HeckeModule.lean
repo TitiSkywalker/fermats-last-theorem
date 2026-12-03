@@ -1,4 +1,5 @@
 import Definitions.Def_ModularCurve_HeckeOperatorTotal
+import Definitions.Def_ModularCurve_ArithmeticGalois
 import Definitions.Def_HeckeGalois_EichlerShimura
 
 set_option autoImplicit false

@@ -1,7 +1,10 @@
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import P2M.Sol.S_Algebra_IsStandardSmoothOfRelativeDimension_isDiscreteValuationRing_localization_atPrime
 import P2M.Sol.S_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
-import P2M.Util
+import Definitions.Def_AlgebraicCurve_CurveModel
 
 namespace P2MW.S_AlgebraicCurve_infinite_setOf_isClosed_singleton
 

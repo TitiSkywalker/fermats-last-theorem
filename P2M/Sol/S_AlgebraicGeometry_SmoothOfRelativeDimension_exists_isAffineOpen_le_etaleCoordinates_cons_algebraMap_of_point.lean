@@ -1,9 +1,20 @@
+import Mathlib.Algebra.Azumaya.Defs
+import Mathlib.Algebra.Quandle
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Algebra.Ring.Subring.Order
+import Mathlib.AlgebraicGeometry.Morphisms.Etale
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_KaehlerModule
 import P2M.Sol.S_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
-import P2M.Sol.S_IsRegularLocalRing_isDomain
 import P2M.Sol.S_IsLocalization_AtPrime_exists_notMem_forall_isDomain_away_of_isReduced
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_SmoothOfRelativeDimension_exists_isAffineOpen_le_etaleCoordinates_cons_algebraMap_of_point
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 

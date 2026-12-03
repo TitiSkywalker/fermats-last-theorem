@@ -2,7 +2,6 @@ import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.Topology.Algebra.Support
 import P2M.Util
 import P2M.Sol.S_DixmierMalliavin_exists_eq_integral_mul_comp_mul_exp_smul_add
 

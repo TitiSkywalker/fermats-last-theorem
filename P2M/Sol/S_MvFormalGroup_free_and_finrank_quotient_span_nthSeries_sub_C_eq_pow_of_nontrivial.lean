@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
 import Mathlib
 import Definitions.Def_MvFormalGroup_BasicV2
 import Definitions.Def_MvFormalGroup_EndRingV2
@@ -6,7 +7,6 @@ import Definitions.Def_MvFormalGroup_PointsV2
 import Theorems.Thm_MvFormalGroup_exists_forall_existsUnique_eq_sum_subst_nthSeries_mul_of_finrank_eq_pow
 import P2M.Sol.S_MvPowerSeries_exists_C_add_sum_X_sub_C_mul_of_mem_radical_of_isAdicComplete
 import P2M.Sol.S_IsAdicComplete_of_module_finite_free_span_natCast
-import P2M.Util
 namespace P2MW.S_MvFormalGroup_free_and_finrank_quotient_span_nthSeries_sub_C_eq_pow_of_nontrivial
 attribute [-instance] instTopologicallyFGOfFiniteType
 

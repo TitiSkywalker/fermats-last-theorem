@@ -1,3 +1,5 @@
+import Mathlib.Algebra.CharP.Pi
+import Mathlib.Algebra.GroupWithZero.Action.ConjAct
 import Mathlib
 import Definitions.Def_CohCarrier_Level
 import Definitions.Def_ModularCurve_X1
@@ -5,12 +7,11 @@ import Definitions.Def_ModularCurve_XH
 import Definitions.Def_ModularCurve_FullLevelJacobian
 import Definitions.Def_ModularCurve_FullLevelLevelAutAt
 import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_KatzLevelPCusps
+import Definitions.Def_ModularCurve_KatzLevelP
 import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
 import Definitions.Def_ModularForm_HeckeOperator
 import P2M.Sol.S_PeriodPair_exists_gamma1_two_eq_weierstrassP_and_slash_and_qExpansion_coeff
 import Theorems.Thm_ModularCurve_toricPoint_level_mul
-import P2M.Util
 namespace P2MW.S_ModularCurve_FullLevel_Diamond_exists_modularForm_qExpansion_eq_coeff_toricGenKernel_and_slash_conjElemN_eq
 
 set_option autoImplicit false

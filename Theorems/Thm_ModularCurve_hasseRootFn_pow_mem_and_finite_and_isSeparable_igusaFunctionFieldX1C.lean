@@ -3,6 +3,7 @@ import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
 import P2M.Util
 import P2M.Sol.S_ModularCurve_hasseRootFn_pow_mem_and_finite_and_isSeparable_igusaFunctionFieldX1C
+import Definitions.Def_ModularCurve_JqCoeff
 attribute [-instance] WeierstrassCurve.Affine.Point.instFinite
 attribute [-simp] ModularCurve.jqNModC_one
 

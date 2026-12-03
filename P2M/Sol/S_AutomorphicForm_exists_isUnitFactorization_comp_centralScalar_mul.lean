@@ -2,6 +2,7 @@ import Definitions.Def_AutomorphicForm_TwistedOrbital
 import Definitions.Def_AutomorphicForm_AdelicLsXi
 import Definitions.Def_AutomorphicForm_LocalOrbitalBase
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_exists_isUnitFactorization_comp_centralScalar_mul
 
 set_option autoImplicit false

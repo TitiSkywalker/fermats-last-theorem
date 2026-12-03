@@ -1,5 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_OModulePresheafLerayDoubleComplex
-import Mathlib.LinearAlgebra.Quotient.Pi
 import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_OModulePresheaf_Leray_nonempty_E2I_equiv
 

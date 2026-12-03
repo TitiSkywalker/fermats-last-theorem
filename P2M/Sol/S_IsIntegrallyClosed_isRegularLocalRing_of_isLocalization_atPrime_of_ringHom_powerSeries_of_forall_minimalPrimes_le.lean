@@ -1,7 +1,13 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Data.Num.Lemmas
+import Mathlib.RingTheory.PowerSeries.Inverse
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import P2M.Sol.S_IsIntegrallyClosed_span_singleton_eq_of_minimalPrimes_eq_singleton_of_map_eq_maximalIdeal
 import P2M.Sol.S_Localization_AtPrime_isDiscreteValuationRing_of_height_eq_one
-import P2M.Util
 
 namespace P2MW.S_IsIntegrallyClosed_isRegularLocalRing_of_isLocalization_atPrime_of_ringHom_powerSeries_of_forall_minimalPrimes_le
 

@@ -1,8 +1,13 @@
+import Mathlib.Algebra.Lie.Derivation.Basic
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import Definitions.Def_Dieudonne_DatumAndHonda
 import Definitions.Def_Dieudonne_WittVectorHom
 import Definitions.Def_Dieudonne_WittHomColimit
-import Definitions.Def_PDivisibleGroup_Basic
 import P2M.Util
 namespace P2MW.S_PDivisibleGroup_exists_compatible_lift_coeff_eq_of_surjective_tower_zmodp
 

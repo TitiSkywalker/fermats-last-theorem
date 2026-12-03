@@ -1,7 +1,24 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.EllipticCurve.Jacobian.Basic
+import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
+import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.ModelTheory.Graph
+import Mathlib.NumberTheory.FLT.Polynomial
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 import Mathlib
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Definitions.Def_WeierstrassCurve_FunctionFieldQuadratic
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
 import P2M.Util
 namespace P2MW.S_WeierstrassCurve_Affine_FunctionField_addX_addY_specialize_at_place
 

@@ -1,6 +1,8 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Analysis.Normed.Lp.lpSpace
+import Mathlib.RingTheory.Bialgebra.Equiv
 import Mathlib
 import P2M.Sol.S_MeasureTheory_integral_mul_eq_integral_mul_of_integral_subgroup_translate_eq_one
-import P2M.Util
 
 namespace P2MW.S_MeasureTheory_integral_mul_eq_integral_integral_subgroup_mul_mul_of_forall_integral_translate_eq_one
 

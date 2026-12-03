@@ -3,8 +3,6 @@ import Definitions.Def_ModularCurve_LaurentCoeff
 import Definitions.Def_ModularCurve_JqCoeff
 import Theorems.Thm_ModularCurve_coeffMap_qExpand
 import Theorems.Thm_ModularCurve_coeffMap_injective
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import P2M.Util
 namespace P2MW.S_ModularCurve_finrank_adjoin_jqNModC_le
 
 noncomputable section

@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_QuaternionAlgebra_ClassSetHecke
-import Definitions.Def_QuaternionAlgebra_Order
 import P2M.Util
 import P2M.Sol.S_QuaternionAlgebra_IsOrder_finite_setOf_exists_mem_quotientMk_eq_of_subset_primeHeckeSet
 

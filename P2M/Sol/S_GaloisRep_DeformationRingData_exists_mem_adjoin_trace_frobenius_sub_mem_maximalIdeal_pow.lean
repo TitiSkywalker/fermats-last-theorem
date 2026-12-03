@@ -1,3 +1,5 @@
+import Mathlib.Algebra.BrauerGroup.Defs
+import Mathlib.AlgebraicGeometry.Morphisms.FormallyUnramified
 import Mathlib
 import Definitions.Def_GaloisRep_DeformationRingData
 import Theorems.Thm_FrobeniusDensity_exists_isFrobeniusAt_conj_mem_of_le_ker
@@ -10,7 +12,6 @@ import Theorems.Thm_ResidualGaloisRep_charpoly_baseChangeAlong
 import Theorems.Thm_GaloisRepAdic_charpoly_residual
 import Theorems.Thm_GaloisRepAdic_charpoly_baseChangeAlong
 import Theorems.Thm_GaloisRepAdic_trace_baseChangeAlong
-import P2M.Util
 namespace P2MW.S_GaloisRep_DeformationRingData_exists_mem_adjoin_trace_frobenius_sub_mem_maximalIdeal_pow
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal Deep.NTSupply.instNormalRayClassSubgroup NumberField.NormResidueChar.fintype_G NumberField.NormResidueChar.finite_G
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec

@@ -1,5 +1,6 @@
 import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_exists_iUnion_centreCutSiegelSet_mem_nhds
 
 set_option autoImplicit false

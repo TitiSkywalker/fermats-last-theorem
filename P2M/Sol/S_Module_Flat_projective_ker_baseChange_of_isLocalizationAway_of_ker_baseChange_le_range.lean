@@ -1,7 +1,24 @@
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.Basic
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.CategoryTheory.Preadditive.CommGrp_
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Bialgebra.Equiv
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.WittVector.Isocrystal
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_TwoChartCech
 import Theorems.Thm_Module_Flat_flat_ker_and_bijective_kerBaseChangeHom_of_forall_ker_le_range
-import P2M.Util
 namespace P2MW.S_Module_Flat_projective_ker_baseChange_of_isLocalizationAway_of_ker_baseChange_le_range
 
 set_option autoImplicit false

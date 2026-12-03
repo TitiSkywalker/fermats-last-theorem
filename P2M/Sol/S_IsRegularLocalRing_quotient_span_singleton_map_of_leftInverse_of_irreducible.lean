@@ -1,7 +1,8 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.RingTheory.Bialgebra.Equiv
 import Mathlib
 import P2M.Sol.S_IsRegularLocalRing_quotient_span_singleton_of_notMem_sq_of_forall_minimalPrimes_notMem
 import P2M.Sol.S_IsRegularLocalRing_isDomain
-import P2M.Util
 
 namespace P2MW.S_IsRegularLocalRing_quotient_span_singleton_map_of_leftInverse_of_irreducible
 

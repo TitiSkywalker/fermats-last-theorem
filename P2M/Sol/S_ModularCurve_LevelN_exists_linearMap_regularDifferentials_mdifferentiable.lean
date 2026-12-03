@@ -1,9 +1,25 @@
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Algebra.Quandle
+import Mathlib.Algebra.Regular.Pi
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.StructureSheaf
+import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Analysis.Quaternion
+import Mathlib.Data.Seq.Defs
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.ModelTheory.Basic
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Topology.Algebra.ProperAction.Basic
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_ModularCurve_LevelNFunctionField
 import Definitions.Def_AlgebraicCurve_RegularDifferentials
 import P2M.Sol.S_WLight_levelN_structure_package
 import Theorems.Thm_AlgebraicCurve_Place_exists_of_orderMap
-import P2M.Util
 namespace P2MW.S_ModularCurve_LevelN_exists_linearMap_regularDifferentials_mdifferentiable
 
 set_option autoImplicit false

@@ -1,8 +1,5 @@
 import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Analytic.IsolatedZeros
-import Mathlib.Analysis.Analytic.Uniqueness
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Algebra.Polynomial.Eval.Defs
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import P2M.Util
 

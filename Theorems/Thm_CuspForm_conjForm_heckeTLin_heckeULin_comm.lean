@@ -1,5 +1,4 @@
 import Definitions.Def_ModularForm_HeckeOperatorForms
-import P2M.Util
 import P2M.Sol.S_CuspForm_conjForm_heckeTLin_heckeULin_comm
 set_option autoImplicit false
 

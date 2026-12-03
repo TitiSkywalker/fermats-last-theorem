@@ -1,10 +1,20 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_AutomorphicForm_LocalOrbitalBase
 import Definitions.Def_AdelicDock_LocalEmbedding
 import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
 import Theorems.Thm_AutomorphicForm_secondCountableTopology_and_locallyCompactSpace_gl_two_and_isClosed_range_unipotentGL2Hom
 import P2M.Sol.S_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
-import P2M.Util
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_forall_setIntegral_translate_eq_mul_sum_linearMap_of_admissible
 
 set_option autoImplicit false

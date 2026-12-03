@@ -5,7 +5,6 @@ import Definitions.Def_ModularCurve_LegendreJ
 import Definitions.Def_ModularCurve_JWidth
 import Theorems.Thm_ModularCurve_sum_inv_jWidth_of_deuringPolynomial
 import Theorems.Thm_ModularCurve_ssJSetHasse_eq_image_legendreJ_toFinset
-import P2M.Util
 namespace P2MW.S_ModularCurve_sum_inv_jWidth_of_ssJSetHasse
 
 set_option autoImplicit false

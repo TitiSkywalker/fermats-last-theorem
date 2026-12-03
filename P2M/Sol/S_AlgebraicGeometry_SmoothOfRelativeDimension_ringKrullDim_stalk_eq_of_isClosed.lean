@@ -1,6 +1,12 @@
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
+import Mathlib.RingTheory.KrullDimension.Polynomial
+import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_le
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_SmoothOfRelativeDimension_ringKrullDim_stalk_eq_of_isClosed
 

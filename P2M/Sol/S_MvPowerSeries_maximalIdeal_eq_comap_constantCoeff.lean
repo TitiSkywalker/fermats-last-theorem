@@ -1,5 +1,24 @@
 import Mathlib.RingTheory.MvPowerSeries.Inverse
-import Mathlib.RingTheory.AdicCompletion.Noetherian
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Rat.Floor
+import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
+import Mathlib.Tactic.Continuity.Init
+import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Tactic.Positivity.Finset
+import Lean.Elab.Declaration
+import Lean.Meta.Tactic.NormCast
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
+import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+import Mathlib.Algebra.Order.Round
+import Mathlib.Data.Finset.Density
+import Mathlib.Data.Nat.Cast.Field
+import Mathlib.Data.Nat.Factorization.Basic
+import Mathlib.Data.Nat.Factorization.Induction
+import Mathlib.Data.Nat.Periodic
+import Mathlib.RingTheory.Jacobson.Ideal
+import Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
+import Mathlib.RingTheory.Spectrum.Maximal.Defs
 import P2M.Util
 
 namespace P2MW.S_MvPowerSeries_maximalIdeal_eq_comap_constantCoeff

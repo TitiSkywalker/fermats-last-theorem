@@ -1,9 +1,6 @@
 import P2M.Sol.S_NumberField_mixedEmbedding_trace_mixedEmbedding
 import P2M.Sol.S_NumberField_mixedEmbedding_traceForm_mixedSpace_nondegenerate
-import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
 import Mathlib.RingTheory.DedekindDomain.Different
-import Mathlib.LinearAlgebra.BilinearForm.DualLattice
-import P2M.Util
 
 namespace P2MW.S_NumberField_mixedEmbedding_coe_dualSubmodule_flip_traceForm_idealLattice
 

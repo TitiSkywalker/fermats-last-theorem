@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDifferentialsModL
-import P2M.Util
 import P2M.Sol.S_ModularCurve_heckeBetaModLHDefined
 
 set_option autoImplicit false

@@ -1,9 +1,10 @@
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.FieldTheory.IsRealClosed.Basic
 import Mathlib
 import Definitions.Def_NumberField_AdelicFourier
 import Definitions.Def_NumberField_AdelicBox
 import Definitions.Def_AutomorphicForm_WhittakerCoefficient
 import Theorems.Thm_NumberField_AdelicFourier_forall_addChar_finitePart_mul_eq_one_iff_mem_traceDual
-import P2M.Util
 namespace P2MW.S_NumberField_AdelicFourier_forall_addChar_finitePart_mul_eq_one_iff_exists_mem_traceDual
 
 set_option autoImplicit false

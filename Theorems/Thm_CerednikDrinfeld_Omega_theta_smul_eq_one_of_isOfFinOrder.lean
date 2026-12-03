@@ -1,8 +1,5 @@
 import Definitions.Def_CerednikDrinfeld_ThetaMer
 import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
-import Definitions.Def_CerednikDrinfeld_MumfordQuotient
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.GroupTheory.OrderOfElement
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_Omega_theta_smul_eq_one_of_isOfFinOrder
 

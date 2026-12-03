@@ -1,11 +1,28 @@
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Order.Sub.Prod
+import Mathlib.Algebra.Quandle
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.ModelTheory.Order
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
-import Definitions.Def_MvFormalGroup_BasicV2
 import P2M.Sol.S_MvPowerSeries_exists_wittVector_forall_coeff_ghostComponent_eq_of_forall_natCast_mul_coeff_mem
 import P2M.Sol.S_MvPowerSeries_le_mul_degree_of_coeff_coeff_ne_zero_of_forall_coeff_ghostComponent_eq
 import P2M.Sol.S_WittVector_coeff_mem_span_pow_sub_of_forall_ghostComponent_mem_span_pow
 import P2M.Sol.S_WittVector_add_coeff_eq_of_forall_coeff_eq_zero
 import P2M.Sol.S_WittVector_coeff_eq_coeff_of_forall_ghostComponent_eq
-import P2M.Util
 
 namespace P2MW.S_MvFormalGroup_coeff_mem_span_sup_pow_of_forall_coeff_ghostComponent_eq_logCovector_of_slope
 

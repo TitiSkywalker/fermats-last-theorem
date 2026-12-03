@@ -1,7 +1,10 @@
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_SheafOfModules_MonoidalV2
-import P2M.Util
+import Definitions.Def_SheafOfModules_Monoidal
+import P2M.Sol.S_PresheafOfModules_isMonoidal_inverseImage_W_toPresheaf
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_unitHom_app_eq_mul
 
 set_option autoImplicit false

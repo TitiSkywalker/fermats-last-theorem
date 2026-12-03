@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import P2M.Util
 import P2M.Sol.S_ModularCurve_JZeroNeronObjectAtP_exists_nsmul_eq_of_coprime
 
 set_option autoImplicit false

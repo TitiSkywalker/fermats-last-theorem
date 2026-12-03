@@ -1,3 +1,5 @@
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 import Definitions.Def_ModularCurve_X1
@@ -6,11 +8,8 @@ import Definitions.Def_ModularCurve_FullLevelJacobian
 import Definitions.Def_DrinfeldCurve_CoordRing
 import Definitions.Def_DrinfeldCurve_LocalChart
 import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_ConstantReduction
 import Definitions.Def_ModularCurve_JqCoeff
 import Theorems.Thm_ModularCurve_FullLevel_isLevelAutAt_unique_mul_one_of_exists_ringHom_of_eq_levelH_inf_ker
-import P2M.Util
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevelOne_exists_levelAut_pow_eq_and_forall_eq_pow_blowupChart_of_eq_adjoin_of_drinfeldChartWitness_linked_of_dvd
 
 set_option autoImplicit false

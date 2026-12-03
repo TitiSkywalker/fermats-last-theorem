@@ -1,7 +1,7 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
 import Mathlib
 import P2M.Sol.S_ValuationSubring_toSubring_eq_integralClosure_and_finite_and_isDiscreteValuationRing_of_henselian
 import P2M.Sol.S_HenselianLocalRing_of_isIntegral_of_isLocalRing
-import P2M.Util
 
 namespace P2MW.S_ValuationSubring_isDiscreteValuationRing_and_henselianLocalRing_comap_of_finiteDimensional
 

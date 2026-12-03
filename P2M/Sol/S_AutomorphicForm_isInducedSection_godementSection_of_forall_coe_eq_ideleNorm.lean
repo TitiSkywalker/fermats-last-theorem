@@ -1,6 +1,7 @@
 import Definitions.Def_AutomorphicForm_GodementSection
 import Definitions.Def_AutomorphicForm_InducedSection
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_isInducedSection_godementSection_of_forall_coe_eq_ideleNorm
 
 set_option autoImplicit false

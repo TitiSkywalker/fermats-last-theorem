@@ -1,6 +1,7 @@
 import Definitions.Def_AutomorphicForm_TwistedOrbital
 import Definitions.Def_NumberField_AdelicHaar
 import P2M.Sol.S_NumberField_AdicCompletion_map_linearMap_eq_norm_det_inv_smul_of_isAddHaarMeasure
+import Lean
 import P2M.Util
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_exists_forall_lintegral_semiLocalHaar_eq_mul_lintegral_pi_norm_algebraNorm_det_inv_sq

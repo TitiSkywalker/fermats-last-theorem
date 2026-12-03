@@ -1,8 +1,22 @@
+import Mathlib.Algebra.Algebra.Subalgebra.Order
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Ring.Subring.Order
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.GradedAlgebra.Noetherian
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_HopfAlgebra_HopfKer
 import Theorems.Thm_HopfAlgebra_isHopfGalois_of_surjective
 import Theorems.Thm_HopfAlgebra_finite_projective_hopfKer_of_surjective
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_surjective_of_bijective_of_bijOn_hopfKer
 
 set_option autoImplicit false

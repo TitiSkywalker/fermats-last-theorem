@@ -1,7 +1,5 @@
 import Definitions.Def_CerednikDrinfeld_ThetaMer
 import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
-import Definitions.Def_CerednikDrinfeld_MumfordQuotient
-import Mathlib.GroupTheory.Transfer
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_Omega_theta_eq_prod_theta_comp_subtype_and_thetaMer_eq_prod
 

@@ -1,9 +1,16 @@
+import Mathlib.Algebra.Ring.WithZero
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.Order.Category.CompleteLat
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.GradedAlgebra.Noetherian
 import Mathlib
 import Definitions.Def_ArtinL_Abelian
 import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
 import Theorems.Thm_Ideal_inertia_pow_succ_eq_map_lowerRamificationGroup_of_dense
 import Theorems.Thm_IsLocalRing_forall_mem_upperRamificationGroup_iff_finsum_indicator_lt
-import P2M.Util
 namespace P2MW.S_ArtinL_Abelian_forall_mem_upperRamificationGroup_apply_eq_one_of_conductorExponent_le
 
 set_option autoImplicit false

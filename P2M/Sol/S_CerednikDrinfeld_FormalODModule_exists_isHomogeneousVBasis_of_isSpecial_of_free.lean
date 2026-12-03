@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Order.Ring.Cone
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_CartierModule
@@ -9,7 +10,6 @@ import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
 import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
 import Theorems.Thm_CerednikDrinfeld_FormalODModule_isCompl_gradedPiece_zero_one_of_isCompl_lieZero_lieOne
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_exists_isHomogeneousVBasis_of_isSpecial_of_free
 attribute [-simp] MvPowerSeries.blockPermEmbed_apply
 

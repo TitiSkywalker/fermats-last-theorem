@@ -1,3 +1,4 @@
+import Mathlib.CategoryTheory.MarkovCategory.Positive
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
@@ -7,11 +8,9 @@ import Definitions.Def_AlgebraicGeometry_RelPicardChartSections
 import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
 import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
-import Definitions.Def_JacJ1Iface
 import Definitions.Def_SheafOfModules_Monoidal
 
 import Theorems.Thm_AlgebraicGeometry_RelPicard_exists_fibreIso_hom_comp_eq
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_RelPicard_twoGluedSmoothCurveDegenerations_baseChange
 
 set_option autoImplicit false

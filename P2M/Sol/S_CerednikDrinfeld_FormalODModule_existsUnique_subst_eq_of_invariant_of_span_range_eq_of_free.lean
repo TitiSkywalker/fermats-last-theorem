@@ -1,10 +1,13 @@
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.GroupTheory.MonoidLocalization.Order
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 import P2M.Sol.S_MvPowerSeries_exists_eq_sum_subst_mul_of_span_quotient_eq_top
 import P2M.Sol.S_MvPowerSeries_eq_of_sum_subst_mul_eq_of_basis_quotient_map_residue
 import P2M.Sol.S_MvPowerSeries_exists_algEquiv_tensorProduct_quotient_span_map_of_X_pow_mem
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_existsUnique_subst_eq_of_invariant_of_span_range_eq_of_free
 attribute [-instance] instTopologicallyFGOfFiniteType
 

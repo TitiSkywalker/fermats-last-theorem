@@ -2,6 +2,7 @@ import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
 import Definitions.Def_NumberField_TateGlobalZeta
 import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_CubicInductionForm_whittakerLoc_scalar_mul_eq_localChar_centralChar_mul
 
 set_option autoImplicit false

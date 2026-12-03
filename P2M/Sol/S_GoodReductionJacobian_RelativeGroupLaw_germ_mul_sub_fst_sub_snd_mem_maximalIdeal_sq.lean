@@ -1,7 +1,23 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Azumaya.Defs
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Artinian
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Order.Category.Semilat
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawAction
+import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 import P2M.Sol.S_AlgebraicGeometry_maximalIdeal_stalk_pullback_eq_map_stalkMap_fst_sup_map_stalkMap_snd_of_section
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_germ_mul_sub_fst_sub_snd_mem_maximalIdeal_sq
 
 set_option autoImplicit false

@@ -1,8 +1,12 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.CategoryTheory.Triangulated.HomologicalFunctor
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
+import Mathlib.RingTheory.Bialgebra.Hom
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
 import Definitions.Def_GroupCohomology_TateDimensionShift
 import Theorems.Thm_Rep_exists_hom_dimShiftDownObj_trivial_leftRegular
-import P2M.Util
 namespace P2MW.S_Rep_exists_shortExact_map_two_eq_zero
 
 set_option autoImplicit false

@@ -1,9 +1,11 @@
+import Mathlib.NumberTheory.NumberField.Ideal.Basic
+import Mathlib.RingTheory.Frobenius
+import Mathlib.RingTheory.Polynomial.UniversalFactorizationRing
 import Mathlib
 import Definitions.Def_ArtinL_EulerFactor
 import Theorems.Thm_ArtinL_eulerFactorAt_eq_eulerFactor
 import Theorems.Thm_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom
 import Theorems.Thm_ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure
-import P2M.Util
 namespace P2MW.S_ArtinL_eulerFactor_eq_charpolyRev_restrict_arithFrobAt
 
 set_option autoImplicit false

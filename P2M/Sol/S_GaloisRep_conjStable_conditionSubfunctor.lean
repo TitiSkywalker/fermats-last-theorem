@@ -1,9 +1,9 @@
+import Mathlib.Computability.TuringMachine.Computable
 import Mathlib
-import Definitions.Def_GaloisRep_DeformationCondition
+import Definitions.Def_GaloisRep_Adic
 import Definitions.Def_GaloisRep_ConditionLifts
 import Definitions.Def_Deformations_ConjQuotSubfunctor
 import Theorems.Thm_Deformation_conjStable_liftFunctor
-import P2M.Util
 namespace P2MW.S_GaloisRep_conjStable_conditionSubfunctor
 
 set_option autoImplicit false

@@ -1,6 +1,7 @@
 import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionSheaf
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.GroupTheory.Schreier
 import P2M.Sol.S_Module_exists_smul_smul_eq_and_smul_eq_iff_mem_iSup_torsionBySet_pow_of_finite
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_heckeAlg_tower_smul_smul_eq_and_smul_eq_iff_mem_eisensteinPrimaryTorsionBar
 set_option autoImplicit false
 open ModularCurve

@@ -5,7 +5,6 @@ import Theorems.Thm_AlgebraicCurve_Place_taylorCoeff_succ_eq_taylorCoeff_taylorR
 import Theorems.Thm_AlgebraicCurve_Place_taylorRem_mem_toValuationSubring
 import Theorems.Thm_AlgebraicCurve_Place_taylorCoeff_add
 import Theorems.Thm_AlgebraicCurve_Place_taylorCoeff_smul
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_Place_taylorCoeff_mul
 
 set_option autoImplicit false

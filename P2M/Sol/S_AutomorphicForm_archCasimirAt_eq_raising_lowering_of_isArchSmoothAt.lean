@@ -1,6 +1,5 @@
 import Definitions.Def_AutomorphicForm_ArchDerivCasimir
 import Theorems.Thm_AutomorphicForm_archDerivAt_commutator_of_isArchSmoothAt
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_archCasimirAt_eq_raising_lowering_of_isArchSmoothAt
 
 set_option autoImplicit false

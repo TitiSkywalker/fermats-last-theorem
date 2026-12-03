@@ -1,3 +1,13 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Analysis.Normed.Algebra.TrivSqZeroExt
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
@@ -9,7 +19,6 @@ import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAt
 import Theorems.Thm_AlgebraicGeometry_SmallExtension_existsUnique_isTangentOfPair_of_flat
 import Theorems.Thm_AlgebraicGeometry_RelTangentPoints_existsUnique_comp_openInclusion_eq
 import Theorems.Thm_AlgebraicGeometry_RelTangentPoints_comp_translate_eq_translate_comp
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAt_add_smul_of_apply_eq_add_mul_sub
 
 set_option autoImplicit false

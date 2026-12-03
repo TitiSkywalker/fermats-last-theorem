@@ -1,6 +1,4 @@
 import Definitions.Def_CerednikDrinfeld_OmegaTubes
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_Omega_natCard_dvd_of_isUnit_of_forall_apply_smul_eq_of_v_apply_eq_mul_zpow
 

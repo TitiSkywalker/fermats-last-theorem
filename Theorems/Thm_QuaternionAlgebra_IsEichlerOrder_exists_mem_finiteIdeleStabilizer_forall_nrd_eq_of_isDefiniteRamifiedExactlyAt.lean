@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_QuaternionAlgebra_EichlerOrder
 import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_Submodule_LocalBox
 import P2M.Util
 import P2M.Sol.S_QuaternionAlgebra_IsEichlerOrder_exists_mem_finiteIdeleStabilizer_forall_nrd_eq_of_isDefiniteRamifiedExactlyAt
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul LocalGL2.swapUnit_val

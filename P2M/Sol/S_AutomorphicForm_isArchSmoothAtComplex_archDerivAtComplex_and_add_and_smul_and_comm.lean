@@ -1,3 +1,7 @@
+import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.Topology.Algebra.ProperAction.Basic
 import Mathlib
 import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
 import P2M.Util

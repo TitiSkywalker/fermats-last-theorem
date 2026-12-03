@@ -1,6 +1,7 @@
 import Definitions.Def_AutomorphicForm_TwistedOrbital
 import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_exists_eq_diagUnits2_of_normString_eq_toTensorGL_diagUnits2
 
 set_option autoImplicit false

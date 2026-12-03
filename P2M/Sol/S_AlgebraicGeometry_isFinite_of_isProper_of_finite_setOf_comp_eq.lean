@@ -1,8 +1,13 @@
 import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.CategoryTheory.Groupoid.VertexGroup
+import Mathlib.CategoryTheory.Limits.SmallComplete
+import Mathlib.CategoryTheory.Monoidal.Cartesian.Normal
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Tactic.ENatToNat
 import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
-import Mathlib.AlgebraicGeometry.AlgClosed.Basic
 import P2M.Sol.S_AlgebraicGeometry_isFinite_of_finite_setOf_exists_section_of_isAlgClosed
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_isFinite_of_isProper_of_finite_setOf_comp_eq
 
 set_option autoImplicit false

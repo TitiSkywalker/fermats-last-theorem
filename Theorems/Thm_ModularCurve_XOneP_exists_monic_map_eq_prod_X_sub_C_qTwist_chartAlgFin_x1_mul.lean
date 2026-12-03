@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_X1HeckeOperator
 import Definitions.Def_ModularCurve_TwoChartModel
-import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularCurve_JqCoeff
 import Definitions.Def_ModularCurve_PhiGen
 import P2M.Util

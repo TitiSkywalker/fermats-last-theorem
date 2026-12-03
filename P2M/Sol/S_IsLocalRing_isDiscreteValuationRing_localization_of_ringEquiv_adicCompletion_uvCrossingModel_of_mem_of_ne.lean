@@ -1,3 +1,5 @@
+import Mathlib.Algebra.Order.Sub.Prod
+import Mathlib.Order.SuccPred.Tree
 import Mathlib
 import Definitions.Def_ModularCurve_UVCrossingModel
 import Theorems.Thm_IsLocalRing_isIntegrallyClosed_of_ringEquiv_adicCompletion_uvCrossingModel
@@ -5,7 +7,6 @@ import Theorems.Thm_ModularCurve_UVCrossingModel_ringKrullDim_le_two
 import Theorems.Thm_ModularCurve_UVCrossingModel_two_le_ringKrullDim
 import P2M.Sol.S_IsLocalRing_ringKrullDim_adicCompletion_maximalIdeal_eq
 import P2M.Sol.S_Localization_AtPrime_isDiscreteValuationRing_of_height_eq_one
-import P2M.Util
 namespace P2MW.S_IsLocalRing_isDiscreteValuationRing_localization_of_ringEquiv_adicCompletion_uvCrossingModel_of_mem_of_ne
 attribute [-instance] instTopologicallyFGOfFiniteType
 

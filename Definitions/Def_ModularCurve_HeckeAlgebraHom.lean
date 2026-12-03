@@ -1,9 +1,9 @@
-import Definitions.Def_Gamma0HeckeOperatorHom
+import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+import Mathlib.LinearAlgebra.Matrix.Integer
+import Mathlib.NumberTheory.ModularForms.ArithmeticSubgroups
 import Definitions.Def_ModularCurve_PeriodMap
-import Mathlib.RingTheory.Finiteness.Subalgebra
 import Mathlib.GroupTheory.Schreier
 import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
-import Mathlib.GroupTheory.Finiteness
 
 set_option autoImplicit false
 

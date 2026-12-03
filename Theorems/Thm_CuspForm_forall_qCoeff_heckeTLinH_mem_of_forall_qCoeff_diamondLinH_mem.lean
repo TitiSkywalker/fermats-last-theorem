@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDifferentialsModL
-import P2M.Util
 import P2M.Sol.S_CuspForm_forall_qCoeff_heckeTLinH_mem_of_forall_qCoeff_diamondLinH_mem
 
 set_option autoImplicit false

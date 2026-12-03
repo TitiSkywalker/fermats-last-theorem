@@ -1,5 +1,9 @@
 import Mathlib
 import Definitions.Def_ModularCurve_LevelOneProlongationPairSplit
+import Definitions.Def_ModularCurve_FibrePoly
+import Definitions.Def_ModularCurve_JZeroSemistableSpecialization
+import Lean
+import Theorems.Thm_ModularCurve_coeff_jqModC_pow_self
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
 

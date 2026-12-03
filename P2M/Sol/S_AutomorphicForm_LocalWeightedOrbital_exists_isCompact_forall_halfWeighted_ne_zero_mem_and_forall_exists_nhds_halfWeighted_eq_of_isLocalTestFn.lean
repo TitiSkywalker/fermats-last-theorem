@@ -3,6 +3,7 @@ import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
 import Definitions.Def_AutomorphicForm_LocalOrbitalBase
 import Definitions.Def_LanglandsTunnell_TateLocalZeta
 import P2M.Sol.S_IsLocallyConstant_exists_isOpen_one_mem_forall_mul_eq_of_hasCompactSupport
+import Lean
 import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
 import P2M.Util
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext

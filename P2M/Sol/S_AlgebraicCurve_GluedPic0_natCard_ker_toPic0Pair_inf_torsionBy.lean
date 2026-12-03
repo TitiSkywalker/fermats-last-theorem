@@ -1,8 +1,15 @@
 import Definitions.Def_AlgebraicCurve_GluedPic0
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Definitions.Def_AlgebraicCurve_AdelicIndex
 import Theorems.Thm_AlgebraicCurve_GluedPic0_ker_toPic0Pair_eq_range_nodeUnit
 import Theorems.Thm_AlgebraicCurve_GluedPic0_nodeUnit_eq_zero_iff_of_constantsAreBase
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_GluedPic0_natCard_ker_toPic0Pair_inf_torsionBy
 
 set_option autoImplicit false

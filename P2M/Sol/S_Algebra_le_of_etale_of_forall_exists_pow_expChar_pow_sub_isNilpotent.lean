@@ -1,6 +1,18 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import P2M.Sol.S_Algebra_exists_subalgebra_etale_forall_le_forall_exists_pow_expChar_pow_sub_isNilpotent
-import P2M.Util
 
 namespace P2MW.S_Algebra_le_of_etale_of_forall_exists_pow_expChar_pow_sub_isNilpotent
 

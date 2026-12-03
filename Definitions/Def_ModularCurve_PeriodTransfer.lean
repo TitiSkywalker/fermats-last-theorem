@@ -1,8 +1,5 @@
 import Definitions.Def_ModularCurve_PeriodMap
 import Definitions.Def_Gamma0HeckeOperatorHom
-import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
-import Mathlib.Tactic.Group
-import Mathlib.Tactic.LinearCombination
 
 set_option autoImplicit false
 

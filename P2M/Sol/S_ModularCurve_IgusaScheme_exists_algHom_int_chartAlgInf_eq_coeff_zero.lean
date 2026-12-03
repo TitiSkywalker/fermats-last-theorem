@@ -1,8 +1,17 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.CategoryTheory.Abelian.Basic
+import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.CategoryTheory.Preadditive.CommGrp_
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.ModelTheory.Graph
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import Mathlib
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 import Definitions.Def_ModularCurve_IgusaScheme
 import Theorems.Thm_ModularCurve_IgusaScheme_exists_algHom_chartAlgInf_algebraMap_eq_coeff_zero
-import P2M.Util
 namespace P2MW.S_ModularCurve_IgusaScheme_exists_algHom_int_chartAlgInf_eq_coeff_zero
 
 set_option autoImplicit false

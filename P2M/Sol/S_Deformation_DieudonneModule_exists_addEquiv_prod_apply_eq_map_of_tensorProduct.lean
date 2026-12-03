@@ -1,3 +1,10 @@
+import Mathlib.Algebra.Category.BialgCat.Monoidal
+import Mathlib.Algebra.CharP.Pi
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.RingTheory.Coalgebra.CoassocSimps
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import Definitions.Def_Dieudonne_DatumAndHonda
 import Definitions.Def_Dieudonne_WittVectorHom

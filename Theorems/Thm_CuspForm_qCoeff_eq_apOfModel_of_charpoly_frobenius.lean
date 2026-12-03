@@ -1,7 +1,5 @@
 import Definitions.Def_CuspForm_HeckeAlgebra
 import Definitions.Def_GaloisRep_Adic
-import Definitions.Def_FLTPrelim_Modularity
-import P2M.Util
 import P2M.Sol.S_CuspForm_qCoeff_eq_apOfModel_of_charpoly_frobenius
 
 set_option autoImplicit false

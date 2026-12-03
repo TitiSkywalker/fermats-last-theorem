@@ -1,6 +1,22 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.FieldTheory.PerfectClosure
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.RingTheory.WittVector.Compare
+import Mathlib.RingTheory.WittVector.DiscreteValuationRing
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import P2M.Sol.S_WittVector_bijective_sum_map_mul_teichmuller_basis_of_perfectRing
-import P2M.Util
 
 namespace P2MW.S_WittVector_eq_or_eq_comp_frobenius_of_ringHom_galoisField_two
 

@@ -1,5 +1,4 @@
 import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_Mumford_pathCycle_mulEquiv_eq_of_iso
 

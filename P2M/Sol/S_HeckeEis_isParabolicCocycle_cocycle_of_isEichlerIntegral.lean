@@ -1,3 +1,5 @@
+import Mathlib.Algebra.GroupWithZero.Action.ConjAct
+import Mathlib.RingTheory.MvPowerSeries.Evaluation
 import Mathlib
 import Definitions.Def_HeckeEis_BinaryFormRep
 import Definitions.Def_Gamma0CoeffCohomology
@@ -6,7 +8,6 @@ import P2M.Sol.S_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
 import Theorems.Thm_HeckeEis_IsEichlerIntegral_vadd_sub_T_zpow_apply_mem_range
 import Theorems.Thm_HeckeEis_binaryFormRepSL_neg_one_apply
 import Theorems.Thm_HeckeEis_IsEichlerIntegral_slash
-import P2M.Util
 namespace P2MW.S_HeckeEis_isParabolicCocycle_cocycle_of_isEichlerIntegral
 
 set_option autoImplicit false

@@ -1,6 +1,11 @@
 import Definitions.Def_Mathlib_RingTheory_Localization_BaseChange
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Divisibility.Finite
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.NumberTheory.Padics.HeightOneSpectrum
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 import P2M.Sol.S_CommRing_infinite_setOf_prime_nonempty_ringHom_zmod_of_moduleFinite_int
-import P2M.Util
 namespace P2MW.S_NumberField_exists_heightOneSpectrum_notMem_and_extension_ne_and_inertiaDeg_eq_one_and_ramificationIdx_eq_one
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec

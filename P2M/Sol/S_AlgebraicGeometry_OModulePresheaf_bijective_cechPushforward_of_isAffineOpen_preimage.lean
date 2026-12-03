@@ -1,7 +1,8 @@
+import Mathlib.AlgebraicGeometry.Morphisms.Proper
+import Mathlib.ModelTheory.Bundled
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_OModulePresheafCechPushforward
 import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_d_zero_eq_zero_iff_existsUnique_of_isQuasicoherent
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_bijective_cechPushforward_of_isAffineOpen_preimage
 
 set_option autoImplicit false

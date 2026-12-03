@@ -1,7 +1,8 @@
-import Definitions.Def_RepTheory_SmoothVectors
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib
 import Definitions.Def_RepTheory_GL2CongruenceSubgroup
 import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_IntegralSubgroupOpen
 import Definitions.Def_LocalLanglands_IntegralSubgroupCompact
 import Definitions.Def_LocalNewvector_CongruenceSubgroupK1
 import Definitions.Def_LocalNewvector_ConductorDatum

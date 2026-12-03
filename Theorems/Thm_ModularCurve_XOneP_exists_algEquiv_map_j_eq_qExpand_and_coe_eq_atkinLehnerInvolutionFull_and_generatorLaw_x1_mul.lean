@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularCurve_AtkinLehnerPartial
-import Definitions.Def_ModularCurve_X1Diamond
 import Definitions.Def_ModularForm_HeckeOperator
 import P2M.Util
 import P2M.Sol.S_ModularCurve_XOneP_exists_algEquiv_map_j_eq_qExpand_and_coe_eq_atkinLehnerInvolutionFull_and_generatorLaw_x1_mul

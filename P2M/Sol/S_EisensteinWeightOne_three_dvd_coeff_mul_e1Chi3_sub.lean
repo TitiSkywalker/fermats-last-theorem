@@ -1,6 +1,19 @@
 import Mathlib.RingTheory.PowerSeries.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
 import Definitions.Def_ModularForm_EisensteinChiNegThree
+import Mathlib.Algebra.Category.Ring.FilteredColimits
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.CategoryTheory.Abelian.Basic
+import Mathlib.CategoryTheory.Limits.Shapes.ConcreteCategory
+import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.CategoryTheory.Preadditive.CommGrp_
+import Mathlib.Data.Num.Lemmas
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RingTheory.Bialgebra.Equiv
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import P2M.Util
 namespace P2MW.S_EisensteinWeightOne_three_dvd_coeff_mul_e1Chi3_sub
 

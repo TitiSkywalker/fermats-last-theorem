@@ -1,8 +1,18 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.Pi.Interval
+import Mathlib.FieldTheory.Galois.Profinite
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.Order.Category.Semilat
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib
 import Definitions.Def_GaloisRep_CompletionBridge
 import Theorems.Thm_ValuationSubring_decompositionSubgroup_padicPlace_le_closure_range_localGaloisToGlobal
 import Theorems.Thm_ValuationSubring_smul_eq_self_of_mem_inertiaSubgroupIn_of_pow_eq_one
-import P2M.Util
 namespace P2MW.S_ValuationSubring_exists_localGaloisToGlobal_mem_inertiaSubgroupIn_inv_mul_mem_fixingSubgroup
 
 set_option autoImplicit false

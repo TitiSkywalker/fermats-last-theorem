@@ -1,11 +1,6 @@
 import Mathlib.GroupTheory.Transfer
 import Mathlib.GroupTheory.Abelianization.Defs
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.Tactic.Group
-import Mathlib.GroupTheory.Commutator.Basic
-import Mathlib.Data.Int.GCD
 import P2M.Util
-import Mathlib.GroupTheory.Index
 
 namespace P2MW.S_Ihara_ker_eq_bot_of_stem_of_fibre
 

@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_LaurentCoeff
 import Definitions.Def_ModularCurve_SupersingularModuli
 import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
 import Definitions.Def_AlgebraicCurve_Repartitions

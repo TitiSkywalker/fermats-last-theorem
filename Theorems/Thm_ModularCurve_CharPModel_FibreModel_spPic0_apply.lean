@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_SpecializationMap
-import P2M.Util
 import P2M.Sol.S_ModularCurve_CharPModel_FibreModel_spPic0_apply
 
 theorem ModularCurve.CharPModel.FibreModel.spPic0_apply (N : ℕ) [NeZero N]

@@ -1,8 +1,8 @@
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_ExtCitation_LocalLevelResidues
 import Theorems.Thm_ExtCitation_LocalLevel_mem_Rw_iff_isIntegral
 import P2M.Sol.S_integralClosure_finite_and_isDiscreteValuationRing_and_isAdicComplete_maximalIdeal
-import P2M.Util
 namespace P2MW.S_ExtCitation_LocalLevel_isDiscreteValuationRing_Rw
 
 set_option autoImplicit false

@@ -3,7 +3,6 @@ import Definitions.Def_ModularCurve_NodeDescent
 import Definitions.Def_ModularCurve_JWidth
 import Definitions.Def_AlgebraicCurve_SemistableCharts
 import Definitions.Def_ModularCurve_CuspidalClass
-import Definitions.Def_ModularCurve_ArithmeticGalois
 import Definitions.Def_ModularCurve_SupersingularModuli
 import Definitions.Def_AlgebraicCurve_GluedPic0
 import P2M.Util

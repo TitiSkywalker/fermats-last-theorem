@@ -1,8 +1,6 @@
 import Definitions.Def_CerednikDrinfeld_MumfordVertexType
 import Definitions.Def_CerednikDrinfeld_MumfordPeriod
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FinCases
+import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Mumford_vertexType_add_one_of_adj_and_vertexType_smul_and_exists_typeCharacter
 

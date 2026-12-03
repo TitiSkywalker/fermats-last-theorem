@@ -3,6 +3,7 @@ import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
 import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
 import Definitions.Def_AdelicDock_LocalEmbedding
 import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
+import Lean
 import P2M.Util
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_linearMap_principalSeries2_of_jacquet_ne_top

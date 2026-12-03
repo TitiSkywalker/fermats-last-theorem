@@ -1,9 +1,9 @@
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
 import Definitions.Def_WeierstrassCurve_ProjModel
 import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
 import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_map_ideal_comap_specMap_eq_map

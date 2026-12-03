@@ -1,8 +1,19 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Data.Int.Star
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.RingTheory.WittVector.Isocrystal
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import Definitions.Def_NeronModelInfra_TopFormOrder
 import Theorems.Thm_NeronModelInfra_TopFormOrder_addOrd_mul_and_nonneg_and_eq_zero_iff_and_uniformizer
 import Theorems.Thm_NeronModelInfra_TopFormOrder_integralTopForms_eq_span_and_ord_smul_of_basis
-import P2M.Util
 namespace P2MW.S_NeronModelInfra_TopFormOrder_ord_topFormMap_eq_ord_of_map_maximalIdeal_eq
 
 set_option autoImplicit false

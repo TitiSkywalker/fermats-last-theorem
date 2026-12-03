@@ -1,5 +1,7 @@
+import Mathlib.Algebra.Category.CommBialgCat
 import Mathlib
-import Definitions.Def_AlgebraicCurve_PlacesOf
+import Definitions.Def_AlgebraicCurve_CurveModel
+import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
 
 set_option autoImplicit false

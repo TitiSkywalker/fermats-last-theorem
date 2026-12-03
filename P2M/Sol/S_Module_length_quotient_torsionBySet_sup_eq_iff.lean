@@ -3,20 +3,10 @@ import Mathlib.RingTheory.HopkinsLevitzki
 import Mathlib.RingTheory.DedekindDomain.Basic
 import Mathlib.LinearAlgebra.FreeModule.PID
 import Mathlib.LinearAlgebra.Quotient.Pi
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.RingTheory.Ideal.Maps
-import Mathlib.RingTheory.Ideal.Operations
 import Mathlib.RingTheory.Ideal.Quotient.Noetherian
 import P2M.Util
-import Mathlib.RingTheory.Ideal.Cotangent
 import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.MvPowerSeries.Basic
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Defs
-import Mathlib.RingTheory.TensorProduct.Basic
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
+import Mathlib.Data.Fintype.Order
 
 namespace P2MW.S_Module_length_quotient_torsionBySet_sup_eq_iff
 

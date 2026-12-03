@@ -1,6 +1,14 @@
+import Mathlib.Algebra.Azumaya.Defs
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.Smooth.Field
 import Mathlib
 import Theorems.Thm_Algebra_H1Cotangent_liftBaseChange_map_injective_of_smooth
-import P2M.Util
 namespace P2MW.S_Algebra_IsSmoothAt_of_isSmoothAt_of_smooth
 
 set_option autoImplicit false

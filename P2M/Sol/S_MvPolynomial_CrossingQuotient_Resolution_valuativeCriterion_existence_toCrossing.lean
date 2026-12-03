@@ -1,7 +1,15 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.AlgebraicGeometry.ValuativeCriterion
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import Definitions.Def_MvPolynomial_CrossingResolutionScheme
 import Theorems.Thm_MvPolynomial_CrossingQuotient_exists_comp_resolutionChart_eq_of_valuationRing
-import P2M.Util
 namespace P2MW.S_MvPolynomial_CrossingQuotient_Resolution_valuativeCriterion_existence_toCrossing
 
 set_option autoImplicit false

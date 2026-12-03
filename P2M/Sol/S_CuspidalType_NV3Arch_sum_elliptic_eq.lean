@@ -1,3 +1,4 @@
+import Mathlib.Topology.Instances.ZMod
 import Mathlib
 import Definitions.Def_CuspidalType_IsCuspidalOfType
 import Theorems.Thm_CuspidalType_exists_conj_eq_torus
@@ -6,7 +7,6 @@ import Theorems.Thm_CuspidalType_eq_or_eq_pow_of_isConj_torus
 import Theorems.Thm_CuspidalType_exists_conj_torus_eq_torus_pow
 import Theorems.Thm_CuspidalType_not_isRoot_charpoly_torus
 import Theorems.Thm_CuspidalType_torus_injective
-import P2M.Util
 namespace P2MW.S_CuspidalType_NV3Arch_sum_elliptic_eq
 
 set_option autoImplicit false

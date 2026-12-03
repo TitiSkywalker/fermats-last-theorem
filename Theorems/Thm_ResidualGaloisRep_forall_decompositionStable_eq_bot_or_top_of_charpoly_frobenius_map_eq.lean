@@ -1,7 +1,7 @@
 import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_FLTPrelim_Ramification
 import P2M.Util
 import P2M.Sol.S_ResidualGaloisRep_forall_decompositionStable_eq_bot_or_top_of_charpoly_frobenius_map_eq
+import Definitions.Def_GaloisRep_Adic
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal AlgebraicClosure.Rat.isGalois FrobeniusDensity.liesOver_ratBelow GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule
 attribute [-simp] ResidualGaloisRep.Equiv.mk.sizeOf_spec ResidualGaloisRep.Equiv.mk.injEq TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec GaloisRepAdic.mk.injEq GaloisRepAdic.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.injEq
 

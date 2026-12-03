@@ -1,7 +1,23 @@
+import Mathlib.Algebra.Category.CoalgCat.Basic
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.CategoryTheory.Groupoid.VertexGroup
+import Mathlib.CategoryTheory.Limits.SmallComplete
+import Mathlib.CategoryTheory.Monoidal.Cartesian.Normal
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.GroupTheory.Schreier
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.Category.OmegaCompletePartialOrder
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import P2M.Util
 namespace P2MW.S_ModularCurve_JZeroNeronObjectAtP_toricPoint_convMul_and_injective_and_mem_toricPts_iff_and_natCard
 
 set_option autoImplicit false

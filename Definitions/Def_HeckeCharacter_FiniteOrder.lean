@@ -1,4 +1,7 @@
 import Definitions.Def_AutomorphicForm_AdelicLsXi
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.Grp
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RingTheory.LaurentSeries
 
 set_option autoImplicit false
 

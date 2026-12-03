@@ -1,11 +1,15 @@
+import Mathlib.AlgebraicGeometry.Geometrically.Integral
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_IgusaScheme
-import Definitions.Def_GaloisRep_Flat
 import Definitions.Def_ModularCurve_AtkinLehnerPartial
 import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_ModularCurve_GeometricBaseChange
+import Definitions.Def_ModularCurve_LaurentCoeff
 import Definitions.Def_ModularCurve_ArithmeticGalois
 import Definitions.Def_ModularCurve_PlaceWidthChar
+import Definitions.Def_ModularCurve_SupersingularNodePlaces
 import Definitions.Def_ModularCurve_CoeffSemilinearAut
 import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 

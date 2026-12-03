@@ -1,7 +1,5 @@
 import Mathlib
 import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
 import P2M.Util
 import P2M.Sol.S_groupCohomology_continuousH2S_ofChar_cycloChar_eq_zero_of_not_mem
 attribute [-instance] AlgebraicClosure.Rat.isGalois

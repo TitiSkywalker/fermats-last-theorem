@@ -7,6 +7,7 @@ import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
 import Definitions.Def_TwoChartCech_GluedLines
 import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_TwoGluedProjectiveLines_exists_algEquiv_cover_gluedLinesCover
+import Lean
 
 set_option autoImplicit false
 

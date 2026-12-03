@@ -1,7 +1,34 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Quandle
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Data.FinEnum
+import Mathlib.ModelTheory.Order
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_HeckeEis_BinaryFormRep
 import Theorems.Thm_HeckeEis_binaryFormRepSL_neg_one_apply
-import P2M.Util
 namespace P2MW.S_HeckeEis_le_finrank_fixed_induced_binaryFormRepSL
 
 set_option autoImplicit false

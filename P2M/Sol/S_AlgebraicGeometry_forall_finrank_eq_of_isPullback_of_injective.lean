@@ -1,6 +1,8 @@
+import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.Combinatorics.Quiver.ReflQuiver
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_eq_univ_of_isClopen_of_range_specMap_subset_of_injective
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_forall_finrank_eq_of_isPullback_of_injective
 

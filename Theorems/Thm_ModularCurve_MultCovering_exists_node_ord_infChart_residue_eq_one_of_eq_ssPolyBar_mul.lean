@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_MultCoveringFamily
-import P2M.Util
 import P2M.Sol.S_ModularCurve_MultCovering_exists_node_ord_infChart_residue_eq_one_of_eq_ssPolyBar_mul
 attribute [-simp] AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring
 

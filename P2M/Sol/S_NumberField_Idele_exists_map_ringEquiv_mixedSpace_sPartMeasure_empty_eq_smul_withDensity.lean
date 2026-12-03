@@ -7,6 +7,7 @@ import Mathlib.RingTheory.Complex
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.Analysis.Normed.Ring.Units
 import P2M.Util
+import Lean
 namespace P2MW.S_NumberField_Idele_exists_map_ringEquiv_mixedSpace_sPartMeasure_empty_eq_smul_withDensity
 
 set_option autoImplicit false

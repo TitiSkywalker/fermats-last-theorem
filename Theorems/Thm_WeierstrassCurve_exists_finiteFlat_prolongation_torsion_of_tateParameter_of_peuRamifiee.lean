@@ -1,7 +1,5 @@
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
 import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_FLTPrelim_GaloisRep
 import Definitions.Def_TateCurve_TateParameter
 import P2M.Util
 import P2M.Sol.S_WeierstrassCurve_exists_finiteFlat_prolongation_torsion_of_tateParameter_of_peuRamifiee

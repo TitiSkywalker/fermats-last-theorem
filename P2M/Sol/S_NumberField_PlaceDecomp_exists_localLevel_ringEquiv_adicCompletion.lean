@@ -1,3 +1,5 @@
+import Mathlib.NumberTheory.Padics.HeightOneSpectrum
+import Mathlib.NumberTheory.Padics.ValuativeRel
 import Mathlib
 import Definitions.Def_NumberField_PlaceDecompositionAction
 import Definitions.Def_DedekindDomain_Completion_BaseChange

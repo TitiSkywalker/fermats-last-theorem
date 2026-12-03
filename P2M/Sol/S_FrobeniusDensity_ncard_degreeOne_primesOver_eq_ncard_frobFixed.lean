@@ -1,10 +1,5 @@
 import Theorems.Thm_FrobeniusDensity_stabilizer_eq_zpowers_arithFrobAt
 import Theorems.Thm_FrobeniusDensity_ncard_degreeOne_primesOver_under
-import Definitions.Def_TaylorWiles_Primes
-import Mathlib.NumberTheory.RamificationInertia.Galois
-import Mathlib.FieldTheory.Fixed
-import Mathlib.GroupTheory.GroupAction.Quotient
-import P2M.Util
 namespace P2MW.S_FrobeniusDensity_ncard_degreeOne_primesOver_eq_ncard_frobFixed
 
 set_option autoImplicit false

@@ -1,6 +1,10 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.AlgebraicGeometry.Morphisms.Finite
+import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_exists_isClosedImmersion_forall_factors_iff_of_idealCut
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_exists_isClosedImmersion_locallyOfFinitePresentation_forall_factors_iff_of_fg_idealCut
 
 set_option autoImplicit false

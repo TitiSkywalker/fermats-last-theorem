@@ -1,12 +1,13 @@
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Data.Seq.Defs
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_QExpansionDiff
-import Definitions.Def_AlgebraicCurve_Repartitions
 import P2M.Sol.S_ModularForm_exists_modularForm_mul_eq_of_analyticOrderAt_le_of_finiteIndex
 import Theorems.Thm_ModularCurve_exists_modularForm_mul_qExpansion_eq_of_mem_laurentBaseChange_qExpFunctionFieldC
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_modularForm_gamma1_qExpansion_eq_mul_pow_of_qExpansion_eq_sq
 
 set_option autoImplicit false

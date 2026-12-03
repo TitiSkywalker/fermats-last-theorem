@@ -1,7 +1,6 @@
 import Mathlib
 import P2M.Sol.S_Module_Flat_ker_le_range_of_forall_isMaximal_ker_baseChange_quotient_le_range
 import Theorems.Thm_Module_Flat_flat_ker_and_bijective_kerBaseChangeHom_of_forall_ker_le_range
-import P2M.Util
 
 namespace P2MW.S_Module_Flat_ker_baseChange_le_range_of_forall_ker_baseChange_residueField_le_range
 

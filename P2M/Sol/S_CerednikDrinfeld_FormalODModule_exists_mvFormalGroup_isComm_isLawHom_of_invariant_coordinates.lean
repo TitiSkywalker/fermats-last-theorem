@@ -1,8 +1,9 @@
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 import P2M.Sol.S_MvPowerSeries_mem_span_image_subst_of_subst_mem_span_image_subst_of_projective
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_exists_mvFormalGroup_isComm_isLawHom_of_invariant_coordinates
 
 set_option autoImplicit false

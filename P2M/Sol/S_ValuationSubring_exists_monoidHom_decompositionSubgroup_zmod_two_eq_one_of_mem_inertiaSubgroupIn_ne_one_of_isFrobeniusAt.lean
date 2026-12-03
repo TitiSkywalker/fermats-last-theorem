@@ -1,9 +1,36 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.CategoryTheory.Preadditive.CommGrp_
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.FinEnum
+import Mathlib.Data.Int.Star
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.ModelTheory.Basic
+import Mathlib.NumberTheory.SumTwoSquares
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
+import Mathlib.Topology.Category.Profinite.Nobeling.Span
 import Mathlib
 import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_EllipticCurve_FrobeniusTrace
 import P2M.Sol.S_ValuationSubring_isAlgClosed_residueField
 import Theorems.Thm_ValuationSubring_residueField_charP_of_liesOverPrime
-import P2M.Util
 namespace P2MW.S_ValuationSubring_exists_monoidHom_decompositionSubgroup_zmod_two_eq_one_of_mem_inertiaSubgroupIn_ne_one_of_isFrobeniusAt
 
 set_option autoImplicit false

@@ -1,7 +1,8 @@
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_OModulePresheafInternalHom
 import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_eq_zero_of_forall_res_basicOpen_eq_zero
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_internalHom_ext_of_apply_self_eq
 
 set_option autoImplicit false

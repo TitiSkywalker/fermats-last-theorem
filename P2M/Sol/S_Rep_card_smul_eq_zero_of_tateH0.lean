@@ -1,3 +1,4 @@
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
 import P2M.Util

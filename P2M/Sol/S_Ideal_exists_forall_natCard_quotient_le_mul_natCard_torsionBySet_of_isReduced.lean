@@ -1,8 +1,30 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Quandle
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
 import P2M.Sol.S_Algebra_exists_linearMap_apply_mul_eq_zero_imp_of_isReduced
 import P2M.Sol.S_CharacterModule_natCard_eq_of_finite
 import P2M.Sol.S_Submodule_natCard_torsionBy_quotient_eq_pow_finrank
-import P2M.Util
 
 namespace P2MW.S_Ideal_exists_forall_natCard_quotient_le_mul_natCard_torsionBySet_of_isReduced
 

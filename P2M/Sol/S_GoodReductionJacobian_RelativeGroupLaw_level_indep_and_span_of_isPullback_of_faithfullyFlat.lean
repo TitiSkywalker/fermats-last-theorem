@@ -1,8 +1,20 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Analysis.Normed.Unbundled.AlgebraNorm
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
 import P2M.Sol.S_Module_FaithfullyFlat_exists_ringHom_isAlgClosed_comp_algebraMap_eq
 import P2M.Sol.S_AlgebraicGeometry_existsUnique_specMap_comp_eq_of_faithfullyFlat
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_level_indep_and_span_of_isPullback_of_faithfullyFlat
 
 set_option autoImplicit false

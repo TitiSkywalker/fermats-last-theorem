@@ -1,6 +1,7 @@
 import Mathlib.RingTheory.LocalRing.RingHom.Basic
 import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import P2M.Util
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
 
 namespace P2MW.S_IsLocalRing_ResidueField_algebraMap_surjective_quotient
 

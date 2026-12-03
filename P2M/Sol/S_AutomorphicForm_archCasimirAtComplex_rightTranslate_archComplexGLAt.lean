@@ -5,6 +5,7 @@ import Definitions.Def_AutomorphicForm_FactorizableTestFn
 import Definitions.Def_AutomorphicForm_RightConvolution
 import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_archCasimirAtComplex_rightTranslate_archComplexGLAt
 
 set_option autoImplicit false

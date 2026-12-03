@@ -1,7 +1,11 @@
+import Mathlib.Algebra.Category.CoalgCat.Basic
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.GroupTheory.Schreier
+import Mathlib.RingTheory.Etale.Weakly
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
 import P2M.Sol.S_ValuationSubring_addMonoidAlgebra_algHom_apply_mem_of_isOfFinAddOrder
-import P2M.Util
 namespace P2MW.S_ModularCurve_JZeroNeronObjectAtP_toricPts_le_finPts
 
 set_option autoImplicit false

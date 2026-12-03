@@ -1,3 +1,29 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.Ring.FilteredColimits
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.Analysis.Quaternion
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.ModelTheory.Basic
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.NumberTheory.NumberField.Completion.Ramification
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Algebra.ProperAction.Basic
+import Mathlib.Topology.Category.TopCommRingCat
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.Sheaves.Presheaf
 import Mathlib
 import Definitions.Def_AutomorphicForm_RightConvolution
 import Definitions.Def_AutomorphicForm_AdelicLsXi
@@ -5,7 +31,6 @@ import Definitions.Def_AutomorphicForm_ConstantTerm
 import Definitions.Def_AutomorphicForm_FactorizableTestFn
 import Theorems.Thm_AutomorphicForm_rightConv_apply_mul_eq_rightConv_comp_inv_mul_apply
 import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_hasDerivAt_rightConv_mul_unipotentGL2_and_isFactorizableTestFn_leftDeriv_and_linear
 
 set_option autoImplicit false

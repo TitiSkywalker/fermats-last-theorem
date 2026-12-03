@@ -1,10 +1,22 @@
 import Definitions.Def_NumberField_AdelicBox
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Group.ForwardDiff
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Module.ZLattice.Summable
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.CategoryTheory.Bicategory.Product
+import Mathlib.Dynamics.Ergodic.Action.Regular
+import Mathlib.MeasureTheory.Measure.Typeclasses.ZeroOne
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.Topology.Order.Completion
+import Mathlib.Topology.Order.LawsonTopology
 import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
 import Definitions.Def_AutomorphicForm_WhittakerCoefficient
 import Theorems.Thm_AutomorphicForm_IsKfSmooth_exists_ideal_forall_apply_mul_conj_unipotentGL2_eq
 import Theorems.Thm_AutomorphicForm_exists_ne_zero_forall_eq_stdAddChar_mul_of_isGlobalAddChar
-import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_summable_norm_whittakerCoefficient_of_isKfSmooth_of_contDiff_mixedSpace
 
 set_option autoImplicit false

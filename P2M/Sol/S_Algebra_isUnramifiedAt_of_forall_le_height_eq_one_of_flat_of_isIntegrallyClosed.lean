@@ -1,6 +1,7 @@
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.DedekindDomain.Instances
 import Mathlib
 import P2M.Sol.S_Algebra_isUnramifiedAt_of_forall_le_height_eq_one_of_free_of_isIntegrallyClosed
-import P2M.Util
 
 namespace P2MW.S_Algebra_isUnramifiedAt_of_forall_le_height_eq_one_of_flat_of_isIntegrallyClosed
 

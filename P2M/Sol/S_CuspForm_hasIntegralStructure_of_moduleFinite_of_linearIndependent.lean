@@ -1,9 +1,29 @@
 import Definitions.Def_CuspForm_IntegralStructure
 import Definitions.Def_CuspForm_HeckeAlgebra
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Theorems.Thm_ModularFormClass_qCoeff_heckeT
 import Theorems.Thm_ModularFormClass_qCoeff_heckeU
 import P2M.Sol.S_CuspForm_finiteDimensional_Gamma0
-import P2M.Util
 namespace P2MW.S_CuspForm_hasIntegralStructure_of_moduleFinite_of_linearIndependent
 
 set_option autoImplicit false

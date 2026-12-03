@@ -1,7 +1,6 @@
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Theorems.Thm_AlgebraicCurve_Pic0_mk_eq_zero_iff
 import Theorems.Thm_AlgebraicCurve_Pic0_zsmul_mk
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_Pic0_zsmul_mk_eq_zero_of_isPrincipal
 
 set_option autoImplicit false

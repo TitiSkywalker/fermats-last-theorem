@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_CharLDegeneracyHecke
 import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import P2M.Util
 import P2M.Sol.S_ModularCurve_exists_semilinearAut_intertwinesAlong_heckeAlphaC_heckeBetaC_coeffSemilinearAut
 set_option autoImplicit false
 open AlgebraicCurve ModularCurve

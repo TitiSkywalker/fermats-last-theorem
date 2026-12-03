@@ -1,8 +1,9 @@
 import Mathlib.NumberTheory.Height.NumberField
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.RingTheory.Ideal.Norm.RelNorm
-import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 import P2M.Util
+import Mathlib.Algebra.DirectSum.Internal
+import Mathlib.Algebra.FiniteSupport.Basic
+import Mathlib.NumberTheory.NumberField.InfinitePlace.Ramification
 
 namespace P2MW.S_Height_inv_finrank_mul_logHeight_inclusion
 

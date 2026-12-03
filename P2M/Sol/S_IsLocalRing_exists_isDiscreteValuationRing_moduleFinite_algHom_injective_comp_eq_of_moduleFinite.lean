@@ -1,6 +1,11 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.FieldTheory.PerfectClosure
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import P2M.Sol.S_integralClosure_finite_and_isDiscreteValuationRing_and_isAdicComplete_maximalIdeal
-import P2M.Util
 
 namespace P2MW.S_IsLocalRing_exists_isDiscreteValuationRing_moduleFinite_algHom_injective_comp_eq_of_moduleFinite
 

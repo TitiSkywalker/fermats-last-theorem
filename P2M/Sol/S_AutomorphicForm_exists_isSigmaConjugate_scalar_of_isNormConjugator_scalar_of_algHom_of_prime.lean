@@ -1,5 +1,6 @@
 import Definitions.Def_AutomorphicForm_SplitFibreIntegral
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_exists_isSigmaConjugate_scalar_of_isNormConjugator_scalar_of_algHom_of_prime
 
 set_option autoImplicit false

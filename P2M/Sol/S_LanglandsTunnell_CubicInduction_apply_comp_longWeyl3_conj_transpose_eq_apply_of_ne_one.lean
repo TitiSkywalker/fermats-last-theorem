@@ -62,6 +62,7 @@ import Mathlib.Topology.Separation.Basic
 import Mathlib.Topology.Separation.Hausdorff
 import Mathlib.Topology.Separation.Profinite
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_apply_comp_longWeyl3_conj_transpose_eq_apply_of_ne_one
 
 set_option autoImplicit false

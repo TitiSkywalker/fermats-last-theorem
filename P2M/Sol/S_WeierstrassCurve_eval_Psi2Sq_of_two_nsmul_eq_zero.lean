@@ -1,5 +1,6 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
+import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
 import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+import Mathlib.NumberTheory.EllipticDivisibilitySequence
 import P2M.Util
 
 namespace P2MW.S_WeierstrassCurve_eval_Psi2Sq_of_two_nsmul_eq_zero

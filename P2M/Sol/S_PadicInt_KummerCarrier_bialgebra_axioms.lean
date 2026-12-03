@@ -1,7 +1,11 @@
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_PadicInt_KummerCarrier
 import Theorems.Thm_PadicInt_KummerCarrier_comul_coassoc
-import P2M.Util
 namespace P2MW.S_PadicInt_KummerCarrier_bialgebra_axioms
 
 open scoped TensorProduct

@@ -1,3 +1,5 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Subsemiring
 import Mathlib
 import Definitions.Def_ModularCurve_LevelOneProlongationPair
 

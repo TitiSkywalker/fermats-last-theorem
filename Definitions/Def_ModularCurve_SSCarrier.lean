@@ -1,5 +1,7 @@
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
 import Mathlib
 import Definitions.Def_ModularCurve_PlaceWidth
+import Definitions.Def_ModularCurve_SupersingularNodePlaces
 
 set_option autoImplicit false
 

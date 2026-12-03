@@ -1,6 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_ThetaAdaptedFrame
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_PolarisedAbelianScheme_thetaTypeLocally_of_isPullback
 
 set_option autoImplicit false

@@ -1,7 +1,25 @@
+import Mathlib.Algebra.Azumaya.Defs
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import P2M.Sol.S_FiniteField_exists_forall_affineMap_apply_ne_zero_of_forall_lt
 import P2M.Sol.S_Matrix_isUnit_and_padicValRat_inv_nonneg_of_not_dvd_det
-import P2M.Util
 
 namespace P2MW.S_Matrix_exists_bifiltered_unimodular_of_forall_block_avoidance
 

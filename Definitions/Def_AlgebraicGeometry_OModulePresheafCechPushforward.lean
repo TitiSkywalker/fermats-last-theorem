@@ -1,3 +1,8 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 
 import Definitions.Def_AlgebraicGeometry_OModulePresheafHom

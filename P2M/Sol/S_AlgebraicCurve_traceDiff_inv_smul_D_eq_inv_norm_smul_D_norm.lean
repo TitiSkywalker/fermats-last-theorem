@@ -1,16 +1,14 @@
 import Mathlib.RingTheory.Norm.Basic
-import Mathlib.RingTheory.Norm.Transitivity
+import Mathlib.FieldTheory.Galois.Basic
 import Mathlib.RingTheory.Trace.Basic
 import Mathlib.RingTheory.Derivation.Basic
-import Mathlib.RingTheory.Derivation.MapCoeffs
-import Mathlib.FieldTheory.Separable
+import Mathlib.Algebra.Polynomial.Derivation
+import Mathlib.Algebra.Polynomial.Module.Basic
 import Mathlib.RingTheory.Etale.Kaehler
 import Mathlib.RingTheory.Etale.Field
-import Mathlib.LinearAlgebra.Dual.Lemmas
 import Definitions.Def_ModularCurve_QExpansionDiff
 import Theorems.Thm_AlgebraicCurve_traceDiff_apply
 import P2M.Sol.S_Algebra_trace_inv_mul_derivation_eq_inv_norm_mul_derivation_norm
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_traceDiff_inv_smul_D_eq_inv_norm_smul_D_norm
 
 open Module

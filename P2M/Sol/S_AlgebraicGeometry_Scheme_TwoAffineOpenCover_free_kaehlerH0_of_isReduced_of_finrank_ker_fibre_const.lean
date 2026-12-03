@@ -1,15 +1,11 @@
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
 import Theorems.Thm_TwoChartCech_exists_twoTermComplex_kerMapBaseChange_bijective
 import Theorems.Thm_TwoChartCech_projective_ker_of_isReduced_of_kerMapBaseChange_bijective
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.Noetherian.Defs
-import Mathlib.RingTheory.LocalRing.Basic
-import Mathlib.RingTheory.LocalRing.Module
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.RingTheory.Nilpotent.Defs
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.TensorProduct.Prod
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_free_kaehlerH0_of_isReduced_of_finrank_ker_fibre_const
 
 set_option autoImplicit false

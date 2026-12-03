@@ -1,4 +1,13 @@
-import Definitions.Def_ModularCurve_EMD
+import Definitions.Def_FLTPrelim_GaloisRep
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Definitions.Def_ModularCurve_LaurentCoeff
+import Definitions.Def_ModularCurve_X0
+import Mathlib
 import Definitions.Def_ModularCurve_TatePoint
 
 set_option autoImplicit false

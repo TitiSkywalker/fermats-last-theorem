@@ -1,7 +1,7 @@
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ProjSpace
 import P2M.Sol.S_AlgebraicGeometry_IdealSheafData_eq_bot_of_forall_le_ker_pullback_fst_truncation_of_isProper_of_isAdicComplete
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_eq_of_forall_pullback_fst_truncation_comp_eq_of_isProper_of_isSeparated_of_isAdicComplete
 

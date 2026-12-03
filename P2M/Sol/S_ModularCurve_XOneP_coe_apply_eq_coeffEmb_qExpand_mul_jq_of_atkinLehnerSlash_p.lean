@@ -1,14 +1,30 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.GroupWithZero.Action.ConjAct
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Complex.UnitDisc.Basic
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Int.Star
+import Mathlib.Data.Seq.Defs
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.NumberTheory.Pell
+import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+import Mathlib.Probability.Kernel.Defs
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularForm_HeckeOperator
 import Definitions.Def_ModularCurve_JqCoeff
 import Definitions.Def_ModularCurve_X1HeckeOperator
-import Definitions.Def_ModularCurve_X1Diamond
-import Definitions.Def_ModularCurve_AtkinLehnerPartial
 
 import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
 import Theorems.Thm_ModularForm_qExpansion_heckeDiagMatrix_smul_eq_qExpand_of_levelOne
-import P2M.Util
 namespace P2MW.S_ModularCurve_XOneP_coe_apply_eq_coeffEmb_qExpand_mul_jq_of_atkinLehnerSlash_p
 
 set_option autoImplicit false

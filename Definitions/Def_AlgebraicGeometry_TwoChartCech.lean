@@ -1,8 +1,5 @@
 import Definitions.Def_AlgebraicGeometry_CoherentBaseChange
-import Mathlib.Algebra.Algebra.Hom
-import Mathlib.LinearAlgebra.Prod
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.RingTheory.TensorProduct.Basic
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
 
 set_option autoImplicit false
 

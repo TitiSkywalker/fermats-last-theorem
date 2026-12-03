@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
 import P2M.Sol.S_AlgebraicGeometry_Smooth_exists_comp_eq_id_and_specMap_comp_eq_of_henselianLocalRing
 import P2M.Sol.S_ValuationSubring_henselianLocalRing_of_isAlgClosed
-import P2M.Util
 namespace P2MW.S_ModularCurve_XHDRModelAtP_exists_schemeHomOver_range_subset_smoothLocus_of_mem_smoothLocus
 
 set_option autoImplicit false

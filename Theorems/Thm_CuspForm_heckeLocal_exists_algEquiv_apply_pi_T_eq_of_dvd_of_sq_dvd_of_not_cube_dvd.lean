@@ -1,10 +1,6 @@
 import Definitions.Def_CuspForm_HeckeLocal
 import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_GaloisRep_Residual
 import Definitions.Def_CohCarrier_Tower
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import P2M.Util
 import P2M.Sol.S_CuspForm_heckeLocal_exists_algEquiv_apply_pi_T_eq_of_dvd_of_sq_dvd_of_not_cube_dvd
 
 set_option autoImplicit false

@@ -1,7 +1,7 @@
+import Mathlib.AlgebraicGeometry.EllipticCurve.IsomOfJ
 import Mathlib
 import Definitions.Def_WeierstrassCurve_HasseInvariant
 import Theorems.Thm_WeierstrassCurve_hasseInvariant_variableChange
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_hasseInvariant_pow_mul_delta_pow_eq_of_j_eq
 
 set_option autoImplicit false

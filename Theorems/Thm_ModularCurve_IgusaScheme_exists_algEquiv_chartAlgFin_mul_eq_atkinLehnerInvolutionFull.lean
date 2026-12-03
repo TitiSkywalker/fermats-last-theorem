@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_IgusaScheme
-import Definitions.Def_GaloisRep_Flat
 import Definitions.Def_ModularCurve_AtkinLehnerPartial
 import P2M.Util
 import P2M.Sol.S_ModularCurve_IgusaScheme_exists_algEquiv_chartAlgFin_mul_eq_atkinLehnerInvolutionFull

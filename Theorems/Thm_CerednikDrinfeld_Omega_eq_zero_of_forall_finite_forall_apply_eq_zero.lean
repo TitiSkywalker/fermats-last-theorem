@@ -1,5 +1,4 @@
 import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_Omega_eq_zero_of_forall_finite_forall_apply_eq_zero
 

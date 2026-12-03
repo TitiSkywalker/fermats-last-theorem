@@ -1,6 +1,11 @@
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.SuccPred.Tree
 import Mathlib
 import Definitions.Def_ModularCurve_DRModelPackageCrossingFrame
-import Theorems.Thm_ModularCurve_DRModelPackage_eq_baseChangeMap_genericPoint_of_specializes
+import Definitions.Def_WeierstrassCurve_EDSEngine
+import Definitions.Def_Compat_Mathlib430
+import Lean
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_branchIdeal_le_branchIdeal_iff
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly

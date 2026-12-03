@@ -1,6 +1,5 @@
 import Definitions.Def_AlgebraicGeometry_GradedOAlgebraSectionRing
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_GradedOAlgebra_exists_isSectionRing
 
 set_option autoImplicit false

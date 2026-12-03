@@ -1,9 +1,8 @@
+import Mathlib.Algebra.BrauerGroup.Defs
 import Mathlib
 import Definitions.Def_ModularCurve_XH
-import Definitions.Def_FLTPrelim_Modularity
 import Theorems.Thm_CuspForm_exists_basis_gammaH_qCoeff_mem_range_ratCast
 import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_of_ratCast_qExpansion
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_mem_laurentBaseChange_coeffMap_mul_qExpansion_eq_of_forall_coeff_mem_range
 
 open UpperHalfPlane ModularCurve HahnSeries

@@ -1,9 +1,18 @@
+import Mathlib.Algebra.Lie.Derivation.Basic
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.CategoryTheory.Functor.Functorial
+import Mathlib.GroupTheory.Schreier
+import Mathlib.Order.Category.FinBddDistLat
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LongExactSequence
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
 import Definitions.Def_CohCarrier_Level
 import Definitions.Def_GroupCohomology_TransferHecke
 import Theorems.Thm_CohCarrier_subsingleton_H2_GammaH
 import Theorems.Thm_HeckeCohomology_heckeH1_natural
-import P2M.Util
 namespace P2MW.S_HeckeCohomology_exists_eigenvector_H1_of_eigenvector_H1_of_shortExact_gammaH
 
 set_option autoImplicit false

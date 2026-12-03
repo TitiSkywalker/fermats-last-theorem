@@ -1,7 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Integral.Gamma
 import P2M.Util
 

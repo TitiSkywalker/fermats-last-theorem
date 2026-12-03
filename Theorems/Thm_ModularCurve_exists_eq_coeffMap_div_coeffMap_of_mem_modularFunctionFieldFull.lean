@@ -1,7 +1,5 @@
 import Definitions.Def_ModularCurve_JqCoeff
 import Definitions.Def_ModularCurve_LaurentCoeff
-import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
-import Mathlib.Algebra.Polynomial.Lifts
 import P2M.Util
 import P2M.Sol.S_ModularCurve_exists_eq_coeffMap_div_coeffMap_of_mem_modularFunctionFieldFull
 

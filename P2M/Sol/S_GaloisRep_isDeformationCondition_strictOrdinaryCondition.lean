@@ -1,5 +1,6 @@
 import Definitions.Def_GaloisRep_DeformationCondition
 import Definitions.Def_GaloisRep_StrictOrdinary
+import Mathlib.Order.Category.FinBddDistLat
 import Theorems.Thm_GaloisRepAdic_strictOrdinaryCondition_of_isEquiv
 import Theorems.Thm_GaloisRepAdic_strictOrdinaryCondition_baseChangeAlong
 import Theorems.Thm_GaloisRep_strictOrdinaryCondition_of_injective
@@ -9,7 +10,6 @@ import P2M.Sol.S_IsLocalRing_isArtinianRing_quotient_maximalIdeal_pow
 import P2M.Sol.S_IsLocalRing_quotient_of_ne_top
 import P2M.Sol.S_IsLocalHom_algebraMap_quotient_of_ne_top
 import P2M.Sol.S_IsLocalRing_ResidueField_algebraMap_surjective_quotient
-import P2M.Util
 namespace P2MW.S_GaloisRep_isDeformationCondition_strictOrdinaryCondition
 
 namespace LCMazurInstStrict

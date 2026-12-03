@@ -1,3 +1,6 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.ModelTheory.Graph
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
 import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
@@ -5,7 +8,6 @@ import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Definitions.Def_AlgebraicGeometry_CechPicardObstruction
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_unitAutSection_trans_and_unitAutSection_refl
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackUnitIso_conj_app_top_one_eq_appTop
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_exists_forall_transition_eq_transition_mul_mul
 
 set_option autoImplicit false

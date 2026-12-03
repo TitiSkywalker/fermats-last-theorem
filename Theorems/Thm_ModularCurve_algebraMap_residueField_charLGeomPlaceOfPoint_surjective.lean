@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_SpecializeModuli
-import P2M.Util
 import P2M.Sol.S_ModularCurve_algebraMap_residueField_charLGeomPlaceOfPoint_surjective
 
 open AlgebraicCurve ModularCurve

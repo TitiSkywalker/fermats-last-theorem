@@ -1,12 +1,22 @@
 import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_CerednikDrinfeld_QMModuliProps
+import Definitions.Def_QuaternionAlgebra_EichlerOrder
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Analysis.Complex.UnitDisc.Basic
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Analysis.Quaternion
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
+import Mathlib.CategoryTheory.Functor.Functorial
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.NumberTheory.Pell
+import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+import Mathlib.Topology.Order.LowerUpperTopology
 import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
 import Definitions.Def_CerednikDrinfeld_ClassSetGraph
 import Definitions.Def_AlgebraicCurve_PlaceEvaluation
 import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
 import Theorems.Thm_AlgebraicCurve_CurveModel_place_eq_of_pointEquivPlace_symm_comp_eq
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_exists_meromorphicRealization_of_periodMap_of_analyticAt_evalAt_of_two_mul_dvd
 
 set_option autoImplicit false

@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_QM_trace_sub_mul_sq_sub_eq_zero_of_smoothOfRelativeDimension_two
 

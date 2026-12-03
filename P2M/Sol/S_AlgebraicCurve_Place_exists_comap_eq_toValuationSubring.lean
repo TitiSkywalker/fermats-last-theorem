@@ -1,5 +1,4 @@
 import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import Mathlib.RingTheory.Ideal.GoingUp
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import P2M.Util
 namespace P2MW.S_AlgebraicCurve_Place_exists_comap_eq_toValuationSubring

@@ -1,6 +1,6 @@
+import Mathlib.Order.SuccPred.Tree
 import Mathlib
 import P2M.Sol.S_Matrix_exists_det_eq_one_unipotent_forall_mul_mem_of_ne_bot_of_ne_top
-import P2M.Util
 
 namespace P2MW.S_Matrix_exists_det_eq_one_unipotent_forall_mul_mem_of_not_le_of_not_le
 

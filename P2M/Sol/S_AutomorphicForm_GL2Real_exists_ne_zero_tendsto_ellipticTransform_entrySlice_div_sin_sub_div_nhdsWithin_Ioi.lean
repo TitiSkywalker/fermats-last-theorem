@@ -1,8 +1,18 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Analysis.Calculus.LHopital
+import Mathlib.Analysis.Normed.Field.Instances
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.ModelTheory.Basic
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Topology.EMetricSpace.Paracompact
+import Mathlib.Topology.Separation.LinearUpperLowerSetTopology
 import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
 import Theorems.Thm_AutomorphicForm_GL2Real_tendsto_ellipticTransform_div_two_mul_sin_nhdsWithin_Ioi_zero
 import P2M.Sol.S_AutomorphicForm_GL2Real_tendsto_sin_mul_integral_fderiv_entrySlice_one_div_nhdsWithin_Ioi_zero
 import P2M.Sol.S_AutomorphicForm_GL2Real_tendsto_sin_mul_integral_fderiv_entrySlice_sub_div_nhdsWithin_Ioi_zero
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_GL2Real_exists_ne_zero_tendsto_ellipticTransform_entrySlice_div_sin_sub_div_nhdsWithin_Ioi
 
 set_option autoImplicit false

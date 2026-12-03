@@ -1,6 +1,6 @@
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
 import Mathlib
 import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import P2M.Util
 namespace P2MW.S_ModularCurve_JHNeronObjectAtP_ptsSp_nsmul_and_ptsSp_zero_and_smul_eq_zero_iff_isTorsionPoint
 
 set_option autoImplicit false

@@ -1,7 +1,10 @@
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.ModelTheory.Bundled
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegral
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_hom_comm_and_hom_comp_hom_eq_of_chartPins
 
 set_option autoImplicit false

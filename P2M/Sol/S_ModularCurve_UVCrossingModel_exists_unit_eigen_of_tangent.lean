@@ -1,11 +1,25 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.FinEnum
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.ModelTheory.Basic
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.FormalGroup.Basic
+import Mathlib.RingTheory.PowerSeries.Inverse
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib
 import Definitions.Def_ModularCurve_UVCrossingModel
 import Theorems.Thm_ModularCurve_UVCrossingModel_exists_ringEquiv_quotient_span_U_powerSeries
 import Theorems.Thm_ModularCurve_UVCrossingModel_const_mem_nonZeroDivisors
 import Theorems.Thm_ModularCurve_UVCrossingModel_U_mem_nonZeroDivisors
-import Theorems.Thm_ModularCurve_UVCrossingModel_U_mul_V
 import P2M.Sol.S_HenselianLocalRing_of_isAdicComplete_maximalIdeal
-import P2M.Util
 namespace P2MW.S_ModularCurve_UVCrossingModel_exists_unit_eigen_of_tangent
 
 set_option autoImplicit false

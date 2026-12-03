@@ -1,4 +1,8 @@
 import Definitions.Def_AutomorphicForm_ArchType
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 
 open AutomorphicForm AutomorphicForm.WindowedSiegel NumberField IsDedekindDomain Matrix
 

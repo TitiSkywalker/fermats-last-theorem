@@ -2,6 +2,8 @@ import Definitions.Def_NumberField_AdelicFourier
 import Definitions.Def_NumberField_AdelicBox
 import Mathlib.Algebra.Module.ZLattice.Summable
 import P2M.Util
+import Mathlib.Analysis.Normed.Algebra.Spectrum
+import Mathlib.Topology.EMetricSpace.Paracompact
 namespace P2MW.S_NumberField_AdelicFourier_summable_translate_of_mem_schwartzBruhat
 
 set_option autoImplicit false

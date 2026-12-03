@@ -1,10 +1,10 @@
+import Mathlib.Algebra.Quandle
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RiemannForm
 import Definitions.Def_JacJ1Iface
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Definitions.Def_AlgebraicGeometry_OModulePresheafEulerChar
 import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_eq_algebraMap_sections_top
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_RiemannForm_existsUnique_isConstScalar
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 

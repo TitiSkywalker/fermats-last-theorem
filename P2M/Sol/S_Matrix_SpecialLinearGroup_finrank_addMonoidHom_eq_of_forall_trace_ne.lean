@@ -1,6 +1,7 @@
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.NumberTheory.Padics.Complex
 import Mathlib
 import P2M.Sol.S_Matrix_SpecialLinearGroup_nonempty_freeGroupBasis_map_quotient_center_of_forall_trace_ne
-import P2M.Util
 
 namespace P2MW.S_Matrix_SpecialLinearGroup_finrank_addMonoidHom_eq_of_forall_trace_ne
 

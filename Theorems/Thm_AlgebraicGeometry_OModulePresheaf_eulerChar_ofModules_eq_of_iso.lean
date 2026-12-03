@@ -9,7 +9,6 @@ import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Definitions.Def_AlgebraicGeometry_OModulePresheafEulerChar
 import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawTranslate
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_OModulePresheaf_eulerChar_ofModules_eq_of_iso
 
 set_option autoImplicit false

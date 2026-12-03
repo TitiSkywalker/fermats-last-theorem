@@ -1,8 +1,8 @@
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_IdealSheafModule
 import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
 import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_range_moduleIota_app_and_injective
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_exists_isFrameOn_module_of_forall_ideal_eq_span
 
 set_option autoImplicit false

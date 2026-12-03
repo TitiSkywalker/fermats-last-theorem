@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_ArithmeticGalois
 import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import P2M.Util
 import P2M.Sol.S_ModularCurve_JZero_nonempty_tateModule_basis_of_abelJacobiCard
 

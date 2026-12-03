@@ -1,3 +1,6 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Data.FinEnum
 import Mathlib
 import Definitions.Def_WeierstrassCurve_VeluQuotientMap
 import Definitions.Def_WeierstrassCurve_OddOrderSummingSet

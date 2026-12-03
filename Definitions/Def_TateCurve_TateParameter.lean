@@ -1,3 +1,9 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Lie.Submodule
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Topology.MetricSpace.Contracting
 import Mathlib
 import Definitions.Def_TateCurve_QSeries
 

@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_AutomorphicField
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Mathlib.Analysis.Meromorphic.Order
 import P2M.Util
 import P2M.Sol.S_ModularCurve_exists_placeDictionary_automorphicField_of_discreteTopology
 

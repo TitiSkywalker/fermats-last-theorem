@@ -1,6 +1,6 @@
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
 import Mathlib
 import P2M.Sol.S_ValuationSubring_exists_valuation_pow_eq_valuation_zpow_of_isAlgebraic
-import P2M.Util
 
 namespace P2MW.S_ValuationSubring_exists_valuation_pow_lt_of_isAlgebraic
 

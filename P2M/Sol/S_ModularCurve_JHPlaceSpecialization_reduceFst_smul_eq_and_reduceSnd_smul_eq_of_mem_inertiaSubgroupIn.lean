@@ -1,7 +1,11 @@
+import Mathlib.NumberTheory.FunctionField
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.Topology.ContinuousMap.CompactlySupported
+import Mathlib.Topology.Hom.Open
+import Mathlib.Topology.Order.Hom.Esakia
 import Mathlib
 import Definitions.Def_ModularCurve_JHNeronObjectAtP
 import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import P2M.Util
 namespace P2MW.S_ModularCurve_JHPlaceSpecialization_reduceFst_smul_eq_and_reduceSnd_smul_eq_of_mem_inertiaSubgroupIn
 
 set_option autoImplicit false

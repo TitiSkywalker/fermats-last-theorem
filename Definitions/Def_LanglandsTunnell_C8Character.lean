@@ -1,4 +1,16 @@
 import Definitions.Def_LanglandsTunnell_LiftTraceSeed
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
+import Mathlib.Analysis.Complex.UnitDisc.Basic
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.FinEnum
+import Mathlib.NumberTheory.Pell
+import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Instances.ZMod
 import Definitions.Def_LanglandsTunnell_Lift48
 
 set_option autoImplicit false

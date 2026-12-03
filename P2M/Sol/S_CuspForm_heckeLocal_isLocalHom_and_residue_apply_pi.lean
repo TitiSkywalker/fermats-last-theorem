@@ -1,7 +1,7 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
 import Definitions.Def_CuspForm_HeckeLocal
-import Mathlib.RingTheory.Ideal.GoingUp
 import Theorems.Thm_CuspForm_heckeLocal_residue_pi
-import P2M.Util
 namespace P2MW.S_CuspForm_heckeLocal_isLocalHom_and_residue_apply_pi
 
 set_option autoImplicit false

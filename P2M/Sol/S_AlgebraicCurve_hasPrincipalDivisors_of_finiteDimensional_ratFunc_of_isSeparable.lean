@@ -1,13 +1,30 @@
 import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_Place_ord_nonneg_of_mem
-import Theorems.Thm_AlgebraicCurve_Place_mem_of_ord_nonneg
+import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.GroupTheory.MonoidLocalization.Order
+import Mathlib.NumberTheory.SumTwoSquares
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.Etale.Finite
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.GradedAlgebra.Noetherian
+import Mathlib.RingTheory.PicardGroup
+import Std.Sync.Broadcast
+import Std.Sync.Channel
+import Definitions.Def_AlgebraicCurve_FrobeniusEndoPic0
+import Definitions.Def_AlgebraicCurve_IsCurveOver
+import Definitions.Def_AlgebraicCurve_RatFuncPlaces
+import Definitions.Def_HeckeGalois_EichlerShimura
+import Definitions.Def_ModularCurve_FibrePoly
+import Theorems.Thm_ModularCurve_frobenius_identity_geom_unconditional
 import Theorems.Thm_AlgebraicCurve_RationalFunctionField_finite_setOf_ord_ne_zero
 import Theorems.Thm_AlgebraicCurve_RationalFunctionField_degree_eq_zero_of_forall_eq_ord
-import Mathlib.FieldTheory.Minpoly.Field
-import Mathlib.RingTheory.Ideal.Norm.RelNorm
-import Mathlib.FieldTheory.SeparableClosure
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_hasPrincipalDivisors_of_finiteDimensional_ratFunc_of_isSeparable
 set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 400000

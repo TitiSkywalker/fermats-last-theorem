@@ -1,3 +1,9 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.Category.OmegaCompletePartialOrder
 import Mathlib
 import Definitions.Def_ModularCurve_LevelNFunctionField
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
@@ -7,7 +13,6 @@ import Theorems.Thm_ModularCurve_LevelN_exists_algHom_laurentSeries_qExpansion
 import Theorems.Thm_ModularCurve_LevelN_exists_place_analyticOrderAt_eq_mul_ord
 import P2M.Sol.S_ModularCurve_meromorphicOrderAt_E4_cube_div_discriminant_sub_eq_card_stabilizer_div_two
 import Theorems.Thm_AlgebraicCurve_Place_exists_ord_mul_eq_order_of_algHom_laurentSeries
-import P2M.Util
 namespace P2MW.S_ModularCurve_LevelN_exists_place_ord_jGen_le_two_three_level
 attribute [-simp] HahnSeries.ramScale_apply
 

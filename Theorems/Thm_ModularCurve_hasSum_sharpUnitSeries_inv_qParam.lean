@@ -1,5 +1,6 @@
 import Definitions.Def_ModularCurve_EtaQuotient
 import P2M.Util
 import P2M.Sol.S_ModularCurve_hasSum_sharpUnitSeries_inv_qParam
+import Lean
 attribute [-simp] ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff ModularCurve.coeffMap_id ModularCurve.coeffMap_single
 

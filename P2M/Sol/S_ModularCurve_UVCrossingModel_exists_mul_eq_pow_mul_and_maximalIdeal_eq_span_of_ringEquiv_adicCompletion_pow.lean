@@ -1,10 +1,19 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib
 import Definitions.Def_ModularCurve_UVCrossingModel
 import Theorems.Thm_ModularCurve_UVCrossingModel_mem_span_U_of_mul_mem_of_notMem
 import Theorems.Thm_ModularCurve_UVCrossingModel_maximalIdeal_eq_map_maximalIdeal_sup_span_pair
 import Theorems.Thm_IsLocalRing_comap_map_adicCompletion_eq
 import Theorems.Thm_ModularCurve_UVCrossingModel_mem_iff_ringEquiv_adicCompletion_mem_span_or_swap_of_ne
-import P2M.Util
 namespace P2MW.S_ModularCurve_UVCrossingModel_exists_mul_eq_pow_mul_and_maximalIdeal_eq_span_of_ringEquiv_adicCompletion_pow
 
 set_option autoImplicit false

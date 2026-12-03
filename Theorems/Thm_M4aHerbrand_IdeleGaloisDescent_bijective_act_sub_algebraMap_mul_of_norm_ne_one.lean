@@ -1,5 +1,4 @@
 import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Mathlib.RingTheory.Norm.Basic
 import P2M.Util
 import P2M.Sol.S_M4aHerbrand_IdeleGaloisDescent_bijective_act_sub_algebraMap_mul_of_norm_ne_one
 

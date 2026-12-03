@@ -1,10 +1,23 @@
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.GroupTheory.MonoidLocalization.Order
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.ModelTheory.Order
+import Mathlib.NumberTheory.Padics.RingHoms
+import Mathlib.Order.Category.CompleteLat
+import Mathlib.Order.Category.FinBddDistLat
+import Mathlib.RingTheory.Etale.StandardEtale
 import Mathlib
 import Definitions.Def_CuspForm_HeckeAlgebra
 import Definitions.Def_CuspForm_IntegralStructure
 import P2M.Sol.S_IsLocalRing_exists_fin_points_dvr_iInf_ker_eq_bot
 import P2M.Sol.S_Algebra_finite_maximalSpectrum_and_bijective_localization_of_module_finite
 import Theorems.Thm_CuspForm_HasIntegralStructure_moduleFinite_heckeAlgebra
-import P2M.Util
 namespace P2MW.S_CuspForm_heckeAlgebra_exists_ringHom_ker_residue_comp_eq_ker_of_one_le
 
 set_option autoImplicit false

@@ -1,6 +1,15 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.Finiteness.Descent
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import P2M.Sol.S_Algebra_Etale_exists_finite_etale_faithfullyFlat_tensorProduct_algEquiv_pi_of_rankAtStalk_eq
-import P2M.Util
 
 namespace P2MW.S_Module_Finite_of_algHom_equiv_isIdempotentElem_tensorProduct_of_etale_of_rankAtStalk_eq
 

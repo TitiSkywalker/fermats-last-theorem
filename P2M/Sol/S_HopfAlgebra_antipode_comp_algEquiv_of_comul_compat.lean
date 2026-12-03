@@ -1,6 +1,9 @@
+import Mathlib.CategoryTheory.Limits.Shapes.ConcreteCategory
+import Mathlib.Data.FinEnum
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
 import Mathlib
 import P2M.Sol.S_Bialgebra_counit_comp_algEquiv_of_comul_compat
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_antipode_comp_algEquiv_of_comul_compat
 

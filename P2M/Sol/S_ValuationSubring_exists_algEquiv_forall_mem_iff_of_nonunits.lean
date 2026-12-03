@@ -1,6 +1,16 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.AlgebraicGeometry.Morphisms.FormallyUnramified
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.NumberTheory.RamificationInertia.Galois
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.GradedAlgebra.Noetherian
+import Mathlib.RingTheory.Valuation.LocalSubring
 import Mathlib
 import P2M.Sol.S_ValuationSubring_exists_eq_valuationSubringAtPrime_of_forall_algebraMap_mem
-import P2M.Util
 
 namespace P2MW.S_ValuationSubring_exists_algEquiv_forall_mem_iff_of_nonunits
 

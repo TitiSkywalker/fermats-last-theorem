@@ -1,9 +1,9 @@
+import Mathlib.ModelTheory.Graph
+import Mathlib.NumberTheory.Padics.Complex
 import Mathlib
 import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_FLTPrelim_Ramification
 import Theorems.Thm_ValuationSubring_exists_algEquiv_conj_mul_pow_inv_wild_of_liesOverPrime
 import Theorems.Thm_ValuationSubring_exists_forall_pow_prime_pow_apply_eq_self_of_wild
-import P2M.Util
 namespace P2MW.S_GaloisRep_character_pow_sub_one_eq_one_of_mem_inertiaSubgroupIn
 
 set_option autoImplicit false

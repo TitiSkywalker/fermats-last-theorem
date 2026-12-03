@@ -1,14 +1,8 @@
 import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.Basis.Basic
-import Mathlib.Algebra.Algebra.Subalgebra.Basic
-import Mathlib.Order.SupIndep
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.RingTheory.Finiteness.Nakayama
 import Mathlib.RingTheory.Artinian.Module
-import Mathlib.RingTheory.Ideal.Maps
 import P2M.Util
-import Mathlib.LinearAlgebra.Basis.Defs
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
 
 namespace P2MW.S_Module_End_nonempty_basis_fin_one_and_finrank_iInf_eigenspace_eq_one_of_iSupIndep_of_cyclic
 

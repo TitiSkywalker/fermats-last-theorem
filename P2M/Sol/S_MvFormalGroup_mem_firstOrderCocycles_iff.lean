@@ -1,8 +1,10 @@
+import Mathlib.Analysis.Normed.Algebra.TrivSqZeroExt
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.CategoryTheory.Preadditive.Mat
 import Mathlib
 import Definitions.Def_MvFormalGroup_FirstOrderDeformation
 import Definitions.Def_FormalGroup_NSeries
 import Theorems.Thm_MvPowerSeries_subst_add_sum_smul_eq_add_sum_smul_mul_subst_pderiv
-import P2M.Util
 namespace P2MW.S_MvFormalGroup_mem_firstOrderCocycles_iff
 
 set_option autoImplicit false

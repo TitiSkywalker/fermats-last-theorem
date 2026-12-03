@@ -1,6 +1,8 @@
+import Mathlib.Algebra.TrivSqZeroExt.Basic
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.RingTheory.Bialgebra.Convolution
 import Mathlib
 import Definitions.Def_GaloisRep_AdZero
-import Definitions.Def_GroupCohomology_TangentSpace
 import Definitions.Def_ExtEndgame_ProductionDatum
 
 set_option autoImplicit false

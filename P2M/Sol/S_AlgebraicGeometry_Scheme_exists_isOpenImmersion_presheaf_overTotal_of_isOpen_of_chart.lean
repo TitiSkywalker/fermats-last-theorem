@@ -1,6 +1,28 @@
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.Algebra.Ring.BooleanRing
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.AlgebraicGeometry.Sites.BigZariski
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.CategoryTheory.MorphismProperty.Representable
+import Mathlib.CategoryTheory.Preadditive.CommGrp_
+import Mathlib.CategoryTheory.Sigma.Basic
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.FinEnum
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.LittleWedderburn
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_CategoryTheory_OverTotalPresheaf
 import P2M.Util
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.SimpUtil
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_isOpenImmersion_presheaf_overTotal_of_isOpen_of_chart
 
 set_option autoImplicit false

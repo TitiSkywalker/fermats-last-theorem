@@ -1,14 +1,20 @@
+import Mathlib.Algebra.CharP.Pi
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_CohCarrier_Level
 import Definitions.Def_ModularForm_HeckeOperator
 import Definitions.Def_ModularForm_AtkinLehnerDatum
 import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
 import Theorems.Thm_CuspForm_alSlash_alSlash_eq_pow_smul_diamondLinH
-import Theorems.Thm_CuspForm_stableD
-import P2M.Sol.S_CuspFormClass_isZeroAt_slash_ratCast
 import Theorems.Thm_CuspFormClass_isZeroAt_heckeU
 import Theorems.Thm_ModularForm_mdifferentiable_heckeU
-import P2M.Util
 namespace P2MW.S_CuspForm_exists_GammaH_coe_eq_diamondLinH_add_smul_heckeU_alSlash
 
 set_option autoImplicit false

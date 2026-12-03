@@ -1,8 +1,6 @@
 import Mathlib.RingTheory.HopkinsLevitzki
 import Mathlib.RingTheory.Ideal.Quotient.Noetherian
-import Mathlib.RingTheory.LocalRing.RingHom.Basic
 import P2M.Util
-import Mathlib.RingTheory.Artinian.Ring
 
 namespace P2MW.S_IsLocalRing_isArtinianRing_quotient_maximalIdeal_pow
 

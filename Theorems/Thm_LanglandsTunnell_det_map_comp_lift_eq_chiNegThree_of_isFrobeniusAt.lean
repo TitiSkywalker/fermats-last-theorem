@@ -5,7 +5,6 @@ import Definitions.Def_Deformations_MatrixRepresentation
 import Definitions.Def_LanglandsTunnell_ExplicitLift
 import Definitions.Def_GaloisRep_ModThreeCyclotomic
 import Definitions.Def_ModularForm_EisensteinChiNegThree
-import Definitions.Def_FLTPrelim_Ramification
 import P2M.Util
 import P2M.Sol.S_LanglandsTunnell_det_map_comp_lift_eq_chiNegThree_of_isFrobeniusAt
 

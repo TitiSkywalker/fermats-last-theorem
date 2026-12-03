@@ -1,8 +1,28 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_HilbertFunctor
 import Definitions.Def_Nat_MacaulayPow
 import Theorems.Thm_Nat_macaulayPow_lt_macaulayPow_of_lt
-import P2M.Util
 namespace P2MW.S_MvPolynomial_finrank_piece_span_sup_linearForm_eq_macaulayPow_and_lt
 
 set_option autoImplicit false

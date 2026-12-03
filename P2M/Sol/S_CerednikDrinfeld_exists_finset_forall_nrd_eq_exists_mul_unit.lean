@@ -1,8 +1,27 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Algebra.Module.ZLattice.Basic
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Star.NonUnitalSubsemiring
+import Mathlib.AlgebraicTopology.SimplicialSet.Finite
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.FinEnum
+import Mathlib.ModelTheory.Basic
+import Mathlib.Order.Category.Semilat
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.HahnSeries.Multiplication
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+import Definitions.Def_CerednikDrinfeld_Ribbon
+import Definitions.Def_ModularCurve_ComponentGroup
+import Definitions.Def_QuaternionAlgebra_Order
+import Definitions.Def_QuaternionAlgebra_ReducedNorm
 import Theorems.Thm_QuaternionAlgebra_nrd_mul
 import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_exists_finset_forall_nrd_eq_exists_mul_unit
 
 set_option autoImplicit false

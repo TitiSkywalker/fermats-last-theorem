@@ -1,6 +1,8 @@
+import Mathlib.Data.Int.Star
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
+import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
 import Mathlib
 import P2M.Sol.S_ValuationSubring_exists_pow_valuation_eq_valuation_natCast_zpow_of_isAlgebraic
-import P2M.Util
 
 namespace P2MW.S_ValuationSubring_mulArchimedean_valueGroup_of_isAlgebraic_of_valuation_natCast_lt_one
 

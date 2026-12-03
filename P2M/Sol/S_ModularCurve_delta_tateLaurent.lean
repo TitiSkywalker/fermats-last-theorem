@@ -1,9 +1,18 @@
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Algebra.Ring.BooleanRing
+import Mathlib.CategoryTheory.Abelian.Basic
+import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.Basic
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.CategoryTheory.Preadditive.CommGrp_
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_TateFormal
-import Definitions.Def_ModularCurve_X0
 import Theorems.Thm_ModularCurve_c4_tateLaurent
 import Theorems.Thm_ModularCurve_c4_pow_three_tateLaurent
-import P2M.Util
 namespace P2MW.S_ModularCurve_delta_tateLaurent
 
 set_option autoImplicit false

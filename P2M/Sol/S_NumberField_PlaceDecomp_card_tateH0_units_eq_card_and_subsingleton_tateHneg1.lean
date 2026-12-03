@@ -1,3 +1,5 @@
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.NumberTheory.NumberField.Ideal.Basic
 import Mathlib
 import Definitions.Def_NumberField_PlaceDecompositionAction
 import Definitions.Def_GroupCohomology_TateCohomology
@@ -7,8 +9,6 @@ import P2M.Sol.S_IsDedekindDomain_HeightOneSpectrum_finite_residueField_adicComp
 import Theorems.Thm_NumberField_PlaceDecomp_exists_mulEquiv_decompositionSubgroup_fixedPoints
 import Theorems.Thm_Rep_nonempty_tate_addEquiv_elementwise
 import Theorems.Thm_M4aLocalCFT_fieldUnitsDecomp_card_tateH0_eq_card
-import Theorems.Thm_M4aLocalCFT_fieldUnitsDecomp_norm_ker_le_derive_range
-import P2M.Util
 namespace P2MW.S_NumberField_PlaceDecomp_card_tateH0_units_eq_card_and_subsingleton_tateHneg1
 
 set_option autoImplicit false

@@ -1,3 +1,8 @@
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.Data.Int.Star
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import Definitions.Def_M4aHerbrand_AdeleBaseChange
 import Definitions.Def_DedekindDomain_Completion_BaseChange

@@ -1,8 +1,22 @@
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.Bialgebra.Equiv
+import Mathlib.RingTheory.WittVector.Isocrystal
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_HeckeDifferential
 import Definitions.Def_ModularCurve_GeometricBaseChange
+import Definitions.Def_FieldTheory_RatAlgClosureGalois
 import Theorems.Thm_AlgebraicCurve_separableAlong_of_charZero
-import P2M.Util
 namespace P2MW.S_ModularCurve_map_differentialCorrespondence_eq_heckeDiffBar_map
 
 set_option autoImplicit false

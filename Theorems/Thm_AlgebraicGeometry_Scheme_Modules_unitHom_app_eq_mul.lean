@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Definitions.Def_SheafOfModules_MonoidalV2
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_unitHom_app_eq_mul
 
 set_option autoImplicit false

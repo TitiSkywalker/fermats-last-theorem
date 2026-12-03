@@ -1,6 +1,6 @@
 import Definitions.Def_ModularCurve_NodeLocalizedPlaces
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
 import Theorems.Thm_ModularCurve_pow_char_eq_qExpand_of_coeff_fixed
-import P2M.Util
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_nonempty_nodeCoordinates_bot_of_ord_sub_pow_sq_eq_one
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000

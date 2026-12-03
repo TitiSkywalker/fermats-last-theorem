@@ -1,10 +1,5 @@
 import Mathlib.AlgebraicGeometry.Modules.Sheaf
-import Mathlib.AlgebraicGeometry.AffineScheme
-import Mathlib.RingTheory.Finiteness.Defs
-import Mathlib.RingTheory.Finiteness.Basic
-import Mathlib.RingTheory.Ideal.Span
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_locallyTrivial
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_finite_sections_of_locallyTrivial
 

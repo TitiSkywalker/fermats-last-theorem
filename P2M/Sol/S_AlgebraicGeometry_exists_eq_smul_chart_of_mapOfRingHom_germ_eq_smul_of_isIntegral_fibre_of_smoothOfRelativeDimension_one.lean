@@ -1,8 +1,26 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
 import P2M.Sol.S_Submodule_mem_smul_top_of_isLocalizedModule_primeCompl_of_isPrime_span_singleton
 import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_baseChangeIsos_structureSheaf
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_exists_eq_smul_chart_of_mapOfRingHom_germ_eq_smul_of_isIntegral_fibre_of_smoothOfRelativeDimension_one
 
 set_option autoImplicit false

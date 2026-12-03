@@ -1,7 +1,18 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Module.ZLattice.Basic
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.Analysis.Quaternion
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Int.Star
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import P2M.Sol.S_Complex_contDiffOn_one_of_differentiableOn_pi
 import Definitions.Def_CerednikDrinfeld_QMModuli
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_existsUnique_linearMap_forall_pointEquiv_mapPt_eq_of_differentiableOn_appLE
 
 set_option autoImplicit false

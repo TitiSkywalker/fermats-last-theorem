@@ -1,7 +1,32 @@
-import Definitions.Def_GaloisRep_Flat
+import Definitions.Def_GaloisRep_Residual
+import Definitions.Def_EllipticCurve_FrobeniusTrace
+import Definitions.Def_FLTPrelim_Modularity
+import Mathlib.RingTheory.Bialgebra.Convolution
+import Mathlib.RingTheory.Flat.Basic
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import Definitions.Def_FiniteFlat_ClosureHopf
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.LinearAlgebra.Matrix.Nonsingular
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Coalgebra.CoassocSimps
+import Mathlib.RingTheory.HahnSeries.Multiplication
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Theorems.Thm_HopfAlgebra_map_antipode_comul_of_isCocomm
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_exists_finiteFlat_bialgHom_surjective_comp_of_avg_descent
 

@@ -1,7 +1,9 @@
+import Mathlib.Probability.Kernel.IonescuTulcea.Traj
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Category.TopCat.Monoidal
 import Mathlib
 import Definitions.Def_NumberField_AdelicHaar
 import P2M.Sol.S_NumberField_AdeleRing_secondCountableTopology
-import P2M.Util
 
 namespace P2MW.S_NumberField_AdeleRing_exists_isAddHaarMeasure_map_pi_fst_snd_eq_prod
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions

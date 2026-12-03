@@ -1,6 +1,10 @@
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import P2M.Sol.S_Algebra_exists_weilRestriction_points_equiv
-import P2M.Util
 
 namespace P2MW.S_Algebra_exists_weilRestriction_points_equiv_finiteType
 

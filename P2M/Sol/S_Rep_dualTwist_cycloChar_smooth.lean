@@ -1,9 +1,25 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.GroupTheory.Nilpotent
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.Category.Semilat
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RepresentationTheory.Coinduced
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.LittleWedderburn
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
+import Definitions.Def_GroupCohomology_Selmer
 import Definitions.Def_ExtCitation_KummerBridge
 import Theorems.Thm_ExtCitation_cycloChar_eq_one_of_apply_eq_self_of_isPrimitiveRoot
-import P2M.Util
 namespace P2MW.S_Rep_dualTwist_cycloChar_smooth
 
 set_option autoImplicit false

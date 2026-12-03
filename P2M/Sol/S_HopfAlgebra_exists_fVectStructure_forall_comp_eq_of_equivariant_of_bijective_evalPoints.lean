@@ -1,8 +1,10 @@
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Coalgebra.GroupLike
 import Mathlib
 import Definitions.Def_HopfAlgebra_FVectStructure
 import P2M.Sol.S_HopfAlgebra_algHom_eq_of_forall_comp_eq_of_bijective_evalPoints
 import Theorems.Thm_HopfAlgebra_exists_bialgHom_forall_comp_eq_of_equivariant_of_bijective_evalPoints
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_exists_fVectStructure_forall_comp_eq_of_equivariant_of_bijective_evalPoints
 
 set_option autoImplicit false

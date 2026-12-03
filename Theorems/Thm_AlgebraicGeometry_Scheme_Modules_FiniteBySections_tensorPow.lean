@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
 import Definitions.Def_AlgebraicGeometry_ModulesTensorPow
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_FiniteBySections_tensorPow
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left
 

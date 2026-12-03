@@ -1,3 +1,5 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Order.Category.CompleteLat
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_CartierModule

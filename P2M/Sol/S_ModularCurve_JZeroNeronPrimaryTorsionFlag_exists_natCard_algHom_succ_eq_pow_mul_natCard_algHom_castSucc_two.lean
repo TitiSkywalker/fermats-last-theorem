@@ -1,7 +1,15 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.Functor.Functorial
+import Mathlib.ModelTheory.Graph
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionFlag
 import Theorems.Thm_ModularCurve_JZeroNeronPrimaryTorsionCore_exists_natCard_algHom_H_algebraicClosure_zmod_two_eq_pow
-import P2M.Util
 namespace P2MW.S_ModularCurve_JZeroNeronPrimaryTorsionFlag_exists_natCard_algHom_succ_eq_pow_mul_natCard_algHom_castSucc_two
 
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.Scheme Opposite WithConv

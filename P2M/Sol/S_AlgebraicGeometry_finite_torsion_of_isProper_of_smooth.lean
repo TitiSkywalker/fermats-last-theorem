@@ -1,8 +1,26 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.DualNumber
+import Mathlib.Algebra.Quaternion
+import Mathlib.AlgebraicGeometry.AlgClosed.Basic
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
+import Mathlib.AlgebraicGeometry.Geometrically.Integral
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
+import Mathlib.AlgebraicGeometry.Sites.Fpqc
+import Mathlib.CategoryTheory.Groupoid.VertexGroup
+import Mathlib.CategoryTheory.Limits.SmallComplete
+import Mathlib.CategoryTheory.RegularCategory.Basic
+import Mathlib.CategoryTheory.Sites.Coherent.CoherentTopology
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.Category.OmegaCompletePartialOrder
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_isReduced_of_smooth_of_field
 import P2M.Sol.S_AlgebraicGeometry_exists_etale_of_formallyUnramified_stalkMap
 import P2M.Sol.S_AlgebraicGeometry_LocallyQuasiFinite_of_formallyUnramified_of_locallyOfFiniteType
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_finite_torsion_of_isProper_of_smooth
 

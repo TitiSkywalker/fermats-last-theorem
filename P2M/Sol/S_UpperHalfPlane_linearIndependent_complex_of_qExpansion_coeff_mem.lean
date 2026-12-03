@@ -1,10 +1,7 @@
 import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
 import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
-import Mathlib.Geometry.Manifold.Notation
-import Mathlib.FieldTheory.IntermediateField.Basic
 import P2M.Util
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import Mathlib.NumberTheory.ModularForms.Discriminant
+import Mathlib.Analysis.Normed.Algebra.Spectrum
 
 namespace P2MW.S_UpperHalfPlane_linearIndependent_complex_of_qExpansion_coeff_mem
 

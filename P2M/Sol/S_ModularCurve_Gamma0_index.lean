@@ -2,11 +2,6 @@ import Definitions.Def_ModularCurve_ProjectiveLine
 import Definitions.Def_ModularCurve_X0
 import Theorems.Thm_ModularCurve_card_projectiveLine_zmod
 import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.GroupTheory.Index
-import Mathlib.GroupTheory.Coset.Card
-import Mathlib.Data.Int.GCD
-import Mathlib.Data.Nat.Factorization.PrimePow
-import P2M.Util
 namespace P2MW.S_ModularCurve_Gamma0_index
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff ModularCurve.coeffMap_id ModularCurve.coeffMap_single

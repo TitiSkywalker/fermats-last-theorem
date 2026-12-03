@@ -1,7 +1,13 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.ModelTheory.Order
+import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_WeierstrassCurve_RationalEnd
 import P2M.Sol.S_WeierstrassCurve_Psi2Sq_ne_zero_of_isElliptic
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_exists_xCoord_rep_of_mem_rationalHomSet
 
 open Polynomial

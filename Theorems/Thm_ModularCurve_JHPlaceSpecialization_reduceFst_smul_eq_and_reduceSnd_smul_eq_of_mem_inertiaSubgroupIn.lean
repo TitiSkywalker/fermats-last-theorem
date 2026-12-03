@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JHNeronObjectAtP
 import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import P2M.Util
 import P2M.Sol.S_ModularCurve_JHPlaceSpecialization_reduceFst_smul_eq_and_reduceSnd_smul_eq_of_mem_inertiaSubgroupIn
 
 set_option autoImplicit false

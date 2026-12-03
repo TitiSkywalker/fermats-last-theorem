@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
 import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent
-import P2M.Util
 namespace P2MW.S_ModularCurve_JZeroNeronObjectAtP_preconnectedSpace_pullback_g_sigmaA
 
 set_option autoImplicit false

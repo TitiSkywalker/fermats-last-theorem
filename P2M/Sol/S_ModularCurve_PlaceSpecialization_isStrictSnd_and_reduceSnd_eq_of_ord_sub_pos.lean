@@ -1,8 +1,7 @@
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
 import Mathlib
 import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_ModularCurve_ProlongationTupleSmoothPoint
 import Definitions.Def_MDivRepresents
-import P2M.Util
 namespace P2MW.S_ModularCurve_PlaceSpecialization_isStrictSnd_and_reduceSnd_eq_of_ord_sub_pos
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000

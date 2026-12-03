@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_CuspForm_AtkinLehnerOperator
 import Theorems.Thm_CuspForm_atkinLehnerLin_atkinLehnerLin_eq_smul
-import P2M.Util
 namespace P2MW.S_CuspForm_atkinLehnerLin_atkinLehnerLin
 
 open ModularForm

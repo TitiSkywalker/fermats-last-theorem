@@ -2,7 +2,6 @@ import Mathlib
 import P2M.Sol.S_Algebra_exists_weilRestriction_points_equiv
 import P2M.Sol.S_HopfAlgebra_exists_hopfAlgebra_algEquiv_of_natural_mul
 import P2M.Sol.S_HopfAlgebra_exists_comp_antipode_convMul_eq_one
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_exists_hopfAlgebra_weilRestriction_points_equiv
 

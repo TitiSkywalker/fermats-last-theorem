@@ -1,6 +1,7 @@
+import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Functor
+import Mathlib.AlgebraicGeometry.Pullbacks
 import Mathlib
 import P2M.Sol.S_HomogeneousLocalization_Away_isPushout_map_of_isBaseChange
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_GradedOAlgebra_isPullback_projMap_of_isBaseChange
 
 set_option autoImplicit false

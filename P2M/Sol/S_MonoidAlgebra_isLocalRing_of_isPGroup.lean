@@ -1,19 +1,16 @@
 import Mathlib.Algebra.MonoidAlgebra.Basic
-import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
+import Mathlib.RingTheory.Bialgebra.Equiv
+import Mathlib.RingTheory.Coalgebra.GroupLike
+import Mathlib.RingTheory.Coalgebra.MonoidAlgebra
+import Mathlib.Algebra.Polynomial.Laurent
+import Mathlib.RingTheory.Bialgebra.Hom
+import Mathlib.RingTheory.Coalgebra.Equiv
+import Mathlib.RingTheory.Flat.Domain
 import Mathlib.RingTheory.Nakayama
 import Mathlib.RingTheory.Finiteness.Ideal
-import Mathlib.RingTheory.Finiteness.Finsupp
 import Mathlib.GroupTheory.PGroup
 import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.Algebra.Ring.GeomSum
 import P2M.Util
-import Mathlib.RingTheory.MvPowerSeries.Basic
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.RingTheory.Noetherian.Basic
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Algebra.Polynomial.Basic
-import Mathlib.RingTheory.Ideal.Quotient.Operations
 
 namespace P2MW.S_MonoidAlgebra_isLocalRing_of_isPGroup
 

@@ -1,3 +1,5 @@
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.RingTheory.Trace.Quotient
 import Mathlib
 import Definitions.Def_ModularCurve_LevelModuliPackage
 import Definitions.Def_ModularCurve_LevelModuliPackageAbs
@@ -5,7 +7,6 @@ import Definitions.Def_ModularCurve_LevelModuliPackageAbs
 import P2M.Sol.S_AdicCompletion_exists_isLocalRing_and_existsUnique_lift_of_isArtinianRing
 import P2M.Sol.S_IsLocalRing_exists_isDiscreteValuationRing_ringHom_of_finite_residueField
 import P2M.Sol.S_IsDiscreteValuationRing_ringHom_eq_of_residue_comp_eq_of_maximalIdeal_eq_span_natCast
-import P2M.Util
 namespace P2MW.S_ModularCurve_LevelModuliPackageAbs_exists_coefficientRing_factorsThrough_adicCompletion_of_levelModuliDatum
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
 

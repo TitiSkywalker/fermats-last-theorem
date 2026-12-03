@@ -1,12 +1,18 @@
 import Mathlib.RingTheory.DedekindDomain.AdicValuation
-import Mathlib.NumberTheory.NumberField.Basic
 import Definitions.Def_M4aLocalCFT_VocabDefs
 import Definitions.Def_DedekindDomain_AdicValuation_InlineSpecific
 import Definitions.Def_NumberField_Completion_Finite
+import Definitions.Def_Mathlib_LinearAlgebra_Countable
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
 import Theorems.Thm_M4aLocalCFT_fieldUnitsDecomp_card_tateH0_eq_card
 import P2M.Sol.S_integralClosure_exists_valuationSubring_toSubring_eq_decompositionSubgroup_eq_top
 import P2M.Sol.S_IsDedekindDomain_HeightOneSpectrum_isAdicComplete_adicCompletionIntegers
-import P2M.Util
 
 namespace P2MW.S_NumberField_exists_ternary_quadratic_eq_adicCompletion_of_not_isSquare
 

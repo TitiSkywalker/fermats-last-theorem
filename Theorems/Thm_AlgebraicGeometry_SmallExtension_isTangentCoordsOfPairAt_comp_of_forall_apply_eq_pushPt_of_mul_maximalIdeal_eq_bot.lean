@@ -1,5 +1,4 @@
 import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
 import Definitions.Def_CerednikDrinfeld_QMModuli
 import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent

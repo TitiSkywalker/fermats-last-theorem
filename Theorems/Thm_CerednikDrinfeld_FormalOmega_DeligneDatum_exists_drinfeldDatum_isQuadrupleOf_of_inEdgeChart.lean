@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_drinfeldDatum_isQuadrupleOf_of_inEdgeChart
+import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
 attribute [-instance] CerednikDrinfeld.FormalOmega.edgeQuot.instCommRing CerednikDrinfeld.FormalOmega.edgeQuot.instAlgebra
 
 set_option autoImplicit false

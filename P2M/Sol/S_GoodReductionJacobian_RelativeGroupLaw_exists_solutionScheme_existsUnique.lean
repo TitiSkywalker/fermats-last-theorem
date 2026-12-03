@@ -1,8 +1,18 @@
+import Mathlib.AlgebraicTopology.ModelCategory.Basic
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Kernels
+import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Basic
+import Mathlib.CategoryTheory.Enriched.Limits.HasConicalTerminal
+import Mathlib.CategoryTheory.Galois.Basic
+import Mathlib.CategoryTheory.Limits.Shapes.Preorder.HasIterationOfShape
+import Mathlib.CategoryTheory.Pi.Monoidal
+import Mathlib.CategoryTheory.Presentable.LocallyPresentable
+import Mathlib.CategoryTheory.RegularCategory.Basic
+import Mathlib.CategoryTheory.Sites.LocalSite
+import Mathlib.CategoryTheory.Triangulated.Pretriangulated
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Theorems.Thm_AlgebraicGeometry_exists_affine_weilRestriction_forall_existsUnique
 import P2M.Sol.S_AlgebraicGeometry_isOpen_setOf_forall_preimage_mem_of_universallyClosed
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_solutionScheme_existsUnique
 
 set_option autoImplicit false

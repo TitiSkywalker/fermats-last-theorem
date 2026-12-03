@@ -1,4 +1,16 @@
 import Definitions.Def_AlgebraicCurve_WeilDatum
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.GroupTheory.Focal
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
 import Definitions.Def_AlgebraicCurve_JacobianH1Autoduality
 import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
 

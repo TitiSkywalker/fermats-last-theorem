@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_FLTPrelim_Ramification
 import P2M.Util
 import P2M.Sol.S_ModularCurve_bilinForm_apply_eq_zero_of_inertia_cyclotomic
 attribute [-simp] ModularCurve.qExpandAlgHomC_apply ModularCurve.jqNModC_one

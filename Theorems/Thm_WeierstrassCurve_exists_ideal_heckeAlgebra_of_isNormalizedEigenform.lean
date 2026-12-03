@@ -1,6 +1,5 @@
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_CuspForm_HeckeAlgebra
-import P2M.Util
 import P2M.Sol.S_WeierstrassCurve_exists_ideal_heckeAlgebra_of_isNormalizedEigenform
 attribute [-instance] instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv
 attribute [-simp] FreyPackage.mk.sizeOf_spec FreyPackage.mk.injEq PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU

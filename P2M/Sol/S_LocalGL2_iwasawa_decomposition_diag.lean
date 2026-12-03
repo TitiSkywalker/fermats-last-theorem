@@ -1,4 +1,7 @@
 import Definitions.Def_LocalLanglands_HeckeCosetLocal
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.AlgebraicGeometry.Properties
 import P2M.Util
 namespace P2MW.S_LocalGL2_iwasawa_decomposition_diag
 

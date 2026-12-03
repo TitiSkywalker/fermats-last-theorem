@@ -1,8 +1,29 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.BrauerGroup.Defs
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
+import Mathlib.AlgebraicGeometry.Morphisms.Proper
+import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
+import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+import Mathlib.CategoryTheory.GradedObject
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.ModelTheory.Graph
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableModel
+import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import P2M.Sol.S_AlgebraicGeometry_exists_ringEquiv_stalk_pullback_localization_tensorProduct_stalk_of_germ_snd
 import P2M.Sol.S_AlgebraicGeometry_Scheme_exists_specializes_isLocalization_atPrime_stalk
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_base_genericPoint_eq_and_bijOn_specialFibre_of_iso_pullback_of_residue_surjective_of_isDiscreteValuationRing
 

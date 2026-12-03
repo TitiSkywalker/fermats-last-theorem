@@ -1,6 +1,13 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicGeometry.Fiber
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_isReduced_of_flat_of_isReduced_pullback_of_isFractionRing
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_isReduced_of_flat_of_isReduced_fiber_genericPoint
 

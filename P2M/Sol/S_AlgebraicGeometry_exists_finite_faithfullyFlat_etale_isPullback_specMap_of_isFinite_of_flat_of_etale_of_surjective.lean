@@ -1,6 +1,18 @@
+import Mathlib.AlgebraicGeometry.Morphisms.Etale
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.ModelTheory.Order
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_isAffineOpen_preimage_and_faithfullyFlat_of_isFinite_of_flat_of_surjective
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_exists_finite_faithfullyFlat_etale_isPullback_specMap_of_isFinite_of_flat_of_etale_of_surjective
 

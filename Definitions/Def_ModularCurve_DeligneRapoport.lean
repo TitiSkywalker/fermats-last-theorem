@@ -1,6 +1,7 @@
-import Mathlib.Algebra.Module.Submodule.Lattice
-import Mathlib.Algebra.Group.Subgroup.Basic
-import Mathlib.GroupTheory.GroupAction.Defs
+import Mathlib.Algebra.Group.Int.Defs
+import Mathlib.Algebra.Module.Submodule.Defs
+import Mathlib.Data.Finset.Attr
+import Mathlib.GroupTheory.GroupAction.SubMulAction
 
 set_option autoImplicit false
 

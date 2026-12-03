@@ -1,8 +1,24 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Category.Grp.AB
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.FinEnum
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.ModelTheory.Basic
+import Mathlib.NumberTheory.Padics.HeightOneSpectrum
+import Mathlib.NumberTheory.Padics.Hensel
+import Mathlib.NumberTheory.Padics.ValuativeRel
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import Definitions.Def_QuaternionAlgebra_Order
 import Definitions.Def_QuaternionAlgebra_ReducedNorm
 import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_int_trd_eq_and_nrd_eq
-import P2M.Util
 namespace P2MW.S_QuaternionAlgebra_IsOrder_apply_add_pow_eq_intCast_of_add_star_eq_of_forall_isUnit
 
 set_option autoImplicit false

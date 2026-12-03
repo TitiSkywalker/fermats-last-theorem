@@ -1,10 +1,23 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.CharP.Pi
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Data.Seq.Defs
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.Order.Category.FinBddDistLat
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.WittVector.Teichmuller
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 import P2M.Sol.S_WittVector_existsUnique_mvPowerSeries_coeff_single_eq_and_C_mul_add_pow_card_eq_subst
 import P2M.Sol.S_MvPowerSeries_free_and_finite_and_finrank_quotient_span_range_X_pow
 import P2M.Sol.S_MvPowerSeries_free_and_finite_and_finrank_quotient_span_range_C_mul_X_add_X_pow_of_isNilpotent
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_exists_forall_isSpecial_map_and_hasHeight_four_map_of_isNilpotent
 
 set_option autoImplicit false

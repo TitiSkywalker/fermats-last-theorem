@@ -1,6 +1,4 @@
 import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_ModularCurve_X0
-import P2M.Util
 import P2M.Sol.S_ModularCurve_isSupersingularPlace_of_forall_mem_iff_of_coe_eq_qExpand
 
 set_option autoImplicit false

@@ -1,10 +1,11 @@
+import Mathlib.Algebra.Quaternion
+import Mathlib.NumberTheory.Padics.Complex
 import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
 import Definitions.Def_GroupCohomology_TateDimensionShift
 import Theorems.Thm_Rep_card_smul_eq_zero_of_tateH0
 import Theorems.Thm_Rep_nonempty_tateCohomology_dimShiftUpObj_iso
 import Theorems.Thm_Rep_nonempty_tateCohomology_iso_dimShiftDownObj
-import P2M.Util
 namespace P2MW.S_Rep_card_smul_eq_zero_of_tateCohomology
 attribute [-simp] Rep.coe_tateδneg2_apply
 

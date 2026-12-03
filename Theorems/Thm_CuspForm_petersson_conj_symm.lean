@@ -1,6 +1,7 @@
 import Definitions.Def_CuspForm_Petersson
 import P2M.Util
 import P2M.Sol.S_CuspForm_petersson_conj_symm
+import Definitions.Def_AutomorphicForm_HyperbolicMeasure
 attribute [-instance] FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions
 
 theorem CuspForm.petersson_conj_symm {N : ℕ} {k : ℤ} [NeZero N]

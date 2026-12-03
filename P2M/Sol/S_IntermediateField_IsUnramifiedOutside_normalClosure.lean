@@ -1,7 +1,8 @@
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.Order.Category.CompleteLat
 import Mathlib
 import Definitions.Def_GroupCohomology_ContinuousUnramified
 import Theorems.Thm_ValuationSubring_conj_mem_inertiaSubgroupIn_of_mem_inertiaSubgroupIn_smul
-import P2M.Util
 namespace P2MW.S_IntermediateField_IsUnramifiedOutside_normalClosure
 
 set_option autoImplicit false

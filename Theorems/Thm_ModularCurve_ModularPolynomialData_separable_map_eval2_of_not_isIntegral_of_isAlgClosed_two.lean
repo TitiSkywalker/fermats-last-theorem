@@ -1,7 +1,4 @@
 import Definitions.Def_ModularCurve_X0
-import Mathlib.FieldTheory.Separable
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
 import P2M.Util
 import P2M.Sol.S_ModularCurve_ModularPolynomialData_separable_map_eval2_of_not_isIntegral_of_isAlgClosed_two
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4

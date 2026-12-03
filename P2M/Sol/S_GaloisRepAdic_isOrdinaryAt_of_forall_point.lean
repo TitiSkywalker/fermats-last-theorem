@@ -2,7 +2,6 @@ import Definitions.Def_GaloisRep_LocalConditions
 import Theorems.Thm_GaloisRepAdic_isOrdinaryAt_of_jointly_injective
 import Theorems.Thm_GaloisRepAdic_detIsCyclotomic_baseChangeAlong
 import Theorems.Thm_GaloisRepAdic_isOrdinaryAt_of_isEquiv
-import P2M.Util
 namespace P2MW.S_GaloisRepAdic_isOrdinaryAt_of_forall_point
 
 open scoped TensorProduct

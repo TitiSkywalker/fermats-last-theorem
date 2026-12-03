@@ -1,4 +1,6 @@
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
+import Definitions.Def_CerednikDrinfeld_OmegaTubes
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
 import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Omega_vertexTube_eq_and_edgeTube_eq_of_coe_eq_affine
 

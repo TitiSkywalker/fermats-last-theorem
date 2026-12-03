@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_EMD
 import Definitions.Def_HahnSeries_Monodromy
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
 import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
 import P2M.Sol.S_WeierstrassCurve_card_torsionBy_eq_sq_of_isAlgClosed
 import P2M.Sol.S_HahnSeries_isAlgClosed_rat
@@ -9,7 +8,6 @@ import P2M.Sol.S_WeierstrassCurve_Affine_evalEval_psi_sq
 import P2M.Sol.S_WeierstrassCurve_mem_stabilizer_variableChange_iff_of_isShortNF_of_a4_eq_zero
 import P2M.Sol.S_WeierstrassCurve_mem_stabilizer_variableChange_iff_of_isShortNF_of_a6_eq_zero
 import Definitions.Def_ModularCurve_SpecialisationBridge
-import P2M.Util
 namespace P2MW.S_ModularCurve_B3_b3_specialisationEquivariance
 
 set_option autoImplicit false

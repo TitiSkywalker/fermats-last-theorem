@@ -1,7 +1,6 @@
 import Definitions.Def_CohCarrier_Level
 import Definitions.Def_Gamma0HeckeOperatorHom
 import Theorems.Thm_HeckeEis_coresHom_eq_transfer
-import P2M.Util
 namespace P2MW.S_CohCarrier_heckeT_top_apply_eq_heckeOperatorHom
 
 set_option autoImplicit false

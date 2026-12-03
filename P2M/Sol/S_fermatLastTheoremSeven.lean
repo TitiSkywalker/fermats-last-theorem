@@ -1,9 +1,6 @@
 import Theorems.Thm_flt_regular
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
 import P2M.Sol.S_IsCyclotomicExtension_Rat_seven_pid
-import Mathlib.NumberTheory.NumberField.ClassNumber
-import Mathlib.NumberTheory.Cyclotomic.Basic
-import P2M.Util
-import Mathlib
 
 namespace P2MW.S_fermatLastTheoremSeven
 

@@ -1,10 +1,11 @@
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
+import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
 import Mathlib
 import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
 import P2M.Sol.S_HeckeCharacter_mem_iff_forall_valued_algebraMap_finiteAdeleRing_le
 import Theorems.Thm_HeckeCharacter_archSign_unitsMap_algebraMap_mul_iff
 import P2M.Sol.S_HeckeCharacter_exists_ne_zero_sub_one_mem_forall_pos_iff
 import P2M.Sol.S_HeckeCharacter_exists_forall_dvd_valued_mul_inv_eq_one_and_le
-import P2M.Util
 namespace P2MW.S_HeckeCharacter_exists_isAdjuster
 
 set_option autoImplicit false

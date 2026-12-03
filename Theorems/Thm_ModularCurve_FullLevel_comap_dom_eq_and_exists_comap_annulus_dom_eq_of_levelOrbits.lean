@@ -1,7 +1,5 @@
 import Definitions.Def_ModularCurve_FullLevelSemistableCovering
 import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_AlgebraicCurve_RegularProlongation
 import Definitions.Def_AlgebraicCurve_ResidueDiscs
 import P2M.Util

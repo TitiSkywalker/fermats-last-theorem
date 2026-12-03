@@ -1,6 +1,6 @@
+import Mathlib.AlgebraicGeometry.ValuativeCriterion
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import P2M.Util
 namespace P2MW.S_ModularCurve_JZeroNeronObjectAtP_exists_schemeHomOver_barPt_comp_eq_of_isProper
 
 set_option autoImplicit false

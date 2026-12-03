@@ -1,7 +1,12 @@
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.Data.FinEnum
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.RingTheory.Bialgebra.Equiv
+import Mathlib.Topology.Category.Compactum
+import Mathlib.Topology.Category.TopCat.GrothendieckTopology
 import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_AlgebraicGeometry_ProjSpace
+import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_exists_relativeGroupLaw_one_eq_of_forall_exists_away
 

@@ -1,8 +1,6 @@
 import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Theorems.Thm_CerednikDrinfeld_Omega_restrict_mem_holOn_of_subset
 import Theorems.Thm_CerednikDrinfeld_Omega_finite_setOf_apply_eq_zero_disc_of_mem_holOn
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Omega_mul_apply_eq_of_forall_finite_mul_eq_of_holOn_disc
 
 set_option autoImplicit false

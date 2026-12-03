@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_AlgebraicCurve_Correspondence
 import Definitions.Def_AlgebraicCurve_IsCurveOver
 import Theorems.Thm_AlgebraicCurve_Place_exists_comap_algebraMap_eq_of_constantFieldExtension
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_Divisor_pushforwardAlong_liesOver_of_liesOver
 
 set_option autoImplicit false

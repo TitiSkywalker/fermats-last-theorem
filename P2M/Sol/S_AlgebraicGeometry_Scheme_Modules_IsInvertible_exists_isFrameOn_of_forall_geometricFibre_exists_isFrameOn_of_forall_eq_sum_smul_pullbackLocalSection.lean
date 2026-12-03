@@ -1,10 +1,26 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.GroupTheory.MonoidLocalization.Order
+import Mathlib.ModelTheory.Order
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
+import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+import Definitions.Def_AlgebraicGeometry_ModulesTensorPow
 import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_frame_of_frame_pullback
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_exists_frame_of_frame_sum_smul
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_isFrameOn_of_forall_geometricFibre_exists_isFrameOn_of_forall_eq_sum_smul_pullbackLocalSection
 
 set_option autoImplicit false

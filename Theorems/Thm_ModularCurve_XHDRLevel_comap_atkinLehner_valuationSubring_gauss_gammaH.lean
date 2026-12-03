@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
 import Definitions.Def_GaloisRep_RatLocalizedAtResidue
-import P2M.Util
 import P2M.Sol.S_ModularCurve_XHDRLevel_comap_atkinLehner_valuationSubring_gauss_gammaH
 
 set_option autoImplicit false

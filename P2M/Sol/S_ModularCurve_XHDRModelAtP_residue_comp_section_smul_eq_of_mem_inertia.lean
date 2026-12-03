@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
 import Theorems.Thm_ModularCurve_JZeroNeronObjectAtP_existsUnique_schemeHomOver_barPt_comp_eq_of_isProper
-import P2M.Util
 namespace P2MW.S_ModularCurve_XHDRModelAtP_residue_comp_section_smul_eq_of_mem_inertia
 
 set_option autoImplicit false

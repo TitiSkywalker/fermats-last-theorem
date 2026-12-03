@@ -1,9 +1,17 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.ModelTheory.Basic
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.Interval.Finset.Box
 import Mathlib
 import Definitions.Def_ModularCurve_TwoChartModel
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularCurve_JqCoeff
 import Theorems.Thm_ModularCurve_exists_coeffMap_eq_of_isIntegralElem_of_exists_eq_div_of_injective
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_coeffMap_eq_coe_of_mem_chartAlg_twoChartModel_laurentBaseChange
 
 set_option autoImplicit false

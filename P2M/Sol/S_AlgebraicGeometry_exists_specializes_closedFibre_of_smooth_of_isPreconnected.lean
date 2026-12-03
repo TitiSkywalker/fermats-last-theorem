@@ -1,6 +1,6 @@
+import Mathlib.AlgebraicGeometry.Geometrically.Integral
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_isIntegral_of_smooth_of_preconnectedSpace
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_exists_specializes_closedFibre_of_smooth_of_isPreconnected
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply

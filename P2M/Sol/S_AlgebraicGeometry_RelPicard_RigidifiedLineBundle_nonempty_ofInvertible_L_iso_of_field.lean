@@ -1,3 +1,7 @@
+import Mathlib.Order.Category.CompleteLat
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RigidifiedLineBundleOfInvertible
 import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
@@ -5,7 +9,6 @@ import Definitions.Def_AlgebraicGeometry_ModulesIhomSections
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_isFrameOn
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_existsUnique_ihomEval_eq
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isIso_of_isFrameOn_of_iSup_eq_top
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_nonempty_ofInvertible_L_iso_of_field
 
 set_option autoImplicit false

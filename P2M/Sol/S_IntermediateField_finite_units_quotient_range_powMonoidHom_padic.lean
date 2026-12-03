@@ -1,4 +1,10 @@
+import Mathlib.GroupTheory.FiniteIndexNormalSubgroup
 import Mathlib
+import Definitions.Def_ClassGroup_ModP
+import Definitions.Def_EllipticCurve_FrobeniusTrace
+import Definitions.Def_ExtEndgame_ProductionDatum
+import Definitions.Def_GroupCohomology_SelmerAdm
+import Definitions.Def_Stickelberger_Basic
 import Definitions.Def_ExtCitation_LocalLevelResidues
 import Definitions.Def_LocalRing_PrincipalUnits
 import Theorems.Thm_ExtCitation_LocalLevel_isDiscreteValuationRing_Rw
@@ -6,7 +12,6 @@ import Theorems.Thm_ExtCitation_LocalLevel_isAdicComplete_Rw
 import Theorems.Thm_ExtCitation_LocalLevel_exists_valuation_units_Kw
 import Theorems.Thm_ExtCitation_LocalLevel_index_principalUnits_Rw
 import Theorems.Thm_IsDiscreteValuationRing_exists_mem_principalUnits_pow_eq
-import P2M.Util
 
 namespace P2MW.S_IntermediateField_finite_units_quotient_range_powMonoidHom_padic
 

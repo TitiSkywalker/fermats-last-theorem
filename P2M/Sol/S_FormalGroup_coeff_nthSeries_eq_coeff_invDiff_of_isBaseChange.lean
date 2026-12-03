@@ -1,3 +1,6 @@
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.MarkovCategory.Positive
 import Mathlib
 import Definitions.Def_FormalGroup_NSeries
 import Definitions.Def_FormalGroup_DrinfeldBasis
@@ -9,7 +12,6 @@ import Theorems.Thm_FormalGroup_IsBaseChange_nthSeries_eq_map
 import Theorems.Thm_FormalGroup_IsBaseChange_invDiff_eq_map
 import Theorems.Thm_FormalGroup_subst_nthSeries_invDiff_mul_derivative
 import Theorems.Thm_FormalGroup_coeff_one_nthSeries
-import P2M.Util
 namespace P2MW.S_FormalGroup_coeff_nthSeries_eq_coeff_invDiff_of_isBaseChange
 
 set_option autoImplicit false

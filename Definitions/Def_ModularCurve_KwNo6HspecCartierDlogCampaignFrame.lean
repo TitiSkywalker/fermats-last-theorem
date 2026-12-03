@@ -1,3 +1,20 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RingTheory.Bialgebra.Equiv
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_ModularCurve_CanonicalDivisor
 

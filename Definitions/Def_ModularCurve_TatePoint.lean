@@ -1,6 +1,19 @@
 import Definitions.Def_ModularCurve_TateFormal
 import Definitions.Def_ModularCurve_PhiGen
 import Definitions.Def_WeierstrassCurve_VeluQuotientMap
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.AlgebraicGeometry.EllipticCurve.ModelsWithJ
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Data.FinEnum
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.ModelTheory.Basic
+import Mathlib.Order.Category.PartOrdEmb
 
 set_option autoImplicit false
 

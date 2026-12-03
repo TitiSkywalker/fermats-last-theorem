@@ -8,6 +8,7 @@ import Definitions.Def_NumberField_TateGlobalZeta
 import Definitions.Def_AutomorphicForm_WhittakerCoefficient
 import Definitions.Def_NumberField_AdelicTraceFin
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_archDerivAt_E_sub_archDerivAt_Fm_eq_smul_of_hasArchCharacterAtZero_of_isArchSmoothAt
 
 set_option autoImplicit false

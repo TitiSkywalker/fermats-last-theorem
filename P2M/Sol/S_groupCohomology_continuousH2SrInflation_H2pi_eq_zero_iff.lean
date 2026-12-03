@@ -1,3 +1,8 @@
+import Mathlib.AlgebraicGeometry.Morphisms.FormallyUnramified
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.SuccPred.Tree
 import Mathlib
 import Definitions.Def_GroupCohomology_ContinuousUnramified
 import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
@@ -6,7 +11,6 @@ import Definitions.Def_GroupCohomology_ContinuousH2Inflation
 import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelInflation
 
 import Theorems.Thm_IntermediateField_IsUnramifiedOutside_normalClosure
-import P2M.Util
 namespace P2MW.S_groupCohomology_continuousH2SrInflation_H2pi_eq_zero_iff
 
 set_option autoImplicit false

@@ -1,5 +1,17 @@
 import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Mathlib
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.Analysis.Quaternion
+import Mathlib.CategoryTheory.Countable
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.Order.Grade
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Algebra.ProperAction.Basic
+import Mathlib.Topology.Order.UpperLowerSetTopology
+import Mathlib.Topology.Separation.AlexandrovDiscrete
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_exists_eq_archWeightCharReal_of_continuous
 

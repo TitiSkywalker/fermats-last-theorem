@@ -1,18 +1,19 @@
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Definitions.Def_ModularCurve_JqCoeff
 import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
-import Mathlib.Algebra.Polynomial.Bivariate
+import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.GroupTheory.MonoidLocalization.Order
+import Mathlib.ModelTheory.Order
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.NumberTheory.SumTwoSquares
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Subsemiring
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
 import Mathlib.RingTheory.Etale.StandardEtale
-import Mathlib.RingTheory.Unramified.LocalRing
-import Mathlib.RingTheory.DiscreteValuationRing.TFAE
-import Mathlib.RingTheory.Flat.Localization
-import Mathlib.RingTheory.Flat.TorsionFree
-import Mathlib.RingTheory.Filtration
-import Mathlib.RingTheory.Localization.Submodule
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.RingTheory.FiniteType
-import Mathlib.Algebra.Polynomial.Bivariate
-import P2M.Util
 namespace P2MW.S_ModularCurve_CharPModel_ord_sub_eq_one_of_derivative_evalEval_ne_zero
 
 set_option autoImplicit false

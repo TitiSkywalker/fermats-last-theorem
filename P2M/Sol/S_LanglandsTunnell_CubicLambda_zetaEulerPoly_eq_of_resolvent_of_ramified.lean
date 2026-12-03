@@ -14,6 +14,7 @@ import Mathlib.GroupTheory.Subgroup.Center
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import Mathlib.GroupTheory.Coset.Card
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicLambda_zetaEulerPoly_eq_of_resolvent_of_ramified
 
 set_option autoImplicit false

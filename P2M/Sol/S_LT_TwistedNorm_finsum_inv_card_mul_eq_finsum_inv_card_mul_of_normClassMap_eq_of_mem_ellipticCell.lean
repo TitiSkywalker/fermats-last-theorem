@@ -1,11 +1,6 @@
 import Theorems.Thm_LT_TwistedNorm_sigmaConjClasses_mk_eq_of_normClassMap_eq_mk_of_mem_ellipticCell
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Mathlib.RingTheory.Norm.Basic
-import Mathlib.Algebra.BigOperators.Finprod
 import Mathlib.Data.Complex.Basic
 import Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90
-import P2M.Util
 namespace P2MW.S_LT_TwistedNorm_finsum_inv_card_mul_eq_finsum_inv_card_mul_of_normClassMap_eq_of_mem_ellipticCell
 
 set_option autoImplicit false

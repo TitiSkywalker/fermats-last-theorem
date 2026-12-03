@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_GlueData
-import P2M.Util
 import P2M.Sol.S_ModularCurve_PlaceSpecialization_isStrictFst_or_isStrictSnd_iff
 
 set_option autoImplicit false

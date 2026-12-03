@@ -1,6 +1,14 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import P2M.Sol.S_Algebra_isIntegral_trace_of_finiteDimensional
-import P2M.Util
 namespace P2MW.S_Algebra_integralClosure_le_of_isUnit_discr_of_span_eq_top
 
 set_option autoImplicit false

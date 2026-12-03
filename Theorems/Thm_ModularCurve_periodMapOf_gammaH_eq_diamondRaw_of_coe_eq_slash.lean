@@ -1,7 +1,5 @@
 import Definitions.Def_CohCarrier_Level
 import Definitions.Def_ModularCurve_PeriodOf
-import Definitions.Def_ModularForm_HeckeOperator
-import P2M.Util
 import P2M.Sol.S_ModularCurve_periodMapOf_gammaH_eq_diamondRaw_of_coe_eq_slash
 
 set_option autoImplicit false

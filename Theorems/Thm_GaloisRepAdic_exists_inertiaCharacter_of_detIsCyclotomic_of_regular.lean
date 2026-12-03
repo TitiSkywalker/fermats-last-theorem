@@ -1,7 +1,5 @@
 import Definitions.Def_GaloisRep_Adic
 import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Mathlib.Data.ZMod.Basic
 import Mathlib.RingTheory.AdicCompletion.Basic
 import P2M.Util
 import P2M.Sol.S_GaloisRepAdic_exists_inertiaCharacter_of_detIsCyclotomic_of_regular

@@ -2,6 +2,7 @@ import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
 import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
 import Definitions.Def_NumberField_StandardGlobalAddCharRat
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_joint_expansion_comp_mul_right
 
 set_option autoImplicit false

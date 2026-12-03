@@ -1,5 +1,5 @@
 import Definitions.Def_CuspForm_HeckeLocal
-import P2M.Util
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
 namespace P2MW.S_CuspForm_heckeLocal_residue_pi
 
 set_option autoImplicit false

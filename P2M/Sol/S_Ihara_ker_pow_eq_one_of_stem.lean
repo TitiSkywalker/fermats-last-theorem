@@ -1,10 +1,4 @@
 import Definitions.Def_SchurMultiplierTrivial
-import Mathlib.GroupTheory.Commutator.Basic
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Algebra.Group.Nat.Even
-import Mathlib.Tactic.Group
-import Mathlib.Tactic.Ring
 import P2M.Util
 namespace P2MW.S_Ihara_ker_pow_eq_one_of_stem
 

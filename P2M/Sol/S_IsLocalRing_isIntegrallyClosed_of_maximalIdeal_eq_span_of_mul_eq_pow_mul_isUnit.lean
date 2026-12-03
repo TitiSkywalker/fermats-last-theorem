@@ -1,11 +1,20 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.Order.Category.Semilat
+import Mathlib.RingTheory.AdicCompletion.Completeness
+import Mathlib.RingTheory.AdicCompletion.Noetherian
+import Mathlib.RingTheory.AdicCompletion.RingHom
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_ModularCurve_UVCrossingModel
 import Definitions.Def_ModularCurve_UVCrossingChart
 import P2M.Sol.S_PowerSeries_quotient_span_X_sub_C_pow_of_irreducible
 import Theorems.Thm_ModularCurve_UVCrossingModel_exists_ringEquiv_adjoinRoot_of_isPrecomplete
 import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow_of_isAdicComplete
-import Theorems.Thm_ModularCurve_UVCrossingModel_isNoetherianRing
-import P2M.Util
 
 namespace P2MW.S_IsLocalRing_isIntegrallyClosed_of_maximalIdeal_eq_span_of_mul_eq_pow_mul_isUnit
 

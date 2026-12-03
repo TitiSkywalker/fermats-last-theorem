@@ -1,6 +1,5 @@
 import Mathlib
 import Theorems.Thm_RingTheory_Sequence_isWeaklyRegular_of_free_aux
-import P2M.Util
 namespace P2MW.S_RingTheory_Sequence_isWeaklyRegular_of_free
 
 open scoped Pointwise TensorProduct

@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_FullLevelJacobian
 import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_FLTPrelim_Ramification
 import P2M.Util
 import P2M.Sol.S_ModularCurve_FullLevel_arithmeticGalois_mul_ofAlgAut_levelAutBar_of_tameCharacter_eq_one
 

@@ -3,7 +3,6 @@ import Definitions.Def_ModularCurve_JHNeronObjectAtP
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKerPair
 import Definitions.Def_AlgebraicGeometry_SplitTorusMu
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import P2M.Util
 import P2M.Sol.S_ModularCurve_JHNeronObjectAtP_exists_fppfCover_section_schemeKer_of_abqFibre
 
 set_option autoImplicit false

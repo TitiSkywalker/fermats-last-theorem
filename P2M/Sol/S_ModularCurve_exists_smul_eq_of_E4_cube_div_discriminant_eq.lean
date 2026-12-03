@@ -1,7 +1,15 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Data.Int.Star
+import Mathlib.Data.Num.Lemmas
+import Mathlib.NumberTheory.ModularForms.LFunction
+import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib
 import Definitions.Def_PeriodPair_Uniformization
 import P2M.Sol.S_PeriodPair_lattice_eq_of_g2_eq_of_g3_eq
-import P2M.Util
 
 namespace P2MW.S_ModularCurve_exists_smul_eq_of_E4_cube_div_discriminant_eq
 

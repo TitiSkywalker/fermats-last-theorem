@@ -1,6 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
 import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.Geometry.Manifold.Notation
 import P2M.Util
 import P2M.Sol.S_WLight_exists_mdifferentiable_div_of_monicRel
 

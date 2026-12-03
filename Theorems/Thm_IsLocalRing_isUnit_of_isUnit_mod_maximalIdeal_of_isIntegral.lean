@@ -1,6 +1,4 @@
 import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.RingTheory.Jacobson.Ideal
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 import P2M.Util
 import P2M.Sol.S_IsLocalRing_isUnit_of_isUnit_mod_maximalIdeal_of_isIntegral
 

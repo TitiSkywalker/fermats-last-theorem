@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_CuspForm_PrimitiveFormGamma1
 import P2M.Util
 import P2M.Sol.S_CuspForm_qCoeff_one_ne_zero_and_isEigenformWith_smul_of_hasNebentypus_of_qCoeff_hecke_eigen_forall
+import Definitions.Def_ModularForm_HeckeOperator
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
 set_option autoImplicit false

@@ -1,5 +1,4 @@
 import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.Calculus.Deriv.Basic
 import Definitions.Def_LanglandsTunnell_ArchBessel
 import P2M.Util
 import P2M.Sol.S_LanglandsTunnell_ArchBessel_sq_eq_sq_of_whittakerODE_pair_of_add_mul_eq_mul_cpow_mul_besselKernel

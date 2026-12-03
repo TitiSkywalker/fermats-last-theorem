@@ -1,3 +1,5 @@
+import Mathlib.Algebra.GroupWithZero.Action.ConjAct
+import Mathlib.Probability.Kernel.Defs
 import Mathlib
 import Definitions.Def_ModularForm_HeckeOperator
 import Definitions.Def_ModularCurve_X1
@@ -8,7 +10,6 @@ import P2M.Sol.S_EisensteinSeries_qExpansion_coeff_of_apply_eq_tsum_eisSummand
 import P2M.Sol.S_EisensteinSeries_qExpansion_coeff_zero_of_apply_eq_tsum_eisSummand
 import P2M.Sol.S_Complex_tsum_one_div_add_int_pow_three
 import Theorems.Thm_ModularCurve_ofPowerSeries_qExpansion_natCast_eq_qExpand_of_one_mem_strictPeriods
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_modularForm_gamma1_inf_gamma0_mul_weight_three_qExpansion_eq_tateToricPoint_and_slash_conjElemN_eq
 
 set_option autoImplicit false

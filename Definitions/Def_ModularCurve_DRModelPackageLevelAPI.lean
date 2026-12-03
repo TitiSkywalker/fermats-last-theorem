@@ -1,7 +1,6 @@
+import Mathlib.CategoryTheory.Groupoid.Discrete
 import Mathlib
 import Definitions.Def_ModularCurve_DRModelPackageLevel
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
 
 set_option autoImplicit false
 

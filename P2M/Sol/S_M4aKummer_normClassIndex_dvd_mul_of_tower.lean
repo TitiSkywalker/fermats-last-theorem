@@ -1,9 +1,5 @@
 import Definitions.Def_NarrowRayClassGroup
 import Mathlib.RingTheory.Ideal.Norm.RelNorm
-import Mathlib.RingTheory.IntegralClosure.IntegralRestrict
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
-import Mathlib.RingTheory.Flat.TorsionFree
-import Mathlib.NumberTheory.NumberField.Norm
 import P2M.Util
 namespace P2MW.S_M4aKummer_normClassIndex_dvd_mul_of_tower
 

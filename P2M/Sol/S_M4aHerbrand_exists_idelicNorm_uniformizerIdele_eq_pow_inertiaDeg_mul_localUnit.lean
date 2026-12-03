@@ -3,7 +3,6 @@ import Definitions.Def_M4aHerbrand_GenuineDescent
 import Definitions.Def_AutomorphicForm_HeckeEigenfunction
 import Theorems.Thm_M4aHerbrand_genuineAdelicNorm_componentwise
 import Theorems.Thm_M4aHerbrand_valuation_norm_adicCompletion_eq_pow_inertiaDeg
-import P2M.Util
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_M4aHerbrand_exists_idelicNorm_uniformizerIdele_eq_pow_inertiaDeg_mul_localUnit

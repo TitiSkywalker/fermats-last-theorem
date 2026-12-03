@@ -1,5 +1,6 @@
 import Definitions.Def_AutomorphicForm_BaseChangePlaces
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_isMulRightInvariant_arch_and_place_of_isMulRightInvariant_of_integral_twistedCentralizer_eq_mul_prod
 
 set_option autoImplicit false

@@ -1,7 +1,10 @@
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.NumberTheory.Padics.Complex
 import Mathlib
 import P2M.Sol.S_WittVector_exists_forall_ghostComponent_eq_of_sub_frobeniusLift_mem
 import P2M.Sol.S_WittVector_coeff_eq_coeff_of_forall_ghostComponent_eq
-import P2M.Util
 
 namespace P2MW.S_WittVector_exists_ringHom_forall_ghostComponent_eq_iterate_of_frobeniusLift
 

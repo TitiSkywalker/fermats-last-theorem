@@ -1,9 +1,6 @@
 import Mathlib.NumberTheory.NumberField.AdeleRing
-import Mathlib.Topology.Algebra.Module.ModuleTopology
 import Mathlib.Topology.Algebra.Group.OpenMapping
 import Mathlib.Topology.Baire.LocallyCompactRegular
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 
 namespace M4aHerbrand.Bridge
 

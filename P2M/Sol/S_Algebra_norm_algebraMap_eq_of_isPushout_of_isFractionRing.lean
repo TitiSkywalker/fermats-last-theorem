@@ -1,6 +1,18 @@
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.CategoryTheory.Abelian.Basic
+import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.Basic
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.CategoryTheory.Preadditive.CommGrp_
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.RingTheory.Etale.Finite
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib
 import P2M.Sol.S_Algebra_norm_one_tmul_eq_algebraMap_norm
-import P2M.Util
 namespace P2MW.S_Algebra_norm_algebraMap_eq_of_isPushout_of_isFractionRing
 
 set_option autoImplicit false

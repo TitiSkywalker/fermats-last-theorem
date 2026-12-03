@@ -1,8 +1,6 @@
 import Definitions.Def_HaarQuotient
 import Mathlib.MeasureTheory.Integral.Prod
 import Theorems.Thm_HaarQuotient_map_mk_withDensity_eq_smul_measure
-import Theorems.Thm_HaarQuotient_lintegral_density_mul_eq_one
-import P2M.Util
 namespace P2MW.S_HaarQuotient_lintegral_density_mul_comp_mul_right_eq_of_map_mul_right_eq
 
 set_option autoImplicit false

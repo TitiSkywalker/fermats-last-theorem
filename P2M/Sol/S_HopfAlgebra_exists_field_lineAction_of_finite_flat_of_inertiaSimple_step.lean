@@ -1,7 +1,11 @@
+import Mathlib.Algebra.Lie.Derivation.Basic
+import Mathlib.Algebra.Ring.Subring.Order
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.Data.Int.Star
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.NumberTheory.NumberField.CMField
 import Mathlib
 import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_FLTPrelim_Ramification
 import P2M.Sol.S_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
 import Theorems.Thm_GaloisRep_ratLocalizedAt_isLocalRing
 import P2M.Sol.S_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
@@ -9,7 +13,6 @@ import Theorems.Thm_ValuationSubring_valuation_sub_lt_one_of_mem_inertiaSubgroup
 import Theorems.Thm_ValuationSubring_exists_forall_pow_prime_pow_apply_eq_self_of_wild
 import P2M.Sol.S_Representation_forall_apply_eq_one_of_normal_isPGroup_of_isSimple
 import Theorems.Thm_Representation_centralizer_eq_adjoin_and_isField_of_isSimple_of_forall_commute
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_exists_field_lineAction_of_finite_flat_of_inertiaSimple_step
 
 set_option autoImplicit false

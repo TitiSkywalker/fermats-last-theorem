@@ -1,4 +1,5 @@
 import Definitions.Def_LocalNewvector_ConductorDatum
+import Mathlib.Data.Int.Star
 import P2M.Util
 namespace P2MW.S_LocalNewvector_gl2CongruenceSubgroup_le_padicK1
 

@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_X0
 import Definitions.Def_ModularCurve_PhiGen
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import P2M.Util
 namespace P2MW.S_ModularCurve_finrank_adjoin_jqN_eq
 

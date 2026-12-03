@@ -1,6 +1,9 @@
+import Mathlib.Algebra.Category.Ring.FilteredColimits
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.Valuation.RamificationGroup
 import Mathlib
 import Theorems.Thm_ValuationSubring_exists_algEquiv_forall_mem_iff_of_isGalois_infinite
-import P2M.Util
 
 namespace P2MW.S_ValuationSubring_map_restrictNormalHom_decompositionSubgroup_eq
 

@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_TwoChartCechSerrePairingInt
 import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_HomOver_residue_kaehlerMap01
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_HomOver_serrePairingInt_map
 
 set_option autoImplicit false

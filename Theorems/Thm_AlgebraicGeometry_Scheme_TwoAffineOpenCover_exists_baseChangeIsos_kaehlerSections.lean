@@ -1,5 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
-import Mathlib.LinearAlgebra.TensorProduct.Prod
 import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_baseChangeIsos_kaehlerSections
 

@@ -1,6 +1,7 @@
 import Mathlib
-import Definitions.Def_ModularCurve_ProlongationTuple
-import P2M.Util
+import Definitions.Def_ModularCurve_GlueData
+import Definitions.Def_ModularCurve_JZeroSemistableSpecialization
+import Definitions.Def_ModularCurve_PlaceSpecialization
 namespace P2MW.S_ModularCurve_PlaceSpecialization_not_fixed_reduceFst_of_isStrictSnd
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000

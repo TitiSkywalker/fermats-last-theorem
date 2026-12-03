@@ -3,6 +3,8 @@ import Theorems.Thm_ModularCurve_qExpand_jqModC_eq_pow_unconditional
 import Theorems.Thm_ModularCurve_frobenius_identity_geom_unconditional
 import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
 import P2M.Util
+import Lean
+import Mathlib.FieldTheory.Finite.Basic
 namespace P2MW.S_ModularCurve_modularFunctionFieldC_mul_eq_of_isSeparable
 
 noncomputable section

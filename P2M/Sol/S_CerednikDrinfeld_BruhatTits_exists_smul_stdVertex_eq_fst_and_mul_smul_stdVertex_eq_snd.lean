@@ -1,7 +1,6 @@
 import Theorems.Thm_LT_LatticeTree_exists_act_stdVertex_eq
 import Theorems.Thm_CerednikDrinfeld_BruhatTits_adj_stdVertex_iff_eq_smul_of_uniformizer
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import P2M.Util
+import Mathlib.Tactic.Polynomial.Basic
 namespace P2MW.S_CerednikDrinfeld_BruhatTits_exists_smul_stdVertex_eq_fst_and_mul_smul_stdVertex_eq_snd
 
 set_option autoImplicit false

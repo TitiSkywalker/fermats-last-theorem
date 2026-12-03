@@ -1,14 +1,10 @@
 import Definitions.Def_NumberField_IsSplitPrime
-import Mathlib.RingTheory.DedekindDomain.Ideal.Basic
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 import Mathlib.NumberTheory.NumberField.DedekindZeta
 import Mathlib.GroupTheory.FiniteAbelian.Duality
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Theorems.Thm_NumberField_tsum_split_degOne_le
-import Mathlib.NumberTheory.NumberField.ClassNumber
 import Theorems.Thm_NumberField_exists_isBigO_card_absNorm_le_mk_eq_sub
-import P2M.Util
 namespace P2MW.S_NumberField_classGroup_eq_closure_nonSplit_degOne
 
 set_option autoImplicit false

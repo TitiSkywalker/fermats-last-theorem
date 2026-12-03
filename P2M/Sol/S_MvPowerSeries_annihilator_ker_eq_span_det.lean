@@ -2,21 +2,14 @@ import Mathlib.RingTheory.MvPowerSeries.Equiv
 import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
 import Mathlib.RingTheory.Regular.RegularSequence
 import Mathlib.LinearAlgebra.Charpoly.Basic
-import Mathlib.Algebra.MvPolynomial.Equiv
 import Mathlib.RingTheory.AdjoinRoot
-import Mathlib.RingTheory.Ideal.Colon
 import P2M.Sol.S_Ideal_colon_span_eq_sup_span_det_of_isWeaklyRegular
 import P2M.Sol.S_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
-import P2M.Util
-import Mathlib.RingTheory.Ideal.Cotangent
+import Mathlib.RingTheory.KrullDimension.Basic
 import Mathlib.RingTheory.Length
 import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.MvPowerSeries.Basic
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Defs
-import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 
 namespace P2MW.S_MvPowerSeries_annihilator_ker_eq_span_det
 

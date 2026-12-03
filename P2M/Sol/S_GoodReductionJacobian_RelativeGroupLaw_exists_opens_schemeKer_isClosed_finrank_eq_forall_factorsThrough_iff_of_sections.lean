@@ -1,9 +1,33 @@
+import Mathlib.AlgebraicGeometry.Artinian
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
+import Mathlib.AlgebraicGeometry.QuasiAffine
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.Sigma.Basic
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.ModelTheory.Graph
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.Grade
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
+import Mathlib.Topology.Compactness.Paracompact
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.ExtremallyDisconnected
+import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
+import Mathlib.Topology.Order.LawsonTopology
+import Mathlib.Topology.Order.Priestley
+import Mathlib.Topology.Separation.AlexandrovDiscrete
+import Mathlib.Topology.Separation.Lemmas
+import Mathlib.Topology.Separation.LinearUpperLowerSetTopology
+import Mathlib.Topology.UniformSpace.Uniformizable
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_QMModuli
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
 import P2M.Sol.S_AlgebraicGeometry_isClopen_preimage_diagonal_of_formallyUnramified_of_isSeparated
 import P2M.Sol.S_AlgebraicGeometry_IsOpenImmersion_of_isClosedImmersion_of_flat_comp_of_etale
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_schemeKer_isClosed_finrank_eq_forall_factorsThrough_iff_of_sections
 
 set_option autoImplicit false

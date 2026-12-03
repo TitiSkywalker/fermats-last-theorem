@@ -1,6 +1,7 @@
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib
 import P2M.Sol.S_Algebra_Smooth_isReduced_of_isReduced_of_isNoetherianRing
-import P2M.Util
 
 namespace P2MW.S_Algebra_Smooth_isReduced_of_field
 

@@ -1,5 +1,4 @@
 import Mathlib.Analysis.Fourier.FourierTransform
-import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 import P2M.Util
 import P2M.Sol.S_MeasureTheory_exists_integral_fourierChar_bilinForm_mul_ne_zero_of_continuousOn
 

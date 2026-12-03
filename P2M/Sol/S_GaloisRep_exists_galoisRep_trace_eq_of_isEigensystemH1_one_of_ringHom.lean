@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_Gamma0HeckeOperatorHom
 import Definitions.Def_Gamma0CoeffCohomology
 import Definitions.Def_Gamma0CoeffCohomologyEigen
+import Definitions.Def_ProjectiveLineMatrixAction
 import Definitions.Def_GaloisRep_Residual
 import Definitions.Def_CohCarrier_Level
 import Definitions.Def_CohCarrier_Inst

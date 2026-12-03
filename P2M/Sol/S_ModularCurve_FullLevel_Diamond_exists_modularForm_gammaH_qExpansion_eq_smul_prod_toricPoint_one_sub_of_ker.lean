@@ -1,3 +1,6 @@
+import Mathlib.Algebra.CharP.Pi
+import Mathlib.Algebra.GroupWithZero.Action.ConjAct
+import Mathlib.CategoryTheory.MarkovCategory.Positive
 import Mathlib
 import Definitions.Def_CohCarrier_Level
 import Definitions.Def_ModularCurve_FullLevelJacobian
@@ -5,7 +8,6 @@ import Definitions.Def_ModularCurve_TateSlots
 import Definitions.Def_ModularForm_HeckeOperator
 import P2M.Sol.S_PeriodPair_exists_gamma1_two_eq_weierstrassP_and_slash_and_qExpansion_coeff
 import Theorems.Thm_ModularCurve_toricPoint_level_mul
-import P2M.Util
 namespace P2MW.S_ModularCurve_FullLevel_Diamond_exists_modularForm_gammaH_qExpansion_eq_smul_prod_toricPoint_one_sub_of_ker
 
 set_option autoImplicit false

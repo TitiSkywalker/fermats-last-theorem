@@ -1,5 +1,12 @@
-import Definitions.Def_NumberField_AdelicLevel
-import Mathlib.RingTheory.DedekindDomain.Factorization
+import Mathlib.NumberTheory.NumberField.AdeleRing
+import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
+import Mathlib.Algebra.Order.Archimedean.Submonoid
+import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
+import Mathlib.NumberTheory.NumberField.InfiniteAdeleRing
+import Mathlib.RingTheory.DedekindDomain.FiniteAdeleRing
+import Mathlib.RingTheory.Valuation.Archimedean
+import Mathlib.RingTheory.Valuation.Discrete.RankOne
+import Mathlib.Topology.Algebra.Valued.NormedValued
 import Mathlib.RingTheory.DedekindDomain.SelmerGroup
 import Mathlib.NumberTheory.NumberField.ClassNumber
 import P2M.Util

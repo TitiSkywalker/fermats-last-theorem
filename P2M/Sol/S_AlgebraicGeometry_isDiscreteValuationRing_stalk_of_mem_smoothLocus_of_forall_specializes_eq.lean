@@ -1,8 +1,19 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.LinearAlgebra.Matrix.Nonsingular
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_AlgebraicCurve_SemistableModel
+import Definitions.Def_FreyPackage_GaloisRep
 import P2M.Sol.S_AlgebraicGeometry_Scheme_exists_specializes_isLocalization_atPrime_stalk
 import P2M.Sol.S_AlgebraicGeometry_isReduced_of_smooth_of_field
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_isDiscreteValuationRing_stalk_of_mem_smoothLocus_of_forall_specializes_eq
 

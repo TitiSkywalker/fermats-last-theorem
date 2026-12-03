@@ -1,9 +1,9 @@
+import Mathlib.RingTheory.HahnSeries.Multiplication
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
 import Definitions.Def_CerednikDrinfeld_DrinfeldQuadrupleRelations
 import Theorems.Thm_LT_LatticeTree_eq_of_le_of_hasDetIndex_padic
 import Theorems.Thm_CerednikDrinfeld_FormalOmega_DrinfeldDatum_N0_eq_of_not_mem_stratum
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_DrinfeldDatum_N_eq_of_le_of_mem_stratum_iff
 
 set_option autoImplicit false

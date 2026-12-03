@@ -1,9 +1,11 @@
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.RingTheory.HahnSeries.Multiplication
 import Mathlib
 import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_FLTPrelim_Ramification
 import Theorems.Thm_ModularCurve_exists_frobeniusAt_pow_mul_inertia_fixing_of_mem_decompositionSubgroup
 import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime
-import P2M.Util
 namespace P2MW.S_GaloisRep_exists_stableLine_of_conj_map
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 

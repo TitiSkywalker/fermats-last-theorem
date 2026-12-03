@@ -1,6 +1,5 @@
 import Mathlib
 import P2M.Sol.S_HopfAlgebra_exists_algEquiv_mvPolynomial_quotient_X_pow_of_isNilpotent
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_exists_algEquiv_mvPolynomial_quotient_span_pow_of_isLocalRing_of_perfectField
 attribute [-instance] HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra HopfAlgebra.IsHopfTower.refl

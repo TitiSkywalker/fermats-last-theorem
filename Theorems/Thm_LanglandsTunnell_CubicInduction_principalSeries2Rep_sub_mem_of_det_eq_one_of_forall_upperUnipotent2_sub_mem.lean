@@ -1,6 +1,7 @@
 import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
 import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
 import P2M.Util
+import Lean
 import P2M.Sol.S_LanglandsTunnell_CubicInduction_principalSeries2Rep_sub_mem_of_det_eq_one_of_forall_upperUnipotent2_sub_mem
 
 set_option autoImplicit false

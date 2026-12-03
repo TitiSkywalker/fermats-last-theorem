@@ -1,6 +1,8 @@
+import Mathlib.AlgebraicGeometry.IdealSheaf.IrreducibleComponent
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_isReduced_of_mem_nonZeroDivisors_of_isReduced_basicOpen
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_isIntegral_of_mem_nonZeroDivisors_of_isIntegral_basicOpen
 
 set_option autoImplicit false

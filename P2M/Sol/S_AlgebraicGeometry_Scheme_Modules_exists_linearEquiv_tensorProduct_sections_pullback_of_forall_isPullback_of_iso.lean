@@ -1,5 +1,16 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.Data.FinEnum
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
-import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
 import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_exists_linearEquiv_tensorProduct_sections_pullback_of_forall_isPullback_of_iso

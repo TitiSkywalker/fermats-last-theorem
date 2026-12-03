@@ -1,6 +1,13 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.CategoryTheory.Galois.IsFundamentalgroup
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Topology.Order.Completion
 import Mathlib
 import P2M.Sol.S_NumberField_mixedEmbedding_exists_bound_tsum_norm_vectorFourierIntegral_mul_ringOfIntegers
-import P2M.Util
 namespace P2MW.S_NumberField_mixedEmbedding_exists_bound_tsum_norm_vectorFourierIntegral_comp_mul_inv
 
 p2m_open "NumberField P2MW.S_NumberField_mixedEmbedding_exists_bound_tsum_norm_vectorFourierIntegral_comp_mul_inv.NumberField NumberField.InfinitePlace NumberField.mixedEmbedding P2MW.S_NumberField_mixedEmbedding_exists_bound_tsum_norm_vectorFourierIntegral_comp_mul_inv.NumberField.mixedEmbedding"

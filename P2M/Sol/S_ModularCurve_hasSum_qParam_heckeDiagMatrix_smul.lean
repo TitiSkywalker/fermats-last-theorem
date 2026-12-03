@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Complex.UpperHalfPlane.Exp
+import Mathlib.Analysis.Complex.Periodic
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+import Mathlib.Analysis.Complex.RemovableSingularity
+import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+import Mathlib.Order.Filter.ZeroAndBoundedAtFilter
 import Definitions.Def_ModularCurve_X0
 import Definitions.Def_ModularForm_HeckeOperator
 import P2M.Util

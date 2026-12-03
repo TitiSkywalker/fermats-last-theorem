@@ -1,6 +1,4 @@
 import Definitions.Def_ModularCurve_EMD
-import Mathlib.RingTheory.HahnSeries.PowerSeries
-import Mathlib.SetTheory.Cardinal.Finite
 import P2M.Util
 import P2M.Sol.S_ModularCurve_emd_of_beta_docks
 

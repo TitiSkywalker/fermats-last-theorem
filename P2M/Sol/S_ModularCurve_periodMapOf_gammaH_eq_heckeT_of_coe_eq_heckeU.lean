@@ -1,11 +1,15 @@
 import Definitions.Def_CohCarrier_Level
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Data.Int.Star
+import Mathlib.Data.Seq.Defs
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.LinearAlgebra.RootSystem.Defs
 import Definitions.Def_ModularCurve_PeriodOf
-import Definitions.Def_ModularForm_HeckeOperator
 import Definitions.Def_Gamma0HeckeOperatorHom
 import Theorems.Thm_HeckeEis_coresHom_eq_transfer
 import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitiveOf
 import Theorems.Thm_ModularCurve_Period_IsEquivariantPrimitive_periodHom_eq_of_hasDerivAt
-import P2M.Util
 namespace P2MW.S_ModularCurve_periodMapOf_gammaH_eq_heckeT_of_coe_eq_heckeU
 
 set_option autoImplicit false

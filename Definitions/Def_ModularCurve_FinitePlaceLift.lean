@@ -1,5 +1,19 @@
 import Definitions.Def_WeierstrassCurve_ReductionMap
 import Definitions.Def_AlgebraicCurve_ConstantReduction
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.BrauerGroup.Defs
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.FinEnum
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Definitions.Def_AlgebraicCurve_PlaceEvaluation
 
 set_option autoImplicit false

@@ -1,8 +1,22 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.AlgebraicGeometry.Morphisms.FormallyUnramified
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.NumberTheory.RamificationInertia.Galois
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.Polynomial.UniversalFactorizationRing
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_FLTPrelim_Ramification
 import P2M.Sol.S_NumberField_exists_lift_mem_inertia_integralClosure
 import Theorems.Thm_ValuationSubring_exists_liesOverPrime_mem_inertiaSubgroupIn
-import P2M.Util
 namespace P2MW.S_NumberField_ramificationIdx_span_eq_one_of_forall_liesOverPrime_inertiaSubgroupIn_le_fixingSubgroup
 p2m_open "NumberField P2MW.S_NumberField_ramificationIdx_span_eq_one_of_forall_liesOverPrime_inertiaSubgroupIn_le_fixingSubgroup.NumberField"
 

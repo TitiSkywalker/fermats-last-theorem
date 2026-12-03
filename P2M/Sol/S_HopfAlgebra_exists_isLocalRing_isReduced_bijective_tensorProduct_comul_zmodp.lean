@@ -1,9 +1,11 @@
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_HopfAlgebra_HopfIdealQuotient
 import Definitions.Def_HopfAlgebra_HopfKer
 import Definitions.Def_HopfAlgebra_HopfKerHopf
 import P2M.Sol.S_HopfAlgebra_exists_isReduced_bialgHom_injective_comp_eq_pow_zmodp
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_exists_isLocalRing_isReduced_bijective_tensorProduct_comul_zmodp
 

@@ -1,9 +1,10 @@
 import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
 import Definitions.Def_CuspForm_PrimitiveFormGamma1
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.CharP.MixedCharZero
 import Theorems.Thm_CuspForm_stableD
 import Theorems.Thm_CuspForm_stableU
 import Theorems.Thm_CuspForm_stableT
-import P2M.Util
 namespace P2MW.S_CuspForm_coe_diamondLinH_and_coe_heckeTLinH_and_coe_heckeULinH_of_hasNebentypus
 
 set_option autoImplicit false

@@ -1,4 +1,5 @@
 import Definitions.Def_DedekindDomain_Completion_BaseChange
+import Mathlib.RingTheory.DedekindDomain.FiniteAdeleRing
 
 noncomputable section
 

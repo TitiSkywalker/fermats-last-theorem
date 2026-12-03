@@ -1,3 +1,5 @@
+import Mathlib.RingTheory.WittVector.Isocrystal
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_PDivisibleGroup_Points
 import Definitions.Def_PadicAlgCl_RingOfIntegers
@@ -6,7 +8,6 @@ import Definitions.Def_HopfAlgebra_HopfKer
 import Definitions.Def_HopfAlgebra_HopfKerHopf
 import Theorems.Thm_HopfAlgebra_exists_restriction_points_hopfKer_mul_and_eq_one_iff_and_surjective_of_isAlgClosed
 import P2M.Sol.S_Subalgebra_exists_algHom_comp_val_eq_of_isAlgClosed_of_moduleFinite
-import P2M.Util
 namespace P2MW.S_PDivisibleGroup_exists_bialgHom_comp_transition_eq_and_injective_of_hopf_quotient_system_of_tower_of_ringOfIntegers
 
 set_option autoImplicit false

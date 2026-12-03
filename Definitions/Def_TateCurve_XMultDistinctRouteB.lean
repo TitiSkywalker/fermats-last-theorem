@@ -1,8 +1,9 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas
+import Mathlib.NumberTheory.SumTwoSquares
 import Mathlib
 import Definitions.Def_TateCurve_XMultAlignment
 import Theorems.Thm_TateCurve_pointY_inv
-import Theorems.Thm_TateCurve_pointY_zpow_mul
-import Theorems.Thm_TateCurve_pointX_qExpansion
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

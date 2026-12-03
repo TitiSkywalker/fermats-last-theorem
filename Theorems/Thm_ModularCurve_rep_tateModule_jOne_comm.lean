@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_X1HeckeModule
-import Definitions.Def_EllipticCurve_TateModule
 import P2M.Util
 import P2M.Sol.S_ModularCurve_rep_tateModule_jOne_comm
 

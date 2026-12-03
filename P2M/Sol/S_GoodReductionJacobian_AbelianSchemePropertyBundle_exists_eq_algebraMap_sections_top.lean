@@ -1,8 +1,9 @@
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
 import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_cechFinrank_unit_zero_eq_one
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_OModulePresheafEulerChar
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_eq_algebraMap_sections_top
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 

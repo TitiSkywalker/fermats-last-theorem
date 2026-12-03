@@ -1,3 +1,4 @@
+import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
 import Mathlib
 import Definitions.Def_Isogeny_ConditionalCurrency
 import P2M.Util

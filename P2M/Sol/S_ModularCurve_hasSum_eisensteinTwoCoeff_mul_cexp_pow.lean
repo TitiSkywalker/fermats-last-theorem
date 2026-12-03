@@ -1,10 +1,7 @@
 import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Analysis.Complex.UpperHalfPlane.Exp
-import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.NumberTheory.ArithmeticFunction.Misc
 import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Summable
-import Mathlib.Topology.Algebra.InfiniteSum.NatInt
-import Mathlib.Topology.Algebra.InfiniteSum.Ring
 import Definitions.Def_ModularCurve_EisensteinTwoCoeff
 import Definitions.Def_ModularForm_HeckeOperator
 import P2M.Util

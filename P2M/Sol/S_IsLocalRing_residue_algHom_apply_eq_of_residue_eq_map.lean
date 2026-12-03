@@ -1,7 +1,6 @@
 import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.LocalRing.RingHom.Basic
-import Mathlib.Algebra.Algebra.Hom
 import P2M.Util
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
 
 namespace P2MW.S_IsLocalRing_residue_algHom_apply_eq_of_residue_eq_map
 

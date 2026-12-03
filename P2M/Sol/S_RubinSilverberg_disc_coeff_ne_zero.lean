@@ -1,10 +1,31 @@
-import Mathlib.FieldTheory.RatFunc.AsPolynomial
-import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
-import Mathlib.Algebra.Polynomial.Degree.Lemmas
+import Mathlib.Algebra.Category.MonCat.Limits
+import Mathlib.Algebra.Category.Ring.Basic
+import Mathlib.CategoryTheory.FinCategory.Basic
+import Mathlib.Data.NNReal.Defs
+import Mathlib.NumberTheory.NumberField.Basic
+import Mathlib.RingTheory.DiscreteValuationRing.Basic
+import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
+import Mathlib.Algebra.Algebra.Rat
+import Mathlib.Algebra.Category.Grp.Basic
+import Mathlib.Algebra.CharZero.AddMonoidHom
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Mathlib.Algebra.Polynomial.Module.Basic
+import Mathlib.CategoryTheory.Limits.Creates
+import Mathlib.CategoryTheory.Limits.Types.Limits
+import Mathlib.Data.FunLike.Ring
+import Mathlib.RingTheory.AdicCompletion.Basic
+import Mathlib.RingTheory.DedekindDomain.Ideal.Basic
+import Mathlib.RingTheory.DedekindDomain.IntegralClosure
+import Mathlib.RingTheory.Length
+import Mathlib.RingTheory.LocalRing.RingHom.Basic
+import Mathlib.RingTheory.Valuation.PrimeMultiplicity
+import Mathlib.RingTheory.Valuation.ValuationRing
+import Mathlib.Topology.Algebra.IsUniformGroup.Defs
+import Mathlib.Topology.Algebra.Module.Basic
+import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 import Definitions.Def_EllipticCurve_RubinSilverbergFamily
 import Theorems.Thm_RubinSilverberg_IsKleinDatum_kleinH_ne_zero
 import Theorems.Thm_RubinSilverberg_IsKleinDatum_kleinT_ne_zero
-import P2M.Util
 namespace P2MW.S_RubinSilverberg_disc_coeff_ne_zero
 
 open Polynomial RubinSilverberg

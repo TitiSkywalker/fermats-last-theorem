@@ -1,8 +1,8 @@
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_ModularCurve_FrobeniusModL
 import Definitions.Def_AlgebraicCurve_FrobeniusEndo
-import Theorems.Thm_AlgebraicCurve_IsFrobeniusEndo_ramificationIndexAlong_eq
-import P2M.Util
+import Definitions.Def_AlgebraicCurve_FrobeniusEndoPic0
 namespace P2MW.S_ModularCurve_frobeniusPullbackModL_eq_zero_of_natCast_smul_eq_zero
 attribute [-simp] AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero
 

@@ -1,10 +1,26 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Subsemiring
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import Definitions.Def_AlgebraicCurve_RegularProlongation
 import Definitions.Def_AlgebraicCurve_PlaceEvaluation
 import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
 import P2M.Sol.S_ValuationSubring_exists_finset_forall_exists_mem_span_mul_eq_of_intermediateField_le
 import Theorems.Thm_AlgebraicCurve_RegularProlongation_forall_ord_residue_pos_of_maximalIdeal_le_map_sup_span
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_NodeAnnulusEngine_exists_localizedBaseChange_of_layer_pos_localization
 
 set_option autoImplicit false

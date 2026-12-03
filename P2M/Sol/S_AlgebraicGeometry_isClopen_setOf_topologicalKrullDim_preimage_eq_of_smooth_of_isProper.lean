@@ -1,8 +1,16 @@
+import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
+import Mathlib.CategoryTheory.GradedObject
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.ModelTheory.Basic
+import Mathlib.Topology.Order.Completion
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_Smooth_exists_mem_and_smoothOfRelativeDimension_opensInclusion_comp
 import P2M.Sol.S_topologicalKrullDim_eq_iSup_of_isOpen_of_iUnion_eq_univ
 import P2M.Sol.S_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_preimage_singleton_eq
-import P2M.Util
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.SimpUtil
 
 namespace P2MW.S_AlgebraicGeometry_isClopen_setOf_topologicalKrullDim_preimage_eq_of_smooth_of_isProper
 

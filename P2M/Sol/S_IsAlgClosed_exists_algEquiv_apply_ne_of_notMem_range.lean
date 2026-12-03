@@ -1,12 +1,6 @@
 import Mathlib.FieldTheory.Galois.Infinite
-import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
-import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
-import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
-import Mathlib.RingTheory.Polynomial.UniqueFactorization
 import Mathlib.RingTheory.Polynomial.RationalRoot
-import Mathlib.RingTheory.Polynomial.Tower
 import P2M.Util
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 
 namespace P2MW.S_IsAlgClosed_exists_algEquiv_apply_ne_of_notMem_range
 

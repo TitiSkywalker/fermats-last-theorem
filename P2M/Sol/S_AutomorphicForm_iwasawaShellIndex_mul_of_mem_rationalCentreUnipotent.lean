@@ -1,4 +1,5 @@
 import Definitions.Def_AutomorphicForm_RationalCentreUnipotentQuotient
+import Mathlib.Algebra.Category.Semigrp.Basic
 import Definitions.Def_AutomorphicForm_IwasawaShellIndex
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_iwasawaShellIndex_mul_of_mem_rationalCentreUnipotent

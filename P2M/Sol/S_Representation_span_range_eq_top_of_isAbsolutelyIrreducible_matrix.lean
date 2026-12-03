@@ -1,9 +1,15 @@
+import Mathlib.Algebra.Category.Ring.FilteredColimits
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.RepresentationTheory.Rep.Basic
+import Mathlib.RingTheory.PicardGroup
 import Mathlib
 import Definitions.Def_Deformations_MatrixRepresentation
 import Definitions.Def_Representation_AbsolutelyIrreducible
 import Theorems.Thm_Representation_span_range_eq_top_of_isIrreducible
 import P2M.Sol.S_Representation_span_range_baseChange_eq_top_iff
-import P2M.Util
 namespace P2MW.S_Representation_span_range_eq_top_of_isAbsolutelyIrreducible_matrix
 
 open scoped TensorProduct

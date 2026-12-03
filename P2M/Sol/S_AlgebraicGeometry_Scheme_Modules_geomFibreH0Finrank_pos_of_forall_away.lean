@@ -1,6 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_QMCanonicalPol
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_geomFibreH0Finrank_eq_of_isPullback
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.ModelTheory.Basic
+import Mathlib.Order.Category.PartOrdEmb
+import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
 import P2M.Util
+import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_geomFibreH0Finrank_eq_of_isPullback
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_geomFibreH0Finrank_pos_of_forall_away
 
 set_option autoImplicit false

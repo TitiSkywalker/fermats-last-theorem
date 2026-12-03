@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_IgusaScheme
-import Definitions.Def_GaloisRep_Flat
 import Definitions.Def_AlgebraicGeometry_SmoothProperCurveFiniteMapData
 import P2M.Util
 import P2M.Sol.S_ModularCurve_IgusaScheme_exists_schemeHomOver_finiteMapData_levelSetsGenericallyEtale

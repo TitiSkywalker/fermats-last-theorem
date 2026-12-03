@@ -1,6 +1,7 @@
+import Mathlib.Algebra.Category.BoolRing
+import Mathlib.Analysis.Calculus.FDeriv.Star
 import Mathlib
 import P2M.Sol.S_Complex_integral_logDeriv_wedge_add_finsum_eq_integral_dbarLogDeriv
-import P2M.Util
 
 namespace P2MW.S_UpperHalfPlane_exists_localModel_pair_integral_mul_dbarLogDeriv_eq
 

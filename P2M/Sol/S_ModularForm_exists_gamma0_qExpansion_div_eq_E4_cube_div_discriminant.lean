@@ -1,8 +1,11 @@
-import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+import Mathlib.NumberTheory.ModularForms.CuspFormSubmodule
+import Mathlib.NumberTheory.ModularForms.Discriminant
+import Mathlib.Analysis.Complex.SqrtDeriv
+import Mathlib.Analysis.Normed.Ring.InfiniteProd
+import Mathlib.NumberTheory.ModularForms.DedekindEta
+import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Transform
 import Mathlib.RingTheory.LaurentSeries
 import Theorems.Thm_ModularForm_exists_degeneracy_Gamma0
-import P2M.Util
 
 namespace P2MW.S_ModularForm_exists_gamma0_qExpansion_div_eq_E4_cube_div_discriminant
 

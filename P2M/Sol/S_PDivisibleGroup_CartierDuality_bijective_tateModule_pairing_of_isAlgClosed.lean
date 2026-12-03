@@ -1,11 +1,13 @@
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.GroupTheory.FiniteAbelian.Duality
+import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_PDivisibleGroup_CartierDuality
 import Theorems.Thm_CartierDual_basisPairing_eq_and_map_convMul_and_comp_and_transpose
 import P2M.Sol.S_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
 import Theorems.Thm_TateModule_nonempty_basis_of_card_torsionBy
-import P2M.Sol.S_HopfAlgebra_algebra_etale_of_module_finite_of_charZero
 import P2M.Sol.S_Algebra_Etale_eq_of_forall_algHom_apply_eq
-import P2M.Util
 namespace P2MW.S_PDivisibleGroup_CartierDuality_bijective_tateModule_pairing_of_isAlgClosed
 
 set_option autoImplicit false

@@ -1,7 +1,6 @@
 import Definitions.Def_AlgebraicGeometry_GradedOAlgebraToProj
 import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_denseRange
 
 set_option autoImplicit false

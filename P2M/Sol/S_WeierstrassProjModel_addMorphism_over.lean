@@ -1,11 +1,6 @@
 import Definitions.Def_WeierstrassCurve_ProjModel
 import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
 import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.RingTheory.TensorProduct.Basic
-import Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization
-import Mathlib.AlgebraicGeometry.Pullbacks
 import P2M.Util
 namespace P2MW.S_WeierstrassProjModel_addMorphism_over
 

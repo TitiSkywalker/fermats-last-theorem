@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_FLTPrelim_GaloisRep
 import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_ZeroComponentAt
 import P2M.Util
 import P2M.Sol.S_AddSubgroup_galois_trivial_quotient_of_inertia_absorbing
 

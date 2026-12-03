@@ -1,7 +1,10 @@
+import Mathlib.Algebra.Homology.DifferentialObject
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_toDescentData_map_bijective_of_isAffineHom_of_flat_of_surjective
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_existsUnique_map_eq_of_isPullback_of_faithfullyFlat
 
 set_option autoImplicit false

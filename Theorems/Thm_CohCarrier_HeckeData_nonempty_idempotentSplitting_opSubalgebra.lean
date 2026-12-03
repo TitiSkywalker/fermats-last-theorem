@@ -1,6 +1,8 @@
 import Definitions.Def_CohCarrier_HeckeData
 import Definitions.Def_IharaLemma_IdempotentSplitting
-import Mathlib.RingTheory.Henselian
+import Mathlib.Algebra.Polynomial.Taylor
+import Mathlib.RingTheory.AdicCompletion.Basic
+import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import Mathlib.RingTheory.Noetherian.Defs
 import P2M.Util
 import P2M.Sol.S_CohCarrier_HeckeData_nonempty_idempotentSplitting_opSubalgebra

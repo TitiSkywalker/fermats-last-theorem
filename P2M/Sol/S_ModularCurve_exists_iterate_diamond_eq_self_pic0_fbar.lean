@@ -1,9 +1,7 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
 import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_XHOperators
 import Theorems.Thm_ModularCurve_IsDiamondPullbackModL_apply_eq_one_iff_gamma0Units_mem
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_iterate_diamond_eq_self_pic0_fbar
 
 set_option autoImplicit false

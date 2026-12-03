@@ -1,7 +1,7 @@
+import Mathlib.ModelTheory.Bundled
 import Mathlib
 import P2M.Sol.S_Complex_integral_mul_dbar_eq_zero_of_differentiableOn
 import P2M.Sol.S_Complex_integral_inv_sub_mul_dbar_eq_neg_pi_mul
-import P2M.Util
 
 namespace P2MW.S_Complex_integral_mul_dbar_eq_neg_pi_mul_finsum_residue
 

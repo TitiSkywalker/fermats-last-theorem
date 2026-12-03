@@ -1,14 +1,6 @@
 import Definitions.Def_WeierstrassCurve_ProjModel
 import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
 import Theorems.Thm_WeierstrassProjModel_kw_bc_awayIsPushoutAll
-import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Functor
-import Mathlib.AlgebraicGeometry.Pullbacks
-import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import Mathlib.RingTheory.RingHom.Smooth
-import Mathlib.RingTheory.MvPolynomial.Ideal
-import Mathlib.RingTheory.TensorProduct.Quotient
-import Mathlib.RingTheory.TensorProduct.MvPolynomial
-import P2M.Util
 namespace P2MW.S_WeierstrassProjModel_kw_bc_baseChangeIso
 
 set_option autoImplicit false

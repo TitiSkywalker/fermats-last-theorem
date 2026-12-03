@@ -1,4 +1,13 @@
 import Definitions.Def_AutomorphicForm_SiegelCoordinates
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 
 open NumberField IsDedekindDomain Matrix
 

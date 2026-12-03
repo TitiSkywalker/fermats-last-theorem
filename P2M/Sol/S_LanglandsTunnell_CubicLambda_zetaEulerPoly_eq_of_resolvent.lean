@@ -9,6 +9,7 @@ import Mathlib.NumberTheory.NumberField.Ideal.Basic
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.FieldTheory.Perfect
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicLambda_zetaEulerPoly_eq_of_resolvent
 
 set_option autoImplicit false

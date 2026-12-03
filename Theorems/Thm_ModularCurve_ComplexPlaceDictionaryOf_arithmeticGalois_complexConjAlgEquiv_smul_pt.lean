@@ -1,8 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_ComplexPlaceDictionaryOf
 import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_PeriodHomPair
 import Definitions.Def_GaloisRep_ComplexConjugation
 import P2M.Util
 import P2M.Sol.S_ModularCurve_ComplexPlaceDictionaryOf_arithmeticGalois_complexConjAlgEquiv_smul_pt

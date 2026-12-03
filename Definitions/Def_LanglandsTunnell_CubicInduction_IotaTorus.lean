@@ -1,4 +1,8 @@
 import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.CategoryTheory.Countable
+import Mathlib.Order.Quotient
 
 set_option autoImplicit false
 

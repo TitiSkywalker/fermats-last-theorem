@@ -1,10 +1,12 @@
 import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Seq.Defs
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.MeasureTheory.Measure.Typeclasses.ZeroOne
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 import Definitions.Def_AutomorphicForm_ArchKFinite
-import Mathlib.Topology.ContinuousMap.StoneWeierstrass
-import Mathlib.MeasureTheory.Measure.OpenPos
-import Mathlib.Algebra.Algebra.Operations
 import P2M.Sol.S_ContinuousMap_ae_eq_zero_of_forall_mem_starSubalgebra_integral_mul_eq_zero
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_eq_zero_of_continuous_of_forall_isArchKFinite_integral_maximalCompactAtHaar_mul_eq_zero
 
 set_option autoImplicit false

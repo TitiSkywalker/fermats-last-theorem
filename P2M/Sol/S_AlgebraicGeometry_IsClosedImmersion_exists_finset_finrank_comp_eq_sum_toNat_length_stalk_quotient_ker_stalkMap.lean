@@ -1,6 +1,21 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.AlgebraicGeometry.QuasiAffine
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.Data.ENat.BigOperators
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
+import Mathlib.Topology.Compactness.Paracompact
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.ExtremallyDisconnected
+import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
+import Mathlib.Topology.Order.LawsonTopology
+import Mathlib.Topology.Order.Priestley
+import Mathlib.Topology.Separation.Connected
+import Mathlib.Topology.Separation.Lemmas
+import Mathlib.Topology.Separation.LinearUpperLowerSetTopology
+import Mathlib.Topology.UniformSpace.Uniformizable
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_finrank_eq_finsum_length_stalk_of_isFinite_of_isAlgClosed
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_IsClosedImmersion_exists_finset_finrank_comp_eq_sum_toNat_length_stalk_quotient_ker_stalkMap
 
 set_option autoImplicit false

@@ -4,7 +4,6 @@ import Definitions.Def_GroupCohomology_ContinuousH2Map
 import Definitions.Def_GroupCohomology_ContinuousH1
 import P2M.Sol.S_Rep_exists_hom_coind_res_comp_eq_index_smul
 import Theorems.Thm_groupCohomology_coind_mem_levelCoboundaries2_of_eval_one_mem_levelCoboundaries2
-import P2M.Util
 namespace P2MW.S_groupCohomology_continuousH2Map_res_injective_of_isUnit_index
 
 set_option autoImplicit false

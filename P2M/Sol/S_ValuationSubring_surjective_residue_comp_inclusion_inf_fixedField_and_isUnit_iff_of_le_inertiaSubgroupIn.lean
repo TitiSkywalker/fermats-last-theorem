@@ -1,7 +1,9 @@
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_FLTPrelim_Ramification
 import Theorems.Thm_ValuationSubring_exists_residue_algebraMap_fixedField_inertiaSubgroupIn_eq
-import P2M.Util
 namespace P2MW.S_ValuationSubring_surjective_residue_comp_inclusion_inf_fixedField_and_isUnit_iff_of_le_inertiaSubgroupIn
 
 set_option autoImplicit false

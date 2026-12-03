@@ -1,6 +1,5 @@
 import Mathlib
 import Theorems.Thm_AlgebraicGeometry_GeometricallyReduced_of_isReduced_of_perfectField
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_isReduced_pullback_of_isReduced_pullback_of_perfectField
 

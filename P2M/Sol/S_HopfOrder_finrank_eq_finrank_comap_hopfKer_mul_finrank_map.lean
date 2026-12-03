@@ -5,7 +5,6 @@ import Theorems.Thm_HopfOrder_isHopfOrder_comap_hopfKer
 import P2M.Sol.S_HopfOrder_isHopfOrder_map
 import P2M.Sol.S_HopfOrder_finrank_eq_finrank
 import Theorems.Thm_HopfAlgebra_finrank_hopfKer_mul_finrank_of_surjective
-import P2M.Util
 namespace P2MW.S_HopfOrder_finrank_eq_finrank_comap_hopfKer_mul_finrank_map
 
 open scoped TensorProduct

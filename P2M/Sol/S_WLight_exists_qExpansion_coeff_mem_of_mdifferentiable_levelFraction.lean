@@ -2,15 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
 import Mathlib.NumberTheory.ModularForms.QExpansion
 import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
 import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.NumberTheory.ModularForms.CuspFormSubmodule
-import Mathlib.NumberTheory.ModularForms.LevelOne.Basic
-import Mathlib.Geometry.Manifold.Notation
-import Mathlib.FieldTheory.IntermediateField.Basic
-import Mathlib.RingTheory.PowerSeries.Order
 import P2M.Sol.S_WLight_frickeFunction_modularity_package
-import P2M.Util
 
 namespace P2MW.S_WLight_exists_qExpansion_coeff_mem_of_mdifferentiable_levelFraction
 

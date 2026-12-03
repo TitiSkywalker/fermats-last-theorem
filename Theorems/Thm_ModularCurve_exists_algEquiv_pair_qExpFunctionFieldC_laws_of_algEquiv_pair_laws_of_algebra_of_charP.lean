@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDifferentialsModL
-import P2M.Util
 import P2M.Sol.S_ModularCurve_exists_algEquiv_pair_qExpFunctionFieldC_laws_of_algEquiv_pair_laws_of_algebra_of_charP
 
 set_option autoImplicit false

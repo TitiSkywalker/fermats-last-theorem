@@ -1,6 +1,13 @@
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.IntegralClosure.GoingDown
+import Mathlib.RingTheory.Spectrum.Prime.Chevalley
+import Mathlib.Topology.Algebra.Localization
+import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib
 import P2M.Sol.S_Module_Flat_exists_fg_subalgebra_flat_tensorProduct
-import P2M.Util
 
 namespace P2MW.S_Algebra_FiniteType_of_faithfullyFlat_of_finitePresentation
 

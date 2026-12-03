@@ -1,3 +1,11 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Data.FinEnum
+import Mathlib.Data.Num.Lemmas
+import Mathlib.ModelTheory.Basic
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.Order.Category.Semilat
+import Mathlib.Order.SuccPred.Tree
 import Mathlib
 import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
 import Theorems.Thm_WeierstrassCurve_card_le_three_of_forall_heq_vcInvFun
@@ -5,7 +13,6 @@ import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_mul_heq
 import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_one_heq
 import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
 import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_neg_heq_neg
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_natCard_stabilizer_torsionOrbit_bot_eq_two
 
 set_option autoImplicit false

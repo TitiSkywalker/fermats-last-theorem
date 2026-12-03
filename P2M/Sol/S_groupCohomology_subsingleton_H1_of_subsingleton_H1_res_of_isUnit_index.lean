@@ -1,6 +1,6 @@
+import Mathlib.Algebra.DirectSum.Internal
 import Mathlib
 import Theorems.Thm_groupCohomology_injective_H1_restriction_of_isUnit_index
-import P2M.Util
 
 namespace P2MW.S_groupCohomology_subsingleton_H1_of_subsingleton_H1_res_of_isUnit_index
 

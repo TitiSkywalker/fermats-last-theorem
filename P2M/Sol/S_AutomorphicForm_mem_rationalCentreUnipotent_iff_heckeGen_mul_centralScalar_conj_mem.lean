@@ -1,4 +1,10 @@
 import Definitions.Def_AutomorphicForm_RationalCentreUnipotentQuotient
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.Grp.FilteredColimits
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Tactic.ENatToNat
 import Definitions.Def_NumberField_AdelicLevel
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_mem_rationalCentreUnipotent_iff_heckeGen_mul_centralScalar_conj_mem

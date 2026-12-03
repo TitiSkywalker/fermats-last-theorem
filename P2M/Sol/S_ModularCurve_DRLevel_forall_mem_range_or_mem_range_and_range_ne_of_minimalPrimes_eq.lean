@@ -1,6 +1,18 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.NumberTheory.FunctionField
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.Order.Category.Semilat
+import Mathlib.RingTheory.HopfAlgebra.TensorProduct
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Topology.Category.Compactum
+import Mathlib.Topology.ContinuousMap.CompactlySupported
+import Mathlib.Topology.Hom.Open
+import Mathlib.Topology.Order.Hom.Esakia
 import Mathlib
 import Definitions.Def_ModularCurve_DRModelPackageLevel
-import P2M.Util
 namespace P2MW.S_ModularCurve_DRLevel_forall_mem_range_or_mem_range_and_range_ne_of_minimalPrimes_eq
 
 set_option autoImplicit false

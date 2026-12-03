@@ -3,6 +3,7 @@ import Mathlib.RingTheory.TensorProduct.Pi
 import Mathlib.Topology.Algebra.Group.OpenMapping
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_exists_ringEquiv_tensorProduct_infiniteAdeleRing_pi_forall_tmul
 
 set_option autoImplicit false

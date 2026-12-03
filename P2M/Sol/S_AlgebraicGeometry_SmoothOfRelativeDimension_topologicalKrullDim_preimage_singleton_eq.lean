@@ -1,7 +1,8 @@
+import Mathlib.AlgebraicGeometry.Fiber
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_SmoothOfRelativeDimension_le_topologicalKrullDim
 import P2M.Sol.S_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_le
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_preimage_singleton_eq
 

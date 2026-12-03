@@ -1,5 +1,13 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
+import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
 import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_IsAdicFrame_exists_v_eq_zpow
 

@@ -1,6 +1,6 @@
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_map_germ_ideal_eq_and_ext_and_support_dichotomy
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_not_map_germ_ideal_le_of_specializes_of_notMem_support_of_mem_support
 

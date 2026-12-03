@@ -1,7 +1,7 @@
+import Mathlib.RingTheory.Coalgebra.CoassocSimps
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import P2M.Sol.S_LinearMap_exists_forall_exists_mkQ_comp_eq_factor_comp
-import P2M.Sol.S_LinearMap_exists_forall_mem_pow_smul_top_of_range_le_pow_smul
-import P2M.Util
 
 namespace P2MW.S_LinearMap_exists_forall_sub_mem_pow_smul_top_and_mkQ_comp_eq_of_compatible
 

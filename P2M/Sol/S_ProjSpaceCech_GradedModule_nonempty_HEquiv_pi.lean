@@ -1,3 +1,6 @@
+import Mathlib.Data.Int.Star
+import Mathlib.ModelTheory.Basic
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
 import Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule

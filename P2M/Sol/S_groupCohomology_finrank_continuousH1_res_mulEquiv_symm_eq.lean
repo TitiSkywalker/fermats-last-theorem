@@ -1,10 +1,12 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import Definitions.Def_GroupCohomology_ContinuousH2
 import Definitions.Def_GroupCohomology_ContinuousH2Map
 import Definitions.Def_GroupCohomology_ContinuousH1
 import Definitions.Def_GroupCohomology_Selmer
 import Theorems.Thm_groupCohomology_nonempty_continuous_linearEquiv_of_mulEquiv
-import P2M.Util
 namespace P2MW.S_groupCohomology_finrank_continuousH1_res_mulEquiv_symm_eq
 
 set_option autoImplicit false

@@ -1,5 +1,16 @@
 import Definitions.Def_NumberField_AdelicHaar
 import Definitions.Def_AutomorphicForm_AdelicLsXi
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.CategoryTheory.Limits.Shapes.ConcreteCategory
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 
 open IsDedekindDomain NumberField NumberField.AdelicHaar MeasureTheory
 

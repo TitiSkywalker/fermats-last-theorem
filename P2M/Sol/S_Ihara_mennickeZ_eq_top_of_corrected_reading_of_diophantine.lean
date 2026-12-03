@@ -1,8 +1,4 @@
 import Theorems.Thm_Ihara_mennickeLemma21
-import Definitions.Def_IharaMennickeCarrier
-import Mathlib.NumberTheory.LSeries.PrimesInAP
-import Mathlib.Data.Nat.Totient
-import P2M.Util
 namespace P2MW.S_Ihara_mennickeZ_eq_top_of_corrected_reading_of_diophantine
 
 set_option Elab.async false

@@ -1,8 +1,13 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.Order.Category.Semilat
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.LocalProperties.FinitePresentation
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Topology.Algebra.Localization
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
 import P2M.Sol.S_Module_Invertible_of_localization_maximal
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_Omega_existsUnique_glue_of_span_eq_top
 
 set_option autoImplicit false

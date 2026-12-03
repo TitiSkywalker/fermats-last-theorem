@@ -1,3 +1,6 @@
+import Mathlib.ModelTheory.Order
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
@@ -6,7 +9,6 @@ import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
 import Definitions.Def_CerednikDrinfeld_CartierModuleModel
 
 import Theorems.Thm_CerednikDrinfeld_GradedCartierModuleData_IsCartierLMap_exists_smul_apply_eq_nMk_of_torsionFree
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_isCanonicalLMap_apply_eq_nMk_of_charP
 
 set_option autoImplicit false

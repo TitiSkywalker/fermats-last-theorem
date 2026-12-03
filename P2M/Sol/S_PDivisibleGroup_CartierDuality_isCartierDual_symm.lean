@@ -1,5 +1,8 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Module.StablyFree.Basic
 import Mathlib
 import Definitions.Def_PDivisibleGroup_CartierDuality
+import Definitions.Def_HopfAlgebra_CartierDualInstances
 import Definitions.Def_HopfAlgebra_CartierDualMap
 import P2M.Util
 namespace P2MW.S_PDivisibleGroup_CartierDuality_isCartierDual_symm

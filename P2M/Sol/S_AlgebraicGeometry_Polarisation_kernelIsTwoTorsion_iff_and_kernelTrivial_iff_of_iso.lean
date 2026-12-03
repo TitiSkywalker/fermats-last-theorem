@@ -1,10 +1,7 @@
 import Mathlib
 import Definitions.Def_JacJ1Iface
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
 import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Polarisation_kernelIsTwoTorsion_iff_and_kernelTrivial_iff_of_iso
 
 set_option autoImplicit false

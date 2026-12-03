@@ -3,8 +3,6 @@ import Definitions.Def_LocalNewvector_AdelicSpanCarrier
 import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
 import Definitions.Def_LocalNewvector_CharConductor
 import Definitions.Def_AutomorphicForm_FnTwist
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Mathlib.NumberTheory.Padics.RingHoms
 import P2M.Util
 import P2M.Sol.S_CuspForm_IsAdelicLiftOf_exists_mem_span_fnTwist_fixed_padicK1_one_of_principalSeries
 attribute [-instance] FLT.SpectralSide.instCompactSpaceMatrix

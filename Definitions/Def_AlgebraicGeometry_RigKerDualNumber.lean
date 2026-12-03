@@ -1,10 +1,10 @@
+import Mathlib.Algebra.DualNumber
 import Mathlib
 import Definitions.Def_JacJ1Iface
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
 import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
 import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelSubPicGroup
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
 
 set_option autoImplicit false

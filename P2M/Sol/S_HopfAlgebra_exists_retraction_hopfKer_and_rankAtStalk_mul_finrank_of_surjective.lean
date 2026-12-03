@@ -1,8 +1,21 @@
+import Mathlib.Algebra.Algebra.Subalgebra.Order
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.Algebra.Ring.Subring.Order
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.GradedAlgebra.Noetherian
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.Unramified.LocalStructure
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_HopfAlgebra_HopfKer
 import Theorems.Thm_HopfAlgebra_isHopfGalois_of_surjective
 import Theorems.Thm_HopfAlgebra_finite_projective_hopfKer_of_surjective
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_exists_retraction_hopfKer_and_rankAtStalk_mul_finrank_of_surjective
 
 set_option autoImplicit false

@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_X0
 import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Basic
 import P2M.Util
 import P2M.Sol.S_ModularCurve_hasSum_jq_qParam
 

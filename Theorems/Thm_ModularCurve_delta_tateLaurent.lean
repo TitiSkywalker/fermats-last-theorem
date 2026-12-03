@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_TateFormal
-import Definitions.Def_ModularCurve_X0
 import P2M.Util
 import P2M.Sol.S_ModularCurve_delta_tateLaurent
 set_option synthInstance.maxHeartbeats 400000

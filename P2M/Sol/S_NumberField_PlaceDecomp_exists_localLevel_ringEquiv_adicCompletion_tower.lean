@@ -1,10 +1,10 @@
+import Mathlib.NumberTheory.Padics.HeightOneSpectrum
+import Mathlib.NumberTheory.Padics.ValuativeRel
 import Mathlib
 import Definitions.Def_NumberField_PlaceDecompositionAction
 import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_ExtCitation_LocalLevelResidues
 import P2M.Sol.S_IsDedekindDomain_HeightOneSpectrum_under_under_ringOfIntegers
 import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_adicCompletionSemialgHom_comp_of_tower
-import P2M.Util
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_NumberField_PlaceDecomp_exists_localLevel_ringEquiv_adicCompletion_tower
 

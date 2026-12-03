@@ -1,9 +1,9 @@
 import Definitions.Def_LocalLanglands_HeckeCosetLocal
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
 import Definitions.Def_LocalLanglands_HeckePair
-import Definitions.Def_LocalLanglands_CartanDecomposition
 import Theorems.Thm_LocalGL2_exists_cartanRel_cartanDiag
 import Theorems.Thm_LocalGL2_cartanDiag_cartanRel_iff
-import P2M.Util
 namespace P2MW.S_LocalGL2_exists_basis_heckeIndicator_zpow
 
 set_option autoImplicit false

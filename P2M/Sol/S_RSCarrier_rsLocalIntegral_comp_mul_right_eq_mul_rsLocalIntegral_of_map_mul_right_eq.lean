@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_HaarQuotient
 import Definitions.Def_LanglandsTunnell_RSCarrier
 import Theorems.Thm_HaarQuotient_lintegral_density_mul_comp_mul_right_eq_of_map_mul_right_eq
+import Lean
 import P2M.Util
 namespace P2MW.S_RSCarrier_rsLocalIntegral_comp_mul_right_eq_mul_rsLocalIntegral_of_map_mul_right_eq
 

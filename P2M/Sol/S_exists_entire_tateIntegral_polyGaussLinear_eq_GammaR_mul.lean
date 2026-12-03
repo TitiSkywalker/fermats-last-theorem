@@ -1,28 +1,13 @@
 import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
 import Mathlib.Data.Real.Sign
 import P2M.Sol.S_Complex_exists_forall_norm_Gamma_le_mul_exp_and_exp_le_mul_norm_Gamma_of_re_mem_Icc_of_one_le_abs_im
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deriv
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.Analysis.Complex.Exponential
-import Mathlib.Analysis.Calculus.SmoothSeries
-import Mathlib.Analysis.Normed.Group.FunctionSeries
-import Mathlib.Analysis.Complex.AbsMax
-import Mathlib.Analysis.Analytic.Uniqueness
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+import Mathlib.Analysis.Calculus.UniformLimitsDeriv
 import Mathlib.Analysis.Calculus.Deriv.Abs
-import Mathlib.RingTheory.Polynomial.Pochhammer
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Normed.Module.RCLike.Real
 import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
-import Mathlib.Topology.Order.Compact
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.MeasureTheory.Order.Group.Lattice
-import P2M.Util
 
 namespace P2MW.S_exists_entire_tateIntegral_polyGaussLinear_eq_GammaR_mul
 

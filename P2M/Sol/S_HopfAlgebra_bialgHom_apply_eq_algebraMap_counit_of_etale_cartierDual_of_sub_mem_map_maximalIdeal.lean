@@ -1,3 +1,15 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Category.ModuleCat.Projective
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.CategoryTheory.Subobject.Lattice
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Sheaves.Presheaf
 import Mathlib
 import Definitions.Def_HopfAlgebra_CartierDual
 import Definitions.Def_HopfAlgebra_CartierDualInstances

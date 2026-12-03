@@ -1,7 +1,7 @@
+import Mathlib.CategoryTheory.MarkovCategory.Positive
 import Mathlib
 import Definitions.Def_FormalGroup_NSeries
 import Theorems.Thm_FormalGroup_subst_nthSeries_invDiff_mul_derivative
-import P2M.Util
 namespace P2MW.S_FormalGroup_exists_nthSeries_eq_qfold_of_isUnit
 
 set_option autoImplicit false

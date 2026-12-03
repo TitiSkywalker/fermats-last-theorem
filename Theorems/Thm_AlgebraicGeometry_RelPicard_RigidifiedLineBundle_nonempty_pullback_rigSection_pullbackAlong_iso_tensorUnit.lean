@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Definitions.Def_SheafOfModules_Monoidal
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_nonempty_pullback_rigSection_pullbackAlong_iso_tensorUnit
 
 set_option autoImplicit false

@@ -1,3 +1,12 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Quaternion
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.Perfection
+import Mathlib.RingTheory.Regular.Free
+import Mathlib.Topology.Algebra.Ring.Compact
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_MvFormalGroup_BasicV2
 import Definitions.Def_Patching_SystemTypes
@@ -9,7 +18,6 @@ import Theorems.Thm_IsLocalRing_isRegular_of_systemOfParameters
 import P2M.Sol.S_Module_free_of_quotSMulTop_free
 import P2M.Sol.S_Module_finrank_quotSMulTop_eq
 import P2M.Sol.S_Module_Finite_of_isAdicComplete_of_isHausdorff_of_quotient
-import P2M.Util
 namespace P2MW.S_MvFormalGroup_finite_free_finrank_quotient_span_nthSeries_of_finrank_eq_pow
 
 set_option autoImplicit false

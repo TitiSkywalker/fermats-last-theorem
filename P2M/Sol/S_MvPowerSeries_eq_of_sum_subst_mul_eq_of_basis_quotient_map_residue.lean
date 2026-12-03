@@ -1,6 +1,7 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
 import Mathlib
 import P2M.Sol.S_MvPowerSeries_finite_flat_exists_basis_substAlgHom_of_finite_quotient
-import P2M.Util
 
 namespace P2MW.S_MvPowerSeries_eq_of_sum_subst_mul_eq_of_basis_quotient_map_residue
 attribute [-instance] instTopologicallyFGOfFiniteType

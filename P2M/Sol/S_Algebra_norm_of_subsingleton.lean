@@ -1,4 +1,10 @@
-import Mathlib.RingTheory.Norm.Basic
+import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.RingTheory.Norm.Defs
+import Mathlib.Tactic.Positivity.Finset
+import Mathlib.Algebra.Order.GroupWithZero.OrderIso
+import Mathlib.Data.Finset.Density
+import Mathlib.LinearAlgebra.Determinant
+import Mathlib.Order.Bounds.OrderIso
 import P2M.Util
 
 namespace P2MW.S_Algebra_norm_of_subsingleton

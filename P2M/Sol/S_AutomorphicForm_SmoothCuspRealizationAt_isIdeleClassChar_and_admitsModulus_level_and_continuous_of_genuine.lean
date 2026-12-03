@@ -1,6 +1,7 @@
 import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
 import Definitions.Def_HeckeCharacter_FiniteOrder
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_SmoothCuspRealizationAt_isIdeleClassChar_and_admitsModulus_level_and_continuous_of_genuine
 
 set_option autoImplicit false

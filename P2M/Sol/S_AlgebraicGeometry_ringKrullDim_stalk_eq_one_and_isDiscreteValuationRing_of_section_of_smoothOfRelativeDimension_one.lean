@@ -1,8 +1,26 @@
+import Mathlib.Algebra.Homology.DerivedCategory.DerivabilityStructureInjectives
+import Mathlib.AlgebraicGeometry.Artinian
+import Mathlib.AlgebraicGeometry.QuasiAffine
+import Mathlib.CategoryTheory.Countable
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.ModelTheory.Graph
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
+import Mathlib.Topology.Compactness.Paracompact
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.ExtremallyDisconnected
+import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
+import Mathlib.Topology.Order.LawsonTopology
+import Mathlib.Topology.Order.Priestley
+import Mathlib.Topology.Separation.AlexandrovDiscrete
+import Mathlib.Topology.Separation.Lemmas
+import Mathlib.Topology.Separation.LinearUpperLowerSetTopology
+import Mathlib.Topology.UniformSpace.Uniformizable
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_exists_ker_stalkMap_eq_span_and_maximalIdeal_eq_of_section_of_smoothOfRelativeDimension_one
 import P2M.Sol.S_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
 import P2M.Sol.S_IsRegularLocalRing_isDomain_and_isIntegrallyClosed_of_ringKrullDim_le_one
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_ringKrullDim_stalk_eq_one_and_isDiscreteValuationRing_of_section_of_smoothOfRelativeDimension_one
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply

@@ -23,6 +23,7 @@ import Definitions.Def_NumberField_AdelicLevel
 import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
 import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_godementZeta2_comp_transposeInvN_eq_godementZeta2_conj_of_central
 
 set_option autoImplicit false

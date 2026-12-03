@@ -1,7 +1,5 @@
 import Mathlib
 import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_FLTPrelim_Modularity
-import P2M.Util
 import P2M.Sol.S_CuspForm_eq_zero_of_mem_span_heckeAlgebra_of_forall_qCoeff_one_eq_zero
 attribute [-simp] PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU
 

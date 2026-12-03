@@ -1,9 +1,6 @@
 import Mathlib.NumberTheory.ModularForms.DedekindEta
-import Mathlib.Analysis.SpecialFunctions.Log.Summable
-import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
-import Mathlib.Analysis.Normed.Group.FunctionSeries
-import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
 import P2M.Util
+import Mathlib.Algebra.Order.Star.Real
 
 namespace P2MW.S_ModularForm_continuous_logEta
 

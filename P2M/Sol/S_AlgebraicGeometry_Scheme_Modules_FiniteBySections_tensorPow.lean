@@ -1,3 +1,12 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.ModelTheory.Order
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
 import Definitions.Def_AlgebraicGeometry_ModulesTensorPow
@@ -5,7 +14,6 @@ import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_projPresentation_of_iSup_eq_top
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_ProjPresentation_mem_preimage_basicOpen_iff
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_tensorSections
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_FiniteBySections_tensorPow
 
 set_option autoImplicit false

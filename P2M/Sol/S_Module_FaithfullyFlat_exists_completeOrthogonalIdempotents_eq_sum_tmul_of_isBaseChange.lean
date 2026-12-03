@@ -1,6 +1,29 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Quandle
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.ModelTheory.Order
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.Etale.Descent
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import Theorems.Thm_Algebra_FormallyUnramified_nonempty_ringHom_int
-import P2M.Util
 
 namespace P2MW.S_Module_FaithfullyFlat_exists_completeOrthogonalIdempotents_eq_sum_tmul_of_isBaseChange
 

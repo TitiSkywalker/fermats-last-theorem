@@ -1,3 +1,10 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.Topology.Order.UpperLowerSetTopology
+import Mathlib.Topology.Separation.AlexandrovDiscrete
 import Mathlib
 import Definitions.Def_TateCurve_QSeries
 

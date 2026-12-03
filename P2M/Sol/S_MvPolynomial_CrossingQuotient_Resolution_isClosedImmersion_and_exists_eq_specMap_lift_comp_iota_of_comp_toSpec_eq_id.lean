@@ -1,7 +1,13 @@
+import Mathlib.Algebra.MvPolynomial.Comap
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.ModelTheory.Basic
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib
 import Definitions.Def_MvPolynomial_CrossingResolutionScheme
 import Theorems.Thm_MvPolynomial_CrossingQuotient_Resolution_isSeparated
-import P2M.Util
 namespace P2MW.S_MvPolynomial_CrossingQuotient_Resolution_isClosedImmersion_and_exists_eq_specMap_lift_comp_iota_of_comp_toSpec_eq_id
 
 set_option autoImplicit false

@@ -1,10 +1,6 @@
 import Definitions.Def_WeierstrassCurve_FormalGroupLaw
 import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.RingTheory.Localization.FractionRing
 import Mathlib.RingTheory.FormalGroup.Basic
-import Mathlib.Algebra.BigOperators.Finprod
-import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
-import Mathlib.RingTheory.MvPowerSeries.Evaluation
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

@@ -1,10 +1,11 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.RepresentationTheory.Continuous.TopRep
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_CartierModule
 import Definitions.Def_MvFormalGroup_BigWittLaw
 import Definitions.Def_MvFormalGroup_ArtinHasse
 import Theorems.Thm_MvFormalGroup_ArtinHasse_subst_addFam_map_coord
-import P2M.Util
 namespace P2MW.S_MvFormalGroup_BigWittLaw_exists_proj_trunc_genSeries_eq_trunc_prod_of_algebra_padicInt
 
 set_option autoImplicit false

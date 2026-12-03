@@ -1,8 +1,4 @@
 import Definitions.Def_CuspForm_HeckeAlgebra
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import P2M.Util
 import P2M.Sol.S_CuspForm_heckeAlgebra_exists_ringHom_comp_eq_and_residue_eq_of_forall_isRoot_of_map_residue_eq_pow
 attribute [-simp] PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU
 

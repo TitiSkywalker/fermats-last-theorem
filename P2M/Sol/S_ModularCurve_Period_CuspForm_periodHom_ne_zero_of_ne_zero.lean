@@ -2,7 +2,6 @@ import Definitions.Def_ModularCurve_PeriodMapBundled
 import Theorems.Thm_ModularCurve_Period_CuspForm_exists_equivariantPrimitive_gamma0
 import Theorems.Thm_ModularCurve_Period_IsEquivariantPrimitive_periodHom_eq_of_hasDerivAt
 import Mathlib.NumberTheory.ModularForms.NormTrace
-import P2M.Util
 namespace P2MW.S_ModularCurve_Period_CuspForm_periodHom_ne_zero_of_ne_zero
 
 set_option autoImplicit false

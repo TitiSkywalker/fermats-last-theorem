@@ -1,6 +1,4 @@
 import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
-import Mathlib.RepresentationTheory.Invariants
-import Mathlib.LinearAlgebra.Dual.Lemmas
 
 set_option autoImplicit false
 

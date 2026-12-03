@@ -1,7 +1,19 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.RingHom.Smooth
+import Mathlib.RingTheory.RingHom.Unramified
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_AlgebraicCurve_ResidueDiscs
 import Theorems.Thm_AlgebraicCurve_Place_evalAt_mul
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_isResidueDisc_of_etaleChart_of_sections
 
 set_option autoImplicit false

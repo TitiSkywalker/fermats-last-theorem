@@ -1,3 +1,10 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.Data.FinEnum
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
 import P2M.Util

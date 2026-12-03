@@ -1,6 +1,5 @@
 import Definitions.Def_LanglandsTunnell_SchwartzBruhatSpace
 import Definitions.Def_RepTheory_MulConvolution
-import Mathlib.Topology.Algebra.ContinuousMonoidHom
 
 set_option autoImplicit false
 

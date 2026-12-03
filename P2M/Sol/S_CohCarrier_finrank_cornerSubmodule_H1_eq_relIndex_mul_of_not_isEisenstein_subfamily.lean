@@ -1,3 +1,8 @@
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.WittVector.Isocrystal
+import Std.Sync.Broadcast
+import Std.Sync.Channel
 import Mathlib
 import Definitions.Def_CohCarrier_SubfamilyHeckeData
 import Definitions.Def_IharaLemma_IdempotentSplitting
@@ -6,7 +11,6 @@ import Theorems.Thm_CohCarrier_map_jDegL_one_cornerSubmodule_eq_and_exists_algHo
 import Theorems.Thm_CohCarrier_exists_iDeg_eq_heckeT_sub_smul_of_forall_diamondRaw_eq
 import P2M.Sol.S_Representation_finrank_eq_card_mul_finrank_coinvariants_of_isPGroup
 import Theorems.Thm_CohCarrier_H1_moduleFinite
-import P2M.Util
 namespace P2MW.S_CohCarrier_finrank_cornerSubmodule_H1_eq_relIndex_mul_of_not_isEisenstein_subfamily
 
 set_option autoImplicit false

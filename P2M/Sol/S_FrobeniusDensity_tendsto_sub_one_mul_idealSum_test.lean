@@ -1,6 +1,5 @@
-import Theorems.Thm_FrobeniusDensity_idealSum_ne_top
+import P2M.Sol.S_FrobeniusDensity_idealSum_ne_top
 import Definitions.Def_FrobeniusDensity_PrimeSums
-import Mathlib.NumberTheory.NumberField.DedekindZeta
 import P2M.Util
 namespace P2MW.S_FrobeniusDensity_tendsto_sub_one_mul_idealSum_test
 

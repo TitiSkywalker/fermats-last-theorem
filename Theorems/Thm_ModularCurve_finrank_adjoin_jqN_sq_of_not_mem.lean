@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_X0
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import P2M.Util
 import P2M.Sol.S_ModularCurve_finrank_adjoin_jqN_sq_of_not_mem
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA

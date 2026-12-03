@@ -1,7 +1,6 @@
 import Definitions.Def_CohCarrier_Inst
 import Definitions.Def_IharaLemma_IdempotentSplitting
 import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
 import P2M.Util
 import P2M.Sol.S_CohCarrier_finrank_cornerSubmodule_H1_eq_two_mul_finrank_cornerRing_of_not_isEisenstein
 set_option maxHeartbeats 4000000

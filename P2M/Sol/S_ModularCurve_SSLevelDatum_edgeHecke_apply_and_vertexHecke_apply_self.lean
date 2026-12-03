@@ -1,7 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_SSDegeneracyHecke
-import Definitions.Def_ModularCurve_ComponentGroupHecke
-import P2M.Util
 namespace P2MW.S_ModularCurve_SSLevelDatum_edgeHecke_apply_and_vertexHecke_apply_self
 
 set_option autoImplicit false

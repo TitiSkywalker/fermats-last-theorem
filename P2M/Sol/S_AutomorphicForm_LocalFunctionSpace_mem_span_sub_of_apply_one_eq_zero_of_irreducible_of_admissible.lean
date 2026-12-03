@@ -1,13 +1,26 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.AlgebraicTopology.SimplicialComplex.Basic
+import Mathlib.Data.Analysis.Topology
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.Data.Pi.Interval
+import Mathlib.GroupTheory.Focal
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
+import Mathlib.Order.Category.Semilat
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.Tactic.Cases
+import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
+import Mathlib.Topology.Algebra.Ring.Compact
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Definitions.Def_AutomorphicForm_ConstantTerm
 import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Mathlib.NumberTheory.Padics.ProperSpace
 import Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality
 import Theorems.Thm_AutomorphicForm_LocalFunctionSpace_eq_zero_of_forall_diagonal_mul_mem_span_sub
 import Theorems.Thm_AutomorphicForm_LocalFunctionSpace_exists_mem_forall_diagonal_mul_sub_mem_span_and_mem_span
 import P2M.Sol.S_AutomorphicForm_LocalFunctionSpace_exists_smul_eq_of_irreducible_of_admissible
 import P2M.Sol.S_AutomorphicForm_LocalFunctionSpace_exists_finset_forall_eq_sum_mul_char_mul
 import P2M.Sol.S_Module_End_rank_le_one_of_countable_of_commute_of_forall_invariant_eq_bot_or_eq_top
-import P2M.Util
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_LocalFunctionSpace_mem_span_sub_of_apply_one_eq_zero_of_irreducible_of_admissible
 

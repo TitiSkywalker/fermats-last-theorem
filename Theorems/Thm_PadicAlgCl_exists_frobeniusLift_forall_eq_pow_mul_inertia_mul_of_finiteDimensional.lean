@@ -1,8 +1,6 @@
 import Mathlib
 import Definitions.Def_PadicAlgCl_RingOfIntegers
 import Definitions.Def_PadicComplex_GaloisAction
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_FLTPrelim_Ramification
 import P2M.Util
 import P2M.Sol.S_PadicAlgCl_exists_frobeniusLift_forall_eq_pow_mul_inertia_mul_of_finiteDimensional
 

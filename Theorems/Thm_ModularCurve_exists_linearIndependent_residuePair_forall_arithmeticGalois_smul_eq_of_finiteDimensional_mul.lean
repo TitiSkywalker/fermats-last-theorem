@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_ProlongationTuple
-import P2M.Util
 import P2M.Sol.S_ModularCurve_exists_linearIndependent_residuePair_forall_arithmeticGalois_smul_eq_of_finiteDimensional_mul
 
 set_option synthInstance.maxHeartbeats 400000

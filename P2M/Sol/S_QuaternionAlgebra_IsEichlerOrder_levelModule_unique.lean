@@ -1,8 +1,8 @@
-import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
+import Mathlib.Topology.Compactification.OnePoint.ProjectiveLine
+import Mathlib
 import Definitions.Def_QuaternionAlgebra_EichlerOrder
 import Definitions.Def_CerednikDrinfeld_ShimuraCurve
 import Theorems.Thm_QuaternionAlgebra_exists_linearMap_matrix_zmod_of_isMaximalOrder_of_not_dvd
-import P2M.Util
 namespace P2MW.S_QuaternionAlgebra_IsEichlerOrder_levelModule_unique
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 

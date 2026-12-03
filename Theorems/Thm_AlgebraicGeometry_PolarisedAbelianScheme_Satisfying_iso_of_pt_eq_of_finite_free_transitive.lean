@@ -1,6 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_PolarisedAbelianSchemeOfType
-import Definitions.Def_AlgebraicGeometry_FramedPolarisedAbelianScheme
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_PolarisedAbelianScheme_Satisfying_iso_of_pt_eq_of_finite_free_transitive
 
 set_option autoImplicit false

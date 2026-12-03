@@ -1,8 +1,15 @@
 import Definitions.Def_HopfAlgebra_CartierDualMap
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.Topology.Algebra.Ring.Compact
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Definitions.Def_HopfAlgebra_HopfKerHopf
 import P2M.Sol.S_HopfAlgebra_exists_hopfAlgebra_surjective_injective_comp_eq
 import Theorems.Thm_HopfAlgebra_exists_retraction_hopfKer_and_rankAtStalk_mul_finrank_of_surjective
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_natCard_algHom_mul_natCard_algHom_cartierDual_eq_finrank_of_map_eq_conv_frobenius
 
 set_option autoImplicit false

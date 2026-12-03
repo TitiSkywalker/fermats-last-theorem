@@ -1,6 +1,6 @@
 import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
-import Mathlib.Tactic.LinearCombination
 import P2M.Util
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
 
 namespace P2MW.S_WeierstrassCurve_exists_variableChange_map_of_j_eq_of_sq_factored
 

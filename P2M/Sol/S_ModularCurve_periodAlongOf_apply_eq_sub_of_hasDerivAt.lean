@@ -1,6 +1,6 @@
+import Mathlib.Analysis.Quaternion
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodOf
-import P2M.Util
 namespace P2MW.S_ModularCurve_periodAlongOf_apply_eq_sub_of_hasDerivAt
 
 set_option autoImplicit false

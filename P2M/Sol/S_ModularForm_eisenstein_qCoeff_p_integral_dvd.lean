@@ -1,5 +1,4 @@
 import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
-import Mathlib.NumberTheory.Bernoulli
 import P2M.Util
 
 namespace P2MW.S_ModularForm_eisenstein_qCoeff_p_integral_dvd

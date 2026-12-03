@@ -2,9 +2,12 @@ import Definitions.Def_AutomorphicForm_FnTwist
 import Definitions.Def_AutomorphicForm_GaussTwist
 import Definitions.Def_AutomorphicForm_ProductionPinsCompact
 import Definitions.Def_AutomorphicForm_ArithCuspRealization
+import Definitions.Def_AbstractHeckeOperator
+import Definitions.Def_AutomorphicForm_SmoothCuspRealization
 import Definitions.Def_NumberField_AdelicLevel
 import Definitions.Def_HeckeCharacter_FiniteOrder
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_fnTwist_gaussSumFn_level_invariant
 
 set_option Elab.async false

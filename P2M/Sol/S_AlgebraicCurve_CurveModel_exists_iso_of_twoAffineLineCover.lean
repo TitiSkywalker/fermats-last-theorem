@@ -1,8 +1,25 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.Polynomial.IsIntegral
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
+import Mathlib.Topology.Category.Compactum
+import Mathlib.Topology.ContinuousMap.CompactlySupported
+import Mathlib.Topology.Hom.Open
+import Mathlib.Topology.Order.Hom.Esakia
 import Mathlib
 import Theorems.Thm_AlgebraicCurve_CurveModel_exists_curveModel_ratFunc
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_CurveModelConstruction
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_CurveModel_exists_iso_of_twoAffineLineCover
 
 set_option autoImplicit false

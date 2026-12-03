@@ -1,9 +1,13 @@
-import Definitions.Def_CuspForm_HeckeAlgebra
+import Mathlib.LinearAlgebra.LinearIndependent.BaseChange
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Topology.Category.LightProfinite.Basic
+import Definitions.Def_FLTPrelim_Modularity
+import Mathlib
+import P2M.Util
 import Definitions.Def_CuspForm_IntegralStructure
 import Theorems.Thm_CuspForm_mem_intLattice_iff
-import P2M.Sol.S_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
 import P2M.Sol.S_ModularForm_sturm_bound_Gamma0
-import P2M.Util
 namespace P2MW.S_CuspForm_linearIndependent_of_mem_intLattice
 
 noncomputable section

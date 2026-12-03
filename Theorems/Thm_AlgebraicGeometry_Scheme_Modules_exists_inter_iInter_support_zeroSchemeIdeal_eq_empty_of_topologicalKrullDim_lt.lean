@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_exists_inter_iInter_support_zeroSchemeIdeal_eq_empty_of_topologicalKrullDim_lt
 
 set_option autoImplicit false

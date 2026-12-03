@@ -1,3 +1,6 @@
+import Mathlib.CategoryTheory.Category.Quiv
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
 import Mathlib
 import Definitions.Def_GroupCohomology_Corestriction2
 import P2M.Util

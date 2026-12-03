@@ -1,9 +1,18 @@
 import Definitions.Def_NumberField_AdelicBox
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.Ring.FilteredColimits
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Data.FinEnum
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
 import Definitions.Def_AutomorphicForm_ConstantTerm
 import Definitions.Def_AutomorphicForm_AdelicLsXi
 import Definitions.Def_AutomorphicForm_BorelSubgroup
 import Theorems.Thm_NumberField_AdelicBox_integral_cond_adelicBox_comp_mul_algebraMap
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_constantTerm_adelicBox_globalPoints_mul_of_mem_borelSubgroup
 
 set_option autoImplicit false

@@ -1,9 +1,16 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
+import Mathlib.AlgebraicGeometry.Geometrically.Integral
+import Mathlib.AlgebraicGeometry.QuasiAffine
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_AlgebraicCurve_RelCartier
 import Definitions.Def_AlgebraicGeometry_RelPicardThetaBundle
 import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_isInvertible_ker_of_comp_eq_id
 import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_of_comap_of_support_subset_range
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_RelPicard_isInvertible_sectionIdeal_of_range_subset
 
 set_option autoImplicit false

@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_eq_of_forall_pullbackSection_eq
 
 set_option autoImplicit false

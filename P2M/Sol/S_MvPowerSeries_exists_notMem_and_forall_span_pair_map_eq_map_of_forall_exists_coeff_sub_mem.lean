@@ -1,6 +1,21 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.Algebra.Ring.BooleanRing
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Order.Category.Semilat
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.FormalGroup.Basic
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import P2M.Sol.S_MvPowerSeries_isNoetherianRing_fin_of_isNoetherianRing
-import P2M.Util
 
 namespace P2MW.S_MvPowerSeries_exists_notMem_and_forall_span_pair_map_eq_map_of_forall_exists_coeff_sub_mem
 

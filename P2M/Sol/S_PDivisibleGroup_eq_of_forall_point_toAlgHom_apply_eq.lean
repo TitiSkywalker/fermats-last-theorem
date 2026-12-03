@@ -1,8 +1,9 @@
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 import Mathlib
 import Definitions.Def_PDivisibleGroup_Points
 import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
 import P2M.Sol.S_Algebra_eq_zero_of_forall_algHom_apply_eq_zero_of_isReduced_tensorProduct
-import P2M.Util
 namespace P2MW.S_PDivisibleGroup_eq_of_forall_point_toAlgHom_apply_eq
 
 set_option autoImplicit false

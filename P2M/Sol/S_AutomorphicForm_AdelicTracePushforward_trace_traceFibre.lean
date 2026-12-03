@@ -1,6 +1,7 @@
 import Definitions.Def_AutomorphicForm_AdelicTracePushforward
 import Definitions.Def_M4aHerbrand_GenuineDescent
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_AdelicTracePushforward_trace_traceFibre
 
 set_option autoImplicit false

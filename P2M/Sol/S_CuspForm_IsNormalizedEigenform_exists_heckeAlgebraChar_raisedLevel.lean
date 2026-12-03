@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Group.Submonoid.Saturation
 import Mathlib
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_CuspForm_HeckeAlgebra
@@ -5,7 +6,6 @@ import Definitions.Def_CuspForm_EigenformCoefficientRing
 import Definitions.Def_FreyPackage_ModMCarrier_OldSublattice
 import Theorems.Thm_CuspForm_IsNormalizedEigenform_heckeTLin_apply_eq_qCoeff_smul
 import Theorems.Thm_CuspForm_IsNormalizedEigenform_primeCoeffsIntegral_of_neZero
-import P2M.Util
 namespace P2MW.S_CuspForm_IsNormalizedEigenform_exists_heckeAlgebraChar_raisedLevel
 attribute [-simp] PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU
 

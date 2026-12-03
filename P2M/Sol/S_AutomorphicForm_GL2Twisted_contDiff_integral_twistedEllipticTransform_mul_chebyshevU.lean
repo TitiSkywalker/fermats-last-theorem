@@ -6,10 +6,7 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.Topology.Algebra.Polynomial
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Topology.Instances.Matrix
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_GL2Twisted_contDiff_integral_twistedEllipticTransform_mul_chebyshevU
 

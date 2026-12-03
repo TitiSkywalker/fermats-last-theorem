@@ -4,7 +4,6 @@ import Definitions.Def_AlgebraicCurve_CurveModel
 import P2M.Sol.S_AlgebraicGeometry_IsAffineOpen_range_algebraMap_functionField_eq_iInf
 import P2M.Sol.S_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
 import Theorems.Thm_AlgebraicCurve_exists_place_range_stalk_eq
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_range_algebraMap_functionField_eq_iInf_of_isAffineOpen
 
 set_option autoImplicit false

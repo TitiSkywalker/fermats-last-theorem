@@ -1,6 +1,8 @@
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.LinearAlgebra.RootSystem.Defs
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodOf
-import P2M.Util
 namespace P2MW.S_ModularCurve_periodOf_apply_eq_sub_of_hasEquivariantPrimitiveOf
 
 set_option autoImplicit false

@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_AlgebraicCurve_SemistableCharts
 import P2M.Util
 import P2M.Sol.S_AlgebraicCurve_RegularProlongation_false_of_annulus_attached_regularProlongation_of_smoothPointPackage
 

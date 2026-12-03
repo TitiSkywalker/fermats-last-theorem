@@ -1,9 +1,21 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
+import Mathlib.Order.Category.Semilat
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 import Definitions.Def_ModularCurve_X1
 
 import Theorems.Thm_ModularCurve_transcendental_of_coe_eq_coeffEmb_jq
-import P2M.Util
 namespace P2MW.S_ModularCurve_XOne_isMaximal_asIdeal_of_forall_mem_nonunits_imp_mem_of_exists_not_mem_nonunits
 attribute [-simp] ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg
 

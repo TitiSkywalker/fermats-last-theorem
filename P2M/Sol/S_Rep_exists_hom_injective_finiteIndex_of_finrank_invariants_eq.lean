@@ -1,8 +1,12 @@
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import P2M.Sol.S_Rep_finrank_invariants_comp_eq_of_rat
 import P2M.Sol.S_Representation_exists_linearEquiv_of_finrank_invariants_eq
 import P2M.Sol.S_Rep_exists_hom_injective_finiteIndex_of_rat
-import P2M.Util
 
 namespace P2MW.S_Rep_exists_hom_injective_finiteIndex_of_finrank_invariants_eq
 

@@ -2,10 +2,7 @@ import Definitions.Def_AlgebraicGeometry_TwoChartCech
 import Mathlib.RingTheory.Flat.Basic
 import Mathlib.RingTheory.Flat.Equalizer
 import Mathlib.RingTheory.LocalRing.Module
-import Mathlib.RingTheory.Noetherian.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Prod
-import Mathlib.LinearAlgebra.TensorProduct.RightExactness
-import Mathlib.Algebra.Module.Projective
 import P2M.Util
 namespace P2MW.S_TwoChartCech_GrothendieckComplex_nonempty_of_isLocalRing
 

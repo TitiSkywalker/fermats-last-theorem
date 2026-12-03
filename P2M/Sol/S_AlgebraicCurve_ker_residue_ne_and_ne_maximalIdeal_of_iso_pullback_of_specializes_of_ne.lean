@@ -1,3 +1,4 @@
+import Mathlib.CategoryTheory.Groupoid.Discrete
 import Mathlib
 import Definitions.Def_AlgebraicCurve_SemistableModel
 import Definitions.Def_AlgebraicCurve_RegularProlongation
@@ -5,7 +6,6 @@ import Definitions.Def_AlgebraicCurve_IsCurveOver
 import Definitions.Def_ModularCurve_UVCrossingModel
 import P2M.Sol.S_AlgebraicGeometry_exists_ringEquiv_stalk_pullback_localization_tensorProduct_stalk_of_germ_snd
 import Theorems.Thm_AlgebraicCurve_SemistableModel_localRing_le_and_exists_mem_localRing_mul_eq_of_specializes
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_ker_residue_ne_and_ne_maximalIdeal_of_iso_pullback_of_specializes_of_ne
 
 set_option autoImplicit false

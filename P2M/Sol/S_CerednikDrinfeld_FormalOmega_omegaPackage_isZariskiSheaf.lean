@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_OmegaModuliPackage
 import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_eq_of_forall_map_eq_and_exists_forall_map_eq_of_span_eq_top
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_omegaPackage_isZariskiSheaf
 
 set_option autoImplicit false

@@ -1,6 +1,9 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import P2M.Sol.S_WeierstrassCurve_mem_stabilizer_variableChange_iff_of_isShortNF_of_a4_eq_zero
-import P2M.Util
 
 namespace P2MW.S_WeierstrassCurve_natCard_stabilizer_variableChange_eq_natCard_rootsOfUnity_six_of_j_eq_zero
 

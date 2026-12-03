@@ -1,6 +1,11 @@
+import Mathlib.CategoryTheory.Abelian.Basic
+import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.CategoryTheory.Preadditive.CommGrp_
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.RingTheory.LittleWedderburn
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_exists_comp_eq_of_surjective_of_locallyOfFiniteType_of_isAlgClosed
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_exists_comp_eq_specMap_of_asIdeal_eq_bot_of_locallyOfFiniteType_of_isAlgClosed_of_injective
 

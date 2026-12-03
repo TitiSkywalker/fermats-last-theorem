@@ -2,6 +2,7 @@ import Definitions.Def_NumberField_AdelicHaar
 import Mathlib.MeasureTheory.Measure.Haar.DistribChar
 import P2M.Util
 import P2M.Sol.S_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
+import Definitions.Def_AutomorphicForm_CarrierPins
 attribute [-instance] instCountableOfNumberField_definitions
 attribute [-simp] AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one AutomorphicForm.CarrierPins.mk.injEq AutomorphicForm.CarrierPins.mk.sizeOf_spec
 

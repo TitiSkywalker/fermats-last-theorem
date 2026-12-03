@@ -1,6 +1,5 @@
 import Definitions.Def_AlgebraicGeometry_PolarisationRosati
 import Definitions.Def_CerednikDrinfeld_QMModuli
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Polarisation_mapPt_negMor_mul
 
 set_option autoImplicit false

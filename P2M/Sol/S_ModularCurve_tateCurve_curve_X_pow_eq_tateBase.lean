@@ -1,6 +1,14 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Finset.Functor
+import Mathlib.Order.Category.Semilat
+import Mathlib.Order.Interval.Finset.Box
+import Mathlib.Topology.MetricSpace.Ultra.Pi
 import Mathlib
 import Definitions.Def_LaurentSeries_XAdic
-import Definitions.Def_TateCurve_PointSeries
+import Definitions.Def_TateCurve_QSeries
 import Definitions.Def_ModularCurve_TateSlots
 import Definitions.Def_ModularCurve_KatzLevelPCusps
 import P2M.Util

@@ -1,7 +1,13 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
 import P2M.Sol.S_ValuationSubring_exists_ringHom_laurentSeries_residueField_of_forall_mem_iff_exists_powerSeries
-import P2M.Util
 namespace P2MW.S_ModularCurve_XOneP_exists_ringEquiv_residueField_igusaFunctionFieldX1C_of_gaussPresentation
 
 set_option autoImplicit false

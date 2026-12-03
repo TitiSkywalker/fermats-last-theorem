@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_AutomorphicForm_HeckeEigensystem
 import Definitions.Def_AutomorphicForm_FormalBaseChange
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_isBaseChangeOf_formalBaseChange
 
 open IsDedekindDomain NumberField AutomorphicForm

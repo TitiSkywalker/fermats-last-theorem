@@ -1,7 +1,7 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
 import Mathlib
 import P2M.Sol.S_Algebra_exists_adjoin_ne_zero_mul_forall_valuationSubring_mem
 import P2M.Sol.S_ValuationSubring_exists_map_subtype_eq_C_inv_mul_and_map_residue_ne_zero
-import P2M.Util
 
 namespace P2MW.S_ValuationSubring_exists_polynomial_map_residue_ne_zero_eval_mul_mem
 

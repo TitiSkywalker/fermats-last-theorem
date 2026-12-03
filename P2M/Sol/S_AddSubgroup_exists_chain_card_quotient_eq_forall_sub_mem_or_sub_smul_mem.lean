@@ -1,7 +1,10 @@
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.ModelTheory.Graph
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
 import Mathlib
 import P2M.Sol.S_Representation_exists_ne_zero_forall_apply_eq_self_or_eq_char_smul
 import P2M.Sol.S_Fin_exists_chain_append
-import P2M.Util
 import Definitions.Def_Compat_Mathlib430
 namespace P2MW.S_AddSubgroup_exists_chain_card_quotient_eq_forall_sub_mem_or_sub_smul_mem
 

@@ -1,6 +1,12 @@
+import Mathlib.Algebra.Algebra.Subalgebra.Centralizer
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Analysis.Normed.Unbundled.AlgebraNorm
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_existsUnique_comp_eq_of_isClosedImmersion_of_flat_of_genericFibre_comp_eq
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_exists_iso_hom_comp_eq_of_isClosedImmersion_of_flat_of_iso_generic
 

@@ -1,13 +1,17 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.NumberTheory.Padics.Complex
 import Mathlib
 import Definitions.Def_ModularCurve_TwoChartModel
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_KroneckerTransport
 import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_nonempty_schemeHomOver_id_toBase_of_algHom
 import Theorems.Thm_ModularCurve_TwoChart_exists_iso_twoChartIntegralModel_hom_comp_toBase_eq_modelTo
-import P2M.Util
 namespace P2MW.S_ModularCurve_XOneP_nonempty_schemeHomOver_id_modelTo_twoChartModel_x1_mul
 
 set_option autoImplicit false

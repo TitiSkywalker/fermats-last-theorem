@@ -1,4 +1,4 @@
-import Mathlib.AlgebraicGeometry.Sites.Representability
+import Mathlib.AlgebraicGeometry.PullbackCarrier
 import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
 import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSupportedIn
 import P2M.Util

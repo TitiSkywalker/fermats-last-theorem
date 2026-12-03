@@ -1,5 +1,4 @@
 import Definitions.Def_Gamma0Away
-import Mathlib.GroupTheory.Abelianization.Defs
 import P2M.Util
 import P2M.Sol.S_Ihara_finite_abelianization_gamma0Away
 attribute [-instance] Ihara.instGroupIharaAmalgam Ihara.instNormalSpecialLinearGroupFinOfNatNatZAwayPrincipalCongruenceAway

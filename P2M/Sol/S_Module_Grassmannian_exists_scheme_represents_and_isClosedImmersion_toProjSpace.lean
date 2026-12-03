@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_AlgebraicGeometry_ProjSpace
 import P2M.Sol.S_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover
 import Theorems.Thm_Module_Grassmannian_exists_isClosedImmersion_toProjSpace_of_represents
-import P2M.Util
 namespace P2MW.S_Module_Grassmannian_exists_scheme_represents_and_isClosedImmersion_toProjSpace
 attribute [-simp] CategoryTheory.Functor.OverTotal.ofFibre_fst CategoryTheory.Functor.overTotal_map_fst
 

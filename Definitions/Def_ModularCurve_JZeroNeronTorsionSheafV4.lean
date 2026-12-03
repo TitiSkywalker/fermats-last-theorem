@@ -1,3 +1,8 @@
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronDataPrime
 import Definitions.Def_ModularCurve_EisensteinIdeal

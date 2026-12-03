@@ -1,8 +1,12 @@
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.RepresentationTheory.Continuous.TopRep
 import Mathlib
 import Definitions.Def_MvFormalGroup_BasicV2
 import P2M.Sol.S_MvPowerSeries_coeff_sumElim_single_subst_add_sum_X_mul_eq
 import P2M.Sol.S_MvPowerSeries_coeff_sumElim_zero_subst_add_sum_X_mul_eq
-import P2M.Util
 namespace P2MW.S_MvFormalGroup_lt_degree_and_natCast_mul_coeff_subst_sub_sub_mem_of_scaledLogTrunc
 
 set_option autoImplicit false

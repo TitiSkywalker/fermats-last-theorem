@@ -1,10 +1,23 @@
 import Definitions.Def_ModularCurve_JZeroHeightForm
-import Mathlib.NumberTheory.Height.NumberField
-import Mathlib.RingTheory.Polynomial.GaussNorm
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.Order.Category.Semilat
+import Mathlib.Order.Partition.Basic
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib.Analysis.Polynomial.MahlerMeasure
-import Mathlib.Algebra.Polynomial.FieldDivision
 import P2M.Sol.S_Height_inv_finrank_mul_logHeight_inclusion
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_sum_absLogHeight_roots_le_coeff
 
 set_option autoImplicit false

@@ -1,7 +1,16 @@
 import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
 import Theorems.Thm_CuspForm_stableU
+import Mathlib.Algebra.Category.Ring.FilteredColimits
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Ring.BooleanRing
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RingTheory.Bialgebra.Equiv
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Theorems.Thm_ModularFormClass_qCoeff_heckeU
-import P2M.Util
 namespace P2MW.S_CuspForm_heckeULinH_comm
 
 set_option autoImplicit false

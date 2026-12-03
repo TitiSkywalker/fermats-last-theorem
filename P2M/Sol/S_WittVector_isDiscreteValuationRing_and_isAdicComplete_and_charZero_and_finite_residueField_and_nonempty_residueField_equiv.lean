@@ -1,8 +1,6 @@
 import Mathlib.RingTheory.WittVector.DiscreteValuationRing
 import Mathlib.RingTheory.WittVector.Complete
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.FieldTheory.Perfect
-import Mathlib.RingTheory.Ideal.Quotient.Operations
+import Mathlib.RingTheory.LocalRing.ResidueField.Defs
 import P2M.Util
 
 namespace P2MW.S_WittVector_isDiscreteValuationRing_and_isAdicComplete_and_charZero_and_finite_residueField_and_nonempty_residueField_equiv

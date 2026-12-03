@@ -1,3 +1,12 @@
+import Mathlib.Algebra.Azumaya.Defs
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.CategoryTheory.Functor.Functorial
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_GroupCohomology_ContinuousH2
 import Definitions.Def_GroupCohomology_ContinuousH2Map
@@ -12,7 +21,6 @@ import Theorems.Thm_groupCohomology_comp_mem_levelCoboundaries2_iff_exists_level
 import Theorems.Thm_groupCohomology_preimageFun_comp_d12_sub_deltaCochain1_mem_levelCoboundaries2
 import Theorems.Thm_groupCohomology_exists_linearMap_levelCocycles1_continuousH2_eq_continuousH2pi_deltaCochain1
 import P2M.Sol.S_LinearMap_finrank_even_eq_finrank_odd_of_nineTerm_exact
-import P2M.Util
 namespace P2MW.S_groupCohomology_finrank_euler_even_eq_odd_of_continuousH2MapHom_surjective
 
 set_option autoImplicit false

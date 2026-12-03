@@ -1,8 +1,10 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.GroupTheory.Transfer
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodMap
 import P2M.Sol.S_ModularGroup_exists_mulEquiv_freeProduct_quotient_center
 import P2M.Sol.S_Monoid_CoprodI_exists_addMonoidHom_conj_pow_minimalPeriod_eq_of_finsum_eq_zero
-import P2M.Util
 namespace P2MW.S_ModularCurve_Period_exists_parabolicHoms_int_castAddHom_comp_eq_of_forall_isOfFinOrder
 
 set_option autoImplicit false

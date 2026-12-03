@@ -1,7 +1,10 @@
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_locallyOfFinitePresentation_toBase
 import Definitions.Def_ModularCurve_DRModelPackage
-import P2M.Util
 namespace P2MW.S_ModularCurve_DRModelPackage_locallyOfFinitePresentation_toBase
 
 set_option autoImplicit false

@@ -1,13 +1,11 @@
+import Mathlib.LinearAlgebra.RootSystem.Defs
 import Mathlib
 import Definitions.Def_ModularCurve_LevelNFunctionField
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularCurve_JqCoeff
 import P2M.Sol.S_WLight_levelN_structure_package
-import P2M.Sol.S_WLight_frickeFunction_modularity_package
-import P2M.Sol.S_WLight_frickeFunction_orbit_package
 import P2M.Sol.S_WLight_exists_levelFraction_of_stable_family
 import Theorems.Thm_ModularCurve_LevelN_exists_algHom_laurentSeries_qExpansion
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_ringHom_laurentBaseChange_qExpFunctionFieldC_levelN
 
 set_option autoImplicit false

@@ -1,16 +1,6 @@
 import Definitions.Def_GaloisRep_Flat
 import Theorems.Thm_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection
 import Theorems.Thm_GaloisRep_exists_finiteFlat_quotient_of_equivariant_surjection
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.IntegralDomain
-import Mathlib.Algebra.Module.Submodule.Pointwise
-import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.LinearAlgebra.TensorProduct.Basis
-import Mathlib.RingTheory.Localization.Integer
-import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
-import P2M.Util
 namespace P2MW.S_RibetIrr_isFlatAt_of_linearEquiv_baseChange
 
 set_option Elab.async false

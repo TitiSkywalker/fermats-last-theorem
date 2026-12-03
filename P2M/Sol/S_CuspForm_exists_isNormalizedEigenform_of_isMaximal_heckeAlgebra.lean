@@ -1,10 +1,10 @@
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.ModelTheory.Order
 import Mathlib
 import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_FLTPrelim_Modularity
 import Theorems.Thm_CuspForm_isNormalizedEigenform_iff_heckeTLin
 import Theorems.Thm_CuspForm_exists_isNormalizedEigenform_annihilator_le_of_isPrime
 import Theorems.Thm_CuspForm_moduleFinite_heckeAlgebra_two
-import P2M.Util
 namespace P2MW.S_CuspForm_exists_isNormalizedEigenform_of_isMaximal_heckeAlgebra
 attribute [-simp] PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU
 

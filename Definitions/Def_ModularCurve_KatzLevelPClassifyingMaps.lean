@@ -1,3 +1,6 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.AlgebraicGeometry.AffineScheme
+import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
 import Mathlib
 import Definitions.Def_ModularCurve_KatzLevelP
 import Definitions.Def_ModularCurve_KatzLevelPUniversal

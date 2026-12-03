@@ -1,11 +1,5 @@
 import Mathlib.FieldTheory.RatFunc.AsPolynomial
-import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
-import Mathlib.RingTheory.Polynomial.RationalRoot
 import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
-import Mathlib.Tactic.ComputeDegree
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import Definitions.Def_EllipticCurve_RubinSilverbergFamily
 import P2M.Sol.S_RatFunc_exists_algEquiv_apply_X_eq_moebius
@@ -14,7 +8,6 @@ import Theorems.Thm_RubinSilverberg_isIcoSymmetry_icoS
 import Theorems.Thm_RubinSilverberg_isIcoSymmetry_icoT
 import Theorems.Thm_RubinSilverberg_isIcoSymmetry_icoU
 import Theorems.Thm_RubinSilverberg_IsIcoSymmetry_mul
-import P2M.Util
 namespace P2MW.S_RubinSilverberg_kleinCurve_Psi3_eval_ne_zero
 
 open Polynomial RubinSilverberg

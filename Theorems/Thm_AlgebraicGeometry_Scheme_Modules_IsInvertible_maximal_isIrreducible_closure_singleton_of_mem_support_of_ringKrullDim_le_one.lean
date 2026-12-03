@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_SheafOfModules_MonoidalV2
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroSchemeV2
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_maximal_isIrreducible_closure_singleton_of_mem_support_of_ringKrullDim_le_one
 
 set_option autoImplicit false

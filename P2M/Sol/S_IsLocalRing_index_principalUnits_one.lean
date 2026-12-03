@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_LocalRing_PrincipalUnits
 import Theorems.Thm_IsLocalRing_principalUnits_one_eq_ker_map_residue
-import P2M.Util
 namespace P2MW.S_IsLocalRing_index_principalUnits_one
 
 set_option autoImplicit false

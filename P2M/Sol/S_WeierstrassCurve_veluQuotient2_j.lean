@@ -2,9 +2,7 @@ import Mathlib
 import Definitions.Def_WeierstrassCurve_VeluOrderTwo
 import Definitions.Def_WeierstrassCurve_VeluQuotientJInvariant
 import Theorems.Thm_WeierstrassCurve_isElliptic_veluQuotient2_of_isElliptic
-import Theorems.Thm_WeierstrassCurve_veluQuotient2_Delta_eq
 import Theorems.Thm_WeierstrassCurve_veluQuotient2_cFour
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_veluQuotient2_j
 
 open WeierstrassCurve WeierstrassCurve.Affine in

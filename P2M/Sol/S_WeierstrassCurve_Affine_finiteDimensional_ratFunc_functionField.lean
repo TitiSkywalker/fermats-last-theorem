@@ -1,7 +1,9 @@
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import Definitions.Def_WeierstrassCurve_FunctionFieldQuadratic
 import Theorems.Thm_WeierstrassCurve_Affine_adjoin_yCoord_eq_top
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_Affine_finiteDimensional_ratFunc_functionField
 
 set_option autoImplicit false

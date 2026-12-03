@@ -1,7 +1,6 @@
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Theorems.Thm_AlgebraicCurve_Place_min_ord_le_ord_add
 import Mathlib.LinearAlgebra.Lagrange
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_Place_exists_uniformizing_separating_form
 
 set_option autoImplicit false

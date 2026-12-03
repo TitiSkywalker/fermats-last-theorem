@@ -1,15 +1,15 @@
 import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import Mathlib.AlgebraicGeometry.Morphisms.Affine
 import Mathlib.AlgebraicGeometry.Morphisms.Proper
 import Mathlib.AlgebraicGeometry.ValuativeCriterion
 import Mathlib.Algebra.GCDMonoid.IntegrallyClosed
-import Mathlib.AlgebraicGeometry.FunctionField
 import Mathlib.AlgebraicGeometry.AlgClosed.Basic
-import Mathlib.AlgebraicGeometry.Limits
-import Mathlib.FieldTheory.RatFunc.AsPolynomial
+import Mathlib.FieldTheory.RatFunc.Basic
+import Mathlib.FieldTheory.RatFunc.Defs
+import Mathlib.RingTheory.DedekindDomain.AdicValuation
 import Definitions.Def_AlgebraicCurve_CurveModel
 import Definitions.Def_JacJ1_ChartAlgebra
 import Definitions.Def_AlgebraicCurve_CurveModelSmooth
+import Mathlib.AlgebraicGeometry.Morphisms.Etale
 
 set_option autoImplicit false
 

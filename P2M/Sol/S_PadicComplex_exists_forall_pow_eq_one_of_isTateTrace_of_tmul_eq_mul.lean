@@ -1,8 +1,25 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.ModelTheory.Order
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.NumberTheory.SumTwoSquares
+import Mathlib.Order.Grade
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Topology.ContinuousMap.CompactlySupported
+import Mathlib.Topology.Hom.Open
+import Mathlib.Topology.Order.Hom.Esakia
 import Mathlib
 import Definitions.Def_PadicComplex_GaloisAction
 import Definitions.Def_PadicComplex_TateTrace
 import P2M.Sol.S_PadicComplex_forall_smul_eq_self_iff_mem_closure
-import P2M.Util
 namespace P2MW.S_PadicComplex_exists_forall_pow_eq_one_of_isTateTrace_of_tmul_eq_mul
 
 set_option autoImplicit false

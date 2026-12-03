@@ -1,8 +1,6 @@
 import Definitions.Def_AutomorphicForm_GL2TwistedOrbitalTransforms
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.Topology.Instances.Matrix
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_GL2Twisted_twistedEllipticTransform_continuousOn_and_exists_norm_le_mul_abs_sin
 

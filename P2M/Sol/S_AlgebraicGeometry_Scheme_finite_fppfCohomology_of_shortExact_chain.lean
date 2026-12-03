@@ -1,7 +1,6 @@
 import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
 import Definitions.Def_AlgebraicGeometry_FppfCohomologyLES
 import Theorems.Thm_AlgebraicGeometry_Scheme_finite_fppfCohomology_of_shortExact
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_finite_fppfCohomology_of_shortExact_chain
 
 set_option autoImplicit false

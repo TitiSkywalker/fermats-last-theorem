@@ -1,8 +1,10 @@
+import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.Combinatorics.Quiver.ReflQuiver
 import Mathlib
 import Definitions.Def_Mathlib_Algebra_IsDirectLimit
 import Theorems.Thm_Algebra_FinitePresentation_of_forall_isDirectLimit_exists_comp_eq
 import Theorems.Thm_AlgebraicGeometry_exists_forall_specMap_base_mem_of_isDirectLimit
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_locallyOfFinitePresentation_of_forall_directed_colimit
 

@@ -1,9 +1,26 @@
+import Mathlib.Algebra.BrauerGroup.Defs
+import Mathlib.Algebra.GCDMonoid.PUnit
+import Mathlib.AlgebraicTopology.ModelCategory.Basic
+import Mathlib.AlgebraicTopology.SimplicialComplex.Basic
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas
+import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Basic
+import Mathlib.CategoryTheory.Galois.Basic
+import Mathlib.CategoryTheory.Limits.Shapes.Preorder.HasIterationOfShape
+import Mathlib.CategoryTheory.Presentable.LocallyPresentable
+import Mathlib.CategoryTheory.Triangulated.Pretriangulated
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.NumberTheory.SumTwoSquares
+import Mathlib.RingTheory.Spectrum.Prime.IsOpenComapC
 import Mathlib
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import P2M.Util
+import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
+import Definitions.Def_ModularCurve_QAdicPlaceMod
+import Definitions.Def_ModularCurve_SpecializeModuli
+import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
+import Theorems.Thm_AlgebraicCurve_Place_evalAt_congr
+import Theorems.Thm_AlgebraicCurve_Place_evalAt_ne_zero
 namespace P2MW.S_ModularCurve_XZeroPM_ker_mem_minimalPrimes_span_of_map_jChartFin_eq_jGeomGen_gamma0_mul
 
 set_option autoImplicit false

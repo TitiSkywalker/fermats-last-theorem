@@ -1,7 +1,5 @@
 import Mathlib
 import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_FLTPrelim_Modularity
-import P2M.Util
 import P2M.Sol.S_CuspForm_exists_form_of_functional_span_heckeAlgebra
 attribute [-simp] PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU
 

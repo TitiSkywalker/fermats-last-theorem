@@ -1,6 +1,7 @@
 import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
 import Definitions.Def_LanglandsTunnell_CubicInduction_AdditiveJacquet
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_forall_jacquetTruncated3_cellSectionOf_twistFamily_eq_finsum
 
 set_option autoImplicit false

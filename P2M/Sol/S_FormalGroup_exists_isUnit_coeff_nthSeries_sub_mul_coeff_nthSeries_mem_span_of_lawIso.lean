@@ -1,10 +1,11 @@
+import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib
 import Definitions.Def_FormalGroup_NSeries
 import Definitions.Def_FormalGroup_PointTransport
 import Theorems.Thm_FormalGroup_LawHom_subst_nthSeries_series_eq
+import Definitions.Def_FormalGroup_DrinfeldBasis
 import Theorems.Thm_FormalGroup_IsBaseChange_nthSeries_eq_map
 import Theorems.Thm_FormalGroup_exists_nthSeries_eq_qfold_of_isUnit
-import P2M.Util
 namespace P2MW.S_FormalGroup_exists_isUnit_coeff_nthSeries_sub_mul_coeff_nthSeries_mem_span_of_lawIso
 
 set_option autoImplicit false

@@ -1,8 +1,5 @@
 import Mathlib.RingTheory.Valuation.RamificationGroup
 import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.Algebra.BigOperators.Pi
-import Mathlib.Data.Fintype.Card
 
 set_option autoImplicit false
 

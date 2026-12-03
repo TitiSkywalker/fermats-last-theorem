@@ -1,5 +1,6 @@
 import Definitions.Def_AutomorphicForm_TwistedOrbital
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_exists_isCompact_forall_twistedCentralizer_conjAe_eq_scalar_mul_of_neg
 
 set_option autoImplicit false

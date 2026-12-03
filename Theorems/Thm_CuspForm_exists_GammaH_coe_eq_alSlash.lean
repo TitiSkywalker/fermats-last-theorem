@@ -3,6 +3,8 @@ import Definitions.Def_CohCarrier_Level
 import Definitions.Def_ModularForm_AtkinLehnerDatum
 import P2M.Util
 import P2M.Sol.S_CuspForm_exists_GammaH_coe_eq_alSlash
+import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
+import Definitions.Def_FLTPrelim_Modularity
 attribute [-instance] CuspForm.GammaH_finiteIndex CohCarrier.HeckeData.V_isScalarTower CohCarrier.HeckeData.opSubalgebra_isMulCommutative CohCarrier.HeckeData.mTheta_isPrime WeierstrassCurve.Affine.Point.instFinite
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL CohCarrier.Gen.dia.sizeOf_spec CohCarrier.Gen.U.injEq CohCarrier.Gen.T.sizeOf_spec CohCarrier.Gen.U.sizeOf_spec CohCarrier.Gen.T.injEq CohCarrier.Gen.dia.injEq CohCarrier.HeckeData.mk.sizeOf_spec CohCarrier.HeckeData.opAlgHom_X CohCarrier.HeckeData.toMLₒ_apply CohCarrier.HeckeData.mk.injEq
 

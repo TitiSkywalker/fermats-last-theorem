@@ -1,4 +1,13 @@
 import Definitions.Def_AlgebraicCurve_TotallyDegenerateCovering
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Quandle
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.ModelTheory.Order
+import Mathlib.Tactic.PNatToNat
+import Std.Tactic.BVDecide.Normalize.Prop
 
 set_option autoImplicit false
 

@@ -1,6 +1,7 @@
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.ModelTheory.Basic
 import Mathlib
 import P2M.Sol.S_ModularCurve_exists_modularForm_eq_tsum_of_discreteTopology
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_modularForm_peak_sub_le_of_discreteTopology
 
 set_option autoImplicit false

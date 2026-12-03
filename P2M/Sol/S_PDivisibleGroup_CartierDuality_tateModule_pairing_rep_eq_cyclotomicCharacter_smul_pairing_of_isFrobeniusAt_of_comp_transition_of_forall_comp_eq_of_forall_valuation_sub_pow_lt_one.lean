@@ -1,8 +1,19 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Data.Seq.Defs
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+import Mathlib.RingTheory.Valuation.LocalSubring
 import Mathlib
 import Definitions.Def_PDivisibleGroup_CartierDuality
-import Definitions.Def_FLTPrelim_Ramification
 import Theorems.Thm_TateModule_nonempty_basis_pi_units_and_eq_cyclotomicCharacter_smul_of_forall_apply_eq
-import P2M.Util
 namespace P2MW.S_PDivisibleGroup_CartierDuality_tateModule_pairing_rep_eq_cyclotomicCharacter_smul_pairing_of_isFrobeniusAt_of_comp_transition_of_forall_comp_eq_of_forall_valuation_sub_pow_lt_one
 
 set_option autoImplicit false

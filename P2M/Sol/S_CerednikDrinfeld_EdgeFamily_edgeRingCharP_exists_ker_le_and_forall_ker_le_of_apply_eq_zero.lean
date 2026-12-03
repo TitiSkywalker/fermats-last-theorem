@@ -1,3 +1,9 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
 import Definitions.Def_CerednikDrinfeld_EdgeFamilyConstants

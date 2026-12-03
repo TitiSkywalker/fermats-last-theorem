@@ -1,14 +1,26 @@
 import Definitions.Def_HeckeCharacter_FiniteOrder
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Algebra.Ring.WithZero
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Data.Int.Star
+import Mathlib.Data.Rat.Star
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Definitions.Def_AutomorphicForm_HeckeEigenfunction
 import Definitions.Def_ModularForm_EisensteinChiNegThree
 import Definitions.Def_LanglandsTunnell_RealizationDictionary
 import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
-import Mathlib.NumberTheory.Padics.HeightOneSpectrum
 import Mathlib.NumberTheory.Padics.RingHoms
-import Mathlib.NumberTheory.NumberField.Units.Basic
 import P2M.Sol.S_NumberField_AdelicLevel_finiteIdeleClassNumberOne_rat
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_IdeleChar_exists_finiteOrderHeckeChar_chiNegThree
 
 set_option autoImplicit false

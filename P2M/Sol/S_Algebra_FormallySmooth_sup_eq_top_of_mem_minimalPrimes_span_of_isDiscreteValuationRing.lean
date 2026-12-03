@@ -1,6 +1,8 @@
+import Mathlib.Algebra.Field.ULift
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.Order.Category.Semilat
 import Mathlib
 import P2M.Sol.S_Algebra_Smooth_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
-import P2M.Util
 
 namespace P2MW.S_Algebra_FormallySmooth_sup_eq_top_of_mem_minimalPrimes_span_of_isDiscreteValuationRing
 

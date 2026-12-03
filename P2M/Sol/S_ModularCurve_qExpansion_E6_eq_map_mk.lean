@@ -1,7 +1,7 @@
 import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
-import Mathlib.NumberTheory.Bernoulli
 import P2M.Util
-import Definitions.Def_ModularCurve_X0
+import Mathlib.Algebra.Category.Ring.Basic
+import Mathlib.Algebra.Category.Grp.Basic
 
 namespace P2MW.S_ModularCurve_qExpansion_E6_eq_map_mk
 

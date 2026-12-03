@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_GaloisRep_Flat
 import Theorems.Thm_Module_exists_basis_rat_eq_basis_padicInt_of_linearEquiv_baseChange
 import Theorems.Thm_HopfAlgebra_exists_finiteFlat_hopfOrder_ratLocalizedAt_of_basis_match
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_exists_finiteFlat_hopfOrder_ratLocalizedAt_of_algEquiv_baseChange_padic
 
 open scoped NNReal TensorProduct

@@ -1,6 +1,4 @@
 import Definitions.Def_ModularCurve_PlaceWidth
-import Definitions.Def_ModularCurve_SpecializeModuli
-import P2M.Util
 import P2M.Sol.S_ModularCurve_placeRamificationJ_charLGeomPlaceOfPoint_eq_one_and_placeWidth_eq_jWidth
 attribute [-simp] AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring
 set_option synthInstance.maxHeartbeats 400000

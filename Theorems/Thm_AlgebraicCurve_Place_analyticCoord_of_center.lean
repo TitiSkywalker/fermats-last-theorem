@@ -2,6 +2,8 @@ import Mathlib
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import P2M.Util
 import P2M.Sol.S_AlgebraicCurve_Place_analyticCoord_of_center
+import Definitions.Def_AlgebraicCurve_IsCurveOver
+import Definitions.Def_AlgebraicCurve_PlaceEvaluation
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue
 attribute [-simp] AlgebraicCurve.Divisor.evalFun_zero AlgebraicCurve.Place.evalAt_one
 

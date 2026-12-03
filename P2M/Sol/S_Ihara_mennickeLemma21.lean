@@ -1,9 +1,7 @@
 import Theorems.Thm_Ihara_exists_replacement_lowerUnip
-import Definitions.Def_IharaMennickeCarrier
 import Mathlib.NumberTheory.LSeries.PrimesInAP
-import Mathlib.Data.ZMod.Basic
-import Mathlib.GroupTheory.Archimedean
-import P2M.Util
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.Normed.Algebra.Spectrum
 namespace P2MW.S_Ihara_mennickeLemma21
 
 set_option Elab.async false

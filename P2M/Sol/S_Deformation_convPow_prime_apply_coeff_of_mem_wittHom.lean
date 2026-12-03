@@ -1,3 +1,17 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.ModelTheory.Bundled
+import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import Definitions.Def_Dieudonne_DatumAndHonda
 import Definitions.Def_Dieudonne_WittVectorHom

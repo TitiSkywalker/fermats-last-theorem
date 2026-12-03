@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_WeierstrassCurve_DrinfeldBasisRelative
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
 import P2M.Util
 import P2M.Sol.S_WeierstrassProjModel_RelativeGroupLaw_basisDivisorOver_comap_mapOnProdOver
 

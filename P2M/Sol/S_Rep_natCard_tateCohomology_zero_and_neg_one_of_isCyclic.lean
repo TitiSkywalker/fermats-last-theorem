@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
 import Theorems.Thm_Rep_nonempty_tateCohomology_iso_add_two
-import P2M.Util
 namespace P2MW.S_Rep_natCard_tateCohomology_zero_and_neg_one_of_isCyclic
 
 set_option autoImplicit false

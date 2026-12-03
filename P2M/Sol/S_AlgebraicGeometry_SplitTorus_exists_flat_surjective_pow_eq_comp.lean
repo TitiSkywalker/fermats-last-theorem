@@ -1,7 +1,26 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.FinEnum
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_SplitTorusMu
 import P2M.Sol.S_Algebra_exists_faithfullyFlat_finitePresentation_forall_pow_eq
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_SplitTorus_exists_flat_surjective_pow_eq_comp
 
 set_option autoImplicit false

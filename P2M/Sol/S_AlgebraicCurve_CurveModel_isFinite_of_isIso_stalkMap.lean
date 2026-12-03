@@ -1,3 +1,5 @@
+import Mathlib.AlgebraicGeometry.QuasiAffine
+import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
 import Mathlib
 import Definitions.Def_AlgebraicCurve_CurveModel
 import Definitions.Def_AlgebraicCurve_IsCurveOver
@@ -6,7 +8,6 @@ import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
 import P2M.Sol.S_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
 import Theorems.Thm_AlgebraicCurve_CurveModel_apply_genericPoint_eq_and_nonempty_algEquiv_functionField_of_isIso_stalkMap
 import Theorems.Thm_AlgebraicCurve_CurveModel_surjective_and_eq_genericPoint_or_isClosed_singleton_of_isIso_stalkMap
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_CurveModel_isFinite_of_isIso_stalkMap
 
 set_option autoImplicit false

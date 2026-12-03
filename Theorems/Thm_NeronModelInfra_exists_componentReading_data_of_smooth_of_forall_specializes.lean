@@ -7,7 +7,6 @@ import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
 import Definitions.Def_AlgebraicGeometry_KaehlerModule
 import Definitions.Def_NeronModelInfra_TopFormOrder
 import Definitions.Def_NeronModelInfra_OmegaMinimalComponentData
-import P2M.Util
 import P2M.Sol.S_NeronModelInfra_exists_componentReading_data_of_smooth_of_forall_specializes
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 

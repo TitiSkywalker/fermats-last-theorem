@@ -5,6 +5,9 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Definitions.Def_LanglandsTunnell_CubicInduction_AdelicEpstein
 import P2M.Sol.S_NumberField_AdeleRing_secondCountableTopology
+import Definitions.Def_Mathlib_Topology_Algebra_ContinuousMonoidHom
+import Definitions.Def_Mathlib_Topology_Algebra_Group_Units
+import Definitions.Def_Mathlib_Topology_Algebra_Module_Quotient
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.Notation

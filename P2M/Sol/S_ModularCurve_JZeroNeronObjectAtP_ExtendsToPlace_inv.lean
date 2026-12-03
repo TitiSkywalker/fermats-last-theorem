@@ -1,7 +1,6 @@
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import P2M.Util
 namespace P2MW.S_ModularCurve_JZeroNeronObjectAtP_ExtendsToPlace_inv
 
 set_option autoImplicit false

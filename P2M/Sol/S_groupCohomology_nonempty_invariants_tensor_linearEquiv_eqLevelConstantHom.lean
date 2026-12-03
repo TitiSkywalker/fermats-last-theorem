@@ -1,9 +1,9 @@
+import Mathlib.CategoryTheory.Monoidal.OfHasFiniteProducts
+import Mathlib.CategoryTheory.Pi.Monoidal
+import Mathlib.Topology.Instances.ZMod
 import Mathlib
 import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
 import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
 import Definitions.Def_NumberField_LevelArithmeticModP
 import Definitions.Def_GroupCohomology_LevelConstantHom
 import Definitions.Def_GroupCohomology_LevelConstantHom

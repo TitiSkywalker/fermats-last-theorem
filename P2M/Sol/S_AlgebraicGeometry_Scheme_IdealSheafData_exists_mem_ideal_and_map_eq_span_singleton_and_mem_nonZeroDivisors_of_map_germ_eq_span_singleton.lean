@@ -1,6 +1,11 @@
+import Mathlib.AlgebraicGeometry.IdealSheaf.Basic
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.RingTheory.Bialgebra.Equiv
 import Mathlib
 import P2M.Sol.S_Ideal_exists_mem_and_map_eq_span_singleton_and_mem_nonZeroDivisors_of_map_eq_span_singleton
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_exists_mem_ideal_and_map_eq_span_singleton_and_mem_nonZeroDivisors_of_map_germ_eq_span_singleton
 
 set_option autoImplicit false

@@ -1,6 +1,11 @@
+import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
 import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
 
 set_option autoImplicit false

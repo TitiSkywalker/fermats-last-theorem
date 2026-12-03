@@ -1,3 +1,14 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.SimpleRing.Principal
 import Definitions.Def_ModularForm_AtkinLehnerDatum
 import Definitions.Def_ModularForm_HeckeOperator
 import Definitions.Def_CuspForm_IntegralStructure
@@ -10,7 +21,6 @@ import Theorems.Thm_ModularForm_alSlash_alSlash
 import Theorems.Thm_ModularForm_alSlash_mul
 import Theorems.Thm_ModularFormClass_qCoeff_heckeU
 import Theorems.Thm_CuspForm_exists_coe_eq_heckeU
-import P2M.Util
 namespace P2MW.S_CuspForm_exists_mem_intLattice_weight_succ_qCoeff_congr_heckeU_of_alSlash_integral
 
 set_option autoImplicit false

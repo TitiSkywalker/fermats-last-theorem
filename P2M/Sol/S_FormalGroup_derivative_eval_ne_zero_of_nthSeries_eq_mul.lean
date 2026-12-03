@@ -1,10 +1,6 @@
 import Mathlib
 import Theorems.Thm_FormalGroup_exists_isUnit_derivative_nthSeries_eq_natCast_mul
 import Theorems.Thm_FormalGroup_exists_ringHom_evalSeries_eq
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_FormalGroup_PointTransport
-import P2M.Util
 namespace P2MW.S_FormalGroup_derivative_eval_ne_zero_of_nthSeries_eq_mul
 
 set_option autoImplicit false

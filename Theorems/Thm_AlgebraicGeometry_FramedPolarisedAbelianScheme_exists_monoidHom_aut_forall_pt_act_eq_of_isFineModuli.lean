@@ -1,5 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_FramedPolarisedAbelianScheme
-import Definitions.Def_AlgebraicGeometry_ProjSpace
 import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_exists_monoidHom_aut_forall_pt_act_eq_of_isFineModuli
 

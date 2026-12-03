@@ -3,6 +3,7 @@ import Definitions.Def_HopfAlgebra_CartierDual
 import Definitions.Def_HopfAlgebra_CharacterClosure
 import P2M.Util
 import P2M.Sol.S_CartierDual_dualBaseChangeLin_bijective_integral
+import Lean
 
 set_option autoImplicit false
 

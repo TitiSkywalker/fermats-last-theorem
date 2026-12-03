@@ -14,7 +14,6 @@ import P2M.Sol.S_IntermediateField_norm_algebraNorm_eq_pow_finrank_padic
 import P2M.Sol.S_IntermediateField_exists_uniformiser_padic
 import Theorems.Thm_groupCohomology_carryFun_mem_cocycles2
 import Theorems.Thm_groupCohomology_carry_H2pi_eq_zero_iff
-import P2M.Util
 namespace P2MW.S_groupCohomology_exists_split_adjoin_rootsOfUnity_eq_zmultiples_of_padic
 attribute [-simp] IsLocalRing.principalUnits_zero
 

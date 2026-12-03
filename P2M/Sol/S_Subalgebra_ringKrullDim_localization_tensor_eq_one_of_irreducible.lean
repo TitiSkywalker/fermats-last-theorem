@@ -1,6 +1,5 @@
 import Mathlib
 import P2M.Sol.S_IsIntegrallyClosed_ringKrullDim_localization_tensor_eq_one_of_irreducible
-import P2M.Util
 namespace P2MW.S_Subalgebra_ringKrullDim_localization_tensor_eq_one_of_irreducible
 
 open scoped TensorProduct Polynomial

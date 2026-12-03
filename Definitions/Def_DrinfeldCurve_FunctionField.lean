@@ -1,5 +1,4 @@
 import Definitions.Def_DrinfeldCurve_CoordRing
-import Mathlib.RingTheory.Localization.FractionRing
 
 set_option autoImplicit false
 

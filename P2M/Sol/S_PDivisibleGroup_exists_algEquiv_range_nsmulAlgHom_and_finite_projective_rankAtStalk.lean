@@ -1,11 +1,11 @@
+import Mathlib.Algebra.Algebra.Epi
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Order.Category.FinBddDistLat
 import Mathlib
 import Definitions.Def_PDivisibleGroup_Basic
 import Definitions.Def_PDivisibleGroup_Points
 import Definitions.Def_HopfAlgebra_HopfKer
 import Theorems.Thm_HopfAlgebra_exists_retraction_hopfKer_and_rankAtStalk_mul_finrank_of_surjective
-import Theorems.Thm_HopfAlgebra_finite_projective_hopfKer_of_surjective
-import Theorems.Thm_HopfAlgebra_isHopfGalois_of_surjective
-import P2M.Util
 namespace P2MW.S_PDivisibleGroup_exists_algEquiv_range_nsmulAlgHom_and_finite_projective_rankAtStalk
 
 set_option autoImplicit false

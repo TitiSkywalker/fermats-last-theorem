@@ -3,7 +3,6 @@ import Definitions.Def_AlgebraicGeometry_ModulesTensorPow
 import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
 import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
 import Definitions.Def_AlgebraicGeometry_ProjTwistDatum
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_linearMap_sections_tensorPow_twistObj
 
 universe u

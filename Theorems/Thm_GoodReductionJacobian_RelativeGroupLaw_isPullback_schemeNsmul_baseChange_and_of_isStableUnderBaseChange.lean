@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
 import P2M.Util
 import P2M.Sol.S_GoodReductionJacobian_RelativeGroupLaw_isPullback_schemeNsmul_baseChange_and_of_isStableUnderBaseChange
+import Definitions.Def_JacJ1Iface
 attribute [-simp] GoodReductionJacobian.RelativePic0Designation.mk.sizeOf_spec GoodReductionJacobian.AvatarSchemeBridge.mk.injEq MilneJVScheme.JacobianSchemeData.mk.injEq GoodReductionJacobian.AvatarSchemeBridge.mk.sizeOf_spec MilneJVScheme.JacobianSchemeData.mk.sizeOf_spec GoodReductionJacobian.RelativePic0Designation.mk.injEq
 
 set_option autoImplicit false

@@ -1,6 +1,10 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.Smooth.Fiber
 import Mathlib
 import P2M.Sol.S_Algebra_FormallyUnramified_of_residueField_baseChange_of_finite
-import P2M.Util
 namespace P2MW.S_Algebra_Etale_of_formallyUnramified_residueField_baseChange
 open scoped TensorProduct
 

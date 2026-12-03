@@ -19,6 +19,7 @@ import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.Probability.ConditionalProbability
 import Definitions.Def_NumberField_AdelicBox
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_whittakerCoefficient_mul_whittakerCoefficient_inv_unipotent_mul_rat
 
 set_option autoImplicit false

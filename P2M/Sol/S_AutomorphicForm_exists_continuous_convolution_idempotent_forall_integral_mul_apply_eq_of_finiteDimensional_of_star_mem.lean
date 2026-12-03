@@ -3,6 +3,7 @@ import Definitions.Def_NumberField_PrincipalLevel
 import Definitions.Def_NumberField_TateGlobalZeta
 import Definitions.Def_LanglandsTunnell_ConverseData
 import Definitions.Def_LocalLanglands_HeckeCosetLocal
+import Definitions.Def_LocalLanglands_CartanDecomposition
 import Definitions.Def_AutomorphicForm_AdelicKernel
 import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
 import Definitions.Def_AutomorphicForm_GeometricRemainder
@@ -23,6 +24,7 @@ import Definitions.Def_AutomorphicForm_AutomorphicFnAt
 import Definitions.Def_AutomorphicForm_ResidualSpan
 import Definitions.Def_NumberField_NormPowChar
 import P2M.Util
+import Lean
 
 namespace P2MW.S_AutomorphicForm_exists_continuous_convolution_idempotent_forall_integral_mul_apply_eq_of_finiteDimensional_of_star_mem
 

@@ -1,9 +1,33 @@
+import Mathlib.Algebra.Azumaya.Defs
+import Mathlib.Algebra.CharP.Pi
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.CategoryTheory.Subobject.Classifier.Defs
+import Mathlib.CategoryTheory.Triangulated.HomologicalFunctor
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.ModelTheory.Graph
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RepresentationTheory.Homological.GroupHomology.LongExactSequence
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.RingTheory.WittVector.Isocrystal
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
 import Definitions.Def_GroupCohomology_TateDimensionShift
 import P2M.Sol.S_Representation_exists_ne_zero_forall_apply_eq_of_isPGroup
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
 namespace P2MW.S_Rep_nonempty_iso_indBot_trivial_of_isPGroup
 
 set_option autoImplicit false

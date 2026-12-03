@@ -2,7 +2,6 @@ import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_FLTPrelim_FreyPackage
 import Mathlib.Algebra.Module.Torsion.Basic
 import Theorems.Thm_FreyCurve_card_two_torsion_reductionMod
-import P2M.Util
 namespace P2MW.S_FreyCurve_four_dvd_card_reductionMod
 
 open WeierstrassCurve FreyPackage

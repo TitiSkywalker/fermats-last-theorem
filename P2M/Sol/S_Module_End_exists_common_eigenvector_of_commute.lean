@@ -1,10 +1,5 @@
 import P2M.Sol.S_DeligneSerre_exists_eigenvector_of_mem_minimalPrimes_of_faithfulSMul
-import Mathlib.LinearAlgebra.Eigenspace.Pi
-import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.Algebra.Algebra.Subalgebra.Lattice
-import Mathlib.RingTheory.Ideal.MinimalPrime.Basic
-import P2M.Util
+import Mathlib.LinearAlgebra.Dual.Lemmas
 
 namespace P2MW.S_Module_End_exists_common_eigenvector_of_commute
 

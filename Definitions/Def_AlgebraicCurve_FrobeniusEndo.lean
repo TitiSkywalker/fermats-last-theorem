@@ -1,5 +1,35 @@
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Mathlib.Algebra.CharP.Reduced
+import Lean.Elab.Declaration
+import Mathlib.Algebra.Category.Ring.Basic
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Algebra.Polynomial.Monic
+import Mathlib.Combinatorics.Matroid.Init
+import Mathlib.Data.NNReal.Defs
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
+import Mathlib.RingTheory.Nilpotent.Defs
+import Mathlib.RingTheory.Valuation.Basic
+import Mathlib.Tactic.Continuity.Init
+import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Tactic.Positivity.Finset
+import Lean.Elab.MutualDef
+import Lean.Elab.MutualInductive
+import Mathlib.Algebra.Category.Grp.Basic
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+import Mathlib.Algebra.Order.BigOperators.Ring.Multiset
+import Mathlib.Algebra.Order.GroupWithZero.Range
+import Mathlib.Algebra.Order.Nonneg.Module
+import Mathlib.Algebra.Polynomial.Reverse
+import Mathlib.Algebra.Ring.Torsion
+import Mathlib.Data.Finset.Density
+import Mathlib.Data.Nat.Cast.Field
+import Mathlib.Data.Nat.Factorization.Basic
+import Mathlib.Data.Nat.Factorization.Induction
+import Mathlib.Data.Nat.Periodic
+import Mathlib.RingTheory.Ideal.Maps
+import Mathlib.Tactic.Algebraize
 
 set_option autoImplicit false
 

@@ -1,9 +1,11 @@
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_FLTPrelim_GaloisRep
 import P2M.Sol.S_WeierstrassCurve_Affine_Point_isIntegral_of_smul_eq_zero
-import P2M.Util
 
 namespace P2MW.S_WeierstrassCurve_bijective_torsionBy_pointMap_ratAlgClosure_padicAlgClosure_of_isElliptic
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly

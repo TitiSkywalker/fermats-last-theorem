@@ -3,6 +3,7 @@ import Definitions.Def_NumberField_AdelicFourier
 import Definitions.Def_NumberField_TateGlobalZeta
 import Definitions.Def_NumberField_AdelicBox
 import P2M.Util
+import Lean
 import P2M.Sol.S_AutomorphicForm_isKfSmooth_unipotentAverage
 
 set_option autoImplicit false

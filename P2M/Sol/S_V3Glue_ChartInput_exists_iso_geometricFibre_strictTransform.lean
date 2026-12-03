@@ -1,7 +1,11 @@
+import Mathlib.AlgebraicGeometry.IdealSheaf.IrreducibleComponent
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ResolvedModelGlueComponents
 import P2M.Sol.S_AlgebraicGeometry_IsClosedImmersion_exists_iso_hom_comp_eq_of_range_eq
-import P2M.Util
 namespace P2MW.S_V3Glue_ChartInput_exists_iso_geometricFibre_strictTransform
 
 set_option autoImplicit false

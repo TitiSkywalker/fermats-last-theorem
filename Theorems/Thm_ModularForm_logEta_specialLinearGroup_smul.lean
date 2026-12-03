@@ -1,6 +1,5 @@
 import Definitions.Def_NumberTheory_DedekindSum
 import Mathlib.NumberTheory.ModularForms.DedekindEta
-import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
 import P2M.Util
 import P2M.Sol.S_ModularForm_logEta_specialLinearGroup_smul
 

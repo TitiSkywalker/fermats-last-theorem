@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_LaurentCoeff
 import Definitions.Def_AlgebraicCurve_Repartitions
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
 import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf

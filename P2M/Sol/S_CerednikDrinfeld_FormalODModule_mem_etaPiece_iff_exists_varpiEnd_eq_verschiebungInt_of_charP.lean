@@ -1,3 +1,6 @@
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.LinearAlgebra.RootSystem.Defs
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
@@ -6,7 +9,6 @@ import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
 import Definitions.Def_CerednikDrinfeld_CartierModuleModel
 
 import Theorems.Thm_CerednikDrinfeld_FormalODModule_isCanonicalLMap_apply_eq_nMk_of_charP
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_mem_etaPiece_iff_exists_varpiEnd_eq_verschiebungInt_of_charP
 
 set_option autoImplicit false

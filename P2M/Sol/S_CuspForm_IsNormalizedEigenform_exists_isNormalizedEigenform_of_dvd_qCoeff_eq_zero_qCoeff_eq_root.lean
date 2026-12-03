@@ -1,10 +1,14 @@
+import Mathlib.Algebra.Order.Sub.Prod
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas
+import Mathlib.Data.FinEnum
+import Mathlib.NumberTheory.SumTwoSquares
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Definitions.Def_FreyPackage_ModMCarrier_Rescale
 import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_FLTPrelim_Modularity
 import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
 import Theorems.Thm_CuspForm_IsNormalizedEigenform_exists_isNormalizedEigenform_level_mul_pow_qCoeff_eq_ite
-import Mathlib.Data.Nat.Factorization.Basic
-import P2M.Util
 namespace P2MW.S_CuspForm_IsNormalizedEigenform_exists_isNormalizedEigenform_of_dvd_qCoeff_eq_zero_qCoeff_eq_root
 
 set_option autoImplicit false

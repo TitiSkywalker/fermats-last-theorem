@@ -3,6 +3,7 @@ import Definitions.Def_NumberField_IdeleProductMeasure
 import Definitions.Def_AutomorphicForm_TransversalMeasure
 import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_TransversalMeasure_setLIntegral_fundamentalDomain_inter_saturated_eq_mul_setLIntegral_lintegral_sum_of_transversal
 
 set_option autoImplicit false

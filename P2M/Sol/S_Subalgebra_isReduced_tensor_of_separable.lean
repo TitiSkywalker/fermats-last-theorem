@@ -1,10 +1,21 @@
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.HopfAlgebra.Quotient
+import Mathlib.RingTheory.HopfAlgebra.TensorProduct
+import Mathlib.RingTheory.Polynomial.IsIntegral
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Ring.Compact
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import P2M.Sol.S_IsDiscreteValuationRing_isIntegrallyClosedIn_adjoin_singleton_of_squarefree
 import P2M.Sol.S_IsIntegrallyClosed_mem_span_singleton_of_mul_mem_of_isIntegral
 import P2M.Sol.S_Polynomial_isReduced_quotient_span_singleton_of_separable_map
 import P2M.Sol.S_Polynomial_nonempty_ringEquiv_tensor_quotient_span_singleton
 import P2M.Sol.S_Polynomial_isDomain_tensor_of_isFractionRing
-import P2M.Util
 
 namespace P2MW.S_Subalgebra_isReduced_tensor_of_separable
 

@@ -1,9 +1,23 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Divisibility.Finite
+import Mathlib.Algebra.Quaternion
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Num.Lemmas
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.GroupTheory.MonoidLocalization.Order
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Artinian.Instances
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.Valuation.LocalSubring
 import Mathlib
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finiteType_chartAlgFin_and_chartAlgInf
 import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegrallyClosed_chartAlg
 import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isFractionRing_chartAlg
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_le_and_height_eq_one_and_exists_div_of_valuationSubring_of_transcendental
 
 set_option autoImplicit false

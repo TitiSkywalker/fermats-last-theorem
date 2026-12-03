@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodLattice
 import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
-import P2M.Util
 import P2M.Sol.S_ModularCurve_integral_petersson_gammaFundamentalSet_eq_sum_conj_period_mul_edgeIntegral
 attribute [-simp] ModularCurve.Period.IsEquivariantPrimitive.periodHom_apply ModularCurve.Period.IsEquivariantPrimitive.period_one
 

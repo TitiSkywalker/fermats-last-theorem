@@ -1,8 +1,10 @@
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.MetricSpace.Ultra.Pi
 import Mathlib
 import Definitions.Def_PadicAlgCl_CyclotomicTower
 import P2M.Sol.S_PadicAlgCl_isIntegral_padicInt_iff_norm_le_one
 import P2M.Sol.S_IsCyclotomicExtension_Padic_isIntegralClosure_adjoin_singleton_of_prime_pow
-import P2M.Util
 namespace P2MW.S_PadicAlgCl_norm_apply_sub_le_norm_apply_sub_of_mem_cyclotomicTower
 
 set_option autoImplicit false

@@ -1,10 +1,15 @@
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Analysis.SpecialFunctions.RegularizedHypergeometric
+import Mathlib.Data.Seq.Defs
+import Mathlib.ModelTheory.Order
+import Mathlib.Probability.Kernel.Defs
 import Mathlib
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_CohCarrier_Level
 import Definitions.Def_EisensteinSeries_EisensteinG
 import Theorems.Thm_EisensteinSeries_exists_modularForm_coe_eq_eisensteinG
 import Theorems.Thm_EisensteinSeries_sum_eisensteinG_vecCons_eq_mul_tsum_divisorSum_mul_cexp_pow
-import P2M.Util
 namespace P2MW.S_ModularForm_exists_gamma1_weight_four_isIntegralQExp_partialDivisorSum_slash_eq
 
 set_option autoImplicit false

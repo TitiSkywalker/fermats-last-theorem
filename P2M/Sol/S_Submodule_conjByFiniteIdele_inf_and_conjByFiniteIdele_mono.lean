@@ -5,7 +5,6 @@ import Theorems.Thm_Submodule_localBox_inf
 import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
 import Theorems.Thm_Submodule_exists_ne_zero_natCast_smul_mem_finiteAdeleBox
 import Theorems.Thm_Submodule_ofFiniteIdele_one
-import P2M.Util
 namespace P2MW.S_Submodule_conjByFiniteIdele_inf_and_conjByFiniteIdele_mono
 
 set_option autoImplicit false

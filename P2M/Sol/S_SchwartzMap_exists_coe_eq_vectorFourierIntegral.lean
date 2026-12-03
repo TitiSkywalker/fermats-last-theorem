@@ -1,16 +1,9 @@
 import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
 import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
-import Mathlib.Analysis.Fourier.FourierTransform
-import Mathlib.Analysis.Fourier.Inversion
 import Mathlib.Algebra.Module.ZLattice.Basic
-import Mathlib.LinearAlgebra.BilinearForm.Properties
-import Mathlib.LinearAlgebra.Matrix.BilinearForm
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import P2M.Util
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.FieldTheory.IsAlgClosed.Basic
 
 namespace P2MW.S_SchwartzMap_exists_coe_eq_vectorFourierIntegral
 

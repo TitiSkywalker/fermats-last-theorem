@@ -1,7 +1,11 @@
 import Definitions.Def_CohCarrier_Level
 import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 import P2M.Sol.S_Matrix_SpecialLinearGroup_nonempty_freeGroupBasis_map_quotient_center_of_forall_trace_ne
-import P2M.Util
+import Mathlib.Algebra.Group.MinimalAxioms
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.RepresentationTheory.Coinduced
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.SimpUtil
 namespace P2MW.S_CohCarrier_subsingleton_H2_GammaH
 
 set_option autoImplicit false

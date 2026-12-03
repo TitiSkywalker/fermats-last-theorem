@@ -1,6 +1,34 @@
 import Definitions.Def_ModularForm_HeckeOperator
-import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.SpecialFunctions.Bernstein
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
+import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
+import Mathlib.NumberTheory.ModularForms.Basic
+import Mathlib.NumberTheory.Padics.PadicNumbers
+import Mathlib.Algebra.DirectSum.Algebra
+import Mathlib.Analysis.Calculus.FDeriv.Star
+import Mathlib.Analysis.Complex.UpperHalfPlane.Manifold
+import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+import Mathlib.Data.List.ToFinsupp
+import Mathlib.Data.NNReal.Star
+import Mathlib.Data.Nat.Factorial.DoubleFactorial
+import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+import Mathlib.MeasureTheory.Integral.ExpDecay
+import Mathlib.NumberTheory.ArithmeticFunction.Moebius
+import Mathlib.NumberTheory.ModularForms.BoundedAtCusp
+import Mathlib.NumberTheory.ModularForms.SlashInvariantForms
+import Mathlib.NumberTheory.Padics.PadicNorm
+import Mathlib.RingTheory.Polynomial.Bernstein
+import Mathlib.RingTheory.Valuation.Basic
+import Mathlib.Topology.Algebra.NonUnitalStarAlgebra
+import Mathlib.Topology.Algebra.StarSubalgebra
+import Mathlib.Topology.ContinuousMap.Polynomial
+import Mathlib.Topology.MetricSpace.Ultra.Basic
 import P2M.Util
+import Mathlib.Algebra.Order.Star.Real
 namespace P2MW.S_ModularForm_exists_levelOne_coe_eq_zpow_smul_add_heckeU_slash_fricke
 p2m_open_scoped "ModularForm P2MW.S_ModularForm_exists_levelOne_coe_eq_zpow_smul_add_heckeU_slash_fricke.ModularForm MatrixGroups"
 open scoped Manifold

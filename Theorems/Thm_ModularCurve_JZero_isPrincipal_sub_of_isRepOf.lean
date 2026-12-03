@@ -1,8 +1,6 @@
 import Definitions.Def_ModularCurve_JZeroHeightForm
-import Mathlib.Algebra.Ring.Action.Submonoid
 import P2M.Util
 import P2M.Sol.S_ModularCurve_JZero_isPrincipal_sub_of_isRepOf
-import Definitions.Def_Compat_Mathlib430
 
 set_option autoImplicit false
 

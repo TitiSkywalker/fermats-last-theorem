@@ -1,5 +1,4 @@
 import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.LinearAlgebra.Determinant
 import Definitions.Def_EllipticCurve_FrobeniusTrace
 import P2M.Util
 import P2M.Sol.S_WeierstrassCurve_det_galoisRep_eq_neg_one_of_mul_self_eq_one

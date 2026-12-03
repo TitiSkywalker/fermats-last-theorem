@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import P2M.Util
 import P2M.Sol.S_ModularCurve_JHNeronObjectAtP_exists_mapDomain_comp_torusFibre_eq_torusFibre_comp_fibreRestrictAlong
 attribute [-simp] AlgebraicGeometry.schemeFibreEndo_snd AlgebraicGeometry.schemeFibreEndo_fst RegularLocalRingQuotientAscent.dualNumberFst_apply
 

@@ -1,10 +1,17 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.ModelTheory.Graph
+import Mathlib.RingTheory.Coalgebra.CoassocSimps
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
 import Definitions.Def_GaloisRep_Flat
 import P2M.Sol.S_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
 import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
 import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
 import P2M.Sol.S_HopfAlgebra_exists_basis_tateOort_two
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_prime_and_exists_isLocalizationAway_of_not_module_finite_of_natCard_algHom_eq_two
 
 open scoped TensorProduct

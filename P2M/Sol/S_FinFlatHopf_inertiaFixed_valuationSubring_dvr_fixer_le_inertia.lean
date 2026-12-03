@@ -4,7 +4,8 @@ import Mathlib.FieldTheory.KrullTopology
 import Mathlib.FieldTheory.Galois.Infinite
 import Mathlib.RingTheory.DiscreteValuationRing.Basic
 import Theorems.Thm_ValuationSubring_exists_eq_pow_mul_of_forall_mem_inertiaSubgroupIn
-import P2M.Util
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Topology.Category.Compactum
 namespace P2MW.S_FinFlatHopf_inertiaFixed_valuationSubring_dvr_fixer_le_inertia
 
 set_option Elab.async false

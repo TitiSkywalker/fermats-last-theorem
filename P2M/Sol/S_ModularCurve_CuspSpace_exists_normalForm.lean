@@ -1,6 +1,7 @@
+import Mathlib.Algebra.CharP.Pi
+import Mathlib.Data.FinEnum
 import Mathlib
 import Definitions.Def_ModularCurve_CuspSpace
-import Definitions.Def_ModularCurve_GenusNumerics
 import P2M.Util
 namespace P2MW.S_ModularCurve_CuspSpace_exists_normalForm
 

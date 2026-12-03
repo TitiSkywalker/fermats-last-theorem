@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_UVCrossingModel
 import Theorems.Thm_ModularCurve_UVCrossingModel_isDomain_quotient_span_V
-import P2M.Util
 namespace P2MW.S_ModularCurve_UVCrossingModel_isPrime_span_V
 
 open ModularCurve ModularCurve.UVCrossingModel in

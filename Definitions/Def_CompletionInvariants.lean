@@ -1,5 +1,6 @@
 import Definitions.Def_InvariantBaseChange
 import Definitions.Def_AdicCompletionTensorRing
+import Mathlib.Algebra.Lie.OfAssociative
 import Definitions.Def_StabilizerCompletionAction
 
 universe u₁ u₂ u₃

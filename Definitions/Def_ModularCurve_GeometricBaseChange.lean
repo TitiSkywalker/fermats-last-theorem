@@ -1,9 +1,7 @@
 import Mathlib.FieldTheory.LinearDisjoint
-import Mathlib.RingTheory.TensorProduct.Free
 import Mathlib.Algebra.Algebra.Hom.Rat
 import Mathlib.Algebra.Module.LinearMap.Rat
 import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_FieldTheory_RatAlgClosureGalois
 
 set_option autoImplicit false
 

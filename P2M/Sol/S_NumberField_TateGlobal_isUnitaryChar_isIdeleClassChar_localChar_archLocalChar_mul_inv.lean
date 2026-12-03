@@ -1,8 +1,11 @@
 import Definitions.Def_NumberField_TateGlobalZeta
 import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+import Definitions.Def_AbstractHeckeOperator
+import Definitions.Def_AutomorphicForm_HeckeEigensystem
 import Definitions.Def_AutomorphicForm_AdelicLsXi
 import Definitions.Def_NumberField_NormPowChar
 import P2M.Util
+import Lean
 namespace P2MW.S_NumberField_TateGlobal_isUnitaryChar_isIdeleClassChar_localChar_archLocalChar_mul_inv
 
 set_option autoImplicit false

@@ -1,7 +1,7 @@
+import Mathlib.Algebra.Category.BoolRing
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
 import P2M.Sol.S_AlgebraicGeometry_isAffine_of_isClosedImmersion_of_surjective
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_OrderedAffineCover_exists_opens_preimage_eq_of_isClosedImmersion_of_surjective
 
 set_option autoImplicit false

@@ -1,14 +1,16 @@
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.Analysis.Normed.Field.UnitBall
+import Mathlib.Data.Rat.Star
+import Mathlib.Topology.Order.UpperLowerSetTopology
+import Mathlib.Topology.Separation.AlexandrovDiscrete
 import Mathlib
 import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ClassSetHecke
-import Definitions.Def_Submodule_LocalBox
-import Definitions.Def_Submodule_FiniteAdeleBox
 import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_QuaternionAlgebra_Order
 import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_ringEquiv_coe_localBox_eq_setOf_norm_nrd_le_one_of_forall_isUnit
-import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
-import Theorems.Thm_Submodule_ofFiniteIdele_one
-import P2M.Util
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.SimpUtil
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_exists_eq_natCast_smul_of_two_le_padicValRat_nrd
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 

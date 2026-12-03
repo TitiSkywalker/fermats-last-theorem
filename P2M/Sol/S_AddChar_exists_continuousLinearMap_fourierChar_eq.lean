@@ -1,9 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Analysis.Complex.Circle
 import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Topology.Instances.RealVectorSpace
-import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.Topology.Algebra.Module.LocallyConvex
 import Mathlib.Analysis.LocallyConvex.Basic
 import Mathlib.Analysis.LocallyConvex.WithSeminorms

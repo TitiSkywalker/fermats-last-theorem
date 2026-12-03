@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelSubPicGroup
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_nonempty_pullbackAlong_mul_iso
 
 set_option autoImplicit false

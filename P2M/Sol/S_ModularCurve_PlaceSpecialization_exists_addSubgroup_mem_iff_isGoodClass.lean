@@ -1,5 +1,6 @@
 import Definitions.Def_ModularCurve_GlueData
-import P2M.Util
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.LinearAlgebra.RootSystem.Defs
 namespace P2MW.S_ModularCurve_PlaceSpecialization_exists_addSubgroup_mem_iff_isGoodClass
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000

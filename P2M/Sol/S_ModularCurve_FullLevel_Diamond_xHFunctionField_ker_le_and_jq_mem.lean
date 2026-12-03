@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_XH
 import Definitions.Def_ModularCurve_FullLevelJacobian
 import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import P2M.Util
 namespace P2MW.S_ModularCurve_FullLevel_Diamond_xHFunctionField_ker_le_and_jq_mem
 
 set_option autoImplicit false

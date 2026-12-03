@@ -1,7 +1,6 @@
 import Mathlib
 import P2M.Sol.S_AddMonoidHom_exists_addEquiv_prod_addMonoidHom_forall_apply_eq_sub_of_alternating_of_nondegenerate
 import P2M.Sol.S_AddEquiv_nonempty_addEquiv_pi_zmod_of_prod_addMonoidHom_zmod
-import P2M.Util
 
 namespace P2MW.S_ZMod_exists_addEquiv_prod_addMonoidHom_forall_apply_eq_sub_of_alternating_of_nondegenerate
 

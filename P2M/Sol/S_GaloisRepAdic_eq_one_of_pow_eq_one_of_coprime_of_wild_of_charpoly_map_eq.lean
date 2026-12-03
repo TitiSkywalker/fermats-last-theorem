@@ -1,10 +1,9 @@
 import Definitions.Def_GaloisRep_Adic
 import Theorems.Thm_GaloisRepAdic_exists_pow_prime_pow_eq_one_of_wild
-import Mathlib.LinearAlgebra.Eigenspace.Charpoly
-import Mathlib.LinearAlgebra.Charpoly.BaseChange
-import Mathlib.Algebra.Module.Torsion.Free
-import Mathlib.Data.Int.GCD
-import P2M.Util
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.ModelTheory.Order
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.RingTheory.HahnSeries.Multiplication
 namespace P2MW.S_GaloisRepAdic_eq_one_of_pow_eq_one_of_coprime_of_wild_of_charpoly_map_eq
 
 set_option autoImplicit false

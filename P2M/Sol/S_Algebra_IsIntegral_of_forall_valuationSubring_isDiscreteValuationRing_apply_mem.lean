@@ -1,13 +1,12 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib
 import P2M.Sol.S_IsIntegral_of_forall_isPrime_isIntegral_quotient_mk
 import P2M.Sol.S_IsLocalRing_exists_valuationSubring_isDiscreteValuationRing_dominates
 import P2M.Sol.S_ValuationSubring_exists_isDiscreteValuationRing_dominates_of_adjoin_finset_eq_top
-import P2M.Util
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.FiniteType
-import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
-import Mathlib.RingTheory.Noetherian.Basic
 
 namespace P2MW.S_Algebra_IsIntegral_of_forall_valuationSubring_isDiscreteValuationRing_apply_mem
 

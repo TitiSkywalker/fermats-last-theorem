@@ -1,9 +1,10 @@
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
 import Definitions.Def_TateCurve_Defect
 import Theorems.Thm_TateCurve_equation_of_defectCoeff_eq_zero
 import P2M.Sol.S_TateCurve_exists_zpow_mul_mem_annulus
 import Theorems.Thm_TateCurve_pointX_zpow_mul
 import Theorems.Thm_TateCurve_pointY_zpow_mul
-import P2M.Util
 namespace P2MW.S_TateCurve_equation_pointX_pointY_of_defectCoeff_eq_zero
 open TateCurve
 open scoped NNReal

@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_CuspForm_LevelLoweringTrace
 import Definitions.Def_CuspForm_AtkinLehnerOperator
 import Definitions.Def_ModularForm_HeckeOperatorForms
-import P2M.Util
 import P2M.Sol.S_CuspForm_traceLin_heckeULin_eq_zero_of_traceLin_eq_zero_of_traceLin_atkinLehnerLin_eq_zero
 
 theorem CuspForm.traceLin_heckeULin_eq_zero_of_traceLin_eq_zero_of_traceLin_atkinLehnerLin_eq_zero {M q : ℕ} [NeZero M]

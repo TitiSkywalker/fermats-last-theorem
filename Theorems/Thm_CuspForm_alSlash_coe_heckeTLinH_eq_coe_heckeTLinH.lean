@@ -3,6 +3,7 @@ import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
 import Definitions.Def_ModularForm_AtkinLehnerDatum
 import P2M.Util
 import P2M.Sol.S_CuspForm_alSlash_coe_heckeTLinH_eq_coe_heckeTLinH
+import Definitions.Def_CuspForm_TwoCuspLattice
 attribute [-instance] CuspForm.instModuleTwoCuspForms CuspForm.instIsScalarTowerTwoCuspForms CuspForm.instAddCommGroupTwoCuspForms CuspForm.instIsScalarTowerSelfTwoCuspForms CuspForm.instModuleQuotientTwoCuspForms WeierstrassCurve.Affine.Point.instFinite
 attribute [-simp] CuspForm.heckeGenH_T CuspForm.coe_twoCuspEnd_apply CuspForm.twoCuspEndMod_reduce CuspForm.heckeGenH_U CuspForm.heckeGenH_dia
 

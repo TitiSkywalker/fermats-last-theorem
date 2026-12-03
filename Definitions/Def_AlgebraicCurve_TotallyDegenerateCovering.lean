@@ -1,6 +1,14 @@
 import Definitions.Def_AlgebraicCurve_SemistableCharts
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.GradedAlgebra.Noetherian
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.TotallySplit
 import Definitions.Def_CerednikDrinfeld_Ribbon
-import Mathlib.FieldTheory.RatFunc.AsPolynomial
 
 set_option autoImplicit false
 

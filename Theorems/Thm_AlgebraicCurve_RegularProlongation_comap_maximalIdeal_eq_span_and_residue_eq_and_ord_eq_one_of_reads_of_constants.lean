@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import P2M.Util
 import P2M.Sol.S_AlgebraicCurve_RegularProlongation_comap_maximalIdeal_eq_span_and_residue_eq_and_ord_eq_one_of_reads_of_constants
 

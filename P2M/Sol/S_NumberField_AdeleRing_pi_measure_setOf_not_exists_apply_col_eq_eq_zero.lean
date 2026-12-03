@@ -1,9 +1,13 @@
-import Definitions.Def_NumberField_TateGlobalZeta
+import Definitions.Def_NumberField_AdelicCentre
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.Topology.Category.TopCat.Monoidal
+import Definitions.Def_AutomorphicForm_WindowedSiegelSet
 import P2M.Sol.S_NumberField_AdeleRing_secondCountableTopology
 import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
 import P2M.Sol.S_NumberField_hasProd_inv_one_sub_absNorm_cpow_neg_dedekindZeta
-import P2M.Util
-import Mathlib
 
 namespace P2MW.S_NumberField_AdeleRing_pi_measure_setOf_not_exists_apply_col_eq_eq_zero
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions

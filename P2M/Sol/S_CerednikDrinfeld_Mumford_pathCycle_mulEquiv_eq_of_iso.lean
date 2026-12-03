@@ -1,8 +1,6 @@
 import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
 import Theorems.Thm_CerednikDrinfeld_Mumford_pathCycle_eq_pathCycle_of_isTree
-import Mathlib.Algebra.Ring.Int.Units
-import P2M.Util
+import Mathlib.Data.Num.Lemmas
 namespace P2MW.S_CerednikDrinfeld_Mumford_pathCycle_mulEquiv_eq_of_iso
 
 set_option autoImplicit false

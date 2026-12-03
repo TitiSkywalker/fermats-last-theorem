@@ -1,6 +1,5 @@
 import Definitions.Def_AlgebraicGeometry_ModulesRigidify
 import Definitions.Def_AlgebraicGeometry_RelPicardThetaBundle
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
 
 set_option autoImplicit false
 

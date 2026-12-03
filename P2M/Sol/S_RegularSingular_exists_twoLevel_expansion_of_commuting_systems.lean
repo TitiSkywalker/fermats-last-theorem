@@ -2,16 +2,18 @@ import P2M.Sol.S_RegularSingular_exists_logDepth_le_natDegree_norm_sub_expansion
 import P2M.Sol.S_RegularSingular_hasDerivAt_expLogCoeff_of_hasDerivAt_of_norm_sub_sum_le
 import P2M.Sol.S_RegularSingular_norm_sum_shifted_sub_sum_reindexed_le
 import P2M.Sol.S_Matrix_aeval_const_term_eq_zero_of_forall_pos
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Quaternion
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Int.Star
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import P2M.Sol.S_RegularSingular_exists_expansion_coeff_of_folded_system
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.Normed.Operator.Basic
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Tactic
-import P2M.Util
 
 namespace P2MW.S_RegularSingular_exists_twoLevel_expansion_of_commuting_systems
 

@@ -1,3 +1,8 @@
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib
 import Definitions.Def_AlgebraicCurve_CurveModel
 import Definitions.Def_AlgebraicCurve_RatFuncPlaces

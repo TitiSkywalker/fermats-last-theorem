@@ -8,7 +8,6 @@ import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
 import Theorems.Thm_CuspForm_stableD
 import Theorems.Thm_CuspForm_exists_GammaH_coe_eq_alSlash
 import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_atkinLehnerSlash_of_even
-import P2M.Util
 namespace P2MW.S_CuspForm_exists_forall_qCoeff_alSlash_diamondLinH_p_integral_of_isIntegralQExp
 
 set_option autoImplicit false

@@ -1,8 +1,17 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.Order.Category.FinBddDistLat
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Coalgebra.CoassocSimps
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
 import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_HopfAlgebra_TorsorGrading
 import P2M.Sol.S_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_blockPieces_torsor_core_of_isAlgClosed
 
 set_option autoImplicit false

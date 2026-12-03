@@ -1,14 +1,17 @@
+import Mathlib.NumberTheory.Padics.HeightOneSpectrum
+import Mathlib.NumberTheory.Padics.ValuativeRel
+import Mathlib.RingTheory.Valuation.Integral
+import Mathlib.Topology.Algebra.ProperAction.Basic
+import Mathlib.Topology.Algebra.Valued.WithZeroMulInt
+import Mathlib.Topology.MetricSpace.Ultra.Pi
 import Mathlib
 import Definitions.Def_GaloisRep_CompletionBridge
 import Definitions.Def_GaloisRep_ComplexConjugation
 import Definitions.Def_NumberField_PlaceDecompositionAction
 import Definitions.Def_NumberField_ArchimedeanIdeleModule
-import Definitions.Def_GroupCohomology_GaloisUnitsInflation
-import Definitions.Def_GroupCohomology_ContinuousH1
 import Definitions.Def_DedekindDomain_Completion_BaseChange
 import Definitions.Def_NumberField_PlaceTransport
 import Theorems.Thm_NumberField_PlaceTransport_stabilizer_eq_decomp
-import P2M.Util
 namespace P2MW.S_NumberField_PlaceDecomp_exists_ringHom_adicCompletion_padicAlgCl_extends_padicEmbedding
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000

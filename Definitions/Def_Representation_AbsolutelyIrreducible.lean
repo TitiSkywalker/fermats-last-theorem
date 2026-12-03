@@ -1,5 +1,4 @@
 import Mathlib.RepresentationTheory.Irreducible
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 
 set_option autoImplicit false
 

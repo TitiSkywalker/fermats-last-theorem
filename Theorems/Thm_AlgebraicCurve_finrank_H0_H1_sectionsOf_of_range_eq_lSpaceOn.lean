@@ -6,7 +6,6 @@ import Definitions.Def_AlgebraicCurve_AdelicIndex
 import Definitions.Def_AlgebraicCurve_CurveModel
 import Definitions.Def_AlgebraicCurve_PlacesOf
 import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
-import Definitions.Def_AlgebraicGeometry_TwoChartCech
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
 import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
 import P2M.Util

@@ -3,7 +3,6 @@ import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
 import Definitions.Def_AlgebraicGeometry_PolarisationRosati
 import Definitions.Def_CerednikDrinfeld_QMCanonicalPol
 import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_QM_FakeEllipticCurve_IsPullbackVia_comp
 
 set_option autoImplicit false

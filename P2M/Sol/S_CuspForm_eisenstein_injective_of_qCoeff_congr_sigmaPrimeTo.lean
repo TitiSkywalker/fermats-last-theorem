@@ -1,14 +1,22 @@
 import Definitions.Def_HeckeGalois_EichlerShimura
 import Definitions.Def_ModularCurve_HeckeProj
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Quandle
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Order.Category.Semilat
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Definitions.Def_ModularCurve_EisensteinTwoCoeff
 import Definitions.Def_CuspForm_IntegralLattice
 import Theorems.Thm_ModularFormClass_qCoeff_heckeT
 import Theorems.Thm_ModularFormClass_qCoeff_heckeU
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import Mathlib.NumberTheory.ModularForms.Cusps
-import Mathlib.RingTheory.Coprime.Basic
-import Mathlib.NumberTheory.Divisors
-import P2M.Util
 namespace P2MW.S_CuspForm_eisenstein_injective_of_qCoeff_congr_sigmaPrimeTo
 set_option autoImplicit false
 noncomputable section

@@ -1,8 +1,18 @@
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
+import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.ModelTheory.Graph
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_JacJ1Iface
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
 import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_abelianSchemePropertyBundle_genericFibreStr
 

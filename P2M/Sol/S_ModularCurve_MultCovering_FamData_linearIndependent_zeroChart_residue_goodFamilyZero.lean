@@ -1,8 +1,12 @@
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Algebra.Quandle
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.ModelTheory.Order
 import Mathlib
 import Definitions.Def_ModularCurve_MultCoveringFamily
 import Theorems.Thm_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_chartFst_residue_of_forall_coeff_mem
 import Theorems.Thm_ValuationSubring_algebraMap_rat_mem_iff_of_liesOverPrime
-import P2M.Util
 namespace P2MW.S_ModularCurve_MultCovering_FamData_linearIndependent_zeroChart_residue_goodFamilyZero
 
 set_option maxHeartbeats 3200000

@@ -1,5 +1,6 @@
 import Definitions.Def_AutomorphicForm_TwistedOrbital
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_isNormOf_map_of_isNormOf
 
 set_option autoImplicit false

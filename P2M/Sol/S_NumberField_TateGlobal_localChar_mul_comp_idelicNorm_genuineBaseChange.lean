@@ -3,6 +3,7 @@ import Definitions.Def_NumberField_TateGlobalZeta
 import Definitions.Def_M4aHerbrand_GenuineDescent
 import Definitions.Def_DedekindDomain_Completion_BaseChange
 import Theorems.Thm_M4aHerbrand_genuineAdelicNorm_componentwise
+import Lean
 import P2M.Util
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_NumberField_TateGlobal_localChar_mul_comp_idelicNorm_genuineBaseChange

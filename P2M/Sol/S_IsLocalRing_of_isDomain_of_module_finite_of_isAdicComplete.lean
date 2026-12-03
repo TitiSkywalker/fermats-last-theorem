@@ -1,20 +1,9 @@
 import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
-import Mathlib.RingTheory.AdicCompletion.Algebra
 import Mathlib.RingTheory.Henselian
 import Mathlib.RingTheory.Artinian.Module
 import Mathlib.RingTheory.Idempotents
-import Mathlib.Algebra.GroupWithZero.Idempotent
 import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Push
 import P2M.Util
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
-import Mathlib.RingTheory.Noetherian.Defs
-import Mathlib.RingTheory.Finiteness.Defs
 
 namespace P2MW.S_IsLocalRing_of_isDomain_of_module_finite_of_isAdicComplete
 

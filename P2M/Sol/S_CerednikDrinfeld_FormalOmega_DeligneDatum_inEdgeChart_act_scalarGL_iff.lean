@@ -1,5 +1,8 @@
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
+import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
 import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_DeligneDatum_inEdgeChart_act_scalarGL_iff
 

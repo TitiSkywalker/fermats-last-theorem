@@ -3,7 +3,6 @@ import Definitions.Def_AutomorphicForm_EtaFamily
 import Definitions.Def_AutomorphicForm_WeylIntertwining
 import Definitions.Def_NumberField_AdelicHaar
 import Definitions.Def_NumberField_AdelicBox
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
 import P2M.Util
 import P2M.Sol.S_AutomorphicForm_constantTerm_bruhatEisenstein_eq_section_add_weylIntertwiningIntegral
 attribute [-instance] instCountableOfNumberField_definitions

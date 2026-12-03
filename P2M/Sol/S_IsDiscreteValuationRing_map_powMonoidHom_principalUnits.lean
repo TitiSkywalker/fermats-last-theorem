@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_LocalRing_PrincipalUnits
 import Theorems.Thm_IsLocalRing_pow_mem_principalUnits
 import Theorems.Thm_IsDiscreteValuationRing_exists_mem_principalUnits_pow_eq
-import P2M.Util
 namespace P2MW.S_IsDiscreteValuationRing_map_powMonoidHom_principalUnits
 
 set_option autoImplicit false

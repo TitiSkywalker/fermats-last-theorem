@@ -1,7 +1,19 @@
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.RingTheory.Ideal.Basic
+import Mathlib.Algebra.Algebra.Rat
+import Mathlib.Data.Nat.Factorial.BigOperators
+import Mathlib.FieldTheory.Galois.Basic
+import Mathlib.LinearAlgebra.FreeModule.PID
+import Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly
+import Mathlib.RingTheory.DedekindDomain.Basic
+import Mathlib.RingTheory.Polynomial.Pochhammer
+import Mathlib.RingTheory.Trace.Defs
 import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
-import Definitions.Def_FLTPrelim_ModularRep
+import Definitions.Def_FLTPrelim_FreyPackage
+import Definitions.Def_FLTPrelim_Modularity
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+import Mathlib.Data.Finite.Card
+import Mathlib.NumberTheory.ModularForms.QExpansion
+import Mathlib.Tactic.ModCases
 
 set_option autoImplicit false
 

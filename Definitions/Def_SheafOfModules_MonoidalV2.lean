@@ -1,6 +1,8 @@
+import Mathlib.AlgebraicGeometry.Scheme
 import Mathlib
 import Definitions.Def_PresheafOfModules_InternalHom
-import Definitions.Def_SheafOfModules_Monoidal
+import P2M.Sol.S_PresheafOfModules_isMonoidal_inverseImage_W_toPresheaf
+import Theorems.Thm_PresheafOfModules_isSheaf_ihomObj
 
 section InlinedTheorems
 

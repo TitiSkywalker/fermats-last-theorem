@@ -1,8 +1,20 @@
+import Mathlib.Algebra.Azumaya.Defs
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.CategoryTheory.Galois.IsFundamentalgroup
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
+import Mathlib.ModelTheory.Order
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodLattice
 import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitive
 import P2M.Sol.S_CuspForm_finiteDimensional_Gamma0
-import P2M.Util
 namespace P2MW.S_ModularCurve_addSubgroupClosure_range_periodAlong_eq_top
 
 open scoped MatrixGroups

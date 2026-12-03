@@ -1,9 +1,10 @@
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Probability.Kernel.Defs
 import Mathlib
 import Definitions.Def_EisensteinSeries_EisensteinG
 import Theorems.Thm_EisensteinSeries_exists_modularForm_coe_eq_eisensteinG
 import Theorems.Thm_EisensteinSeries_qExpansion_eisensteinG_coeff
 import Theorems.Thm_EisensteinSeries_tsum_inv_cube_congr_one_ne_zero_and_exists_isIntegral
-import P2M.Util
 
 namespace P2MW.S_ModularCurve_SiegelUnit_exists_modularForm_gamma1_weight_three_isIntegral_qExpansion
 

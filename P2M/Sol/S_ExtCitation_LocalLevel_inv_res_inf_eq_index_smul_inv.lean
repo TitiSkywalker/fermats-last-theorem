@@ -1,3 +1,6 @@
+import Mathlib.Data.Rat.Star
+import Mathlib.Topology.Order.UpperLowerSetTopology
+import Mathlib.Topology.Separation.AlexandrovDiscrete
 import Mathlib
 import Definitions.Def_ExtCitation_LocalLevelResidues
 import Definitions.Def_GroupCohomology_CyclicCarry
@@ -8,7 +11,6 @@ import P2M.Sol.S_groupCohomology_map_two_injective_and_range_eq_ker_of_isZero_H1
 import P2M.Sol.S_ExtCitation_LocalLevel_isZero_groupCohomology_one_res_units
 import Theorems.Thm_ExtCitation_LocalLevel_exists_ramificationIdx_inertiaDeg_mk_eq_mk_pow
 import P2M.Sol.S_IntermediateField_exists_uniformiser_padic
-import P2M.Util
 namespace P2MW.S_ExtCitation_LocalLevel_inv_res_inf_eq_index_smul_inv
 
 set_option autoImplicit false

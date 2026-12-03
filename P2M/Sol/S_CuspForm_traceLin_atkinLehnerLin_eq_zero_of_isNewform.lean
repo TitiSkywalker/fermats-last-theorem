@@ -1,3 +1,5 @@
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.ModelTheory.Basic
 import Mathlib
 import Definitions.Def_CuspForm_Newforms
 import Definitions.Def_CuspForm_AtkinLehnerOperator
@@ -6,9 +8,6 @@ import Theorems.Thm_ModularForm_alSlash_add_heckeU_alSlash_alSlash
 import Theorems.Thm_ModularForm_alSlash_heckeT_comm
 import Theorems.Thm_CuspForm_exists_isNormalizedEigenform_of_forall_heckeTLin_eq_smul
 import Theorems.Thm_CuspForm_isNormalizedEigenform_iff_heckeT
-import Theorems.Thm_ModularFormClass_heckeT_heckeU_comm
-import P2M.Sol.S_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
-import P2M.Util
 namespace P2MW.S_CuspForm_traceLin_atkinLehnerLin_eq_zero_of_isNewform
 
 theorem solution {N q : ℕ} [NeZero N]

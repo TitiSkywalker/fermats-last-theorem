@@ -1,6 +1,8 @@
 import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
 import P2M.Util
 import P2M.Sol.S_LanglandsTunnell_Artin_Ni_mem_normRaySubgroup_of_symbol_eq_one
+import Definitions.Def_LanglandsTunnell_Lift48
+import Definitions.Def_LanglandsTunnell_LiftTraceSeed
 attribute [-instance] LanglandsTunnell.P2.primeOver_finite LanglandsTunnell.P2.primeOver_isMaximal LanglandsTunnell.Lift48.instDecidablePredMatIsProjOrder LanglandsTunnell.Lift48.instDecidablePredMatIsPM1
 attribute [-simp] AutomorphicForm.CuspidalityNotion.mk.injEq AutomorphicForm.HeckeEigensystem.twist_b AutomorphicForm.satakePow_zero AutomorphicForm.HeckeEigensystem.twist_a AutomorphicForm.HeckeEigensystem.mk.injEq AutomorphicForm.HeckeEigensystem.mk.sizeOf_spec AutomorphicForm.DescentPackage.mk.injEq AutomorphicForm.DescentPackage.mk.sizeOf_spec AutomorphicForm.CuspidalityNotion.mk.sizeOf_spec AutomorphicForm.satakePow_one
 

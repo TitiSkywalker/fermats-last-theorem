@@ -1,5 +1,4 @@
 import Definitions.Def_FLTPrelim_Ramification
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.FieldTheory.Galois.Profinite
 import Mathlib.FieldTheory.Galois.Infinite
 import Mathlib.NumberTheory.NumberField.Basic
@@ -11,7 +10,6 @@ import Mathlib.RingTheory.Valuation.LocalSubring
 import Mathlib.NumberTheory.Cyclotomic.Gal
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
-import Mathlib.RingTheory.Polynomial.Cyclotomic.Eval
 import P2M.Util
 namespace P2MW.S_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow_of_pow_prime_pow_eq_one
 

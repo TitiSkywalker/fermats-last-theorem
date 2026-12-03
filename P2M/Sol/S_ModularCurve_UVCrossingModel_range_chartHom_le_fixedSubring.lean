@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_UVCrossingChart
 import Theorems.Thm_ModularCurve_UVCrossingModel_crossingSwap_chartHom
-import P2M.Util
 namespace P2MW.S_ModularCurve_UVCrossingModel_range_chartHom_le_fixedSubring
 
 open ModularCurve ModularCurve.UVCrossingModel in

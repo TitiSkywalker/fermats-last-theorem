@@ -1,7 +1,4 @@
 import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_Omega_v_apply_mul_inv_eq_mul_zpow_neg_sum_of_star
 

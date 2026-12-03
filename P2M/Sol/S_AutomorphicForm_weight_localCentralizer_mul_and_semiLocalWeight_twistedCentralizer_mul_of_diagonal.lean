@@ -5,6 +5,7 @@ import Definitions.Def_NumberField_AdelicHeight
 import Definitions.Def_AutomorphicForm_WeylIntertwining
 import Definitions.Def_AutomorphicForm_LocalOrbitalBase
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_weight_localCentralizer_mul_and_semiLocalWeight_twistedCentralizer_mul_of_diagonal
 
 set_option autoImplicit false

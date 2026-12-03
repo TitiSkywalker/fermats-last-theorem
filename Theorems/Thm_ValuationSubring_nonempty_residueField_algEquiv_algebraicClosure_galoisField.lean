@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_FLTPrelim_Ramification
 import P2M.Util
 import P2M.Sol.S_ValuationSubring_nonempty_residueField_algEquiv_algebraicClosure_galoisField
+import Definitions.Def_FreyPackage_GaloisRep
 attribute [-instance] ValuationSubring.instIsAlgClosedResidueField WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
 attribute [-simp] ValuationSubring.reduceAt_coe ValuationSubring.reduceAt_one ValuationSubring.reduceAt_natCast ValuationSubring.reduceAt_intCast ValuationSubring.reduceAt_zero WeierstrassCurve.reducePoint_zero WeierstrassCurve.Affine.Point.galoisRep_apply WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply
 

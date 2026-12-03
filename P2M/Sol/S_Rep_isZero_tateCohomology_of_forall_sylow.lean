@@ -1,3 +1,9 @@
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
 import Definitions.Def_GroupCohomology_TateDimensionShift
@@ -7,7 +13,6 @@ import Theorems.Thm_Rep_nonempty_tateCohomology_dimShiftUpObj_iso
 import Theorems.Thm_Rep_nonempty_tateCohomology_iso_dimShiftDownObj
 import Theorems.Thm_Rep_nonempty_tateCohomology_res_dimShiftUpObj_iso_res
 import Theorems.Thm_Rep_nonempty_tateCohomology_res_iso_res_dimShiftDownObj
-import P2M.Util
 namespace P2MW.S_Rep_isZero_tateCohomology_of_forall_sylow
 attribute [-simp] Rep.coe_tateδneg2_apply
 

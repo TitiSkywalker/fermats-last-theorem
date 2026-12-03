@@ -1,10 +1,10 @@
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.RepresentationTheory.Continuous.TopRep
 import Mathlib
 import Definitions.Def_HopfAlgebra_CartierDual
 import Definitions.Def_HopfAlgebra_CartierDualMap
-import Definitions.Def_HopfAlgebra_CartierDualInstances
 import Definitions.Def_PDivisibleGroup_Basic
 import Theorems.Thm_PDivisibleGroup_Hopf_exists_verschiebung_algHom_zmodp
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_exists_bialgEquiv_forall_cartierDual_map_eq_pow_of_isReduced_cartierDual_zmodp
 
 set_option autoImplicit false

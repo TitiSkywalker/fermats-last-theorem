@@ -10,7 +10,6 @@ import Theorems.Thm_ModularCurve_tateCurve_pointY_C_mul_X_pow_eq_nonToricPoint_s
 import Theorems.Thm_ModularCurve_tateCurve_curve_X_pow_eq_tateBase
 import Theorems.Thm_ModularCurve_equation_tateBase_nonToricPoint
 import P2M.Sol.S_HahnSeries_isAlgClosed_rat
-import P2M.Util
 namespace P2MW.S_ModularCurve_toricPoint_add_nonToricPoint_of_charZero
 
 set_option linter.unusedSectionVars false

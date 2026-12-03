@@ -1,5 +1,12 @@
 import Definitions.Def_CuspForm_Petersson
+import Mathlib.NumberTheory.ModularForms.Bounds
 import Definitions.Def_AutomorphicForm_HyperbolicMeasure
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
+import Mathlib.Topology.Algebra.ProperAction.Basic
 import P2M.Util
 namespace P2MW.S_CuspForm_petersson_self_eq_zero_iff
 

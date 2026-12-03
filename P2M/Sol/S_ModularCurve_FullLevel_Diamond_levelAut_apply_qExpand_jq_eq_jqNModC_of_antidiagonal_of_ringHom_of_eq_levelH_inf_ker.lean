@@ -1,14 +1,22 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.BrauerGroup.Defs
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.GroupWithZero.Action.ConjAct
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Analysis.Complex.UnitDisc.Basic
+import Mathlib.Data.Int.Star
+import Mathlib.ModelTheory.Graph
+import Mathlib.NumberTheory.Pell
+import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+import Mathlib.Probability.Kernel.Defs
 import Mathlib
 import Definitions.Def_ModularCurve_FullLevelJacobian
 import Definitions.Def_ModularCurve_FullLevelLevelAutAt
 import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularForm_HeckeOperator
 import Theorems.Thm_UpperHalfPlane_qCoeff_comp_heckeDiagMatrix_smul
 import Theorems.Thm_ModularCurve_coeffEmb_qExpand
 import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import P2M.Util
 namespace P2MW.S_ModularCurve_FullLevel_Diamond_levelAut_apply_qExpand_jq_eq_jqNModC_of_antidiagonal_of_ringHom_of_eq_levelH_inf_ker
 
 open scoped MatrixGroups ModularForm

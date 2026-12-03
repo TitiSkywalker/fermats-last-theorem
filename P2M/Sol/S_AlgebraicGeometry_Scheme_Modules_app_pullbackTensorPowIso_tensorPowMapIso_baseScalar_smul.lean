@@ -1,6 +1,5 @@
 import Definitions.Def_AlgebraicGeometry_GradedOAlgebraSectionRing
 import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_app_pullbackTensorPowIso_tensorPowMapIso_baseScalar_smul
 
 set_option autoImplicit false

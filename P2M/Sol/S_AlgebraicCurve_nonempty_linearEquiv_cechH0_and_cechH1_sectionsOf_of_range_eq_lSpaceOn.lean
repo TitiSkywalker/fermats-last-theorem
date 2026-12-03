@@ -1,13 +1,23 @@
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.GroupTheory.Nilpotent
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.WittVector.Isocrystal
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Definitions.Def_AlgebraicCurve_CurveModel
 import Definitions.Def_AlgebraicCurve_PlacesOf
 import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
-import Definitions.Def_AlgebraicGeometry_TwoChartCech
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
 import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
 import P2M.Sol.S_AlgebraicCurve_eq_of_range_stalk_eq
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_nonempty_linearEquiv_cechH0_and_cechH1_sectionsOf_of_range_eq_lSpaceOn
 
 set_option autoImplicit false

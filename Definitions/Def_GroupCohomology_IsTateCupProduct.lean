@@ -1,3 +1,5 @@
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.Data.Num.Lemmas
 import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
 import Definitions.Def_GroupCohomology_TateSeam

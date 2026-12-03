@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_GroupCohomology_Kummer
 import Theorems.Thm_groupCohomology_Kummer_kummerCocycle_mul_eq_of_apply_eq
-import P2M.Util
 namespace P2MW.S_groupCohomology_Kummer_kummerCocycle_mul_eq_of_mem_fixingSubgroup_adjoin
 
 set_option autoImplicit false

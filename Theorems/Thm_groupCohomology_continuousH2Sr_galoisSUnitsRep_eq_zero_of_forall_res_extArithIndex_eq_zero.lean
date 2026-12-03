@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_ContinuousH2Map
 import Definitions.Def_GroupCohomology_GaloisSUnits
 import P2M.Util
 import P2M.Sol.S_groupCohomology_continuousH2Sr_galoisSUnitsRep_eq_zero_of_forall_res_extArithIndex_eq_zero

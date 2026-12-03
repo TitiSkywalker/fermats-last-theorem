@@ -8,7 +8,6 @@ import Theorems.Thm_TateCurve_ks17_C2_exports
 import Theorems.Thm_TateCurve_ks17_C3_exports
 import Theorems.Thm_TateCurve_ks17_D2_exports
 import Theorems.Thm_TateCurve_ks17_D3_exports
-import P2M.Util
 namespace P2MW.S_TateCurve_symAdd_sum_regional
 attribute [-simp] WeierstrassCurve.Affine.Point.netCol_one WeierstrassCurve.Affine.Point.xOrZero_zero WeierstrassCurve.Affine.Point.netPairing_zero_right WeierstrassCurve.Affine.Point.netW20_some WeierstrassCurve.Affine.Point.netCol_zero WeierstrassCurve.Affine.Point.netPairing_zero_left WeierstrassCurve.Affine.Point.xOrZero_some WeierstrassCurve.Affine.Point.netW20_zero
 

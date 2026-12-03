@@ -1,9 +1,13 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 import P2M.Sol.S_MvPowerSeries_finite_flat_exists_basis_substAlgHom_of_finite_quotient
 import P2M.Sol.S_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
 import Theorems.Thm_MvPowerSeries_span_range_X_eq_ker_constantCoeff
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_HasKernelOfDegree_comp_map_of_field
 attribute [-instance] instTopologicallyFGOfFiniteType
 

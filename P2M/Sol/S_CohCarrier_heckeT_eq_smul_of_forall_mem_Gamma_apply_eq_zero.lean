@@ -1,3 +1,13 @@
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.GroupTheory.Focal
+import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
+import Mathlib.ModelTheory.Graph
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib
 import Definitions.Def_CohCarrier_Level
 import Definitions.Def_CohCarrier_Lower
@@ -5,7 +15,6 @@ import P2M.Sol.S_ModularCurve_surjective_specialLinearGroup_map_zmod
 import Theorems.Thm_CohCarrier_heckeT_eq_smul_of_forall_mem_Gamma_apply_eq_zero_of_not_dvd
 import Theorems.Thm_CohCarrier_iDeg_heckeT_comm_of_coprime
 import Theorems.Thm_CohCarrier_heckeT_iDeg_interchange
-import P2M.Util
 namespace P2MW.S_CohCarrier_heckeT_eq_smul_of_forall_mem_Gamma_apply_eq_zero
 
 set_option autoImplicit false

@@ -1,7 +1,9 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import P2M.Sol.S_AlgebraicGeometry_existsUnique_comp_eq_of_isPullback_of_faithfullyFlat
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_comp_eq_mul_of_isPullback_of_faithfullyFlat
 
 set_option autoImplicit false

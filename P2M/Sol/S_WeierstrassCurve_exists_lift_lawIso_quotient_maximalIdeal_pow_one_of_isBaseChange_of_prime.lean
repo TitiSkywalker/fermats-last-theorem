@@ -1,3 +1,6 @@
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import Definitions.Def_FormalGroup_NSeries
 import Definitions.Def_FormalGroup_DrinfeldBasis
@@ -5,8 +8,6 @@ import Definitions.Def_FormalGroup_PointTransport
 import Definitions.Def_WeierstrassCurve_FormalGroupLaw
 import Definitions.Def_WeierstrassCurve_FormalGroup
 import Theorems.Thm_WeierstrassCurve_formalW_map_and_formalGroupLawFixed_map
-import Theorems.Thm_FormalGroup_LawHom_exists_isBaseChange_series_eq_map
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_exists_lift_lawIso_quotient_maximalIdeal_pow_one_of_isBaseChange_of_prime
 
 set_option autoImplicit false

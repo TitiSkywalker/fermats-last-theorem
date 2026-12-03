@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_SheafOfModules_MonoidalV2
 import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_tensor_hom_ext_monoidalV2
 
 set_option autoImplicit false

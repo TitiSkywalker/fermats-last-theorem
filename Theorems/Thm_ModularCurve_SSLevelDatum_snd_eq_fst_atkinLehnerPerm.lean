@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_SSDegeneracyHecke
-import P2M.Util
 import P2M.Sol.S_ModularCurve_SSLevelDatum_snd_eq_fst_atkinLehnerPerm
 
 set_option autoImplicit false

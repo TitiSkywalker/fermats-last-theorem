@@ -1,6 +1,6 @@
 import Definitions.Def_ModularCurve_ComponentGroupKirchhoff
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
 import Theorems.Thm_ModularCurve_natCard_componentGroup_eq_natAbs_det
-import P2M.Util
 namespace P2MW.S_ModularCurve_natCard_componentGroup_eq_natAbs_det_diffChar
 
 open ModularCurve Module

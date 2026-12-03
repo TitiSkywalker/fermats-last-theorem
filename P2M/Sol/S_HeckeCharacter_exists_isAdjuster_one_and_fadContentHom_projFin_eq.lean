@@ -1,6 +1,5 @@
 import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
 import Theorems.Thm_HeckeCharacter_count_coe_fadContentHom
-import P2M.Util
 namespace P2MW.S_HeckeCharacter_exists_isAdjuster_one_and_fadContentHom_projFin_eq
 
 set_option autoImplicit false

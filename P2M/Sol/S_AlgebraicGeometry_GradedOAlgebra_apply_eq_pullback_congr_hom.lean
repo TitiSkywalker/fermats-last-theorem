@@ -1,6 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_GradedOAlgebraSectionRing
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_GradedOAlgebra_apply_eq_pullback_congr_hom
 
 set_option autoImplicit false

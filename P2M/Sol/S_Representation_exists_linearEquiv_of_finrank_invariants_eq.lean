@@ -1,8 +1,13 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import P2M.Sol.S_Nat_eq_of_forall_dvd_sum_divisors_eq
 import P2M.Sol.S_Polynomial_finrank_torsionBy_X_pow_sub_one_eq_sum_finrank_torsionBy_cyclotomic
 import P2M.Sol.S_Polynomial_nonempty_linearEquiv_of_finrank_torsionBy_cyclotomic_eq
-import P2M.Util
 
 namespace P2MW.S_Representation_exists_linearEquiv_of_finrank_invariants_eq
 

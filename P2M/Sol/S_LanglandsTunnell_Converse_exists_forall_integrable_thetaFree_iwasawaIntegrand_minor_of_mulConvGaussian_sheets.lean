@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_LanglandsTunnell_JLConverse
 import Definitions.Def_LanglandsTunnell_ArchBaseChange
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_Converse_exists_forall_integrable_thetaFree_iwasawaIntegrand_minor_of_mulConvGaussian_sheets
 
 set_option autoImplicit false

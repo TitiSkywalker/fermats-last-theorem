@@ -1,13 +1,19 @@
 import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.RingTheory.LocalRing.Defs
-import Mathlib.RingTheory.Polynomial.Dickson
+import Mathlib.Algebra.CharP.Algebra
+import Mathlib.Algebra.CharP.Lemmas
+import Mathlib.Algebra.EuclideanDomain.Field
+import Mathlib.Algebra.Polynomial.Derivative
+import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.Algebra.Ring.NegOnePow
+import Mathlib.RingTheory.Polynomial.Basic
+import Mathlib.Tactic.LinearCombination
 import Mathlib.RingTheory.Localization.AtPrime.Basic
 import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.Tactic.ComputeDegree
 import P2M.Util
+import Mathlib.LinearAlgebra.Dual.Lemmas
 
 namespace P2MW.S_InertiaOrderTransport_exists_localDomain_splits
 

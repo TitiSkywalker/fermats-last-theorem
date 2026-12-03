@@ -1,6 +1,6 @@
 import Definitions.Def_ModularCurve_TateFormal
+import Definitions.Def_ModularCurve_JqCoeff
 import Theorems.Thm_ModularCurve_eisenstein4_cube_sub_mk_sq
-import P2M.Util
 namespace P2MW.S_ModularCurve_j_map_qExpand_tateLaurent
 
 set_option autoImplicit false

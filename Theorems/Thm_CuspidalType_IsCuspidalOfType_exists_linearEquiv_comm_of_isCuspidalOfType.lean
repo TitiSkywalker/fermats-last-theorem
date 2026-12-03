@@ -1,6 +1,4 @@
 import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Mathlib.RepresentationTheory.Basic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 import P2M.Util
 import P2M.Sol.S_CuspidalType_IsCuspidalOfType_exists_linearEquiv_comm_of_isCuspidalOfType
 

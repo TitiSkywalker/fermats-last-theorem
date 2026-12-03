@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import P2M.Util
 namespace P2MW.S_ModularCurve_JHNeronObjectAtP_smul_eq_nsmul_of_mem_toricPts_of_mem_inertiaSubgroupIn
 
 set_option autoImplicit false

@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_CycSubRootBridgeN
 import Definitions.Def_ModularCurve_SpecialisationBridge
-import P2M.Util
 import P2M.Sol.S_ModularCurve_TatePoint_b3Act_dictN_of_monodromy
 
 open scoped Classical

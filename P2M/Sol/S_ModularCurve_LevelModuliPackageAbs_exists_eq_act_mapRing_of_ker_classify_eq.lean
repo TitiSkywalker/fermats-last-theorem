@@ -5,7 +5,6 @@ import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
 
 import P2M.Sol.S_AlgHom_exists_rangeRestrict_factor_of_ker_eq
 import Theorems.Thm_ModularCurve_RigidWeierstrassData_exists_eq_act_of_mk_eq_mk
-import P2M.Util
 namespace P2MW.S_ModularCurve_LevelModuliPackageAbs_exists_eq_act_mapRing_of_ker_classify_eq
 
 set_option autoImplicit false

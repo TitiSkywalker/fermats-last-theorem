@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_NodeDepth
 import Definitions.Def_ModularCurve_UVCrossingModel
-import P2M.Util
 import P2M.Sol.S_ModularCurve_PlaceSpecialization_ProlongationTuple_card_le_finrank_quotient_of_forall_ker_eq
 
 set_option autoImplicit false

@@ -1,7 +1,11 @@
 import Definitions.Def_CerednikDrinfeld_QMModuli
-import Mathlib.AlgebraicGeometry.Morphisms.Etale
+import Mathlib.Analysis.Normed.Algebra.TrivSqZeroExt
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.DualNumber
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
 import P2M.Sol.S_AlgebraicGeometry_existsUnique_comp_eq_of_etale_of_isLocalRing_of_surjective_of_isNilpotent
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_act_trace_of_etale
 
 set_option autoImplicit false

@@ -1,12 +1,8 @@
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
 import Mathlib
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+import Definitions.Def_M4aHerbrand_IdeleClassVocab
 import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_NumberField_ArchimedeanIdeleModule
-import Definitions.Def_NumberField_SIdeleModule
-import Definitions.Def_NumberField_PlaceAbove
-import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
 import P2M.Sol.S_groupCohomology_nonempty_linearEquiv_of_iso_res_mulEquiv
-import P2M.Util
 
 namespace P2MW.S_M4aHerbrand_exists_map_eq_map_res_ideles
 set_option autoImplicit false

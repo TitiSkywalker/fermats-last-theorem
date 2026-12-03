@@ -2,6 +2,7 @@ import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
 import Definitions.Def_NumberField_TateGlobalZeta
 import Definitions.Def_M4aHerbrand_GenuineDescent
 import P2M.Util
+import Lean
 import P2M.Sol.S_NumberField_TateGlobal_finprod_mem_primeFibre_localChar_comp_idelicNorm_apply_neg_one
 
 set_option autoImplicit false

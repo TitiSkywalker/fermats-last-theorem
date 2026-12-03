@@ -1,12 +1,5 @@
 import P2M.Sol.S_DeligneSerre_exists_eigenvector_of_mem_minimalPrimes_of_faithfulSMul
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
-import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Algebra.Module.Torsion.Basic
-import P2M.Util
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.Data.Complex.Basic
 
 namespace P2MW.S_DeligneSerre_exists_eigencharacter_of_annihilator_le
 

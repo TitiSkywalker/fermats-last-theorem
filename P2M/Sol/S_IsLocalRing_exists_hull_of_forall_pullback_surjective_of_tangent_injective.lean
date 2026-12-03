@@ -1,3 +1,13 @@
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.LinearAlgebra.RootSystem.Hom
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.RingTheory.DualNumber
+import Mathlib.RingTheory.Etale.Finite
+import Mathlib.RingTheory.HopfAlgebra.Quotient
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import P2M.Sol.S_IsLocalRing_isLocalRing_and_isArtinianRing_equalizer_of_comp_algebraMap_eq_residue
 import P2M.Sol.S_IsLocalRing_exists_trivSqZeroExt_forall_exists_algHom_dualNumber_of_forall_pullback_surjective_of_tangent_injective
@@ -8,7 +18,6 @@ import P2M.Sol.S_MvPowerSeries_exists_algHom_apply_X_eq
 import P2M.Sol.S_MvPowerSeries_algHom_ext_of_apply_X_mem
 import P2M.Sol.S_MvPowerSeries_isAdicComplete_maximalIdeal
 import P2M.Sol.S_MvPowerSeries_isNoetherianRing_of_finite
-import P2M.Util
 
 namespace P2MW.S_IsLocalRing_exists_hull_of_forall_pullback_surjective_of_tangent_injective
 

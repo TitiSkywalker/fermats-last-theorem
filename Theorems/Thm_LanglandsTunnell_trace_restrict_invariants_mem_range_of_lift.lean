@@ -5,8 +5,6 @@ import Definitions.Def_Deformations_MatrixRepresentation
 import Definitions.Def_LanglandsTunnell_ExplicitLift
 import Definitions.Def_GaloisRep_ModThreeCyclotomic
 import Definitions.Def_ModularForm_EisensteinChiNegThree
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_FrobeniusTrace
 import P2M.Util
 import P2M.Sol.S_LanglandsTunnell_trace_restrict_invariants_mem_range_of_lift
 

@@ -1,7 +1,10 @@
 import Mathlib
-import Definitions.Def_ModularCurve_QAdicPlaceMod
+import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+import Definitions.Def_ModularCurve_JqCoeff
+import P2M.Util
 import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
-import Definitions.Def_ModularCurve_SpecializeModuli
+import Theorems.Thm_ModularCurve_transcendental_jqModC
+import P2M.Sol.S_ModularCurve_transcendental_jqModC
 import Definitions.Def_AlgebraicCurve_PlaceEvaluation
 import Theorems.Thm_AlgebraicCurve_Place_evalAt_congr
 import Theorems.Thm_AlgebraicCurve_Place_evalAt_ne_zero

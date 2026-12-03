@@ -1,6 +1,14 @@
-import Definitions.Def_FLTPrelim_Modularity
+import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
+import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+import Mathlib.Combinatorics.Matroid.Init
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import Mathlib.MeasureTheory.Integral.Bochner.L1
 import Mathlib.Algebra.Field.ZMod
-import Mathlib.Tactic.LinearCombination
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 
 set_option autoImplicit false
 

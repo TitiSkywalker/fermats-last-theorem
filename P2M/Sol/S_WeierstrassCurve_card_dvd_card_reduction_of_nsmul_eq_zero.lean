@@ -1,20 +1,24 @@
 import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
 import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.RingTheory.DedekindDomain.Dvr
-import Mathlib.RingTheory.Localization.AtPrime.Basic
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.Int.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
-import Mathlib.Data.ZMod.QuotientRing
-import Mathlib.GroupTheory.Coset.Card
 import Mathlib.Tactic.NormNum.Prime
 import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
 import Definitions.Def_EllipticCurve_PointReduction
 import Theorems.Thm_WeierstrassCurve_reducePoint_add
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.Normed.Field.UnitBall
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Data.Num.Lemmas
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.WittVector.DiscreteValuationRing
+import Mathlib.Tactic.ENatToNat
 import Theorems.Thm_WeierstrassCurve_eq_zero_of_smul_eq_zero_of_reducePoint_eq_zero
-import P2M.Util
-import Mathlib
 
 namespace P2MW.S_WeierstrassCurve_card_dvd_card_reduction_of_nsmul_eq_zero
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly

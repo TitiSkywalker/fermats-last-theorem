@@ -1,6 +1,7 @@
 import Definitions.Def_AutomorphicForm_ArchLowestWeight
 import Definitions.Def_AutomorphicForm_ArchDerivCasimir
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_isArchSmoothAt_of_mdifferentiable_cpow_mul_descent_of_hasArchCharacterAt
 
 set_option autoImplicit false

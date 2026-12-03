@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_SpecializationMap
-import P2M.Util
 import P2M.Sol.S_ModularCurve_CharPModel_FibreModel_place_eq_of_forall_finChart_mem_nonunits_iff
 
 open AlgebraicCurve ModularCurve CharPModel

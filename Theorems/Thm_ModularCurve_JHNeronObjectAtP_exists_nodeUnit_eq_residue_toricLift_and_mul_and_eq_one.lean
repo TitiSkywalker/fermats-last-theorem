@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import P2M.Util
 import P2M.Sol.S_ModularCurve_JHNeronObjectAtP_exists_nodeUnit_eq_residue_toricLift_and_mul_and_eq_one
 
 set_option autoImplicit false

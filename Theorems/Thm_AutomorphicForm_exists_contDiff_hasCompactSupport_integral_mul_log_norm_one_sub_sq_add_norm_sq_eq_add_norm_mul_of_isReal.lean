@@ -1,5 +1,4 @@
 import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_NumberField_AdelicLevel
 import P2M.Util
 import P2M.Sol.S_AutomorphicForm_exists_contDiff_hasCompactSupport_integral_mul_log_norm_one_sub_sq_add_norm_sq_eq_add_norm_mul_of_isReal
 

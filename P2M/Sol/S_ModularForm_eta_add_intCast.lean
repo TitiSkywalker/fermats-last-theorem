@@ -1,5 +1,4 @@
 import Mathlib.NumberTheory.ModularForms.DedekindEta
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import P2M.Util
 
 namespace P2MW.S_ModularForm_eta_add_intCast

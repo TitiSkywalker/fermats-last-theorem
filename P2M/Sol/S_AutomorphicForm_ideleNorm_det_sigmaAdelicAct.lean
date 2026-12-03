@@ -1,6 +1,7 @@
 import Definitions.Def_AutomorphicForm_SigmaAdelicAction
 import Definitions.Def_NumberField_TateGlobalZeta
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_ideleNorm_det_sigmaAdelicAct
 
 set_option autoImplicit false

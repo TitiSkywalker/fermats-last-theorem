@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDifferentialsModL
-import P2M.Util
 import P2M.Sol.S_ModularCurve_IsInfReductionMap_mem_span_tmul_intTwoCuspReduce_of_apply_eq_zero
 
 set_option autoImplicit false

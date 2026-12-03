@@ -1,10 +1,19 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.PiTensorProduct
 import Mathlib
 import Definitions.Def_WeierstrassCurve_Velu
 import Definitions.Def_WeierstrassCurve_VeluQuotientMap
 import Definitions.Def_WeierstrassCurve_VeluPointMap
 import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
 import Theorems.Thm_WeierstrassCurve_isOddVeluSet_oddOrderSummingSet
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_veluPointHom_surjective_of_isAlgClosed
 
 set_option autoImplicit false

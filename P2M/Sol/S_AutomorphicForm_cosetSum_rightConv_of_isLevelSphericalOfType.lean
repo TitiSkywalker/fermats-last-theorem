@@ -2,6 +2,7 @@ import Definitions.Def_AutomorphicForm_CuspidalConstituent
 import Definitions.Def_AutomorphicForm_ArchSpherical
 import Definitions.Def_AdelicDock_LocalEmbedding
 import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
+import Lean
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_cosetSum_rightConv_of_isLevelSphericalOfType
 

@@ -1,7 +1,13 @@
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Geometry.Manifold.Sheaf.Smooth
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_PresheafOfModules_InternalHom
 import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_ModulesTensorPow
+import Definitions.Def_AlgebraicGeometry_ModulesTensorPowV2
+import Definitions.Def_SheafOfModules_MonoidalV2
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

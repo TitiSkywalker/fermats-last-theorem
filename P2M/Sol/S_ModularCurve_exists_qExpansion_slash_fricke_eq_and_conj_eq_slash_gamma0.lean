@@ -1,8 +1,8 @@
+import Mathlib.Algebra.GroupWithZero.Action.ConjAct
+import Mathlib.Algebra.Order.Ring.StandardPart
 import Mathlib
 import P2M.Sol.S_ModularCurve_exists_qExpansion_S_smul_eq_and_conj_eq_of_ratCast_qExpansion
 import P2M.Sol.S_ModularForm_exists_weight_one_gamma1_three_slash_fricke_eq_smul
-import P2M.Sol.S_ModularCurve_surjective_specialLinearGroup_map_zmod
-import P2M.Util
 
 namespace P2MW.S_ModularCurve_exists_qExpansion_slash_fricke_eq_and_conj_eq_slash_gamma0
 

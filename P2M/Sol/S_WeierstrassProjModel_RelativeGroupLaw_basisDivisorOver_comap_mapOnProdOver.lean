@@ -1,8 +1,7 @@
+import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
 import Mathlib
 import Definitions.Def_WeierstrassCurve_DrinfeldBasisRelative
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
 import Theorems.Thm_AlgebraicGeometry_prodKerGraph_comap_mapOnProdOver
-import P2M.Util
 namespace P2MW.S_WeierstrassProjModel_RelativeGroupLaw_basisDivisorOver_comap_mapOnProdOver
 
 set_option autoImplicit false

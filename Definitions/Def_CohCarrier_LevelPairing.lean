@@ -1,6 +1,8 @@
 import Definitions.Def_CohCarrier_Level
 import Definitions.Def_HeckeModule_IharaRungDatum
-import Definitions.Def_HeckeModule_IharaDataAt
+import Definitions.Def_IharaLemma_IdempotentSplitting
+import Mathlib.RingTheory.Idempotents
+import Mathlib.RingTheory.Localization.AtPrime.Basic
 
 set_option autoImplicit false
 

@@ -1,8 +1,6 @@
 import Definitions.Def_NumberField_AdelicFourier
 import Definitions.Def_NumberField_AdelicBox
 import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Mathlib.NumberTheory.NumberField.Discriminant.Different
-import Mathlib.Algebra.Module.ZLattice.Covolume
 import P2M.Util
 import P2M.Sol.S_NumberField_AdelicFourier_forall_addChar_finitePart_mul_eq_one_iff_mem_traceDual
 

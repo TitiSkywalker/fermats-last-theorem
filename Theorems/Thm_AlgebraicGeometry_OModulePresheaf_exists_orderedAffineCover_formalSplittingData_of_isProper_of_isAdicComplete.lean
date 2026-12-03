@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
 import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_OModulePresheaf_exists_orderedAffineCover_formalSplittingData_of_isProper_of_isAdicComplete
 

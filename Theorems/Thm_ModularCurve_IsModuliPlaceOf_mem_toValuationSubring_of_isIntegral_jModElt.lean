@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_ModuliPlace
-import P2M.Util
 import P2M.Sol.S_ModularCurve_IsModuliPlaceOf_mem_toValuationSubring_of_isIntegral_jModElt
 
 set_option autoImplicit false

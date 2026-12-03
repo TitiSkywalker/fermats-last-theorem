@@ -2,6 +2,7 @@ import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
 import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Formula
 import P2M.Util
 import P2M.Sol.S_WeierstrassProjModel_kw_a2_checks_crossYZ
+import Lean
 
 open WeierstrassProjModel MvPolynomial
 

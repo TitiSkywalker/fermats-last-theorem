@@ -9,6 +9,7 @@ import Definitions.Def_AutomorphicForm_FactorizableTestFn
 
 import Definitions.Def_M4aHerbrand_ArchSemilocal
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_sum_mult_mul_log_one_add_norm_archEval_archIdent_smul_inv_eq_and_sum_mult_eq_finrank_mul
 
 set_option autoImplicit false

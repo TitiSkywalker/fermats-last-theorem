@@ -1,7 +1,8 @@
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import P2M.Sol.S_IsRegularLocalRing_adjoinRoot_of_monic_of_coeff_mem_maximalIdeal_of_coeff_zero_not_mem_sq
 import P2M.Sol.S_IsRegularLocalRing_isDomain
-import P2M.Util
 
 namespace P2MW.S_Polynomial_exists_isDiscreteValuationRing_algebra_adjoin_eq_top_forall_exists_algHom_map_eq_one_sub_of_sum_range_pow_eq_zero
 

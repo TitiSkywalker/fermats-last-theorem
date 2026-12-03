@@ -1,10 +1,16 @@
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_MvFormalGroup_IsShiftBy
 import P2M.Sol.S_IsLocalRing_existsUnique_forall_eq_sum_smul_of_forall_coeff_mem_range
 import Theorems.Thm_MvFormalGroup_mem_firstOrderCocycles_iff
 import P2M.Sol.S_MvPowerSeries_smul_eq_smul_of_forall_coeff_sub_mem_of_forall_mul_eq_zero
-import Theorems.Thm_MvPowerSeries_subst_add_sum_smul_eq_add_sum_smul_mul_subst_pderiv
-import P2M.Util
 namespace P2MW.S_MvFormalGroup_Deformation_existsUnique_isShiftBy
 
 set_option autoImplicit false

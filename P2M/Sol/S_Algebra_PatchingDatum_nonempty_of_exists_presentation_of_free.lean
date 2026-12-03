@@ -1,12 +1,8 @@
 import Definitions.Def_Algebra_PatchingDatum
 import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
-import Mathlib.Algebra.Ring.GeomSum
 import P2M.Sol.S_MvPowerSeries_exists_algHom_apply_X_eq
 import P2M.Sol.S_MvPowerSeries_isAdicComplete_maximalIdeal
 import P2M.Sol.S_MvPowerSeries_exists_coords_of_quotient_span_finite_free
-import P2M.Util
 namespace P2MW.S_Algebra_PatchingDatum_nonempty_of_exists_presentation_of_free
 
 universe u

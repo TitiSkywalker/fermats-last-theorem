@@ -4,7 +4,6 @@ import Definitions.Def_DedekindDomain_Completion_BaseChange
 import Definitions.Def_M4aHerbrand_GenuineDescent
 import Theorems.Thm_NumberField_PlaceTransport_under_smul
 import Theorems.Thm_NumberField_PlaceTransport_transport_adicCompletionSemialgHom
-import P2M.Util
 namespace P2MW.S_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_snd_apply
 
 set_option autoImplicit false

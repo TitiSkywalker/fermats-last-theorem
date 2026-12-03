@@ -1,3 +1,8 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Data.Int.Star
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_WeierstrassCurve_ProjModel
 import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal

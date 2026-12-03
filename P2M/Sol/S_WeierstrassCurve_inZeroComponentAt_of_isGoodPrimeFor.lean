@@ -3,9 +3,6 @@ import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_EllipticCurve_ZeroComponentAt
 import Theorems.Thm_WeierstrassCurve_nonsingular_residue_of_isGoodPrimeFor
 import P2M.Sol.S_WeierstrassCurve_mem_valuationSubring_of_equation
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_inZeroComponentAt_of_isGoodPrimeFor
 
 set_option autoImplicit false

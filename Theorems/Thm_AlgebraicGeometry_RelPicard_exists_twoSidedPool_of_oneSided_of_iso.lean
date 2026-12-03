@@ -6,7 +6,6 @@ import Definitions.Def_AlgebraicGeometry_RelPicardChartSections
 import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
 import Definitions.Def_SheafOfModules_Monoidal
 import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_RelPicard_exists_twoSidedPool_of_oneSided_of_iso
 
 set_option autoImplicit false

@@ -1,8 +1,9 @@
+import Mathlib.NumberTheory.DirichletCharacter.Orthogonality
+import Mathlib.Probability.Kernel.Defs
 import Mathlib
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_FLTPrelim_Modularity
 import Theorems.Thm_ModularForm_exists_weightOne_eisenstein_qCoeff_eq_of_isPrimitive_of_odd
-import P2M.Util
 namespace P2MW.S_ModularForm_exists_isIntegralQExp_gamma1_weight_add_one_map_zmod_eq
 
 set_option autoImplicit false

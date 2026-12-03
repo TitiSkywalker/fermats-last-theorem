@@ -1,8 +1,15 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.GroupTheory.FiniteIndexNormalSubgroup
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.Order.Category.Semilat
+import Mathlib.RepresentationTheory.Coinduced
+import Mathlib.Tactic.Polynomial.Basic
 import Definitions.Def_ExtEndgame_ProductionDatum
 import Definitions.Def_ExtCitation_LocalLevelSubgroupsPD
 import P2M.Sol.S_Representation_exists_isGalois_level_forall_apply_eq_self
 import Theorems.Thm_groupCohomology_exists_level_ofChar_cycloChar_comp
-import P2M.Util
 namespace P2MW.S_groupCohomology_exists_level_sylow_of_primeLocal
 
 set_option autoImplicit false

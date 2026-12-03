@@ -1,10 +1,10 @@
+import Mathlib.Computability.TuringMachine.Computable
 import Mathlib
 import Definitions.Def_Submodule_FiniteAdeleBox
 import Definitions.Def_Submodule_LocalBox
 import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
 import Theorems.Thm_Submodule_finiteAdeleBox_ofFiniteIdele
 import Theorems.Thm_Submodule_exists_forall_finiteAdeleEvalAt_eq
-import P2M.Util
 namespace P2MW.S_Submodule_mem_localBox_ofFiniteIdele_iff
 
 set_option autoImplicit false

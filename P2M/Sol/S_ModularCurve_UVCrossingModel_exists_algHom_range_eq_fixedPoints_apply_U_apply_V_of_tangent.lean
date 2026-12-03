@@ -1,10 +1,19 @@
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.AdicCompletion.Noetherian
+import Mathlib.RingTheory.HopfAlgebra.Quotient
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import Definitions.Def_ModularCurve_UVCrossingModel
 import Theorems.Thm_ModularCurve_UVCrossingModel_exists_unit_eigen_of_tangent
 import Theorems.Thm_ModularCurve_UVCrossingModel_exists_algEquiv_apply_U_eq_mul
 import Theorems.Thm_ModularCurve_UVCrossingModel_exists_powMap_range_eq_fixedPoints
 import P2M.Sol.S_MvPowerSeries_algHom_ext_of_apply_X_mem
-import P2M.Util
 namespace P2MW.S_ModularCurve_UVCrossingModel_exists_algHom_range_eq_fixedPoints_apply_U_apply_V_of_tangent
 
 set_option autoImplicit false

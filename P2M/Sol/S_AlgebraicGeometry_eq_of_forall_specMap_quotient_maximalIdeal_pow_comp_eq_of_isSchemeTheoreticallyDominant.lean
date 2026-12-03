@@ -1,6 +1,20 @@
+import Mathlib.AlgebraicGeometry.Group.Abelian
+import Mathlib.AlgebraicTopology.ModelCategory.Basic
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Kernels
+import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Basic
+import Mathlib.CategoryTheory.Enriched.Limits.HasConicalTerminal
+import Mathlib.CategoryTheory.Galois.Basic
+import Mathlib.CategoryTheory.Limits.Shapes.Preorder.HasIterationOfShape
+import Mathlib.CategoryTheory.Pi.Monoidal
+import Mathlib.CategoryTheory.Presentable.LocallyPresentable
+import Mathlib.CategoryTheory.RegularCategory.Basic
+import Mathlib.CategoryTheory.Sites.LocalSite
+import Mathlib.CategoryTheory.Triangulated.Pretriangulated
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Order.SuccPred.Tree
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_exists_mem_and_iota_comp_eq_of_forall_specMap_quotient_maximalIdeal_pow_comp_eq
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_eq_of_forall_specMap_quotient_maximalIdeal_pow_comp_eq_of_isSchemeTheoreticallyDominant
 
 set_option autoImplicit false

@@ -1,5 +1,4 @@
 import Definitions.Def_CerednikDrinfeld_QMStructureOnPolarised
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_PolarisedAbelianScheme_QMStructure_withFullLevel_isPullback_of_packages_of_isPullback
 
 set_option autoImplicit false

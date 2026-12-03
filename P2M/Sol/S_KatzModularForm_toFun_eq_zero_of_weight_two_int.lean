@@ -1,7 +1,32 @@
 import Definitions.Def_ModularForm_KatzLevelOne
 import Definitions.Def_ModularCurve_LaurentCoeff
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.AlgebraicGeometry.AffineScheme
+import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.FinEnum
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.Data.Nat.Cast.SetInterval
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.GroupTheory.MonoidLocalization.Order
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Theorems.Thm_ModularCurve_map_coeffMap_tateLaurent
-import P2M.Util
 namespace P2MW.S_KatzModularForm_toFun_eq_zero_of_weight_two_int
 
 set_option autoImplicit false

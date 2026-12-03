@@ -1,8 +1,13 @@
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Combinatorics.SimpleGraph.Extremal.Turan
+import Mathlib.Topology.Algebra.Group.Matrix
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodMap
 import P2M.Sol.S_ModularGroup_exists_apply_eq_sub_of_apply_neg_eq
 import P2M.Sol.S_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
-import P2M.Util
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.SimpUtil
 namespace P2MW.S_ModularCurve_CupPairing_exists_isParabolicHom_eq_sub_of_forall_finsum_eq_zero
 
 set_option autoImplicit false

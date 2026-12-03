@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import P2M.Util
 import P2M.Sol.S_NeronSpecialFibreInfra_exists_mapDomainRingHom_comp_eq_comp_of_comp_one_of_forall_torsion_mul
 
 set_option autoImplicit false

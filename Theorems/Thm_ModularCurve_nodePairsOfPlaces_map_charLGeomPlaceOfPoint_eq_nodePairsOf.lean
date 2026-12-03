@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_SupersingularNodePlaces
 import Definitions.Def_ModularCurve_SupersingularNodes
-import P2M.Util
 import P2M.Sol.S_ModularCurve_nodePairsOfPlaces_map_charLGeomPlaceOfPoint_eq_nodePairsOf
 
 set_option autoImplicit false

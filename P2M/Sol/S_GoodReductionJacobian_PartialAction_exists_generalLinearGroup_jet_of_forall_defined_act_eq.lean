@@ -1,3 +1,13 @@
+import Mathlib.AlgebraicGeometry.QuasiAffine
+import Mathlib.CategoryTheory.Groupoid.Grpd.Basic
+import Mathlib.CategoryTheory.Groupoid.VertexGroup
+import Mathlib.CategoryTheory.Limits.SmallComplete
+import Mathlib.CategoryTheory.Monoidal.Cartesian.Normal
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.LinearAlgebra.SymplecticGroup
+import Mathlib.NumberTheory.NumberField.CMField
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
@@ -5,7 +15,6 @@ import Definitions.Def_GoodReductionJacobian_PartialAction
 import P2M.Sol.S_AlgebraicGeometry_isPushout_appTop_pullback_fst_appTop_pullback_snd_of_flat
 import P2M.Sol.S_IsLocalRing_moduleFinite_quotient_maximalIdeal_pow_of_residueField_map_surjective
 import P2M.Sol.S_AlgebraicGeometry_exists_comp_specMap_quotient_maximalIdeal_pow_eq_of_section_comp_eq
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_PartialAction_exists_generalLinearGroup_jet_of_forall_defined_act_eq
 
 set_option autoImplicit false

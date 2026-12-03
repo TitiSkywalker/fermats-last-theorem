@@ -1,7 +1,6 @@
 import Definitions.Def_LanglandsTunnell_HonestLDatum
 import Theorems.Thm_LanglandsTunnell_Converse_MellinUniqueness_eq_of_laplace_eq_of_boundedOnStrips
 import Mathlib.Topology.ContinuousMap.StoneWeierstrass
-import P2M.Util
 namespace P2MW.S_LanglandsTunnell_Converse_MellinUniqueness_eq_of_forall_continuous_char_exists_laplace_eq
 
 set_option autoImplicit false

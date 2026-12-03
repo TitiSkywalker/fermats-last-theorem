@@ -1,7 +1,10 @@
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
 import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_deligneDatum_line_eq_inEdgeChart_of_isNilpotent
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_nonempty_corep_and_nonempty_omega_of_isAlgClosed
 attribute [-instance] CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₀
 

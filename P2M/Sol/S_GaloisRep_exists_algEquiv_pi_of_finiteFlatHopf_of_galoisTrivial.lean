@@ -1,10 +1,9 @@
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
 import Mathlib
 import Definitions.Def_GaloisRep_Flat
 import P2M.Sol.S_HopfAlgebra_exists_algEquiv_pi_of_injective_points_of_finrank_eq
 import Theorems.Thm_GaloisRep_apply_mem_range_algebraMap_of_galoisTrivial
 import Theorems.Thm_GaloisRep_irreducible_natCast_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import P2M.Util
 namespace P2MW.S_GaloisRep_exists_algEquiv_pi_of_finiteFlatHopf_of_galoisTrivial
 
 set_option autoImplicit false

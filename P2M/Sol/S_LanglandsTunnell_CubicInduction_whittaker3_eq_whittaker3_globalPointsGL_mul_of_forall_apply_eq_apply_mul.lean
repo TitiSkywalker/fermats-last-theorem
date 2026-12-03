@@ -1,5 +1,6 @@
 import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
 import Theorems.Thm_NumberField_AdelicBox_integral_cond_adelicBox_comp_mul_algebraMap
+import Lean
 import P2M.Util
 namespace P2MW.S_LanglandsTunnell_CubicInduction_whittaker3_eq_whittaker3_globalPointsGL_mul_of_forall_apply_eq_apply_mul
 

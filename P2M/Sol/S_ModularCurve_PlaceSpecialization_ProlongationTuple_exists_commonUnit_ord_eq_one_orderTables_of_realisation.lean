@@ -1,13 +1,20 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.ConjSqrt
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.Set.FiniteExhaustion
+import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+import Mathlib.Geometry.Convex.Hull
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.Category.OmegaCompletePartialOrder
+import Mathlib.Order.CountableSupClosed
+import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib
 import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_ModularCurve_GlueData
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import P2M.Util
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_commonUnit_ord_eq_one_orderTables_of_realisation
 set_option Elab.async false
 set_option autoImplicit false

@@ -1,7 +1,7 @@
 import Mathlib.RingTheory.Ideal.Maps
 import Mathlib.Algebra.Module.LocalizedModule.Basic
-import Mathlib.RingTheory.Localization.Defs
 import P2M.Util
+import Mathlib.Algebra.Module.Torsion.Field
 
 namespace P2MW.S_IharaLemma_isLocalizedModule_comap_primeCompl
 

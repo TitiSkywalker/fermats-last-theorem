@@ -4,7 +4,6 @@ import Definitions.Def_AlgebraicGeometry_ModulesLocallyFreeOfRank
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Definitions.Def_SheafOfModules_Monoidal
 import Definitions.Def_AlgebraicGeometry_ModulesWedge
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_epi_whiskerRight_wedgeVec_of_shortExact
 
 set_option autoImplicit false

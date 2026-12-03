@@ -1,6 +1,20 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicGeometry.Morphisms.Finite
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.FinEnum
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.Category.CompleteLat
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Topology.Category.Compactum
 import Mathlib
-import Definitions.Def_AlgebraicGeometry_ThetaAdaptedFrame
-import Definitions.Def_AlgebraicGeometry_ProjSpace
+import Definitions.Def_AlgebraicGeometry_ThetaGroupAction
+import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
+import Definitions.Def_AlgebraicGeometry_PolarisedAbelianSchemeOfType
 import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_isAffineOpen_forall_mem_forall_preimage_eq_of_isSeparated_of_finset

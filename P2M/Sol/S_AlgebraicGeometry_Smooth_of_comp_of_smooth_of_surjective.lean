@@ -1,7 +1,6 @@
 import Mathlib
 import Theorems.Thm_AlgebraicGeometry_LocallyOfFinitePresentation_of_comp_of_flat_of_surjective
 import Theorems.Thm_AlgebraicGeometry_Smooth_of_comp_of_smooth_of_surjective_of_locallyOfFinitePresentation
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Smooth_of_comp_of_smooth_of_surjective
 

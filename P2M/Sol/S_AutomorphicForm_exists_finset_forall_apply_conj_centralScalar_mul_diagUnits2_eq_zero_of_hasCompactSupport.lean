@@ -2,6 +2,7 @@ import Definitions.Def_AutomorphicForm_AdelicLsXi
 import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
 import Mathlib.Topology.Algebra.Support
 import P2M.Sol.S_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
+import Lean
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_exists_finset_forall_apply_conj_centralScalar_mul_diagUnits2_eq_zero_of_hasCompactSupport
 

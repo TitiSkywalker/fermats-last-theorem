@@ -1,6 +1,10 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_KwPthPowerKerDExpansionEngine
-import Definitions.Def_ModularCurve_CanonicalDivisor
+import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Definitions.Def_AlgebraicCurve_IsCurveOver
 
 open Polynomial IntermediateField AlgebraicCurve.KwPke

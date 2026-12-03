@@ -1,8 +1,10 @@
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.RepresentationTheory.Irreducible
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 import Mathlib
 import Definitions.Def_GaloisRep_Residual
 import Definitions.Def_Deformations_MatrixRepresentation
 import Theorems.Thm_GaloisRep_sub_mul_log_le_tsum_rpow_neg_of_frobenius_mem_of_surjective
-import P2M.Util
 namespace P2MW.S_DeligneSerre_isIrreducible_matrixRepresentation_of_tsum_norm_trace_sq_le_log_of_odd
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal Deep.NTSupply.instNormalRayClassSubgroup NumberField.NormResidueChar.fintype_G NumberField.NormResidueChar.finite_G
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec

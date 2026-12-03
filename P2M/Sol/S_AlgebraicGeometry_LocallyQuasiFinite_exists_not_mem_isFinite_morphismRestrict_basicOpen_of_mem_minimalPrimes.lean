@@ -1,6 +1,27 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.AlgebraicGeometry.Morphisms.Proper
+import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
+import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+import Mathlib.AlgebraicGeometry.QuasiAffine
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.LinearAlgebra.Matrix.Nonsingular
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.Order.Category.FinBddDistLat
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.Unramified.LocalStructure
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import P2M.Sol.S_Algebra_QuasiFinite_exists_not_mem_finite_awayMap_of_mem_minimalPrimes
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_LocallyQuasiFinite_exists_not_mem_isFinite_morphismRestrict_basicOpen_of_mem_minimalPrimes
 
 set_option autoImplicit false

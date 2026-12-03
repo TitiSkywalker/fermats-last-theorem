@@ -1,3 +1,4 @@
+import Mathlib.AlgebraicGeometry.AffineScheme
 import Mathlib
 import Definitions.Def_ModularCurve_KatzLevelPUniversal
 import P2M.Util

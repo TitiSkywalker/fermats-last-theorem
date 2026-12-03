@@ -1,3 +1,4 @@
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
 import Mathlib
 import Definitions.Def_AlgebraicCurve_CurveModel
 import Definitions.Def_AlgebraicCurve_RatFuncPlaces

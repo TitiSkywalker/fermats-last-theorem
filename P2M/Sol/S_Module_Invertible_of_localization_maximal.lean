@@ -1,6 +1,8 @@
+import Mathlib.Algebra.Azumaya.Defs
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Module.StablyFree.Basic
 import Mathlib
 import P2M.Sol.S_Module_Invertible_of_projective_of_forall_finrank_eq_one
-import P2M.Util
 
 namespace P2MW.S_Module_Invertible_of_localization_maximal
 

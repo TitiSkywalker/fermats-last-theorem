@@ -1,7 +1,8 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+import Definitions.Def_CerednikDrinfeld_DrinfeldUpperHalfPlane
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib
+import Definitions.Def_CerednikDrinfeld_MumfordPeriod
 import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_BruhatTits_adj_stdVertex_iff_eq_smul_of_uniformizer
 

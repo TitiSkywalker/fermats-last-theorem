@@ -1,4 +1,5 @@
 import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+import Mathlib.CategoryTheory.Category.Cat.CartesianClosed
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 
 set_option autoImplicit false

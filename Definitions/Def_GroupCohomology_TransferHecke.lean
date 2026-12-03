@@ -1,5 +1,4 @@
 import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
-import Mathlib.GroupTheory.Index
 
 set_option autoImplicit false
 

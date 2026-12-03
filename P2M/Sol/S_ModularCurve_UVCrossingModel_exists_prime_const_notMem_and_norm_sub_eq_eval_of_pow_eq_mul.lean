@@ -1,12 +1,32 @@
 import Definitions.Def_ModularCurve_NodeDescent
 import Definitions.Def_ModularCurve_UVCrossingModel
+import Mathlib.Algebra.GCDMonoid.PUnit
+import Mathlib.Algebra.Order.Sub.Prod
+import Mathlib.Analysis.Normed.Field.Instances
+import Mathlib.CategoryTheory.Action.Continuous
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.AdicCompletion.Topology
+import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Subsemiring
+import Mathlib.RingTheory.IdealFilter.Topology
+import Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
+import Mathlib.Topology.EMetricSpace.Paracompact
+import Mathlib.Topology.ExtremallyDisconnected
+import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
+import Mathlib.Topology.Order.Priestley
+import Mathlib.Topology.Order.ScottTopology
+import Mathlib.Topology.Separation.AlexandrovDiscrete
+import Mathlib.Topology.Separation.Lemmas
+import Mathlib.Topology.Separation.LinearUpperLowerSetTopology
+import Mathlib.Topology.UniformSpace.Uniformizable
 import Definitions.Def_FieldTheory_RatAlgClosureGalois
 import Theorems.Thm_ModularCurve_UVCrossingModel_free_and_finite_quotient_of_ne_bot_of_const_notMem
 import Theorems.Thm_ModularCurve_UVCrossingModel_exists_ringEquiv_quotient_span_U_powerSeries
 import P2M.Sol.S_MvPowerSeries_exists_algEquiv_apply_X_eq
 import P2M.Sol.S_Valued_isAdicComplete_integer_span_singleton_of_forall_exists_pow_lt
 import P2M.Sol.S_ValuationSubring_exists_valuation_pow_lt_of_isAlgebraic
-import P2M.Util
 namespace P2MW.S_ModularCurve_UVCrossingModel_exists_prime_const_notMem_and_norm_sub_eq_eval_of_pow_eq_mul
 set_option autoImplicit false
 

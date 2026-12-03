@@ -1,6 +1,15 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.BrauerGroup.Defs
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.RingTheory.LinearDisjoint
+import Mathlib.Topology.ContinuousMap.CompactlySupported
+import Mathlib.Topology.Hom.Open
+import Mathlib.Topology.Order.Hom.Esakia
 import Mathlib
 import Definitions.Def_ModularCurve_XHDifferentialsModL
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_algEquiv_pair_qExpFunctionFieldC_laws_of_algEquiv_pair_laws_of_algebra_of_charP
 
 set_option autoImplicit false

@@ -1,8 +1,9 @@
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.Order.SuccPred.Tree
 import Mathlib
-import Definitions.Def_HopfAlgebra_CartierDualInstances
+import Definitions.Def_HopfAlgebra_CartierDual
 import Definitions.Def_HopfAlgebra_HopfKerHopf
 import Theorems.Thm_HopfAlgebra_exists_retraction_hopfKer_and_rankAtStalk_mul_finrank_of_surjective
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_isLocalRing_hopfKer_and_isLocalRing_cartierDual_hopfKer_of_surjective
 
 set_option autoImplicit false

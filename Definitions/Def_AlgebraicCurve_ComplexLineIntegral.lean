@@ -1,3 +1,6 @@
+import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 import Mathlib
 import Definitions.Def_AlgebraicCurve_PlaceEvaluation
 import Definitions.Def_AlgebraicCurve_RegularDifferentials

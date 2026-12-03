@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_X0
 import P2M.Util
 import P2M.Sol.S_ModularCurve_exists_natDegree_eq_sub_one_and_modularUnit_intCast_eq_aeval_jqModC_of_charP
 attribute [-simp] ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff ModularCurve.coeffMap_id ModularCurve.coeffMap_single

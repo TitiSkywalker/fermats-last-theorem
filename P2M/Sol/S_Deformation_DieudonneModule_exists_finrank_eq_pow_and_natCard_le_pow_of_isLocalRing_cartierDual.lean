@@ -1,3 +1,9 @@
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Data.Int.Star
+import Mathlib.ModelTheory.Graph
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.HahnSeries.Multiplication
+import Mathlib.RingTheory.HopfAlgebra.Quotient
 import Mathlib
 import Definitions.Def_Dieudonne_DatumAndHonda
 import Definitions.Def_Dieudonne_ModpRealization
@@ -15,7 +21,6 @@ import Theorems.Thm_Deformation_mem_wittHom_one_iff_coeff_mem_primitives
 import Theorems.Thm_Deformation_wittHomShift_surjective_of_forall_convPow_eq_zero
 import Theorems.Thm_HopfAlgebra_exists_ne_zero_comul_eq_tmul_one_add_one_tmul_of_isLocalRing_cartierDual
 import Theorems.Thm_HopfAlgebra_isLocalRing_cartierDual_of_surjective
-import P2M.Util
 namespace P2MW.S_Deformation_DieudonneModule_exists_finrank_eq_pow_and_natCard_le_pow_of_isLocalRing_cartierDual
 attribute [-instance] CartierDual.instIsCocommViaBialgebra CartierDual.instModuleFreeViaBialgebra CartierDual.instModuleFiniteViaBialgebra
 

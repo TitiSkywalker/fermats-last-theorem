@@ -5,7 +5,6 @@ import Definitions.Def_HeckeEis_EichlerIntegral
 import Theorems.Thm_HeckeEis_exists_isEichlerIntegral
 import Theorems.Thm_HeckeEis_isEquivariantPrimitiveWith_of_isEichlerIntegral
 import Theorems.Thm_HeckeEis_isParabolicCocycle_cocycle_of_isEichlerIntegral
-import P2M.Util
 namespace P2MW.S_HeckeEis_exists_isEichlerIntegral_isParabolicCocycle
 
 set_option autoImplicit false

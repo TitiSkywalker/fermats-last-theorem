@@ -1,5 +1,4 @@
 import Mathlib.NumberTheory.ModularForms.Basic
-import Mathlib.RingTheory.Localization.FractionRing
 
 set_option autoImplicit false
 

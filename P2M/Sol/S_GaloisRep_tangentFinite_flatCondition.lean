@@ -3,7 +3,6 @@ import Definitions.Def_GaloisRep_LocalConditions
 import Definitions.Def_GaloisRep_Flat
 import Theorems.Thm_GaloisRep_tangentFinite_unramifiedOutside
 import Theorems.Thm_GaloisRep_tangentFinite_of_imp
-import P2M.Util
 namespace P2MW.S_GaloisRep_tangentFinite_flatCondition
 
 open IsLocalRing GaloisRep

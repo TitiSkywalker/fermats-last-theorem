@@ -1,11 +1,5 @@
 import Mathlib.RingTheory.Unramified.Field
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import P2M.Util
-import Mathlib.Algebra.CharP.Frobenius
-import Mathlib.Algebra.Field.Subfield.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.FieldTheory.Separable
 
 namespace P2MW.S_Algebra_IsSeparable_of_finrank_fieldRange_frobenius_eq
 

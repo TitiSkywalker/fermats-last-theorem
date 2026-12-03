@@ -1,11 +1,5 @@
 import Definitions.Def_IharaMennickeCarrier
 import Theorems.Thm_Ihara_mennickeLemma21
-import Mathlib.Data.Nat.ChineseRemainder
-import Mathlib.GroupTheory.Commutator.Basic
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.RingTheory.Coprime.Lemmas
-import Mathlib.Tactic.Group
-import P2M.Util
 namespace P2MW.S_Ihara_mennickeQ_le_commutator_sup_mennickeQ_mul
 
 set_option Elab.async false

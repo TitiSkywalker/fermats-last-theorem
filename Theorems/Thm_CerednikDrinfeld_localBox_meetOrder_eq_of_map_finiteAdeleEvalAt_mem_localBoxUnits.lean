@@ -1,7 +1,5 @@
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_QuaternionAlgebra_ClassSetHecke
 import Definitions.Def_Submodule_LocalBox
 import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
 import Definitions.Def_QuaternionAlgebra_EichlerOrder

@@ -1,7 +1,5 @@
 import Definitions.Def_AlgebraicCurve_JacobianH1Autoduality
 import Mathlib.GroupTheory.FiniteAbelian.Duality
-import Mathlib.RingTheory.RootsOfUnity.EnoughRootsOfUnity
-import Mathlib.SetTheory.Cardinal.Finite
 import P2M.Util
 namespace P2MW.S_AlgebraicCurve_Pic0_torsion_bijective_of_injective
 

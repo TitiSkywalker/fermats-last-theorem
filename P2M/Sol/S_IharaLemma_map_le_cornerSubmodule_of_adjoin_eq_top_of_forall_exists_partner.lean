@@ -1,10 +1,7 @@
 import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 import Definitions.Def_IharaLemma_IdempotentSplitting
 import Theorems.Thm_IharaLemma_map_le_cornerSubmodule_of_forall_ne_exists_intertwining
 import Theorems.Thm_IharaLemma_exists_pow_smul_corner_mem_maximalIdeal_smul
-import P2M.Util
 namespace P2MW.S_IharaLemma_map_le_cornerSubmodule_of_adjoin_eq_top_of_forall_exists_partner
 
 set_option autoImplicit false

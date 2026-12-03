@@ -1,7 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_FLTPrelim_Modularity
-import P2M.Util
 import P2M.Sol.S_CuspForm_isNormalizedEigenform_iff_heckeTLin
 
 theorem CuspForm.isNormalizedEigenform_iff_heckeTLin {N : ℕ} [NeZero N] (f : CuspForm (CongruenceSubgroup.Gamma0 N) 2) :

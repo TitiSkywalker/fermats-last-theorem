@@ -1,6 +1,8 @@
-import Definitions.Def_CerednikDrinfeld_FakeEllipticFrobenius
+import Definitions.Def_CerednikDrinfeld_QMModuli
+import Mathlib.Algebra.Order.Ring.Cone
+import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+import Definitions.Def_JacJ1Iface
 import P2M.Sol.S_AlgebraicGeometry_existsUnique_comp_eq_of_isClosedImmersion_of_flat_of_genericFibre_comp_eq
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_factorsThrough_lev_mapPt_of_isPullback_valuationSubring
 
 set_option autoImplicit false

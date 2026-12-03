@@ -1,11 +1,21 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.Data.Int.Star
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
-import Definitions.Def_ModularCurve_XHOperators
+import Definitions.Def_ModularCurve_XHHeckeOperator
+import Definitions.Def_AlgebraicCurve_Correspondence
+import Definitions.Def_ModularCurve_XH
 import Definitions.Def_ModularCurve_JqCoeff
 import Theorems.Thm_ModularCurve_discriminant_slash_fricke_eq_discriminant_slash_heckeDiagMatrix
 import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
 import Theorems.Thm_ModularForm_exists_degeneracy_Gamma0
 import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import P2M.Util
 namespace P2MW.S_ModularCurve_coe_apply_eq_qExpand_jqModC_of_forall_coeffMap_mul_qExpansion_slash_fricke_eq
 
 set_option autoImplicit false

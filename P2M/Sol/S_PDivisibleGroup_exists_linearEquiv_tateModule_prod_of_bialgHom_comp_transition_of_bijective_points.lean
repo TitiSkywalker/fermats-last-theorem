@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_PDivisibleGroup_Basic
 import Definitions.Def_PDivisibleGroup_Points
 import Theorems.Thm_PDivisibleGroup_exists_linearMap_tateModule_of_comp_transition_eq
-import P2M.Util
 namespace P2MW.S_PDivisibleGroup_exists_linearEquiv_tateModule_prod_of_bialgHom_comp_transition_of_bijective_points
 
 set_option autoImplicit false

@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_SplitTorusMu
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
 import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_SplitTorus_exists_twist_torusHom_baseChange_of_ringEquiv
 

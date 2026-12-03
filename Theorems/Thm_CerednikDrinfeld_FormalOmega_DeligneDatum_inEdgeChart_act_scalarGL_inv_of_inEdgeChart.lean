@@ -1,7 +1,5 @@
 import Mathlib
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_FormalOmega_DeligneDatum_inEdgeChart_act_scalarGL_inv_of_inEdgeChart
 

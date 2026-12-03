@@ -1,7 +1,11 @@
+import Mathlib.Algebra.Category.CoalgCat.ComonEquivalence
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.RingTheory.Coalgebra.CoassocSimps
+import Mathlib.RingTheory.HopfAlgebra.Convolution
+import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
 import Mathlib
 import P2M.Sol.S_Algebra_FormallyEtale_exists_baseChange_algEquiv_of_isReduced_zmodp
 import P2M.Sol.S_Algebra_FormallyEtale_existsUnique_algHom_baseChange_eq_of_module_finite_free_zmodp
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_exists_formallyEtale_bialgEquiv_baseChange_zmodp
 

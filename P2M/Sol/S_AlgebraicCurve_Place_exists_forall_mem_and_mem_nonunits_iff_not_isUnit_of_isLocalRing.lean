@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Theorems.Thm_AlgebraicCurve_Place_exists_of_valuationSubring_of_finiteDimensional
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_Place_exists_forall_mem_and_mem_nonunits_iff_not_isUnit_of_isLocalRing
 
 set_option autoImplicit false

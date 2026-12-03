@@ -1,8 +1,12 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
+import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
 import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
+import Definitions.Def_FLTPrelim_GaloisRep
 import P2M.Sol.S_ValuationSubring_exists_dvd_pow_of_mem_maximalIdeal
 import P2M.Sol.S_ValuationSubring_exists_pow_valuation_eq_valuation_algebraMap_of_isAlgebraic
-import P2M.Util
 
 namespace P2MW.S_ValuationSubring_exists_valuation_pow_le_of_mem_maximalIdeal_algebraicClosure_rat
 

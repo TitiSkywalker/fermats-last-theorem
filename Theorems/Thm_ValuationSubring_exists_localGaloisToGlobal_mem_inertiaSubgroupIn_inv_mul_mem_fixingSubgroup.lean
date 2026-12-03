@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_GaloisRep_CompletionBridge
 import P2M.Util
 import P2M.Sol.S_ValuationSubring_exists_localGaloisToGlobal_mem_inertiaSubgroupIn_inv_mul_mem_fixingSubgroup
+import Definitions.Def_EllipticCurve_FrobeniusTrace
 attribute [-instance] WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
 attribute [-simp] WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply
 

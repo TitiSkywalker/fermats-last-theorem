@@ -1,8 +1,6 @@
 import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 import Mathlib.GroupTheory.Transfer
-import Mathlib.Algebra.Module.Hom
 import Mathlib.Data.ZMod.Units
-import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 
 set_option autoImplicit false
 

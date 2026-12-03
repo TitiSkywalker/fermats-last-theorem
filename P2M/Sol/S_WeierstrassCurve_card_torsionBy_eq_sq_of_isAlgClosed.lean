@@ -1,6 +1,5 @@
 import P2M.Sol.S_WeierstrassCurve_card_torsion_of_isAlgClosed_light
-import P2M.Util
-import Mathlib
+import Definitions.Def_FLTPrelim_GaloisRep
 
 namespace P2MW.S_WeierstrassCurve_card_torsionBy_eq_sq_of_isAlgClosed
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly

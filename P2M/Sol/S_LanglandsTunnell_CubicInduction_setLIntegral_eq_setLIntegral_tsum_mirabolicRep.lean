@@ -1,7 +1,26 @@
 import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.CategoryTheory.Bicategory.Product
+import Mathlib.CategoryTheory.Countable
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.Dynamics.Ergodic.Action.Regular
+import Mathlib.MeasureTheory.Category.MeasCat
+import Mathlib.ModelTheory.Order
+import Mathlib.NumberTheory.NumberField.DirichletDensity
+import Mathlib.Order.Grade
+import Mathlib.Order.Quotient
+import Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
+import Mathlib.Topology.EMetricSpace.Paracompact
+import Mathlib.Topology.ExtremallyDisconnected
+import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
+import Mathlib.Topology.Order.Priestley
+import Mathlib.Topology.Order.ScottTopology
+import Mathlib.Topology.Separation.AlexandrovDiscrete
+import Mathlib.Topology.Separation.Lemmas
+import Mathlib.Topology.Separation.LinearUpperLowerSetTopology
+import Mathlib.Topology.UniformSpace.Uniformizable
 import P2M.Sol.S_MeasureTheory_IsFundamentalDomain_iUnion_inv_smul_of_leftCosetRepresentatives
 import P2M.Sol.S_MeasureTheory_IsFundamentalDomain_setLIntegral_iUnion_inv_smul_eq_and_setIntegral_eq_of_leftCosetRepresentatives
-import P2M.Util
 namespace P2MW.S_LanglandsTunnell_CubicInduction_setLIntegral_eq_setLIntegral_tsum_mirabolicRep
 
 set_option autoImplicit false

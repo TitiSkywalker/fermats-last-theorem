@@ -1,7 +1,9 @@
+import Mathlib.Algebra.DirectSum.Internal
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_GroupCohomology_LocallyConstantClasses
 import P2M.Sol.S_groupCohomology_finiteDimensional_H1_of_finite
-import P2M.Util
 namespace P2MW.S_groupCohomology_finiteDimensional_inflationImage
 
 open CategoryTheory Module groupCohomology

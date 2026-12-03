@@ -1,4 +1,14 @@
 import Definitions.Def_HopfAlgebra_CartierDual
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.ModelTheory.Order
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
+import Mathlib.RingTheory.SimpleRing.Principal
 import P2M.Util
 namespace P2MW.S_FinFlatHopf_dualPoints_equiv_monoidHom
 

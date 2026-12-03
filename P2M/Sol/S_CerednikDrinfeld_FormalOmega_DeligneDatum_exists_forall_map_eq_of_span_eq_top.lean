@@ -1,8 +1,24 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.Category.Semilat
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
 import P2M.Sol.S_Module_Invertible_of_isLocalizedModule_of_span_eq_top
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_forall_map_eq_of_span_eq_top
 
 set_option autoImplicit false

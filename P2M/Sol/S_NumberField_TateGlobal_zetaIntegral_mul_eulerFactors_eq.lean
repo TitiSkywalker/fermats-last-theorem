@@ -1,7 +1,9 @@
 import Definitions.Def_NumberField_TateGlobalZeta
 import Definitions.Def_LanglandsTunnell_TateLocalZeta
 import Definitions.Def_NumberField_Completion_Finite
+import Definitions.Def_Mathlib_LinearAlgebra_Countable
 import P2M.Util
+import Lean
 namespace P2MW.S_NumberField_TateGlobal_zetaIntegral_mul_eulerFactors_eq
 
 set_option autoImplicit false

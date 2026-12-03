@@ -11,7 +11,6 @@ import Definitions.Def_CerednikDrinfeld_PeriodMapSpec
 import Definitions.Def_CerednikDrinfeld_PeriodMap
 
 import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_IsCartierQuadruple_of_isIsomorphic
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_SpecialFormal_Rigidified_IsPeriodValue_of_isIsomorphic
 
 set_option autoImplicit false

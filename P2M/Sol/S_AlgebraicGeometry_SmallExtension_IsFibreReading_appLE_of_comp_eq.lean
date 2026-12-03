@@ -1,3 +1,5 @@
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
 import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap

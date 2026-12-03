@@ -1,8 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JHNeronObjectAtP
 import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_AlgebraicCurve_Correspondence
-import P2M.Util
 import P2M.Sol.S_ModularCurve_JHPlaceSpecialization_ProlongationDatum_exists_residue_alpha_eq
 
 set_option autoImplicit false

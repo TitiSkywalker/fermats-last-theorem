@@ -1,7 +1,26 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.CategoryTheory.Abelian.Basic
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.CategoryTheory.Preadditive.CommGrp_
+import Mathlib.Data.Pi.Interval
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Tactic.Polynomial.Basic
 import Definitions.Def_ModularCurve_UVCrossingChart
 import Theorems.Thm_ModularCurve_UVCrossingModel_chartHom_C
 import Theorems.Thm_ModularCurve_UVCrossingModel_range_chartHom_le_fixedSubring
-import P2M.Util
 namespace P2MW.S_ModularCurve_UVCrossingModel_range_chartHom_eq_fixedSubring
 
 universe u

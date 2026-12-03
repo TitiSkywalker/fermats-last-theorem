@@ -1,7 +1,9 @@
+import Mathlib.AlgebraicGeometry.Morphisms.Proper
+import Mathlib.CategoryTheory.GradedObject
+import Mathlib.CategoryTheory.Groupoid.Discrete
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_dense_setOf_exists_section_of_isAlgClosed
 import P2M.Sol.S_AlgebraicGeometry_Smooth_exists_comp_eq_id_and_specMap_comp_eq_of_henselianLocalRing
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Smooth_dense_setOf_exists_section_of_henselianLocalRing_of_isAlgClosed
 

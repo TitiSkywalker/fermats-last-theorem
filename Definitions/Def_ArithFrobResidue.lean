@@ -1,6 +1,17 @@
 import Mathlib.RingTheory.Frobenius
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.NumberTheory.RamificationInertia.Galois
+import Mathlib.Algebra.Torsor.Defs
+import Mathlib.NumberTheory.NumberField.Basic
+import Mathlib.RingTheory.DedekindDomain.Dvr
+import Mathlib.RingTheory.Finiteness.Quotient
+import Mathlib.RingTheory.HopkinsLevitzki
+import Mathlib.RingTheory.LocalRing.ResidueField.Instances
+import Mathlib.Algebra.Algebra.Rat
+import Mathlib.Algebra.CharZero.AddMonoidHom
+import Mathlib.RingTheory.DedekindDomain.IntegralClosure
+import Mathlib.RingTheory.DiscreteValuationRing.TFAE
+import Mathlib.RingTheory.LocalProperties.IntegrallyClosed
+import Mathlib.RingTheory.Noetherian.Nilpotent
+import Mathlib.RingTheory.Spectrum.Prime.Noetherian
 
 open scoped Pointwise
 

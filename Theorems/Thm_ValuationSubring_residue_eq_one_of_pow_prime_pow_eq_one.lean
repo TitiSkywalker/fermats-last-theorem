@@ -2,6 +2,7 @@ import Definitions.Def_GaloisRep_TameCharacter
 import Definitions.Def_FLTPrelim_Ramification
 import P2M.Util
 import P2M.Sol.S_ValuationSubring_residue_eq_one_of_pow_prime_pow_eq_one
+import Definitions.Def_EllipticCurve_FrobeniusTrace
 attribute [-instance] WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
 attribute [-simp] WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply
 

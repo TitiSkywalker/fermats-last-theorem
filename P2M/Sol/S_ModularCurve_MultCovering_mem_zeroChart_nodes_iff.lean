@@ -1,8 +1,8 @@
+import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib
 import Definitions.Def_ModularCurve_MultCoveringCharts
 import Theorems.Thm_ModularCurve_pow_mem_ssJSet_iff_of_perfectField
 import P2M.Sol.S_ValuationSubring_isAlgClosed_residueField
-import P2M.Util
 namespace P2MW.S_ModularCurve_MultCovering_mem_zeroChart_nodes_iff
 
 set_option maxHeartbeats 1600000

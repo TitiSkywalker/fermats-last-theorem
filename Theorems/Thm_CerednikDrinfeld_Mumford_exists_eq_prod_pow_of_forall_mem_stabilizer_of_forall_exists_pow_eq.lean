@@ -1,5 +1,4 @@
 import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Mathlib.GroupTheory.Abelianization.Defs
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_Mumford_exists_eq_prod_pow_of_forall_mem_stabilizer_of_forall_exists_pow_eq
 

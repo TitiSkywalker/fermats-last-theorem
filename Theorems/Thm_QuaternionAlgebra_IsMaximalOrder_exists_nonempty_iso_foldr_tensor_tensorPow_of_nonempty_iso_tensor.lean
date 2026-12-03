@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_QuaternionAlgebra_EichlerOrder
 import Definitions.Def_CerednikDrinfeld_ShimuraCurve
 import Definitions.Def_AlgebraicGeometry_ModulesTensorPowV2
-import P2M.Util
 import P2M.Sol.S_QuaternionAlgebra_IsMaximalOrder_exists_nonempty_iso_foldr_tensor_tensorPow_of_nonempty_iso_tensor
 
 set_option autoImplicit false

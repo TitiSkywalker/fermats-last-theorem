@@ -1,5 +1,4 @@
 import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_FLTPrelim_Ramification
 import P2M.Util
 import P2M.Sol.S_ResidualGaloisRep_exists_inertia_diagonal_swap_of_eigenvector
 

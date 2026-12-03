@@ -1,10 +1,28 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
+import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
+import Mathlib.AlgebraicGeometry.Sites.Fpqc
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.CategoryTheory.ExtremalEpi
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Data.FinEnum
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.ModelTheory.Graph
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ProjSpaceLinMap
 import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
 import P2M.Sol.S_AlgebraicGeometry_Proj_basicOpen_mul_eq_basicOpen_awayToSection
 import Theorems.Thm_AlgebraicGeometry_ProjSpace_linMap_comp_pi
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_bijective_smul_of_forall_exists_bijective_smul
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_sigma_eq_sum_smul_toProj_eq_comp_linMap
 
 set_option autoImplicit false

@@ -1,11 +1,18 @@
 import Definitions.Def_HopfAlgebra_HopfKer
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.Algebra.Lie.Derivation.Basic
+import Mathlib.LinearAlgebra.Matrix.Nonsingular
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.HopfAlgebra.Quotient
+import Mathlib.Topology.Category.Compactum
+import Mathlib.Topology.Category.LightProfinite.Basic
 import P2M.Sol.S_Algebra_Etale_of_isReduced_of_perfectField
 import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
 import P2M.Sol.S_Algebra_Etale_algHom_ext_of_forall_comp_eq
 import P2M.Sol.S_HopfAlgebra_isUnit_withConv_algHom
 import P2M.Sol.S_HopfAlgebra_comul_finitePartIdempotent_mul
 import P2M.Sol.S_HopfAlgebra_counit_finitePartIdempotent
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_exists_isIdempotentElem_mem_hopfKer_mul_eq_of_finitePartIdempotent
 
 set_option autoImplicit false

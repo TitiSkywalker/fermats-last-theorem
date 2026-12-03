@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import P2M.Util
 import P2M.Sol.S_GoodReductionJacobian_RelativeGroupLaw_exists_forall_mul_eq_of_iSup_eq_top
+import Lean
 
 set_option autoImplicit false
 

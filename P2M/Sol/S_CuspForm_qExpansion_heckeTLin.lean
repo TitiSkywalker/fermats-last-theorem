@@ -1,10 +1,10 @@
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_ModularForm_HeckeOperator
 import Definitions.Def_ModularForm_HeckeOperatorForms
 import Definitions.Def_PowerSeries_FormalHeckeOperators
 import Theorems.Thm_ModularFormClass_qExpansion_heckeT_eq_heckeT
-import P2M.Util
 namespace P2MW.S_CuspForm_qExpansion_heckeTLin
 
 theorem solution {N p : ℕ} (hp : p.Prime) (hpN : ¬ p ∣ N)

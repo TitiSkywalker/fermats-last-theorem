@@ -1,8 +1,9 @@
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
 import Mathlib
 import Definitions.Def_PDivisibleGroup_CartierDuality
 import Definitions.Def_PDivisibleGroup_PrimaryTorsion
 import Theorems.Thm_CartierDual_basisPairing_eq_and_map_convMul_and_comp_and_transpose
-import P2M.Util
 namespace P2MW.S_PDivisibleGroup_CartierDuality_exists_points_tateModule_pairing_eq_pair
 
 set_option autoImplicit false

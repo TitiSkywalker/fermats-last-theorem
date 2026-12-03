@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_ModularCurve_MultiplicativeType
 import P2M.Util
 import P2M.Sol.S_GaloisRep_multiplicativeTypeNat_reductionKernel_inf_of_finiteFlatHopf_of_admissibleChain_two

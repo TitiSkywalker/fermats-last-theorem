@@ -3,6 +3,7 @@ import Definitions.Def_CuspForm_ModPForms
 import Definitions.Def_ModularCurve_GenusNumerics
 import P2M.Util
 import P2M.Sol.S_ModPForms_card_le_finrank_modPCusp_of_linearIndependent
+import Definitions.Def_ModularForm_HeckeOperator
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 set_option autoImplicit false
 

@@ -1,3 +1,13 @@
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Analysis.Normed.Field.Instances
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.ModelTheory.Bundled
+import Mathlib.Order.Grade
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Order.ScottTopology
+import Mathlib.Topology.UniformSpace.Uniformizable
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodLattice
 import Definitions.Def_ModularCurve_PeriodMapBundled
@@ -5,7 +15,6 @@ import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitive
 import Theorems.Thm_ModularCurve_periodAlong_smul_sub_periodAlong_eq_period
 import P2M.Sol.S_ModularCurve_exists_meromorphicOrderAt_eq_coe_of_tendsto_atImInfty
 import Theorems.Thm_ModularCurve_meromorphicOrderAt_smul_eq_and_card_stabilizer_dvd_of_multiplier_eq_exp
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_invariant_untwist_of_multiplier_eq_exp
 
 noncomputable section

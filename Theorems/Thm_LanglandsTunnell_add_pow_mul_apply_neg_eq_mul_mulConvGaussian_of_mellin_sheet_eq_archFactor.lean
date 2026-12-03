@@ -1,5 +1,4 @@
 import Definitions.Def_LanglandsTunnell_ArchParam
-import Mathlib.Analysis.MellinTransform
 import Mathlib.Analysis.MellinInversion
 import P2M.Util
 import P2M.Sol.S_LanglandsTunnell_add_pow_mul_apply_neg_eq_mul_mulConvGaussian_of_mellin_sheet_eq_archFactor

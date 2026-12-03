@@ -1,9 +1,9 @@
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
 import Mathlib
 import Definitions.Def_ModularCurve_LaurentCoeff
 import Definitions.Def_ModularCurve_KatzLevelPCusps
 import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivX
 import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivY
-import P2M.Util
 namespace P2MW.S_ModularCurve_cuspData_map_coeffMap
 
 set_option autoImplicit false

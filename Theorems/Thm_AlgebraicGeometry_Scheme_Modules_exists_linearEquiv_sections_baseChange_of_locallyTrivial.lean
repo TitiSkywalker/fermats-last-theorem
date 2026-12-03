@@ -1,5 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
-import Mathlib.LinearAlgebra.TensorProduct.Tower
 import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_exists_linearEquiv_sections_baseChange_of_locallyTrivial
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app

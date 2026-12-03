@@ -1,5 +1,4 @@
 import Theorems.Thm_ModularCurve_PhiGen_evalAtJ_injective
-import P2M.Util
 namespace P2MW.S_ModularCurve_evalAtJGen_injective
 
 open ModularCurve IntermediateField

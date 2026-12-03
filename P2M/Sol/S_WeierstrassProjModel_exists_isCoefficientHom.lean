@@ -1,3 +1,6 @@
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Maps
+import Mathlib.RingTheory.MvPolynomial.Ideal
 import Mathlib
 import Definitions.Def_WeierstrassCurve_ProjModel
 import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal

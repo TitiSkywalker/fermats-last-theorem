@@ -1,7 +1,22 @@
 import Definitions.Def_AutomorphicForm_RightConvolution
 import Definitions.Def_AutomorphicForm_AdelicLsXi
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.MeasureTheory.Category.MeasCat
+import Mathlib.Probability.Kernel.IonescuTulcea.Traj
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.LaurentSeries
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Category.UniformSpace
+import Mathlib.Topology.EMetricSpace.Paracompact
 import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
-import Mathlib.MeasureTheory.Integral.Bochner.Set
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_rightConv_rightConv_inv_eq_rightConv_rightConv
 

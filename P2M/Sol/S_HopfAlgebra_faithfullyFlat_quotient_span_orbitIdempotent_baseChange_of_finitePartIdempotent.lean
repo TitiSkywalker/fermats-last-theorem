@@ -1,8 +1,19 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.HopfAlgebra.Quotient
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib
 import Definitions.Def_HopfAlgebra_HopfKer
 import Theorems.Thm_HopfAlgebra_hopfKer_baseChange_toSubmodule_eq_range_baseChange
 import Theorems.Thm_HopfAlgebra_faithfullyFlat_hopfKer_of_surjective_of_isPrincipalIdealRing_of_moduleFinite
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_faithfullyFlat_quotient_span_orbitIdempotent_baseChange_of_finitePartIdempotent
 
 set_option autoImplicit false

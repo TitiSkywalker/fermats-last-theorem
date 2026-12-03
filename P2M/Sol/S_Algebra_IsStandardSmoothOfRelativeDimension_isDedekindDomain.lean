@@ -1,6 +1,13 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
 import Mathlib
 import P2M.Sol.S_Algebra_IsStandardSmoothOfRelativeDimension_isDiscreteValuationRing_localization_atPrime
-import P2M.Util
 
 namespace P2MW.S_Algebra_IsStandardSmoothOfRelativeDimension_isDedekindDomain
 

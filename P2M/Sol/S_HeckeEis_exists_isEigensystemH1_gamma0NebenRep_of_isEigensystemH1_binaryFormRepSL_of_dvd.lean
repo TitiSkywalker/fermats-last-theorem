@@ -1,3 +1,25 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Lie.Derivation.Basic
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Order.Sub.Prod
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.Data.Int.Star
+import Mathlib.GroupTheory.Schreier
+import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
+import Mathlib.Order.Category.FinBddDistLat
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
 import Definitions.Def_Gamma0HeckeOperatorHom
 import Definitions.Def_Gamma0CoeffCohomology
@@ -8,7 +30,6 @@ import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
 import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
 import Theorems.Thm_HeckeEis_binaryFormAlphaAdj_comp_binaryFormRepSL_heckeConj
 import Theorems.Thm_HeckeEis_coeffHeckeFun_coeffHeckeFun_sub_coeffHeckeFun_mul_mem_coeffCoboundaries
-import P2M.Util
 namespace P2MW.S_HeckeEis_exists_isEigensystemH1_gamma0NebenRep_of_isEigensystemH1_binaryFormRepSL_of_dvd
 
 set_option autoImplicit false

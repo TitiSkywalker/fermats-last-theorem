@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Definitions.Def_AlgebraicCurve_CurveModel
 import P2M.Sol.S_AlgebraicGeometry_SmoothOfRelativeDimension_isDiscreteValuationRing_stalk_of_isClosed
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_exists_place_range_stalk_eq
 
 set_option autoImplicit false

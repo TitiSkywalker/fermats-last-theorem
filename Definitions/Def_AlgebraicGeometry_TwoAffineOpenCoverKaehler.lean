@@ -1,4 +1,11 @@
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverH1BaseChange
+import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.CategoryTheory.Preadditive.CommGrp_
+import Mathlib.GroupTheory.Nilpotent
+import Mathlib.Tactic.Polynomial.Basic
 
 set_option autoImplicit false
 

@@ -1,3 +1,13 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.ModelTheory.Graph
+import Mathlib.RingTheory.HopfAlgebra.Quotient
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
 import P2M.Sol.S_LinearMap_exists_linearEquiv_extQuot_forall_comp_eq_of_surjective
 import P2M.Sol.S_LinearMap_exists_isBaseChange_extQuot_of_flat_of_surjective
@@ -5,7 +15,6 @@ import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
 import Definitions.Def_AlgebraicGeometry_OModulePresheafSectionsLinearRes
 import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_IsQuasicoherent_exists_linearEquiv_tensorProduct_apply_one_tmul_eq_res
 import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_isCoherent_linearEquiv_of_forall_basicOpen_of_isBasis
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_exists_isCoherent_linearEquiv_extQuot_of_isCoherent
 
 set_option autoImplicit false

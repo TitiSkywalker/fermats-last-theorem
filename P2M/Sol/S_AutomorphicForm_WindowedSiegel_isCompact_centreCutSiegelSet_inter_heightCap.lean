@@ -1,5 +1,6 @@
 import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_WindowedSiegel_isCompact_centreCutSiegelSet_inter_heightCap
 
 open MeasureTheory Set IsDedekindDomain NumberField Metric Matrix

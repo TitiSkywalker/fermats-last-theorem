@@ -1,5 +1,6 @@
 import Definitions.Def_LanglandsTunnell_Converse_ExplicitWhittakerFunctions
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_Converse_DiscreteFamily_exists_archDatumR_W_eq
 
 set_option autoImplicit false

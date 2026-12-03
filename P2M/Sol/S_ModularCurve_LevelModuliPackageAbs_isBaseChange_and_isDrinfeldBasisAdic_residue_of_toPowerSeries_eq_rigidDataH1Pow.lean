@@ -1,3 +1,11 @@
+import Mathlib.Algebra.Azumaya.Defs
+import Mathlib.Order.Extension.Well
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Topology.Algebra.Ring.Compact
 import Definitions.Def_FormalGroup_NSeries
 import Definitions.Def_FormalGroup_DrinfeldBasis
 import Definitions.Def_FormalGroup_PointTransport
@@ -14,10 +22,8 @@ import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
 import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
 import Definitions.Def_ModularCurve_WeierstrassH1Pow
 import Definitions.Def_WeierstrassCurve_FormalGroup
-import Mathlib
 import Theorems.Thm_FormalGroup_IsDrinfeldBasisAdic_map_of_isBaseChange
 import Theorems.Thm_WeierstrassCurve_formalW_map_and_formalGroupLawFixed_map
-import P2M.Util
 namespace P2MW.S_ModularCurve_LevelModuliPackageAbs_isBaseChange_and_isDrinfeldBasisAdic_residue_of_toPowerSeries_eq_rigidDataH1Pow
 
 set_option autoImplicit false

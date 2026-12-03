@@ -1,3 +1,15 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.Action.Continuous
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.ModelTheory.Basic
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_FormalGroup_NSeries
 import Definitions.Def_FormalGroup_DrinfeldBasis
@@ -6,7 +18,6 @@ import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_OfFormalGroupV2
 import Theorems.Thm_FormalGroup_exists_ringHom_evalSeries_eq
 import Theorems.Thm_FormalGroup_evalSeries_nthSeries
-import P2M.Util
 namespace P2MW.S_FormalGroup_exists_isDrinfeldBasisAdic_of_nthSeries_eq_prod_mul_of_injective
 
 set_option autoImplicit false

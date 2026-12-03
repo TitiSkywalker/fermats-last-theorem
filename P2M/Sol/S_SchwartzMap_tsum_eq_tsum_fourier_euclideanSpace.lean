@@ -1,12 +1,15 @@
 import Mathlib.Analysis.Fourier.AddCircleMulti
-import Mathlib.Analysis.Fourier.PoissonSummation
+import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
+import Mathlib.Analysis.Fourier.FourierTransformDeriv
+import Mathlib.Analysis.Fourier.Inversion
+import Mathlib.Analysis.PSeries
 import Mathlib.Algebra.Module.ZLattice.Basic
 import Mathlib.Algebra.Module.ZLattice.Summable
-import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
 import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import P2M.Util
+import Mathlib.Algebra.Order.Star.Real
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.FieldTheory.IsAlgClosed.Basic
 
 namespace P2MW.S_SchwartzMap_tsum_eq_tsum_fourier_euclideanSpace
 

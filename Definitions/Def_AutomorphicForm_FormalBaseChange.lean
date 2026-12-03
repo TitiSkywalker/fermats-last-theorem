@@ -1,3 +1,7 @@
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_AutomorphicForm_HeckeEigensystem
 

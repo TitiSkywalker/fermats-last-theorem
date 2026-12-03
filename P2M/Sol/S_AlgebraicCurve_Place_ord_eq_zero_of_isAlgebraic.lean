@@ -1,5 +1,4 @@
 import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Mathlib.RingTheory.Algebraic.Basic
 import P2M.Util
 namespace P2MW.S_AlgebraicCurve_Place_ord_eq_zero_of_isAlgebraic
 

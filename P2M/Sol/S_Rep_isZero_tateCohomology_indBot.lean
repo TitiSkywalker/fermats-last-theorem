@@ -1,9 +1,12 @@
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.Shapiro
+import Mathlib.RepresentationTheory.Homological.GroupHomology.Shapiro
 import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
 import Definitions.Def_GroupCohomology_TateDimensionShift
 import Theorems.Thm_Rep_subsingleton_tateH0_ind_bot
 import Theorems.Thm_Rep_subsingleton_tateHneg1_ind_bot
-import P2M.Util
 namespace P2MW.S_Rep_isZero_tateCohomology_indBot
 
 set_option autoImplicit false

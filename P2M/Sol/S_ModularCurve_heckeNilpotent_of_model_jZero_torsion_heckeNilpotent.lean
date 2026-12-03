@@ -1,8 +1,12 @@
 import Definitions.Def_GaloisRep_Flat
 import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_HopfAlgebra_CartierDualInstances
+import Mathlib.Algebra.Lie.Derivation.Basic
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib
 import P2M.Sol.S_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
-import P2M.Util
 namespace P2MW.S_ModularCurve_heckeNilpotent_of_model_jZero_torsion_heckeNilpotent
 
 open ModularCurve WithConv

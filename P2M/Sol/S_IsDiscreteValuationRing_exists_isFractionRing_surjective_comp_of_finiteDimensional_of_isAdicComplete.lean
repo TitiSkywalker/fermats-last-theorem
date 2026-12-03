@@ -1,6 +1,9 @@
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
 import Mathlib
 import P2M.Sol.S_ValuationSubring_exists_isDiscreteValuationRing_dominates_of_finiteDimensional
-import P2M.Util
 
 namespace P2MW.S_IsDiscreteValuationRing_exists_isFractionRing_surjective_comp_of_finiteDimensional_of_isAdicComplete
 

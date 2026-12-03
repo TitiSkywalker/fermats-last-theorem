@@ -1,6 +1,7 @@
 import Mathlib
 import Definitions.Def_AutomorphicForm_CuspidalConstituent
 import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
+import Lean
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_CuspidalConstituent_rightConv_rightTranslate_eq_rightTranslate_rightConv_conj
 

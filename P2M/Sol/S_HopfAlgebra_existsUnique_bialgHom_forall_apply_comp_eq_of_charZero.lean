@@ -1,11 +1,12 @@
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.FieldTheory.PerfectClosure
+import Mathlib.NumberTheory.NumberField.CMField
 import Mathlib
 import P2M.Sol.S_BialgHom_exists_coe_eq_of_forall_withConv_comp
 import P2M.Sol.S_Algebra_Etale_existsUnique_algHom_forall_comp_eq_of_equivariant
 import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
 import P2M.Sol.S_Algebra_Etale_of_isReduced_of_perfectField
 import P2M.Sol.S_Algebra_Etale_algHom_ext_of_forall_comp_eq
-import P2M.Util
-import Definitions.Def_GaloisRep_Flat
 
 namespace P2MW.S_HopfAlgebra_existsUnique_bialgHom_forall_apply_comp_eq_of_charZero
 

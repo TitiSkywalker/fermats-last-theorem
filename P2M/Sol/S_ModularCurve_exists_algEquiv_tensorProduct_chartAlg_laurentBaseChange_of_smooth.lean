@@ -1,3 +1,33 @@
+import Mathlib.Algebra.Algebra.Subalgebra.Unitization
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.ModelTheory.Graph
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Coalgebra.CoassocSimps
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.GradedAlgebra.Noetherian
+import Mathlib.RingTheory.HopfAlgebra.TensorProduct
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.Smooth.Field
+import Mathlib.RingTheory.Smooth.IntegralClosure
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 import Definitions.Def_ModularCurve_LaurentCoeff
@@ -6,7 +36,6 @@ import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
 import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
 import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
 import Theorems.Thm_ModularCurve_exists_sum_single_mul_coeffEmb_of_mem_laurentBaseChange
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_algEquiv_tensorProduct_chartAlg_laurentBaseChange_of_smooth
 
 set_option autoImplicit false

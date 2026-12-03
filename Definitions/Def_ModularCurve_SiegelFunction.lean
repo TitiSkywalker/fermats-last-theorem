@@ -1,5 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
 
 set_option autoImplicit false
 

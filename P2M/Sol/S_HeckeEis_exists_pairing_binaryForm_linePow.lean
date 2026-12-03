@@ -1,3 +1,13 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.LinearAlgebra.Lagrange
+import Mathlib.Order.Category.PartOrdEmb
 import Mathlib
 import Definitions.Def_HeckeEis_BinaryFormRep
 import Definitions.Def_HeckeEis_EichlerIntegral

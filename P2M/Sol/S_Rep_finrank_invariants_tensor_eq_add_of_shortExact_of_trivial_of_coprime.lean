@@ -1,13 +1,15 @@
+import Mathlib.Algebra.Category.ModuleCat.Biproducts
+import Mathlib.Algebra.Homology.HomologicalComplexBiprod
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.CategoryTheory.IsoCat
+import Mathlib.CategoryTheory.Pi.Monoidal
+import Mathlib.CategoryTheory.Triangulated.HomologicalFunctor
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.RepresentationTheory.Invariants
 import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
+import Definitions.Def_ExtEndgame_ProductionDatum
 import Definitions.Def_NumberField_LevelArithmeticModP
-import Definitions.Def_NumberField_SelmerRepModP
 import P2M.Sol.S_Rep_nonempty_iso_biprod_of_shortExact_of_trivial_of_coprime
-import P2M.Util
 
 namespace P2MW.S_Rep_finrank_invariants_tensor_eq_add_of_shortExact_of_trivial_of_coprime
 

@@ -1,5 +1,4 @@
 import Mathlib.RingTheory.HopfAlgebra.Basic
-import Mathlib.RingTheory.Coalgebra.Convolution
 import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.LinearAlgebra.FreeModule.Basic

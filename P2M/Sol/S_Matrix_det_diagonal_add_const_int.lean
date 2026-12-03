@@ -1,7 +1,13 @@
 import Definitions.Def_ModularCurve_ComponentGroupKirchhoff
-import P2M.Util
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
+import Definitions.Def_ModularCurve_ComponentGroupOrder
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Tactic.ENatToNat
 
 namespace P2MW.S_Matrix_det_diagonal_add_const_int
 

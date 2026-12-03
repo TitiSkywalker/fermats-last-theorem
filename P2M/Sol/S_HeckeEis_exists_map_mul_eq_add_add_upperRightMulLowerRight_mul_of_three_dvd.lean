@@ -1,8 +1,12 @@
+import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.StructureSheaf
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.AdicCompletion.Algebra
 import Mathlib
 import Definitions.Def_Gamma0HeckeOperatorHom
 import Definitions.Def_Gamma0CoeffCohomology
 import Theorems.Thm_HeckeEis_existsUnique_coeffCocycles_sl2z_apply_S_ST_eq
-import P2M.Util
 
 namespace P2MW.S_HeckeEis_exists_map_mul_eq_add_add_upperRightMulLowerRight_mul_of_three_dvd
 

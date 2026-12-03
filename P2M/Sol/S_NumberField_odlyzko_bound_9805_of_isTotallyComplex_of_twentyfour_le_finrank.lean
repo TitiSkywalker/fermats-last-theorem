@@ -1,7 +1,6 @@
 import Mathlib
 import P2M.Sol.S_Real_poitouKernel_admissible_and_archBound
 import P2M.Sol.S_NumberField_archTermDerived_le_log_abs_discr
-import P2M.Util
 
 namespace P2MW.S_NumberField_odlyzko_bound_9805_of_isTotallyComplex_of_twentyfour_le_finrank
 

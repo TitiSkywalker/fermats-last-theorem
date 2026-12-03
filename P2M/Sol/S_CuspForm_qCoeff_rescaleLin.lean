@@ -1,8 +1,9 @@
 import Definitions.Def_FreyPackage_ModMCarrier_Rescale
 import Definitions.Def_FLTPrelim_Modularity
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.Order.Category.PartOrdEmb
 import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
 import P2M.Sol.S_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
-import P2M.Util
 namespace P2MW.S_CuspForm_qCoeff_rescaleLin
 
 set_option autoImplicit false

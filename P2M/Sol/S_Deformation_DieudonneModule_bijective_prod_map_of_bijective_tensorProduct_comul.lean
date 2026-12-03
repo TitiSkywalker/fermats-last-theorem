@@ -1,9 +1,10 @@
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.RingTheory.MvPowerSeries.Basic
 import Mathlib
 import Definitions.Def_Dieudonne_DatumAndHonda
 import Definitions.Def_Dieudonne_WittVectorHom
 import Definitions.Def_Dieudonne_WittHomColimit
 import Theorems.Thm_Deformation_DieudonneModule_exists_addEquiv_prod_apply_eq_map_of_tensorProduct
-import P2M.Util
 namespace P2MW.S_Deformation_DieudonneModule_bijective_prod_map_of_bijective_tensorProduct_comul
 
 open scoped TensorProduct

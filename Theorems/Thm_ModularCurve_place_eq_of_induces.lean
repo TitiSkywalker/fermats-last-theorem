@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_EMD
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import P2M.Util
 import P2M.Sol.S_ModularCurve_place_eq_of_induces
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation

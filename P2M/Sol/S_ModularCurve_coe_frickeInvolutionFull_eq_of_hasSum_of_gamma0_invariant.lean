@@ -4,9 +4,6 @@ import Definitions.Def_ModularForm_HeckeOperator
 import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import Mathlib.NumberTheory.Cyclotomic.Basic
 import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
-import Mathlib.RingTheory.RootsOfUnity.Complex
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.GroupTheory.Perm.Fin
 import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Basic
 import Mathlib.NumberTheory.ModularForms.Discriminant
@@ -28,7 +25,6 @@ import Theorems.Thm_ModularCurve_exists_sl2_heckeDiagMatrix_smul_eq
 import P2M.Sol.S_ModularCurve_laurent_qParam_coeff_unique
 import Definitions.Def_ModularCurve_AtkinLehner
 import Theorems.Thm_ModularCurve_isFrickeAutFull_frickeInvolutionFull_prime
-import P2M.Util
 namespace P2MW.S_ModularCurve_coe_frickeInvolutionFull_eq_of_hasSum_of_gamma0_invariant
 
 set_option autoImplicit false

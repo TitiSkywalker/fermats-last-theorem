@@ -1,7 +1,5 @@
 import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
 import Theorems.Thm_CerednikDrinfeld_Omega_v_sub_eq_max_of_mem_affinoid_zero_of_not_mem
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Omega_v_apply_eq_of_mem_holOn_affinoid_zero_of_mul_eq_one
 
 set_option autoImplicit false

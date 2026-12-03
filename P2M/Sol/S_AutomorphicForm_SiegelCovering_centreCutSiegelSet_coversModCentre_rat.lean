@@ -1,5 +1,6 @@
 import Definitions.Def_AutomorphicForm_SiegelCovering
 import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_finiteIntegralGL2_rat
+import Lean
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_SiegelCovering_centreCutSiegelSet_coversModCentre_rat
 attribute [-simp] AutomorphicForm.unipotentGL2_zero AutomorphicForm.constantTerm_const AutomorphicForm.constantTerm_zero AutomorphicForm.unipotentGL2_coe

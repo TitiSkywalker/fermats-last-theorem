@@ -1,8 +1,8 @@
+import Mathlib.Order.Category.Semilat
 import Mathlib
 import Definitions.Def_GaloisRep_CompletionBridge
 import Theorems.Thm_localGaloisToGlobal_mem_fixingSubgroup_iff
 import Theorems.Thm_IntermediateField_finiteDimensional_adjoin_padicEmbedding_image
-import P2M.Util
 namespace P2MW.S_IntermediateField_exists_finiteDimensional_fixingSubgroup_le_localGaloisToGlobal_fixingSubgroupEquiv_symm
 
 set_option autoImplicit false

@@ -1,3 +1,7 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.ModelTheory.Order
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
 import Mathlib
 import Definitions.Def_HopfAlgebra_HopfIdealQuotient
 import Definitions.Def_HopfAlgebra_HopfKerHopf

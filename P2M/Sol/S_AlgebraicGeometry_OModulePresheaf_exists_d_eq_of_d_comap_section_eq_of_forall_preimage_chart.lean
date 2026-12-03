@@ -1,3 +1,4 @@
+import Mathlib.LinearAlgebra.RootSystem.Defs
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
 import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
@@ -5,7 +6,6 @@ import Definitions.Def_AlgebraicGeometry_OModulePresheafLerayDoubleComplex
 import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_Leray_rows_exact
 import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_Leray_dV_comp_biAug
 import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_Leray_exists_hom_relHPresheaf_zero
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_exists_d_eq_of_d_comap_section_eq_of_forall_preimage_chart
 
 set_option autoImplicit false

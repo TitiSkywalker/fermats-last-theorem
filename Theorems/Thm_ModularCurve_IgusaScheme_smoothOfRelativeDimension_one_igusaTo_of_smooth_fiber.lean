@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_IgusaScheme
-import Definitions.Def_GaloisRep_Flat
 import Mathlib.AlgebraicGeometry.Morphisms.SmoothFiber
 import P2M.Util
 import P2M.Sol.S_ModularCurve_IgusaScheme_smoothOfRelativeDimension_one_igusaTo_of_smooth_fiber

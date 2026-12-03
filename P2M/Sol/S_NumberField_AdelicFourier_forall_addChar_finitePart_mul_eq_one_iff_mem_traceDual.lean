@@ -1,11 +1,21 @@
 import Definitions.Def_NumberField_AdelicFourier
 import Definitions.Def_NumberField_AdelicBox
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.Semireal.Defs
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.Data.FinEnum
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.RingTheory.DedekindDomain.Different
+import Mathlib.RingTheory.Etale.Field
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.SimpleRing.Principal
 import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Mathlib.NumberTheory.NumberField.Discriminant.Different
-import Mathlib.Algebra.Module.ZLattice.Covolume
 import Theorems.Thm_NumberField_AdelicFourier_addChar_zero_finitePart_algebraMap_eq_fourierChar_neg_trace
 import Theorems.Thm_NumberField_AdelicBox_integralFiniteAdeles_subset_closure_range_algebraMap_ringOfIntegers
-import P2M.Util
 namespace P2MW.S_NumberField_AdelicFourier_forall_addChar_finitePart_mul_eq_one_iff_mem_traceDual
 
 open NumberField NumberField.AdelicFourier NumberField.AdelicBox AutomorphicForm IsDedekindDomain MeasureTheory

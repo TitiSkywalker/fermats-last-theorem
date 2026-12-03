@@ -3,7 +3,6 @@ import Definitions.Def_TateCurve_XMultDistinctRouteB
 import Definitions.Def_TateCurve_TateFiltrationPrep
 import Definitions.Def_TateCurve_KeystoneVocab
 import Theorems.Thm_TateCurve_symAddHyps_unconditional
-import Theorems.Thm_TateCurve_diffHyp_unconditional
 import Theorems.Thm_TateCurve_eq_zero_or_eq_tateParam_unconditional
 
 set_option linter.unusedSectionVars false

@@ -1,6 +1,5 @@
 import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
 import Theorems.Thm_Deep_NTSupply_count_coe_finprod_primeUnit_zpow
-import P2M.Util
 namespace P2MW.S_HeckeCharacter_count_coe_fadContentHom
 
 set_option autoImplicit false

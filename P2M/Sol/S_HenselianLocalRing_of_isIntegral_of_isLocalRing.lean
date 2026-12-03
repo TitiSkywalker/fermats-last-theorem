@@ -1,7 +1,10 @@
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 import Mathlib
 import P2M.Sol.S_HenselianLocalRing_of_moduleFinite_of_isLocalRing
-import P2M.Sol.S_HenselianLocalRing_exists_completeOrthogonalIdempotents_forall_isLocalRing_quotient_of_moduleFinite
-import P2M.Util
 
 namespace P2MW.S_HenselianLocalRing_of_isIntegral_of_isLocalRing
 

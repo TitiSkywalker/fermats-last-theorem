@@ -1,4 +1,5 @@
-import Definitions.Def_AlgebraicCurve_SemistableChartsComap
+import Definitions.Def_AlgebraicCurve_SemistableCharts
+import Definitions.Def_ModularCurve_FinitePlaceLift
 
 set_option autoImplicit false
 

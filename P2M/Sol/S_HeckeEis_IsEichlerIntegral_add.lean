@@ -1,3 +1,4 @@
+import Mathlib.NumberTheory.ModularForms.SlashActions
 import Mathlib
 import Definitions.Def_HeckeEis_BinaryFormRep
 import Definitions.Def_Gamma0CoeffCohomology

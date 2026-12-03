@@ -1,9 +1,13 @@
 import Definitions.Def_ModularCurve_ComponentGroup
+import Mathlib.Algebra.Order.Pi
+import Mathlib.RingTheory.PrincipalIdealDomain
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.Data.Nat.Prime.Defs
-import Mathlib.Data.PNat.Defs
-import Mathlib.Algebra.Module.Submodule.LinearMap
-import Mathlib.LinearAlgebra.Quotient.Defs
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
 
 set_option autoImplicit false
 

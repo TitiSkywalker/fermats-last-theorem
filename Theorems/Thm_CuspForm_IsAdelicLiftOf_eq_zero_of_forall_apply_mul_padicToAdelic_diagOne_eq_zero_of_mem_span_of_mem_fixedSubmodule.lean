@@ -1,7 +1,6 @@
 import Definitions.Def_CuspForm_AdelicLift
 import Definitions.Def_LocalNewvector_AdelicSpanCarrier
 import Definitions.Def_LocalNewvector_ReductionFunctor
-import Definitions.Def_NumberField_AdelicLevel
 import P2M.Util
 import P2M.Sol.S_CuspForm_IsAdelicLiftOf_eq_zero_of_forall_apply_mul_padicToAdelic_diagOne_eq_zero_of_mem_span_of_mem_fixedSubmodule
 

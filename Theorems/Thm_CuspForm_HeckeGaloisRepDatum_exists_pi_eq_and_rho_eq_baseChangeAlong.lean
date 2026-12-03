@@ -1,5 +1,4 @@
 import Definitions.Def_CuspForm_HeckeGaloisRepDatum
-import P2M.Util
 import P2M.Sol.S_CuspForm_HeckeGaloisRepDatum_exists_pi_eq_and_rho_eq_baseChangeAlong
 
 open scoped TensorProduct

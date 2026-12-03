@@ -1,6 +1,10 @@
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import P2M.Sol.S_Algebra_trdeg_quotient_lt
-import P2M.Util
 
 namespace P2MW.S_AlgHom_injective_of_finite_of_isFractionRing
 

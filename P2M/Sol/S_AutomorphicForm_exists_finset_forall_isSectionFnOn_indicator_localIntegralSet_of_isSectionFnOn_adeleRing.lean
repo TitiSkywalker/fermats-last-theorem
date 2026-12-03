@@ -1,5 +1,6 @@
 import Definitions.Def_AutomorphicForm_TwistedOrbital
 import P2M.Util
+import Lean
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_exists_finset_forall_isSectionFnOn_indicator_localIntegralSet_of_isSectionFnOn_adeleRing
 

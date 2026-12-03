@@ -1,9 +1,7 @@
 import Mathlib.RingTheory.Ideal.AssociatedPrime.Localization
 import Mathlib.RingTheory.Artinian.Module
 import Mathlib.RingTheory.HopkinsLevitzki
-import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
 import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 import P2M.Util
 
 namespace P2MW.S_DeligneSerre_exists_eigenvector_of_mem_minimalPrimes_of_faithfulSMul

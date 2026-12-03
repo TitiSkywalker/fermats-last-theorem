@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_NodeDepth
 import Definitions.Def_AlgebraicCurve_PlaceDepth
-import P2M.Util
 import P2M.Sol.S_ModularCurve_PlaceSpecialization_ProlongationTuple_NodeCoordinates_hasValuation_y_iff_yDepth_eq
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000

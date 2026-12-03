@@ -1,9 +1,22 @@
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 import Definitions.Def_AlgebraicCurve_CurveModelConstruction
 import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_isOpenImmersion_spec_tensor_chartAlgFin
 import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_isIso_stalkMap_genericPoint_of_isReduced_of_forall_specializes_of_forall_exists_div
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_isIso_stalkMap_genericPoint_glued_hom_of_ker_mem_minimalPrimes
 
 set_option autoImplicit false

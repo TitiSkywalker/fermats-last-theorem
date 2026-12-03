@@ -1,6 +1,8 @@
 import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Topology.Order.Completion
 import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_TateGlobalZeta
 import Definitions.Def_NumberField_AdelicBox
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_isKfSmooth_unipotentAverage

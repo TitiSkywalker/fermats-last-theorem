@@ -3,7 +3,6 @@ import Definitions.Def_ExtCitation_LocalLevelResidues
 import Theorems.Thm_ExtCitation_LocalLevel_isDiscreteValuationRing_Rw
 import Theorems.Thm_ExtCitation_LocalLevel_finite_residueField_Rw
 import P2M.Sol.S_IsDiscreteValuationRing_natCard_quotient_maximalIdeal_pow
-import P2M.Util
 namespace P2MW.S_ExtCitation_LocalLevel_index_toAddSubgroup_maximalIdeal_pow_Rw
 
 set_option autoImplicit false

@@ -1,3 +1,9 @@
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Order.Category.FinBddDistLat
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_GaloisRep_DeformationRingData
 import P2M.Sol.S_IsLocalRing_isAdicComplete_of_module_finite
@@ -5,7 +11,6 @@ import Theorems.Thm_GaloisRepAdic_isEquiv_baseChangeAlong_baseChangeAlong
 import Theorems.Thm_GaloisRepAdic_residual_baseChangeAlong_isEquiv
 import Theorems.Thm_ResidualGaloisRep_isEquiv_baseChangeAlong_baseChangeAlong
 import Theorems.Thm_GaloisRep_DeformationRingData_algHom_eq_of_isEquiv
-import P2M.Util
 namespace P2MW.S_GaloisRep_DeformationRingData_surjective_of_isEquiv_baseChangeAlong_of_isOfType_quotient
 
 set_option autoImplicit false

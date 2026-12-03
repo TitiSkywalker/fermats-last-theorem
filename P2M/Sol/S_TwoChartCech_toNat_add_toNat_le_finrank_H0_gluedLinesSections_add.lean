@@ -1,7 +1,12 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Data.Int.Star
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib
 import Definitions.Def_TwoChartCech_GluedLines
 import Theorems.Thm_TwoChartCech_finrank_H0_sub_finrank_H1_gluedLinesSections
-import P2M.Util
 namespace P2MW.S_TwoChartCech_toNat_add_toNat_le_finrank_H0_gluedLinesSections_add
 set_option autoImplicit false
 p2m_open "LaurentPolynomial TwoChartCech P2MW.S_TwoChartCech_toNat_add_toNat_le_finrank_H0_gluedLinesSections_add.TwoChartCech Polynomial"

@@ -3,7 +3,6 @@ import Definitions.Def_GroupCohomology_RelationModule
 import P2M.Sol.S_groupCohomology_finite_groupCohomology_succ_of_moduleFinite_int
 import Theorems.Thm_Rep_moduleFinite_relationCarrier
 import Theorems.Thm_Rep_moduleFree_relationCarrier
-import P2M.Util
 namespace P2MW.S_Rep_finite_H1_ihom_relationModuleInt
 
 set_option autoImplicit false

@@ -8,6 +8,7 @@ import Mathlib.RingTheory.Filtration
 import Mathlib.Tactic.Module
 import Mathlib.RingTheory.Noetherian.Basic
 import P2M.Util
+import Lean
 namespace P2MW.S_IsLocalRing_sub_algebraMap_mem_maximalIdeal_of_injective_of_intertwining
 
 set_option autoImplicit false

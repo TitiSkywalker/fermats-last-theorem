@@ -1,8 +1,16 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Category.ModuleCat.Projective
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.ModelTheory.Order
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_Dieudonne_DatumAndHonda
 import Definitions.Def_Dieudonne_ModpRealization
 import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualInstances
 import P2M.Util
 namespace P2MW.S_HopfAlgebra_exists_mem_primitives_forall_apply_pow_eq_convPow_apply
 

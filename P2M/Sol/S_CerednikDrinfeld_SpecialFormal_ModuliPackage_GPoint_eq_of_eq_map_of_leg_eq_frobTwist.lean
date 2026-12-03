@@ -1,7 +1,6 @@
 import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
 
 import Theorems.Thm_CerednikDrinfeld_FormalOmega_eq_of_frobTwist_eq_frobTwist_of_isNilpotent_of_nontrivial
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_SpecialFormal_ModuliPackage_GPoint_eq_of_eq_map_of_leg_eq_frobTwist
 
 set_option autoImplicit false

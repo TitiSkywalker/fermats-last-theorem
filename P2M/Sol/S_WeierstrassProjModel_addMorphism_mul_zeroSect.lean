@@ -5,11 +5,6 @@ import Theorems.Thm_WeierstrassProjModel_exists_pointEval
 import Theorems.Thm_WeierstrassProjModel_addMorphism_over
 import Theorems.Thm_WeierstrassProjModel_kw_a2_map_mul_of_delta_ne_zero
 import Theorems.Thm_WeierstrassProjModel_kw_a2_map_one
-import Mathlib.AlgebraicGeometry.FunctionField
-import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
-import Mathlib.AlgebraicGeometry.Geometrically.Integral
-import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import P2M.Util
 namespace P2MW.S_WeierstrassProjModel_addMorphism_mul_zeroSect
 
 set_option Elab.async false

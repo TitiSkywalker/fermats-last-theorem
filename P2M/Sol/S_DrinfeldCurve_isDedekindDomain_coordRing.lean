@@ -1,9 +1,21 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.ModelTheory.Graph
+import Mathlib.RingTheory.MvPowerSeries.Evaluation
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Ring.Compact
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
-import Mathlib.RingTheory.DedekindDomain.Basic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Definitions.Def_DrinfeldCurve_CoordRing
 import P2M.Sol.S_Algebra_IsStandardSmoothOfRelativeDimension_isDedekindDomain
-import P2M.Util
 namespace P2MW.S_DrinfeldCurve_isDedekindDomain_coordRing
 
 set_option autoImplicit false

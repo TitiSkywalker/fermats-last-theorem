@@ -1,6 +1,25 @@
+import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Analysis.Normed.Unbundled.AlgebraNorm
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.HopfAlgebra.TensorProduct
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
+import Mathlib.Topology.Sheaves.Presheaf
 import Mathlib
 import P2M.Sol.S_IsSMulRegular_tensorProduct_of_flat_quotSMulTop
-import P2M.Util
 namespace P2MW.S_Module_Flat_of_forall_flat_residueField_tensorProduct_of_isPrincipalIdealRing
 
 set_option autoImplicit false

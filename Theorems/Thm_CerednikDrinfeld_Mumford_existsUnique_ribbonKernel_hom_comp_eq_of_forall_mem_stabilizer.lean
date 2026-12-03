@@ -1,7 +1,6 @@
 import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 import Definitions.Def_CerednikDrinfeld_MumfordVertexType
 import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Mathlib.GroupTheory.Abelianization.Defs
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_Mumford_existsUnique_ribbonKernel_hom_comp_eq_of_forall_mem_stabilizer
 

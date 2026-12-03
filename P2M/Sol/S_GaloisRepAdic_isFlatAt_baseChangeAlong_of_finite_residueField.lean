@@ -1,6 +1,7 @@
 import Definitions.Def_GaloisRep_Flat
 import Theorems.Thm_GaloisRep_exists_finiteFlat_quotient_of_equivariant_surjection
-import P2M.Util
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.RingTheory.HopfAlgebra.Quotient
 namespace P2MW.S_GaloisRepAdic_isFlatAt_baseChangeAlong_of_finite_residueField
 
 open scoped TensorProduct

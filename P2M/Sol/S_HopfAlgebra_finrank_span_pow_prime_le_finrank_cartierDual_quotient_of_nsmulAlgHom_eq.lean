@@ -1,9 +1,9 @@
+import Mathlib.RepresentationTheory.Continuous.TopRep
 import Mathlib
 import Definitions.Def_HopfAlgebra_CartierDual
 import Definitions.Def_HopfAlgebra_CartierDualInstances
 import Definitions.Def_PDivisibleGroup_Basic
 import Theorems.Thm_CartierDual_pow_apply_pow_eq_apply_nsmulAlgHom_pow
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_finrank_span_pow_prime_le_finrank_cartierDual_quotient_of_nsmulAlgHom_eq
 
 set_option autoImplicit false

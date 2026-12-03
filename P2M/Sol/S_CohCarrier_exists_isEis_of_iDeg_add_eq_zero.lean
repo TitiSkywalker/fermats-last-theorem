@@ -2,15 +2,6 @@ import Definitions.Def_CohCarrier_Tower
 import Definitions.Def_SchurMultiplierTrivial
 import Theorems.Thm_CohCarrier_coresAdd_comp_subtype
 import Theorems.Thm_CohCarrier_index_GammaHUpper_of_prime
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.GroupTheory.Abelianization.Defs
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.GroupTheory.Subgroup.Center
-import Mathlib.Algebra.Group.Commutator
-import Mathlib.Tactic.Group
-import Mathlib.Data.ZMod.Units
-import Mathlib.Algebra.BigOperators.GroupWithZero.Action
-import P2M.Util
 namespace P2MW.S_CohCarrier_exists_isEis_of_iDeg_add_eq_zero
 
 set_option autoImplicit false

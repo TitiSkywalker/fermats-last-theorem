@@ -1,3 +1,5 @@
+import Mathlib.RingTheory.MvPowerSeries.Evaluation
+import Mathlib.RingTheory.MvPowerSeries.LinearTopology
 import Mathlib
 import Definitions.Def_Deformations_ProartinianCat
 

@@ -1,9 +1,21 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Int.Star
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_ModularCurve_TateSlots
 import Definitions.Def_ModularCurve_KatzLevelPCusps
 import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivX
 import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivY
-import P2M.Util
 namespace P2MW.S_ModularCurve_coeff_zero_two_mul_cuspPoint_snd_add_fst
 
 set_option autoImplicit false

@@ -1,7 +1,12 @@
+import Mathlib.Algebra.Quaternion
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+import Definitions.Def_CerednikDrinfeld_DrinfeldUpperHalfPlane
 import P2M.Util
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 
 namespace P2MW.S_CerednikDrinfeld_Omega_linearPiece_eq_empty_or_exists_tube_and_closedDisc_subset
 

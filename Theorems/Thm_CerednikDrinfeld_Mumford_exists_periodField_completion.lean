@@ -1,3 +1,4 @@
+import Definitions.Def_CerednikDrinfeld_MumfordPeriod
 import Definitions.Def_CerednikDrinfeld_MumfordUniformization
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_Mumford_exists_periodField_completion

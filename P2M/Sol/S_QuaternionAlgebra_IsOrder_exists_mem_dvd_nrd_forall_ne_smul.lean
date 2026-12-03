@@ -1,9 +1,15 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.CharP.Pi
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.FieldTheory.ChevalleyWarning
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_QuaternionAlgebra_Order
 import Definitions.Def_QuaternionAlgebra_ReducedNorm
 import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_basis_span_eq
 import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
-import P2M.Util
 namespace P2MW.S_QuaternionAlgebra_IsOrder_exists_mem_dvd_nrd_forall_ne_smul
 
 set_option autoImplicit false

@@ -1,3 +1,5 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.RingTheory.WittVector.Compare
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_CartierModule

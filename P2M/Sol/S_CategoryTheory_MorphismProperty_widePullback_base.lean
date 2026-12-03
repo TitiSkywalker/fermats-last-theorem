@@ -1,6 +1,4 @@
 import Mathlib.CategoryTheory.MorphismProperty.Limits
-import Mathlib.CategoryTheory.Limits.Shapes.WidePullbacks
-import Mathlib.CategoryTheory.Limits.Shapes.FiniteLimits
 import P2M.Util
 
 namespace P2MW.S_CategoryTheory_MorphismProperty_widePullback_base

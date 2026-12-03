@@ -1,4 +1,5 @@
 import Definitions.Def_CerednikDrinfeld_DrinfeldUpperHalfPlane
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
 import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Omega_apply_mem_map_of_forall_exists_pmoebius_eq_pmoebius
 

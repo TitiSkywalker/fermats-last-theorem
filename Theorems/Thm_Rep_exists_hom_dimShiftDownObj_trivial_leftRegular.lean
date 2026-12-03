@@ -3,7 +3,6 @@ import Definitions.Def_GroupCohomology_TateCohomology
 import Definitions.Def_GroupCohomology_TateDimensionShift
 import P2M.Util
 import P2M.Sol.S_Rep_exists_hom_dimShiftDownObj_trivial_leftRegular
-import Definitions.Def_Compat_Mathlib430
 
 set_option autoImplicit false
 universe u

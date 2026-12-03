@@ -1,8 +1,17 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
+import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.ModelTheory.Basic
+import Mathlib.NumberTheory.FLT.Polynomial
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_WeierstrassCurve_FunctionFieldQuadratic
 import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Theorems.Thm_WeierstrassCurve_Affine_adjoin_yCoord_eq_top
-import Theorems.Thm_WeierstrassCurve_Affine_finiteDimensional_ratFunc_functionField
+import Lean
 import P2M.Util
 
 namespace P2MW.S_WeierstrassCurve_nonempty_functionField_algEquiv_of_variableChange

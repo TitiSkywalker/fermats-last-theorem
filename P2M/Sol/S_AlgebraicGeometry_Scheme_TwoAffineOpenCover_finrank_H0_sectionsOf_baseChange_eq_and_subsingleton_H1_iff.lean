@@ -1,9 +1,21 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.RingTheory.Coalgebra.CoassocSimps
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
 import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
 import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_sectionsOf_baseChange_equiv_of_locallyTrivial
 import P2M.Sol.S_TwoChartCech_finrank_ker_baseChange_eq_of_field_extension
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_finrank_H0_sectionsOf_baseChange_eq_and_subsingleton_H1_iff
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app
 

@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_SupersingularNodePlaces
 import Definitions.Def_ModularCurve_CoeffSemilinearAut
 import Definitions.Def_AlgebraicCurve_GluedPic0Functoriality
-import P2M.Util
 namespace P2MW.S_ModularCurve_nodePerm_arithFrobC_nodePerm_of_forall_smul_smul_eq
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000

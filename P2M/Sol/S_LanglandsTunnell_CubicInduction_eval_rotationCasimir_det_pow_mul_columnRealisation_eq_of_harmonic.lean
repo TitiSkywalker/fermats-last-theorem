@@ -1,6 +1,29 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.Data.FinEnum
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.MvPolynomial.EulerIdentity
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.ProperAction.Basic
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import P2M.Sol.S_LanglandsTunnell_CubicInduction_inducedPicture_act_det_mul
-import P2M.Util
 
 namespace P2MW.S_LanglandsTunnell_CubicInduction_eval_rotationCasimir_det_pow_mul_columnRealisation_eq_of_harmonic
 

@@ -1,6 +1,6 @@
 import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import P2M.Util
+import Mathlib.RingTheory.TwoSidedIdeal.Operations
 
 namespace P2MW.S_Module_End_exists_forall_apply_eq_smul_of_pairwise_commute
 

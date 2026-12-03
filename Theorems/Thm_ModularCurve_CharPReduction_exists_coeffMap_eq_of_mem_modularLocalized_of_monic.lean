@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import P2M.Util
 import P2M.Sol.S_ModularCurve_CharPReduction_exists_coeffMap_eq_of_mem_modularLocalized_of_monic
 set_option autoImplicit false
 

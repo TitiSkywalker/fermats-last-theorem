@@ -1,4 +1,8 @@
 import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas
+import Mathlib.NumberTheory.SumTwoSquares
+import Mathlib.Topology.Category.LightProfinite.Basic
+import Std.Sat.CNF.Basic
 
 set_option autoImplicit false
 

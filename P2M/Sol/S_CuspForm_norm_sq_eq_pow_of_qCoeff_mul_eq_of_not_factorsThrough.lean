@@ -1,3 +1,11 @@
+import Mathlib.Algebra.Quaternion
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.NumberTheory.DirichletCharacter.Bounds
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_ModularForm_HeckeOperator

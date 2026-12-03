@@ -1,7 +1,20 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Data.FinEnum
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.MvPowerSeries.Expand
+import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.RingTheory.WittVector.Complete
+import Mathlib.RingTheory.WittVector.DiscreteValuationRing
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Theorems.Thm_MvFormalGroup_coeff_eq_zero_of_linearPart_eq_zero_of_subst_eq_charP
-import P2M.Util
 namespace P2MW.S_MvFormalGroup_End_injective_and_forall_exists_eq_of_forall_commute_of_toPowerSeries_eq_X_pow_card
 
 set_option autoImplicit false

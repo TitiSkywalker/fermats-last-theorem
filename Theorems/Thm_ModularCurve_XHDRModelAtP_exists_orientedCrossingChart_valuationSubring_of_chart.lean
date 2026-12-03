@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
 import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import P2M.Util
 import P2M.Sol.S_ModularCurve_XHDRModelAtP_exists_orientedCrossingChart_valuationSubring_of_chart
 
 set_option autoImplicit false

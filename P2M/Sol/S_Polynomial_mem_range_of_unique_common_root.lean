@@ -1,6 +1,6 @@
 import Mathlib.Algebra.Polynomial.Splits
-import Mathlib.Algebra.Polynomial.FieldDivision
 import P2M.Util
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
 
 namespace P2MW.S_Polynomial_mem_range_of_unique_common_root
 

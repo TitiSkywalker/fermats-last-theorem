@@ -1,11 +1,5 @@
 import Definitions.Def_M4aLocalCFT_VocabDefs
 import Theorems.Thm_M4aLocalCFT_unitsDecomp_herbrandQuotient_eq_one
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.GroupTheory.Coset.Card
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.LinearCombination
-import P2M.Util
 namespace P2MW.S_M4aLocalCFT_fieldUnitsDecomp_herbrandQuotient_eq_card
 
 set_option autoImplicit false

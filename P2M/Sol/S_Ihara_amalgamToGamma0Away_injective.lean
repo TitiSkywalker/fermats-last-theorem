@@ -1,7 +1,5 @@
 import Definitions.Def_IharaAmalgamMap
-import Mathlib.GroupTheory.PushoutI
 import Mathlib.Algebra.Field.ZMod
-import Mathlib.RingTheory.Coprime.Lemmas
 import P2M.Util
 namespace P2MW.S_Ihara_amalgamToGamma0Away_injective
 

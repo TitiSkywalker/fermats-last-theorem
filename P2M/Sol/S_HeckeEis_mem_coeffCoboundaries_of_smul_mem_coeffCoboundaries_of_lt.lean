@@ -1,8 +1,30 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.AlgebraicTopology.ModelCategory.Basic
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Kernels
+import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Basic
+import Mathlib.CategoryTheory.Enriched.Limits.HasConicalTerminal
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.CategoryTheory.Galois.Basic
+import Mathlib.CategoryTheory.Limits.Shapes.Preorder.HasIterationOfShape
+import Mathlib.CategoryTheory.Pi.Monoidal
+import Mathlib.CategoryTheory.Presentable.LocallyPresentable
+import Mathlib.CategoryTheory.RegularCategory.Basic
+import Mathlib.CategoryTheory.Sites.LocalSite
+import Mathlib.CategoryTheory.Triangulated.HomologicalFunctor
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.Data.Seq.Defs
+import Mathlib.RepresentationTheory.Coinduced
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LongExactSequence
+import Mathlib.RingTheory.Coalgebra.CoassocSimps
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.MvPowerSeries.Evaluation
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_HeckeEis_BinaryFormRep
 import Definitions.Def_Gamma0CoeffCohomology
 import Theorems.Thm_HeckeEis_eq_zero_of_forall_binaryFormRepSL_gamma0_eq_self
-import P2M.Util
 namespace P2MW.S_HeckeEis_mem_coeffCoboundaries_of_smul_mem_coeffCoboundaries_of_lt
 
 set_option autoImplicit false

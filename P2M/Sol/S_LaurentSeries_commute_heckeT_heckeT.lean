@@ -1,3 +1,4 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
 import Mathlib
 import Definitions.Def_LaurentSeries_HeckeU
 import Definitions.Def_LaurentSeries_HeckeV
@@ -6,7 +7,6 @@ import Definitions.Def_ModularCurve_LaurentCoeff
 import Theorems.Thm_LaurentSeries_commute_heckeU_heckeU
 import Theorems.Thm_LaurentSeries_commute_heckeU_heckeV
 import Theorems.Thm_LaurentSeries_commute_heckeV_heckeV
-import P2M.Util
 namespace P2MW.S_LaurentSeries_commute_heckeT_heckeT
 
 set_option synthInstance.maxHeartbeats 1600000

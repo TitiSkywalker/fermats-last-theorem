@@ -1,8 +1,12 @@
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Int.Star
+import Mathlib.Data.Pi.Interval
+import Mathlib.Order.SuccPred.Tree
 import Mathlib
 import Definitions.Def_AlgebraicCurve_CellDissection
 import Theorems.Thm_AlgebraicCurve_RadialRegion_exists_reparam_across_edge
 import Theorems.Thm_AlgebraicCurve_RadialRegion_exists_reparam_same_side
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_RadialRegion_exists_grid_geometry
 
 set_option Elab.async false

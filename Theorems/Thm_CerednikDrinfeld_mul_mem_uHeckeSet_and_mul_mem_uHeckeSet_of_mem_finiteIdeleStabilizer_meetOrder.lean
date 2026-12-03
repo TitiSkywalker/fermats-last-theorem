@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_QuaternionAlgebra_Order
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_mul_mem_uHeckeSet_and_mul_mem_uHeckeSet_of_mem_finiteIdeleStabilizer_meetOrder
 

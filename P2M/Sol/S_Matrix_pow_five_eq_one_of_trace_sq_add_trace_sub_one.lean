@@ -1,8 +1,6 @@
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.Tactic.LinearCombination
 import P2M.Util
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
 
 namespace P2MW.S_Matrix_pow_five_eq_one_of_trace_sq_add_trace_sub_one
 

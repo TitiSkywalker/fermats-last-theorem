@@ -1,7 +1,6 @@
 import Definitions.Def_AutomorphicForm_InducedSection
 import Definitions.Def_AutomorphicForm_EtaFamily
 import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_NumberField_AdelicHaar
 import P2M.Util
 import P2M.Sol.S_AutomorphicForm_integrable_and_integral_mellin_mul_apply_borel_mul_eq_of_isInducedSection_of_flat
 

@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_QuaternionAlgebra_ReducedNorm
 import Definitions.Def_QuaternionAlgebra_Order
 import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_Submodule_LocalBox
 import Definitions.Def_CerednikDrinfeld_ShimuraCurve
 import P2M.Util
 import P2M.Sol.S_QuaternionAlgebra_IsMaximalOrder_exists_mem_localBox_nrd_eq_one_eq_tmul_add_smul

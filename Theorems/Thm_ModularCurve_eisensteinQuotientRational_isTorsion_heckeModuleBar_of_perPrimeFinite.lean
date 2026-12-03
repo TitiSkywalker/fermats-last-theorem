@@ -1,9 +1,7 @@
 import Definitions.Def_ModularCurve_MazurStepThreeInputs
 import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_ModularCurve_CuspidalClass
 import Definitions.Def_ModularCurve_JZeroTorsionFinite
 import Definitions.Def_ModularCurve_EisensteinIdeal
-import Mathlib.Algebra.Ring.Action.Submonoid
 import P2M.Util
 import P2M.Sol.S_ModularCurve_eisensteinQuotientRational_isTorsion_heckeModuleBar_of_perPrimeFinite
 open ModularCurve AlgebraicCurve

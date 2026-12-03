@@ -1,6 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Mathlib.AlgebraicGeometry.Pullbacks
-import Mathlib.AlgebraicGeometry.Morphisms.Affine
 
 set_option autoImplicit false
 

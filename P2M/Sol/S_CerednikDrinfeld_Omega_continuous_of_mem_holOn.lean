@@ -1,3 +1,5 @@
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
 import P2M.Util

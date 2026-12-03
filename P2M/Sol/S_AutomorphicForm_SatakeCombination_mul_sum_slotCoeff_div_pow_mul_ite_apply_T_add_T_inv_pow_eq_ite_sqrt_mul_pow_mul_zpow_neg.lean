@@ -1,4 +1,10 @@
 import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_SatakeCombination_mul_sum_slotCoeff_div_pow_mul_ite_apply_T_add_T_inv_pow_eq_ite_sqrt_mul_pow_mul_zpow_neg
 

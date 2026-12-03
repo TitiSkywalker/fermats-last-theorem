@@ -1,8 +1,18 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Analysis.Complex.UnitDisc.Basic
+import Mathlib.NumberTheory.Pell
+import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 import Mathlib
-import Definitions.Def_ModularCurve_XHDifferentialsModL
+import Definitions.Def_CuspForm_TwoCuspLattice
+import Definitions.Def_ModularCurve_XH
+import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
+import Definitions.Def_EllipticCurve_TateModule
+import Definitions.Def_ModularCurve_X1
+import Definitions.Def_ModularForm_AtkinLehnerDatum
+import P2M.Util
 import Definitions.Def_GaloisRep_Flat
 import Theorems.Thm_CuspForm_exists_GammaH_coe_eq_alSlash
-import P2M.Util
 namespace P2MW.S_CuspForm_mem_twoCuspLattice_bot_of_mem_twoCuspIntegralSet_ratLocalizedAt_of_pow_smul_mem
 
 set_option autoImplicit false

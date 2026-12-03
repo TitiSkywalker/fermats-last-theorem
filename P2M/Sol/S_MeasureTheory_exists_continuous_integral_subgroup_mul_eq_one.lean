@@ -1,12 +1,15 @@
-import Mathlib.MeasureTheory.Measure.Haar.Basic
+import Mathlib.Topology.NoetherianSpace
+import Mathlib.MeasureTheory.Group.Prod
+import Mathlib.Topology.Sets.Closeds
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.InnerProductSpace.Defs
+import Mathlib.Analysis.Normed.Group.AddTorsor
+import Mathlib.LinearAlgebra.SesquilinearForm.Basic
+import Mathlib.MeasureTheory.Integral.IntegrableOn
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.Topology.UrysohnsLemma
-import Mathlib.Analysis.Normed.Group.Bounded
-import Mathlib.Topology.Algebra.Monoid
-import Mathlib.Topology.Order.Compact
 import P2M.Util
 
 namespace P2MW.S_MeasureTheory_exists_continuous_integral_subgroup_mul_eq_one

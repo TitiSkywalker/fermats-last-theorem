@@ -1,8 +1,8 @@
+import Mathlib.Topology.Category.Profinite.Nobeling.Span
 import Mathlib
 import Definitions.Def_GaloisRep_Residual
 import Theorems.Thm_NumberField_sub_mul_log_le_tsum_ncard_isArithFrobAt
 import Theorems.Thm_ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure
-import P2M.Util
 namespace P2MW.S_GaloisRep_sub_mul_log_le_tsum_rpow_neg_of_frobenius_mem_of_surjective
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal Deep.NTSupply.instNormalRayClassSubgroup NumberField.NormResidueChar.fintype_G NumberField.NormResidueChar.finite_G
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec

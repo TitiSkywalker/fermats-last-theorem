@@ -1,8 +1,14 @@
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.NumberTheory.Padics.PadicIntegers
+import Mathlib.Topology.ContinuousMap.CompactlySupported
+import Mathlib.Topology.Hom.Open
+import Mathlib.Topology.Order.Hom.Esakia
 import Mathlib
 import P2M.Sol.S_HopfAlgebra_exists_weilRestriction_of_etale
 import P2M.Sol.S_Bialgebra_bijective_convMul_comp_includeRight_baseChange
 import P2M.Sol.S_Algebra_Etale_finite_and_bijective_lift_pi_algHom_algebraicClosure
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_exists_finiteFlat_padicInt_model_pi_algHom_of_etale
 

@@ -5,7 +5,6 @@ import Definitions.Def_GroupCohomology_TateSeam
 import Theorems.Thm_Rep_nonempty_tateCohomology_iso_of_shortExact_of_isZero
 import Theorems.Thm_Rep_dimShiftUp_shortExact
 import Theorems.Thm_Rep_isZero_tateCohomology_indBot
-import P2M.Util
 namespace P2MW.S_Rep_nonempty_tateCohomology_dimShiftUpObj_iso
 
 set_option autoImplicit false

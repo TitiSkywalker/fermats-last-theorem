@@ -1,17 +1,11 @@
 import Mathlib.AlgebraicGeometry.Morphisms.Finite
 import Mathlib.AlgebraicGeometry.Morphisms.Flat
-import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
 import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
 import Mathlib.RingTheory.Localization.Free
-import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Finiteness.Descent
-import Mathlib.RingTheory.Localization.Algebra
 import Mathlib.RingTheory.LocalRing.Module
-import Mathlib.Algebra.Category.Ring.Constructions
-import Mathlib.LinearAlgebra.TensorProduct.RightExactness
-import Mathlib.RingTheory.IsTensorProduct
 import Definitions.Def_AlgebraicCurve_RelCartier
+import Definitions.Def_AlgebraicGeometry_IdealSheafHom
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_isInvertible_of_isInvertible_comap
 

@@ -1,10 +1,11 @@
 import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Algebra.Ring.WithZero
 import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_NumberField_AdelicLevel
 import Definitions.Def_RatIdele_Normalizer
 import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
 import Theorems.Thm_NumberField_StandardAddChar_psiLocal_rat_eq_psiV
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_WhittakerModel_exists_mem_span_forall_diagOne_eq_of_shell_window_of_irreducible
 
 set_option autoImplicit false

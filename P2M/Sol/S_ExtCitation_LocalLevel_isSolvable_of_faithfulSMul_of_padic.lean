@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
 import P2M.Sol.S_ExtCitation_LocalLevel_finrank_eq_natCard_mul_finrank_of_forall_mem_iff_smul_eq
 import P2M.Sol.S_IntermediateField_isSolvable_algEquiv_of_padic
-import P2M.Util
 
 namespace P2MW.S_ExtCitation_LocalLevel_isSolvable_of_faithfulSMul_of_padic
 attribute [-instance] ExtCitation.levelSubgroup_normal ExtCitation.levelSubgroup_finiteIndex ExtCitation.inertiaPullback_normal

@@ -1,13 +1,19 @@
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Data.Int.Star
+import Mathlib.ModelTheory.Basic
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.Order.Category.Semilat
+import Mathlib.RingTheory.GradedAlgebra.Noetherian
+import Mathlib.RingTheory.PiTensorProduct
 import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
+import Definitions.Def_QuaternionAlgebra_Order
+import Definitions.Def_Submodule_LocalBox
 import Definitions.Def_QuaternionAlgebra_ClassSetHecke
 import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
 import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Definitions.Def_Submodule_LocalBox
 import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
 import P2M.Sol.S_Matrix_exists_eq_mul_diagonal_mul_of_forall_mem_adicCompletionIntegers
 import Theorems.Thm_LT_LatticeTree_exists_act_stdVertex_eq
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_CosetGraph_exists_iso_tree_apply_coe_eq_smul_stdVertex
 attribute [-simp] LocalGL2.swapUnit_val
 

@@ -1,4 +1,12 @@
 import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+import Mathlib.Analysis.Quaternion
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Topology.Algebra.ProperAction.Basic
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_archDerivAtComplex_commutator_of_isArchSmoothAtComplex
 

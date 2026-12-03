@@ -1,6 +1,12 @@
 import Mathlib.NumberTheory.Padics.Hensel
 import Mathlib.NumberTheory.Padics.RingHoms
-import Mathlib.FieldTheory.Finite.Basic
+import Mathlib.Data.Nat.Totient
+import Mathlib.RingTheory.Polynomial.Basic
+import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Algebra.MvPolynomial.Equiv
+import Mathlib.Data.Nat.Cast.Field
+import Mathlib.Data.Nat.Factorization.Induction
+import Mathlib.Data.Nat.Periodic
 import P2M.Util
 
 namespace P2MW.S_PadicInt_exists_pow_eq_of_exists_pow_eq_toZModPow_three

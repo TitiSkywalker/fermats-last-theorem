@@ -1,9 +1,13 @@
 import Mathlib
+import Definitions.Def_ClassGroup_ModP
+import Definitions.Def_EllipticCurve_FrobeniusTrace
+import Definitions.Def_ExtEndgame_ProductionDatum
+import Definitions.Def_GroupCohomology_SelmerAdm
+import Definitions.Def_Stickelberger_Basic
 import Definitions.Def_ExtCitation_LocalLevelResidues
 import Theorems.Thm_ExtCitation_LocalLevel_exists_ramification_inertia_Rw
 import Theorems.Thm_IntermediateField_finrank_adjoin_rootsOfUnity_padic_eq_orderOf
 import P2M.Sol.S_orderOf_unitOfCoprime_pow_sub_one
-import P2M.Util
 
 namespace P2MW.S_IntermediateField_exists_finrank_adjoin_rootsOfUnity_padic_eq
 

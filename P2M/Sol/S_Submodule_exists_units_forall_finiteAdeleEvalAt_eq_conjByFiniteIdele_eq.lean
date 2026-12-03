@@ -1,3 +1,5 @@
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_Submodule_FiniteAdeleBox
 import Definitions.Def_Submodule_LocalBox
@@ -5,7 +7,6 @@ import Theorems.Thm_Submodule_exists_forall_finiteAdeleEvalAt_eq
 import Theorems.Thm_Submodule_eq_of_forall_finiteAdeleEvalAt_eq
 import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
 import Theorems.Thm_Submodule_ofFiniteIdele_one
-import P2M.Util
 namespace P2MW.S_Submodule_exists_units_forall_finiteAdeleEvalAt_eq_conjByFiniteIdele_eq
 
 set_option autoImplicit false

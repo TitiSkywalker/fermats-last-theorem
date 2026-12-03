@@ -1,5 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
-import Mathlib.LinearAlgebra.TensorProduct.Basic
 
 set_option autoImplicit false
 

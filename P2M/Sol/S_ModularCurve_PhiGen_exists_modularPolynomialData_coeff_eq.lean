@@ -7,9 +7,6 @@ import Theorems.Thm_ModularCurve_PhiGen_PhiGenDescends_sum_mul_jqN_pow_eq_zero
 import Theorems.Thm_ModularCurve_PhiGen_evalAtJ_injective
 import Theorems.Thm_ModularCurve_PhiGen_aeval_jq_intCoeffs_descent
 import Theorems.Thm_ModularCurve_dedekindPsi_prime
-import Mathlib.Algebra.Polynomial.Lifts
-import Mathlib.RingTheory.Adjoin.Polynomial.Basic
-import P2M.Util
 namespace P2MW.S_ModularCurve_PhiGen_exists_modularPolynomialData_coeff_eq
 
 noncomputable section

@@ -1,7 +1,6 @@
 import Mathlib
 import P2M.Util
 import P2M.Sol.S_Representation_finrank_invariants_linHom_eq_of_finiteIndex_of_torsionFree
-import Definitions.Def_Compat_Mathlib430
 
 set_option autoImplicit false
 universe u

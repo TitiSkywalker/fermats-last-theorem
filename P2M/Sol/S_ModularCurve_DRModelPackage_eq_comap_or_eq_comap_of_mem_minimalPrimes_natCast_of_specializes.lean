@@ -1,3 +1,11 @@
+import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_ModularCurve_DRModelPackage
 import Definitions.Def_ModularCurve_DRResolvedModelPackageV4

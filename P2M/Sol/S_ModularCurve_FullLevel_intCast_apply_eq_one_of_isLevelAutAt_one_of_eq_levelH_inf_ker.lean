@@ -1,10 +1,9 @@
+import Mathlib.Data.Finsupp.MonomialOrder
 import Mathlib
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularCurve_FullLevelJacobian
 import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_CohCarrier_Level
 import Theorems.Thm_ModularCurve_exists_intSeriesC_mul_ne_of_gamma0Units_not_mem
-import P2M.Util
 namespace P2MW.S_ModularCurve_FullLevel_intCast_apply_eq_one_of_isLevelAutAt_one_of_eq_levelH_inf_ker
 
 set_option autoImplicit false

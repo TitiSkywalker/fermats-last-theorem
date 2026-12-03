@@ -1,3 +1,18 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Complex.HasPrimitives
+import Mathlib.Analysis.Quaternion
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Int.Star
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.ModelTheory.Order
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib
 import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
 import Definitions.Def_ModularCurve_PeriodOf
@@ -6,7 +21,6 @@ import Theorems.Thm_ModularForm_heckeU_add_slash_slash_eq_self_of_mem_GammaH
 import Theorems.Thm_CuspForm_stableT
 import Theorems.Thm_CuspForm_stableU
 import Theorems.Thm_CuspForm_stableD
-import P2M.Util
 namespace P2MW.S_ModularCurve_periodLatticeOf_gammaH_heckeDiamondStable
 
 set_option autoImplicit false

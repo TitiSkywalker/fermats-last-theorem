@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_DRModelPackage
 import Definitions.Def_ModularCurve_X0MqResolvedTable
 import Definitions.Def_AlgebraicCurve_RelCartier
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 
 set_option autoImplicit false
 

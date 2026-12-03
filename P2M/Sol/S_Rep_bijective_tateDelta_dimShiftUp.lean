@@ -5,7 +5,6 @@ import Definitions.Def_GroupCohomology_TateDimensionShift
 import Definitions.Def_GroupCohomology_TateShiftMaps
 import Theorems.Thm_Rep_bijective_tateDelta_of_isZero
 import Theorems.Thm_Rep_isZero_tateCohomology_indBot
-import P2M.Util
 namespace P2MW.S_Rep_bijective_tateDelta_dimShiftUp
 
 set_option autoImplicit false

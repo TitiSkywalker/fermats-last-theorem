@@ -1,8 +1,12 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Perfection
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 import Theorems.Thm_CerednikDrinfeld_FormalODModule_act_pow_comp_eq_of_map_eq_and_isODHom_act_pow_comp_of_ker_pow_eq_bot
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_SpecialFormal_Rigidified_isIsomorphic_of_isODHom_of_comp_map_eq_of_surjective_of_isNilpotent
 
 set_option autoImplicit false

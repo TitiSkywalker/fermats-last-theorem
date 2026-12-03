@@ -1,6 +1,7 @@
 import Mathlib
 import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
 import Theorems.Thm_HeckeIntegralSeam_heckeCosetSum_eq_of_isHeckeCosetSystem
+import Lean
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_isIsotypicCuspFormAt_of_mem_isotypicCuspSubmodule
 

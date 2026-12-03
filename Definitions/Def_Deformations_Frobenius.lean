@@ -1,3 +1,21 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Data.FinEnum
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.LinearAlgebra.Matrix.Nonsingular
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.Bialgebra.Equiv
+import Mathlib.RingTheory.Frobenius
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.Invariant.Profinite
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib
 import Definitions.Def_Deformations_ContinuousSMulDiscrete
 

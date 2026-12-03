@@ -2,7 +2,6 @@ import Mathlib
 import P2M.Sol.S_PowerSeries_coeff_zero_taylorShift
 import P2M.Sol.S_PowerSeries_taylorShift_mul
 import P2M.Sol.S_PowerSeries_norm_tsum_coeff_mul_pow_le_mul_prod
-import P2M.Util
 
 namespace P2MW.S_PowerSeries_norm_coeff_mul_pow_le_mul_prod_of_forall_coeff_eq_zero
 

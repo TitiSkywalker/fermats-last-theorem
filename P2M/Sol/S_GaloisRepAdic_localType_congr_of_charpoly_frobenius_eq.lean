@@ -1,6 +1,5 @@
 import Definitions.Def_GaloisRep_LocalConditions
 import Theorems.Thm_GaloisRepAdic_charpoly_eq_of_charpoly_frobenius_eq
-import P2M.Util
 namespace P2MW.S_GaloisRepAdic_localType_congr_of_charpoly_frobenius_eq
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal FrobeniusDensity.liesOver_ratBelow AlgebraicClosure.Rat.isGalois
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec

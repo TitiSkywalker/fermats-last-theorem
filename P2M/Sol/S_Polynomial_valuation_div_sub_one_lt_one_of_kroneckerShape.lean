@@ -1,6 +1,8 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
 import Mathlib
 import P2M.Sol.S_Polynomial_valuation_root_dichotomy_of_kroneckerShape
-import P2M.Util
 
 namespace P2MW.S_Polynomial_valuation_div_sub_one_lt_one_of_kroneckerShape
 

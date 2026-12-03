@@ -1,8 +1,12 @@
+import Mathlib.Algebra.CharP.Pi
+import Mathlib.Algebra.GroupWithZero.Action.ConjAct
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.StructureSheaf
+import Mathlib.NumberTheory.Cyclotomic.CyclotomicCharacter
 import Mathlib
 import Definitions.Def_ModularCurve_FullLevelJacobian
 import P2M.Sol.S_ModularCurve_exists_qExpansion_slash_coeff_eq_and_eq_apply_of_gamma_of_even
 import P2M.Sol.S_ModularCurve_surjective_specialLinearGroup_map_zmod
-import P2M.Util
 namespace P2MW.S_ModularCurve_FullLevel_exists_ratCast_slash_conjElem_eq_sum_exp_pow_smul_of_mem_Gamma0
 
 open scoped MatrixGroups ModularForm

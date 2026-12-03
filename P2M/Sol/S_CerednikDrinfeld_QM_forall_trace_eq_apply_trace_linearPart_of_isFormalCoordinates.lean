@@ -1,8 +1,12 @@
+import Mathlib.RingTheory.Coalgebra.CoassocSimps
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
 import Definitions.Def_CerednikDrinfeld_QMModuli
 import Theorems.Thm_CerednikDrinfeld_QM_exists_injective_range_isTangentVector_of_isFormalCoordinates
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_forall_trace_eq_apply_trace_linearPart_of_isFormalCoordinates
 
 set_option autoImplicit false

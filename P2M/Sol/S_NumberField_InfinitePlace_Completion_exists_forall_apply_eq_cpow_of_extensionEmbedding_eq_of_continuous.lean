@@ -1,9 +1,6 @@
 import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Topology.Instances.RealVectorSpace
 import P2M.Sol.S_AddChar_exists_continuousLinearMap_fourierChar_eq
-import P2M.Util
 
 namespace P2MW.S_NumberField_InfinitePlace_Completion_exists_forall_apply_eq_cpow_of_extensionEmbedding_eq_of_continuous
 

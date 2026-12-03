@@ -1,3 +1,17 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.Algebra.Ring.Subring.Order
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.CategoryTheory.Action.Continuous
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Seq.Defs
+import Mathlib.LinearAlgebra.FreeProduct.Basic
+import Mathlib.Order.Category.FinBddDistLat
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.IdealFilter.Topology
+import Mathlib.Topology.Algebra.Ring.Compact
+import Mathlib.Topology.Category.LightProfinite.Basic
+import Std.Sat.CNF.Basic
 import Mathlib
 import Definitions.Def_Patching_SystemTypes
 import Definitions.Def_Deformations_Deformations_Lemmas

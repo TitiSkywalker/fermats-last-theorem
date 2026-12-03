@@ -1,3 +1,9 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_ModularCurve_CanonicalDivisorUniformizer
 import Definitions.Def_AlgebraicCurve_CanonicalDivisor

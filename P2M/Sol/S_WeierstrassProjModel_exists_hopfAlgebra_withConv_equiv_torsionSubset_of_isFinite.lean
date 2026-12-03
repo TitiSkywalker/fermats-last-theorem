@@ -1,11 +1,16 @@
-import Definitions.Def_GaloisRep_Flat
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.Algebra.Module.Torsion.Basic
+import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+import Mathlib.Data.Finite.Card
+import Mathlib.NumberTheory.ModularForms.QExpansion
+import Mathlib.RingTheory.Bialgebra.Convolution
+import Mathlib.RingTheory.Flat.Basic
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.Valuation.RamificationGroup
+import Mathlib.Tactic.ModCases
 import Definitions.Def_WeierstrassCurve_ProjModel
 import P2M.Sol.S_AlgebraicGeometry_exists_hopfAlgebra_of_grpObj_over_spec
 import Theorems.Thm_WeierstrassProjModel_mul_comm_of_isPointsEval
-import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
-import Mathlib.CategoryTheory.Monoidal.Cartesian.Over
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import P2M.Util
 namespace P2MW.S_WeierstrassProjModel_exists_hopfAlgebra_withConv_equiv_torsionSubset_of_isFinite
 attribute [-instance] WeierstrassProjModel.quotGradingSubmoduleDegreeZeroFiniteType WeierstrassProjModel.kw_lrChart_tensorCommRing WeierstrassProjModel.kw_lrChart_biGrading_gradedAlgebra WeierstrassProjModel.projModel_isIso_spec_mapCR WeierstrassProjModel.kw_lrSymOC_isDomain_ℬ₀ WeierstrassProjModel.isProper_projModelStrCR WeierstrassProjModel.homogeneousSubmoduleDegreeZeroFiniteType
 attribute [-simp] WeierstrassProjModel.kw_lrAdd_substHom_X WeierstrassProjModel.kw_lrSym_substHom_X

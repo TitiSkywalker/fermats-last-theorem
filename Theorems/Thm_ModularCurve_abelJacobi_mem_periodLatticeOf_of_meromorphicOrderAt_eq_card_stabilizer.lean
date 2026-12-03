@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodOf
-import P2M.Util
 import P2M.Sol.S_ModularCurve_abelJacobi_mem_periodLatticeOf_of_meromorphicOrderAt_eq_card_stabilizer
 
 set_option autoImplicit false

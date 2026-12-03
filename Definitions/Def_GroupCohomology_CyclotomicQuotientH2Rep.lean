@@ -1,8 +1,10 @@
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Group.TopologicalAbelianization
 import Mathlib
 import Definitions.Def_Rep_QuotientRightTranslation
 import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_Compat_Mathlib430
 
 set_option autoImplicit false
 

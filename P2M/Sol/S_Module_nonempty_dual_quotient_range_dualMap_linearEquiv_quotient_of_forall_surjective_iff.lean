@@ -1,6 +1,29 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.ModelTheory.Basic
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.Category.Semilat
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.HopfAlgebra.Quotient
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib
 import P2M.Sol.S_Module_exists_hom_dual_quotient_range_dualMap_linearEquiv_ker_lTensor_natural
-import P2M.Util
 namespace P2MW.S_Module_nonempty_dual_quotient_range_dualMap_linearEquiv_quotient_of_forall_surjective_iff
 
 set_option autoImplicit false

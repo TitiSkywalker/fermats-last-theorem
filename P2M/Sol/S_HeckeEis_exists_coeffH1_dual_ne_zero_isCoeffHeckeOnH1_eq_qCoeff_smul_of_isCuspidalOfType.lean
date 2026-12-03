@@ -2,6 +2,7 @@ import Definitions.Def_CuspForm_AdelicLift
 import Definitions.Def_CuspForm_Newforms
 import Definitions.Def_CuspidalType_IsCuspidalOfType
 import Definitions.Def_Gamma0CoeffCohomologyEigen
+import Definitions.Def_ProjectiveLineMatrixAction
 import Definitions.Def_LocalNewvector_AdelicSpanCarrier
 import Definitions.Def_LocalNewvector_ReductionFunctor
 import Definitions.Def_CohCarrier_Level

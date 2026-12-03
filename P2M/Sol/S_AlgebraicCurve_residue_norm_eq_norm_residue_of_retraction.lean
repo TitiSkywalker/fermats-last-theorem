@@ -1,7 +1,18 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import P2M.Sol.S_AlgebraicCurve_linearIndependent_of_constantFieldExtension
-import P2M.Util
 
 namespace P2MW.S_AlgebraicCurve_residue_norm_eq_norm_residue_of_retraction
 

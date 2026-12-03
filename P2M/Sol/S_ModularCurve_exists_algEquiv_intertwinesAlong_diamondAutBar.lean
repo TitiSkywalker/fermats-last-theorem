@@ -1,10 +1,16 @@
+import Mathlib.Algebra.BrauerGroup.Defs
+import Mathlib.NumberTheory.FunctionField
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.RingTheory.IntegralClosure.IntegralRestrict
+import Mathlib.Topology.ContinuousMap.CompactlySupported
+import Mathlib.Topology.Hom.Open
+import Mathlib.Topology.Order.Hom.Esakia
 import Mathlib
 import Definitions.Def_ModularCurve_X1HeckeOperator
 import Definitions.Def_ModularCurve_X1Diamond
 import Theorems.Thm_UpperHalfPlane_qCoeff_comp_heckeDiagMatrix_smul
 import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_slash_of_mem_Gamma0
 import Theorems.Thm_ModularCurve_exists_algEquiv_laurentBaseChange_cover
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_algEquiv_intertwinesAlong_diamondAutBar
 
 set_option autoImplicit false

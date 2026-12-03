@@ -1,8 +1,6 @@
 import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
 import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
 import Mathlib.RingTheory.PowerSeries.Basic
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
 import P2M.Util
 import P2M.Sol.S_LanglandsTunnell_RankinSelberg_mk_heckeRecursionSeq_mul_heckeRecursionSeq_mul_coe_rsEulerPoly_eq_and_hasSum
 

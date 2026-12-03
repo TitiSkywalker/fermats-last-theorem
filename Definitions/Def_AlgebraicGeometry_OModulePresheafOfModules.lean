@@ -1,6 +1,5 @@
 import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
 import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
-import Mathlib.AlgebraicGeometry.Modules.Sheaf
 
 set_option autoImplicit false
 

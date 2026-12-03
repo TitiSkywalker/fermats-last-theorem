@@ -1,8 +1,20 @@
 import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import Mathlib.NumberTheory.RamificationInertia.Basic
-import Mathlib.RingTheory.DedekindDomain.Factorization
-import Mathlib.Algebra.Polynomial.Lifts
+import Mathlib.Algebra.Module.FinitePresentation
+import Mathlib.RingTheory.Extension.Basic
+import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
+import Mathlib.RingTheory.Flat.TorsionFree
+import Mathlib.RingTheory.HopkinsLevitzki
+import Mathlib.RingTheory.LocalRing.ResidueField.Fiber
+import Mathlib.LinearAlgebra.LeftExact
+import Mathlib.LinearAlgebra.TensorProduct.Pi
+import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+import Mathlib.RingTheory.Flat.IsBaseChange
+import Mathlib.RingTheory.Flat.Localization
+import Mathlib.RingTheory.Flat.Tensor
+import Mathlib.RingTheory.Ideal.IsPrincipal
+import Mathlib.RingTheory.Noetherian.Nilpotent
+import Mathlib.RingTheory.Spectrum.Prime.Noetherian
+import Mathlib.RingTheory.Spectrum.Prime.TensorProduct
 
 set_option autoImplicit false
 

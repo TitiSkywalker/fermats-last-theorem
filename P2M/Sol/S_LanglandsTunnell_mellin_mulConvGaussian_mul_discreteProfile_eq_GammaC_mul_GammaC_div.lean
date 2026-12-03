@@ -1,10 +1,6 @@
 import Mathlib.Analysis.MellinTransform
 import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Function.JacobianOneDim
 import P2M.Sol.S_LanglandsTunnell_integrableOn_and_integral_cpow_mul_one_add_cpow_neg_eq_betaIntegral
-import P2M.Util
 namespace P2MW.S_LanglandsTunnell_mellin_mulConvGaussian_mul_discreteProfile_eq_GammaC_mul_GammaC_div
 
 set_option autoImplicit false

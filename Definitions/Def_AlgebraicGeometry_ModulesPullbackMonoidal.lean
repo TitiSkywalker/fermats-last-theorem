@@ -1,3 +1,10 @@
+import Mathlib.Algebra.Category.Grp.Ulift
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.CategoryTheory.Localization.FiniteProducts
+import Mathlib.CategoryTheory.Localization.Monoidal.Functor
+import Mathlib.ModelTheory.Graph
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_PresheafOfModules_InternalHom
 import P2M.Sol.S_PresheafOfModules_isMonoidal_inverseImage_W_toPresheaf

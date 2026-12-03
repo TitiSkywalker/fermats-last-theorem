@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Theorems.Thm_AlgebraicGeometry_Scheme_existsUnique_hom_over_of_forall_schemeHomOver
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_exists_hom_fibrePower_homScheme_of_naturalOperation
 
 set_option autoImplicit false

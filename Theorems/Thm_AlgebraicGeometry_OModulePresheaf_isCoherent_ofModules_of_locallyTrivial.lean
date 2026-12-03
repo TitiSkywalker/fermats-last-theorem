@@ -1,7 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
-import Mathlib.AlgebraicGeometry.Modules.Sheaf
-import Mathlib.AlgebraicGeometry.AffineScheme
-import Mathlib.RingTheory.Finiteness.Defs
 import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_OModulePresheaf_isCoherent_ofModules_of_locallyTrivial
 

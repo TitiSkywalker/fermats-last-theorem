@@ -1,7 +1,7 @@
+import Mathlib.RingTheory.Smooth.Field
 import Mathlib
 import Theorems.Thm_Algebra_FormallySmooth_linearIndepOn_pow_of_linearIndepOn_id
 import P2M.Sol.S_Algebra_linearIndepOn_pow_localization_atPrime_of_mem_minimalPrimes_of_dense
-import P2M.Util
 
 namespace P2MW.S_Algebra_isSmoothAt_of_mem_minimalPrimes_of_dense_of_formallySmooth_residueField
 

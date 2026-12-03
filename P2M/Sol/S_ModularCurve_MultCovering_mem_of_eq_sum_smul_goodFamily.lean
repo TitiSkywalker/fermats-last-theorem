@@ -1,7 +1,12 @@
+import Mathlib.Algebra.Algebra.Field
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.ModelTheory.Order
 import Mathlib
 import Definitions.Def_ModularCurve_MultCoveringFamily
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import P2M.Util
 namespace P2MW.S_ModularCurve_MultCovering_mem_of_eq_sum_smul_goodFamily
 
 set_option autoImplicit false

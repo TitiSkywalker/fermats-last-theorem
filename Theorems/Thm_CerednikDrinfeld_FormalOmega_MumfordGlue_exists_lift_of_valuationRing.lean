@@ -1,6 +1,7 @@
 import Definitions.Def_CerednikDrinfeld_MumfordGlue
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_FormalOmega_MumfordGlue_exists_lift_of_valuationRing
+import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
 attribute [-instance] CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₀
 attribute [-simp] CerednikDrinfeld.Mumford.smulHom_apply CerednikDrinfeld.Mumford.smulHom_mapDart CerednikDrinfeld.Mumford.walkCycle_nil
 

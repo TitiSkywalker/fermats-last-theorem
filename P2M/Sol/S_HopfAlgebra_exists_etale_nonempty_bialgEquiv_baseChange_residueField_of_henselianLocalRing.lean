@@ -1,7 +1,12 @@
+import Mathlib.Algebra.Category.CoalgCat.ComonEquivalence
+import Mathlib.Algebra.Category.CommHopfAlgCat
+import Mathlib.ModelTheory.Graph
+import Mathlib.RingTheory.HopfAlgebra.GroupLike
+import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
+import Mathlib.RingTheory.Nilpotent.GeometricallyReduced
 import Mathlib
 import P2M.Sol.S_Algebra_Etale_existsUnique_algHom_baseChange_residueField_eq_of_moduleFinite_of_henselianLocalRing
 import P2M.Sol.S_Algebra_Etale_exists_free_nonempty_algEquiv_baseChange_residueField_of_isLocalRing
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_exists_etale_nonempty_bialgEquiv_baseChange_residueField_of_henselianLocalRing
 

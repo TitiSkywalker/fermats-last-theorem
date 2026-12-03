@@ -1,5 +1,16 @@
 import Definitions.Def_ModularCurve_UVCrossingChart
-import Theorems.Thm_ModularCurve_UVCrossingModel_chartHom_C
+import Lean
+import Mathlib.CategoryTheory.Abelian.Basic
+import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.Basic
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.CategoryTheory.Preadditive.CommGrp_
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Topology.Category.LightProfinite.Basic
 import P2M.Util
 namespace P2MW.S_ModularCurve_UVCrossingModel_exists_C_mul_of_chartHom_eq_zero
 

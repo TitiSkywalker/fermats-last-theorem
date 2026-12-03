@@ -1,7 +1,7 @@
 import Definitions.Def_NumberField_AdelicTraceProducer
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import Definitions.Def_NumberField_IntegralAdelicTrace
-import Definitions.Def_NumberField_AdelicBox
-import Mathlib.Topology.Algebra.RestrictedProduct.TopologicalSpace
 
 set_option synthInstance.maxHeartbeats 100000
 

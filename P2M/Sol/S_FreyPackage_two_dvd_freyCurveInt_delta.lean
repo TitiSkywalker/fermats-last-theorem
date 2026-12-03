@@ -1,7 +1,33 @@
-import Definitions.Def_FLTPrelim_Modularity
+import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+import Mathlib.Data.Finite.Card
+import Mathlib.NumberTheory.ModularForms.QExpansion
 import Definitions.Def_FLTPrelim_FreyPackage
 import Theorems.Thm_FreyPackage_freyCurveInt_map
-import P2M.Util
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.Algebra.Ring.BooleanRing
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.CategoryTheory.Preadditive.CommGrp_
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Data.FinEnum
+import Mathlib.Data.Num.Lemmas
+import Mathlib.GroupTheory.Nilpotent
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RepresentationTheory.Invariants
+import Mathlib.RingTheory.HahnSeries.Multiplication
+import Mathlib.RingTheory.LittleWedderburn
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 namespace P2MW.S_FreyPackage_two_dvd_freyCurveInt_delta
 
 open WeierstrassCurve FreyPackage

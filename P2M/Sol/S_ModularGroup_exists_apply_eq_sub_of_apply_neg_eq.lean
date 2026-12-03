@@ -1,7 +1,7 @@
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
 import Mathlib
 import P2M.Sol.S_Monoid_CoprodI_isTree_cosetGraph
 import P2M.Sol.S_ModularGroup_exists_mulEquiv_freeProduct_quotient_center
-import P2M.Util
 
 namespace P2MW.S_ModularGroup_exists_apply_eq_sub_of_apply_neg_eq
 

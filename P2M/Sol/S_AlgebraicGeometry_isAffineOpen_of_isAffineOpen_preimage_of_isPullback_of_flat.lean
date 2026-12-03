@@ -1,7 +1,7 @@
+import Mathlib.Order.Category.Semilat
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_appLE_surjective_of_isAffineOpen_preimage_of_isPullback_of_flat
 import P2M.Sol.S_AlgebraicGeometry_isAffineOpen_of_isAffineOpen_preimage_of_app_surjective_of_mul_eq_zero
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_isAffineOpen_of_isAffineOpen_preimage_of_isPullback_of_flat
 

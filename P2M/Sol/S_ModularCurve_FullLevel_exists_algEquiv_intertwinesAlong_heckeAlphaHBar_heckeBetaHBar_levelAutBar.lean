@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_FullLevelJacobian
 import Theorems.Thm_ModularCurve_FullLevel_levelAutInputs_of_not_dvd
 import Theorems.Thm_UpperHalfPlane_qCoeff_comp_heckeDiagMatrix_smul
-import P2M.Util
 namespace P2MW.S_ModularCurve_FullLevel_exists_algEquiv_intertwinesAlong_heckeAlphaHBar_heckeBetaHBar_levelAutBar
 
 open scoped MatrixGroups

@@ -1,3 +1,4 @@
+import Mathlib.RingTheory.PiTensorProduct
 import Mathlib
 import Definitions.Def_GroupCohomology_ContinuousH2
 import Definitions.Def_GroupCohomology_LevelSubgroup
@@ -13,7 +14,6 @@ import Theorems.Thm_groupCohomology_nonempty_continuousH2_coind_linearEquiv_cont
 import Theorems.Thm_groupCohomology_finrank_euler_coind_res_index_eq_mul
 import P2M.Sol.S_Rep_exists_devissage_of_not_simple
 import Theorems.Thm_groupCohomology_finrank_continuous_res_subgroupOf_eq_res_inclusion
-import P2M.Util
 namespace P2MW.S_groupCohomology_euler_poincare_identity_of_hypotheses
 
 set_option autoImplicit false

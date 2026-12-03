@@ -1,7 +1,6 @@
 import Definitions.Def_ModularCurve_CuspidalClass
 import Theorems.Thm_ModularCurve_ord_cuspZeroBar_coeffEmb_jq
 import Theorems.Thm_ModularCurve_ord_cuspInftyBar_coeffEmb_jq
-import P2M.Util
 namespace P2MW.S_ModularCurve_cuspZeroBar_ne_cuspInftyBar
 
 open ModularCurve AlgebraicCurve

@@ -1,4 +1,13 @@
-import Definitions.Def_ModularCurve_ShimuraSubgroup
+import Definitions.Def_ModularCurve_ArithmeticGalois
+import Definitions.Def_AlgebraicCurve_BaseChangeGalois
+import Definitions.Def_AlgebraicCurve_DivisorPushPull
+import Definitions.Def_ModularCurve_LaurentCoeff
+import Definitions.Def_ModularCurve_ModularUnit
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.Algebra.MvPolynomial.PDeriv
+import Mathlib.Algebra.Polynomial.Derivation
+import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import Mathlib.Data.Nat.Prime.Int
 import Definitions.Def_ModularCurve_ShimuraGenerator
 import Definitions.Def_AlgebraicCurve_Correspondence
 

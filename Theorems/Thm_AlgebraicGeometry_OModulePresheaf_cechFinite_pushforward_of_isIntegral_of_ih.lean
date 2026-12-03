@@ -1,5 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
-import Mathlib.AlgebraicGeometry.Morphisms.Proper
 import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_OModulePresheaf_cechFinite_pushforward_of_isIntegral_of_ih
 

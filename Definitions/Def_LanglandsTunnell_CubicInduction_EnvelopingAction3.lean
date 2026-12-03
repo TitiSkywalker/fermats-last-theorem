@@ -1,4 +1,12 @@
 import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
+import Mathlib.Algebra.Lie.SemiDirect
+import Mathlib.Algebra.Lie.UniversalEnveloping
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.Topology.Connected.Separation
 
 set_option autoImplicit false
 

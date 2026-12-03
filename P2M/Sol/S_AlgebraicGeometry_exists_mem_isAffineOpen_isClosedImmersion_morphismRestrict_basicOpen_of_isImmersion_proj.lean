@@ -1,6 +1,12 @@
+import Mathlib.AlgebraicGeometry.Morphisms.Finite
+import Mathlib.AlgebraicGeometry.Morphisms.Immersion
+import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.Topology.Category.Compactum
+import Mathlib.Topology.Order.Completion
 import Mathlib
 import P2M.Sol.S_HomogeneousIdeal_exists_homogeneous_pos_mem_forall_notMem
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_exists_mem_isAffineOpen_isClosedImmersion_morphismRestrict_basicOpen_of_isImmersion_proj
 

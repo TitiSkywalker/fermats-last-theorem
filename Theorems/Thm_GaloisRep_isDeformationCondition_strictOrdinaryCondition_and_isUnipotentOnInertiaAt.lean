@@ -3,6 +3,7 @@ import Definitions.Def_GaloisRep_DeformationCondition
 import Definitions.Def_GaloisRep_StrictOrdinary
 import P2M.Util
 import P2M.Sol.S_GaloisRep_isDeformationCondition_strictOrdinaryCondition_and_isUnipotentOnInertiaAt
+import Definitions.Def_GaloisRep_DeformationRingData
 attribute [-instance] GaloisRep.DeformationRingData.instIsLocalHom GaloisRep.DeformationRingData.instCommRing GaloisRep.DeformationRingData.instIsLocalRing GaloisRep.DeformationRingData.instIsNoetherianRing GaloisRep.DeformationRingData.instIsAdicComplete GaloisRep.DeformationRingData.instAlgebra
 attribute [-simp] GaloisRep.DeformationRingData.mk.injEq GaloisRep.DeformationRingData.mk.sizeOf_spec
 

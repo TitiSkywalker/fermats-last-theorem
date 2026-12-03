@@ -1,6 +1,6 @@
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
 import Mathlib
 import P2M.Sol.S_NumberField_exists_completedDedekindZeta_package
-import P2M.Util
 
 namespace P2MW.S_NumberField_exists_norm_sub_one_mul_dedekindZeta_continuation_le_mul_exp_mul_im_sq
 

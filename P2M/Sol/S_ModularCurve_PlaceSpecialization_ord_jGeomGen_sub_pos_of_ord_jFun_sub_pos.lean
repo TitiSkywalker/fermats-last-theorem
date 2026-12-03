@@ -1,7 +1,7 @@
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
 import Mathlib
 import Definitions.Def_ModularCurve_ProlongationTuple
 import Theorems.Thm_AlgebraicCurve_Place_one_le_ramificationIndexAlong
-import P2M.Util
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ord_jGeomGen_sub_pos_of_ord_jFun_sub_pos
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000

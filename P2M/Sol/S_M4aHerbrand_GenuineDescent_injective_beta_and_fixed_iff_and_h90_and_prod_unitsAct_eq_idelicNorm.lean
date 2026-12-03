@@ -1,7 +1,8 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90
 import Mathlib
 import Definitions.Def_M4aHerbrand_GenuineDescent
 import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
-import P2M.Util
 namespace P2MW.S_M4aHerbrand_GenuineDescent_injective_beta_and_fixed_iff_and_h90_and_prod_unitsAct_eq_idelicNorm
 
 set_option autoImplicit false

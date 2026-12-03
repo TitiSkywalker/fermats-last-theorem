@@ -1,9 +1,30 @@
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.Category.OmegaCompletePartialOrder
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
 import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
 import Theorems.Thm_MvFormalGroup_mem_span_of_forall_nilEval_eq_zero
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_of_isFormalCoordinates_of_forall_isInfinitesimal
 
 set_option autoImplicit false

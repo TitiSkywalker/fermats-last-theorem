@@ -1,8 +1,7 @@
 import Definitions.Def_TateCurve_Defect
+import Mathlib.RingTheory.PiTensorProduct
 import Theorems.Thm_TateCurve_pointX_qExpansion
 import Theorems.Thm_TateCurve_pointY_qExpansion
-import Mathlib.NumberTheory.TsumDivisorsAntidiagonal
-import P2M.Util
 namespace P2MW.S_TateCurve_defect_qExpansion
 
 set_option autoImplicit false

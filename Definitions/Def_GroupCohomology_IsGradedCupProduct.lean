@@ -1,3 +1,6 @@
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.Basic
 import Mathlib
 import Definitions.Def_GroupCohomology_CochainCup
 

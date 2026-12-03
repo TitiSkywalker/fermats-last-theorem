@@ -1,9 +1,25 @@
 import Mathlib.RingTheory.Valuation.ValuationRing
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+import Mathlib.Algebra.CharP.Basic
+import Mathlib.Algebra.GroupWithZero.Units.Fintype
+import Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
+import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
+import Mathlib.SetTheory.Ordinal.Arithmetic
+import Lean.Meta.Tactic.NormCast
+import Mathlib.Algebra.CharP.Defs
+import Mathlib.Algebra.Group.UniqueProds.Basic
+import Mathlib.Algebra.GroupWithZero.Units.Equiv
+import Mathlib.Algebra.MonoidAlgebra.Opposite
+import Mathlib.Algebra.Order.Ring.Abs
+import Mathlib.Data.Fintype.Fin
+import Mathlib.Data.Int.ModEq
+import Mathlib.RingTheory.Jacobson.Ideal
+import Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
+import Mathlib.RingTheory.Spectrum.Maximal.Defs
+import Mathlib.SetTheory.Ordinal.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Tactic.Ring
 import P2M.Util
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
 
 namespace P2MW.S_ValuationRing_exists_algHom_apply_eq_pow_digitSum_mul_of_forall_pow_eq_mul
 

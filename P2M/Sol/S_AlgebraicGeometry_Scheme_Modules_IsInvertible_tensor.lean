@@ -5,7 +5,6 @@ import P2M.Sol.S_PresheafOfModules_isMonoidal_inverseImage_W_toPresheaf
 import Definitions.Def_SheafOfModules_Monoidal
 import Definitions.Def_PresheafOfModules_PullbackMonoidal
 import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_tensor
 
 set_option autoImplicit false

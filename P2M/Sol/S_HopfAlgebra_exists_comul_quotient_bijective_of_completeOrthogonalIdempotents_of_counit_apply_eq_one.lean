@@ -1,8 +1,20 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Order.Category.Semilat
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.WittVector.Isocrystal
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_HopfAlgebra_HopfKer
 import Theorems.Thm_HopfAlgebra_isHopfGalois_of_surjective
 import P2M.Sol.S_IsLocalRing_tensorProduct_of_moduleFinite_of_isAlgClosed_residueField
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_exists_comul_quotient_bijective_of_completeOrthogonalIdempotents_of_counit_apply_eq_one
 

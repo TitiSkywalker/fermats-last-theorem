@@ -1,3 +1,4 @@
+import Mathlib.Order.Category.OmegaCompletePartialOrder
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_PointsV2
@@ -8,7 +9,6 @@ import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
 import Definitions.Def_CerednikDrinfeld_QMFormalCompletionAlong
 import Theorems.Thm_MvFormalGroup_nilEval_eq_adicEval_of_pow_succ_eq_bot
 import Theorems.Thm_CerednikDrinfeld_FormalODModule_existsUnique_hom_apply_eq_adicEval_of_natural_of_dense_of_isNilpotent
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_existsUnique_hom_isFormalCompletionAlong_of_isFormalModuleVia
 
 set_option autoImplicit false

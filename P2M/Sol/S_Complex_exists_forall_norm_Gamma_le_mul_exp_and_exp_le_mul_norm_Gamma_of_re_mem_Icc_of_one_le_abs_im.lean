@@ -1,7 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
-import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deriv
 import Mathlib.Analysis.Complex.PhragmenLindelof
 import P2M.Util
 

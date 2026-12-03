@@ -1,3 +1,12 @@
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Quandle
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.ModelTheory.Order
+import Mathlib.NumberTheory.LSeries.PrimesInAP
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 import Mathlib
 import Definitions.Def_QuaternionAlgebra_EichlerOrder
 import Theorems.Thm_QuaternionAlgebra_forall_tensorProduct_adicCompletion_isUnit_iff_forall_normForm_eq_zero
@@ -7,7 +16,6 @@ import P2M.Sol.S_Rat_exists_sq_eq_adicCompletion_of_eight_dvd_sub_one
 import P2M.Sol.S_Rat_exists_sq_eq_adicCompletion_of_isSquare_zmod_of_odd
 import P2M.Sol.S_Padic_exists_ternary_isotropic_prime_mul_iff_isSquare_of_ne_two
 import P2M.Sol.S_Padic_exists_ternary_isotropic_two_mul_iff_of_norm_eq_one
-import P2M.Util
 namespace P2MW.S_QuaternionAlgebra_exists_indefinite_forall_isUnit_adicCompletion_iff_mem_or_mem
 
 set_option autoImplicit false

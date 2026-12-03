@@ -1,3 +1,10 @@
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.ModelTheory.Order
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import Definitions.Def_HopfAlgebra_HopfKer
 import Definitions.Def_HopfAlgebra_HopfKerHopf

@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLawEndDegree
 import P2M.Util

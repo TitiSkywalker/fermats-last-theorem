@@ -1,6 +1,5 @@
 import Definitions.Def_CuspForm_HeckeGaloisRepDatum
 import Definitions.Def_GaloisRep_Flat
-import P2M.Util
 import P2M.Sol.S_CuspForm_HeckeGaloisRepDatum_exists_pi_eq_and_isFlatAt_of_comp_pi_eq
 attribute [-instance] instIsScalarTowerTensorProduct_definitions
 attribute [-simp] closureCounit_apply genericFibreAlgHom_tmul tensorInclusion_closureComul coe_closureAntipode_apply tensorToGenericFibre_tmul tensorInclusion_tmul mem_flatClosure_iff

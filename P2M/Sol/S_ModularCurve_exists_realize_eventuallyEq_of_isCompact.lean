@@ -1,7 +1,19 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Meromorphic.NormalForm
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.ModelTheory.Basic
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Algebra.ProperAction.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_AutomorphicField
 import Theorems.Thm_ModularCurve_automorphicField_realize_laws
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_realize_eventuallyEq_of_isCompact
 
 set_option autoImplicit false

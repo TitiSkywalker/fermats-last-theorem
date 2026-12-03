@@ -1,3 +1,7 @@
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
 import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
@@ -5,7 +9,6 @@ import Definitions.Def_GroupCohomology_GaloisSUnits
 import Definitions.Def_NumberField_SUnitsMax
 import Definitions.Def_GroupCohomology_LevelSubgroup
 import Theorems.Thm_IntermediateField_IsUnramifiedOutside_normalClosure
-import P2M.Util
 namespace P2MW.S_groupCohomology_bijective_continuousH2SrMap_sUnitsMaxRep_galoisSUnitsRep
 
 set_option autoImplicit false

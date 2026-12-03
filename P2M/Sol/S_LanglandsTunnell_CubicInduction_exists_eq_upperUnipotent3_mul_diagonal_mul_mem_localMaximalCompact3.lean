@@ -1,6 +1,7 @@
 import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
 import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_eq_upperUnipotent3_mul_diagonal_mul_mem_localMaximalCompact3
 
 set_option autoImplicit false

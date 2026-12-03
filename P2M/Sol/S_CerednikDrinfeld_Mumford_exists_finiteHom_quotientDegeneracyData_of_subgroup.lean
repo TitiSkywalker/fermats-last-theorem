@@ -1,5 +1,11 @@
 import Definitions.Def_CerednikDrinfeld_MumfordPeriod
 import Definitions.Def_AlgebraicCurve_TotallyDegenerateCovering_Hom
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Algebra.Ring.Subring.Order
+import Mathlib.Combinatorics.SimpleGraph.Extremal.Turan
+import Mathlib.Data.Int.Star
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Order.Quotient
 import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Mumford_exists_finiteHom_quotientDegeneracyData_of_subgroup
 

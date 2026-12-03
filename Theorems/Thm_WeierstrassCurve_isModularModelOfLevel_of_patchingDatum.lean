@@ -3,7 +3,6 @@ import Definitions.Def_CuspForm_HeckeGaloisRepDatum
 import Definitions.Def_Algebra_PatchingDatum
 import Definitions.Def_CuspForm_IntegralStructure
 import Definitions.Def_FLTPrelim_ModularRep
-import P2M.Util
 import P2M.Sol.S_WeierstrassCurve_isModularModelOfLevel_of_patchingDatum
 
 open Polynomial

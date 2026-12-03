@@ -1,5 +1,6 @@
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
+import Definitions.Def_QuaternionAlgebra_EichlerOrder
 import Definitions.Def_CerednikDrinfeld_QMFineModuli
 import Definitions.Def_CerednikDrinfeld_AlgFunctorConst
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
@@ -8,7 +9,6 @@ import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
 import Definitions.Def_CerednikDrinfeld_HeckeTower
 import Definitions.Def_CerednikDrinfeld_ClassSetGraph
 import Theorems.Thm_CerednikDrinfeld_FormalOmega_Omega_map_injective_of_injective
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_IsFineModuli_exists_isPullback_field_of_cerednikDrinfeld_uniformization_fine_eq
 
 set_option autoImplicit false

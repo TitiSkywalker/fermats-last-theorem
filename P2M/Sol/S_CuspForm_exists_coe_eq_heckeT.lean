@@ -1,9 +1,10 @@
 import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 import Definitions.Def_ModularForm_HeckeOperator
 import Theorems.Thm_ModularForm_heckeT_slash_eq_self_of_mem_Gamma0
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
 import Theorems.Thm_ModularForm_mdifferentiable_heckeT
 import Theorems.Thm_CuspFormClass_isZeroAt_heckeT
-import P2M.Util
 namespace P2MW.S_CuspForm_exists_coe_eq_heckeT
 
 theorem solution {N : ℕ} {k : ℤ} (f : CuspForm (CongruenceSubgroup.Gamma0 N) k) {p : ℕ} (hp : p.Prime) (hpN : ¬ p ∣ N) : ∃ g : CuspForm (CongruenceSubgroup.Gamma0 N) k, ⇑g = ModularForm.heckeT k p ⇑f := by

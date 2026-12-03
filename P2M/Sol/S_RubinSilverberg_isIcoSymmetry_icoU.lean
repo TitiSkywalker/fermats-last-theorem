@@ -1,6 +1,4 @@
 import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import Definitions.Def_EllipticCurve_RubinSilverbergFamily
 import Theorems.Thm_RubinSilverberg_kleinVHom_atomsU
@@ -8,7 +6,6 @@ import Theorems.Thm_RubinSilverberg_kleinHHom_atomsU
 import Theorems.Thm_RubinSilverberg_kleinTHom_atomsU
 import P2M.Sol.S_RubinSilverberg_icoU_datumG
 import P2M.Sol.S_RubinSilverberg_icoU_datumGam
-import P2M.Util
 namespace P2MW.S_RubinSilverberg_isIcoSymmetry_icoU
 
 p2m_open "RubinSilverberg P2MW.S_RubinSilverberg_isIcoSymmetry_icoU.RubinSilverberg"

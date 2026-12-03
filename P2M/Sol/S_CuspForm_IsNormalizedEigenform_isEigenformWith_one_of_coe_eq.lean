@@ -2,8 +2,10 @@ import Definitions.Def_CuspForm_PrimitiveFormGamma1
 import Definitions.Def_CuspForm_AdelicLiftGamma1
 import Definitions.Def_CuspForm_AdelicLift
 import Definitions.Def_CuspForm_Newforms
+import Definitions.Def_FreyPackage_LevelRaising
 import Definitions.Def_AutomorphicForm_CuspidalConstituent
 import Theorems.Thm_CuspForm_qCoeff_zero
+import Lean
 import P2M.Util
 namespace P2MW.S_CuspForm_IsNormalizedEigenform_isEigenformWith_one_of_coe_eq
 

@@ -6,6 +6,7 @@ import Definitions.Def_LanglandsTunnell_CubicInduction_Growth
 import Definitions.Def_NumberField_AdelicBox
 import Definitions.Def_AutomorphicForm_SmoothingKernel
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_conditions_foldr_archDeriv
 
 set_option autoImplicit false

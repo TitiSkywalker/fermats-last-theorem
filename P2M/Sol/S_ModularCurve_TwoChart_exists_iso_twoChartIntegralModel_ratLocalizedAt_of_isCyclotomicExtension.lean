@@ -1,9 +1,11 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Subsemiring
+import Mathlib.RingTheory.LaurentSeries
 import Mathlib
 import Definitions.Def_GaloisRep_Flat
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 import Definitions.Def_ModularCurve_TwoChartModel
 import Theorems.Thm_IsCyclotomicExtension_Rat_isIntegral_ratLocalizedAt_iff_exists_algebraMap_eq_of_isDiscreteValuationRing
-import P2M.Util
 namespace P2MW.S_ModularCurve_TwoChart_exists_iso_twoChartIntegralModel_ratLocalizedAt_of_isCyclotomicExtension
 
 set_option autoImplicit false

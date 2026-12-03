@@ -1,7 +1,6 @@
 import Definitions.Def_ModularCurve_X0
 import Definitions.Def_ModularCurve_PhiGen
 import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import Mathlib.FieldTheory.Galois.Basic
 import P2M.Util
 import P2M.Sol.S_ModularCurve_PhiGen_exists_phiGenDescends
 

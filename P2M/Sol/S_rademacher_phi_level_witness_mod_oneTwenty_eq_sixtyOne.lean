@@ -1,11 +1,32 @@
 import Definitions.Def_NumberTheory_DedekindSum
 import Theorems.Thm_dedekindSum_add_dedekindSum
 import Theorems.Thm_dedekindSum_one_left
-import Theorems.Thm_dedekindSum_natCast_sub_one
 import Theorems.Thm_dedekindSum_of_mul_modEq_one
 import Mathlib.RingTheory.Coprime.Lemmas
-import Mathlib.Tactic
-import P2M.Util
+import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+import Mathlib.Tactic.Linarith.NNRealPreprocessor
+import Mathlib.Tactic.Measurability.Init
+import Mathlib.Tactic.NormNum.Irrational
+import Mathlib.Tactic.NormNum.IsCoprime
+import Mathlib.Tactic.NormNum.IsSquare
+import Mathlib.Tactic.NormNum.LegendreSymbol
+import Mathlib.Tactic.NormNum.ModEq
+import Mathlib.Tactic.NormNum.NatFib
+import Mathlib.Tactic.NormNum.NatLog
+import Mathlib.Tactic.NormNum.NatSqrt
+import Mathlib.Tactic.NormNum.Ordinal
+import Mathlib.Tactic.NormNum.Parity
+import Mathlib.Tactic.NormNum.Prime
+import Mathlib.Tactic.NormNum.RealSqrt
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Data.Nat.Fib.Basic
+import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+import Mathlib.NumberTheory.Real.Irrational
+import Mathlib.Tactic.Algebra.AlgebraNF
+import Mathlib.Tactic.NormNum.PowMod
+import Mathlib.Tactic.ReduceModChar.Ext
 namespace P2MW.S_rademacher_phi_level_witness_mod_oneTwenty_eq_sixtyOne
 
 theorem solution (j : ℕ) : 12 * ((((45 * j + 23 : ℕ) + 8 : ℤ) : ℚ) * (1 - ((120 * j + 61 : ℕ) : ℚ)) / (12 * ((120 * j + 61 : ℕ) : ℚ)) + dedekindSum 8 1 - dedekindSum 8 (120 * j + 61)) = ((Nat.gcd ((120 * j + 61) - 1) 12 : ℕ) : ℚ) * (-(5 * (j : ℤ) + 3)) ∧ Nat.Coprime (Int.natAbs (-(5 * (j : ℤ) + 3))) (((120 * j + 61) - 1) / Nat.gcd ((120 * j + 61) - 1) 12) := by

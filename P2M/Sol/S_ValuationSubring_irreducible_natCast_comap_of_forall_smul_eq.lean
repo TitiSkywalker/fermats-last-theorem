@@ -1,7 +1,15 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Ring.WithZero
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.ModelTheory.Basic
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.NumberTheory.RamificationInertia.HilbertTheory
+import Mathlib.RingTheory.Perfection
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import P2M.Sol.S_ValuationSubring_exists_eq_valuationSubringAtPrime_of_forall_algebraMap_mem
 import P2M.Sol.S_Ideal_ramificationIdx_and_inertiaDeg_under_eq_one_of_isGaloisGroup_stabilizer
-import P2M.Util
 
 namespace P2MW.S_ValuationSubring_irreducible_natCast_comap_of_forall_smul_eq
 

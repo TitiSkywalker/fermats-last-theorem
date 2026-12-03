@@ -3,7 +3,6 @@ import Definitions.Def_ModularForm_HeckeOperator
 import Theorems.Thm_ModularCurve_FullLevel_levelAutInputs_of_not_dvd
 import Theorems.Thm_ModularForm_exists_degeneracy_Gamma0
 import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import P2M.Util
 namespace P2MW.S_ModularCurve_FullLevel_qExpand_coe_mem_fieldBar_of_mem
 
 set_option autoImplicit false

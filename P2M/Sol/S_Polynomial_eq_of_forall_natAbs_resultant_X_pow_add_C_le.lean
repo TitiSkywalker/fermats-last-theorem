@@ -1,6 +1,26 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Polynomial.Basic
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Int.Lemmas
+import Mathlib.Data.Int.Star
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.ModelTheory.Bundled
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RingTheory.LittleWedderburn
+import Mathlib.RingTheory.Polynomial.Resultant.Basic
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import P2M.Sol.S_Polynomial_eq_of_forall_sum_roots_pow_eq
-import P2M.Util
 
 namespace P2MW.S_Polynomial_eq_of_forall_natAbs_resultant_X_pow_add_C_le
 

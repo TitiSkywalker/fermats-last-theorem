@@ -1,7 +1,21 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.Bialgebra.Equiv
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Smooth.Fiber
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import Definitions.Def_Mathlib_RingTheory_RegularLocalRingQuotientRegular
 import P2M.Sol.S_IsRegularLocalRing_isDomain
-import P2M.Util
 
 namespace P2MW.S_Algebra_FormallySmooth_of_isRegularLocalRing_of_surjective_algebraMap_residueField
 

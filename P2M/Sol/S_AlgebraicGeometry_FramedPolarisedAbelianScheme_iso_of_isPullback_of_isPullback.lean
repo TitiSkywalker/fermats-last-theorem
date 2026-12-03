@@ -1,8 +1,5 @@
 import Definitions.Def_AlgebraicGeometry_FramedPolarisedAbelianScheme
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpace
 import Theorems.Thm_AlgebraicGeometry_ProjSpace_isPullback_map
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_iso_of_isPullback_of_isPullback
 
 set_option autoImplicit false

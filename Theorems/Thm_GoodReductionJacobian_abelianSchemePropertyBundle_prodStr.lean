@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawProd
 import P2M.Util
 import P2M.Sol.S_GoodReductionJacobian_abelianSchemePropertyBundle_prodStr

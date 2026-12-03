@@ -1,3 +1,11 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.BrauerGroup.Defs
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.GroupWithZero.Action.ConjAct
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.Data.Int.Star
+import Mathlib.ModelTheory.Graph
+import Mathlib.Probability.Kernel.Defs
 import Mathlib
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularCurve_FullLevelJacobian
@@ -5,7 +13,6 @@ import Definitions.Def_ModularCurve_FullLevelLevelAutAt
 import Definitions.Def_ModularForm_HeckeOperator
 import Theorems.Thm_UpperHalfPlane_qCoeff_comp_heckeDiagMatrix_smul
 import Theorems.Thm_ModularCurve_coeffEmb_qExpand
-import P2M.Util
 namespace P2MW.S_ModularCurve_FullLevel_qExpand_mem_and_apply_eq_of_isLevelAutAt_of_mem_Gamma_of_exists_ringHom
 
 open scoped MatrixGroups ModularForm

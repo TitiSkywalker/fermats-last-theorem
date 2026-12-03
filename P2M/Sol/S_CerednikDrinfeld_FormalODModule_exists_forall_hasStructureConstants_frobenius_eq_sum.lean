@@ -1,3 +1,7 @@
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.NumberTheory.Padics.RingHoms
+import Mathlib.RepresentationTheory.Continuous.TopRep
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_CartierModule
@@ -11,7 +15,6 @@ import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
 import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
 import Theorems.Thm_MvFormalGroup_CartierModule_verschiebungInt_injective_of_algebra_padicInt
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_exists_forall_hasStructureConstants_frobenius_eq_sum
 
 set_option autoImplicit false

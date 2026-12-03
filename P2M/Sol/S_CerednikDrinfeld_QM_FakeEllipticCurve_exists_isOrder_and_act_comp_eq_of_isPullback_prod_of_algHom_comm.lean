@@ -1,5 +1,13 @@
 import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_QuaternionAlgebra_Order
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Topology.Category.LightProfinite.Basic
 import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isOrder_and_act_comp_eq_of_isPullback_prod_of_algHom_comm
 

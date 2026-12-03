@@ -1,6 +1,5 @@
 import Definitions.Def_HeckeGalois_EichlerShimura
 import Definitions.Def_ModularCurve_HeckeProj
-import P2M.Util
 import P2M.Sol.S_ModularCurve_heckeProj_surjective
 
 open ModularCurve

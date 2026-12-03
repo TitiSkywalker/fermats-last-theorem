@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_EichlerShimuraData
 import Mathlib.NumberTheory.Padics.RingHoms
-import Mathlib.LinearAlgebra.FreeModule.PID
 import P2M.Util
 import P2M.Sol.S_W54_finite_free_tateModule
 

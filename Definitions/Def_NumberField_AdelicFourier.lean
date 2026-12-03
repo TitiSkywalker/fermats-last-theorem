@@ -1,6 +1,6 @@
 import Mathlib.NumberTheory.NumberField.AdeleRing
 import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
-import Mathlib.Analysis.Fourier.FourierTransform
+import Mathlib.Analysis.CStarAlgebra.Classes
 
 open NumberField IsDedekindDomain MeasureTheory
 open scoped SchwartzMap

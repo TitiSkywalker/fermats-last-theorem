@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_ZeroComponentAt
 import P2M.Util
 import P2M.Sol.S_WeierstrassCurve_map_residueField_discr_ne_zero_of_isGoodPrimeFor
 

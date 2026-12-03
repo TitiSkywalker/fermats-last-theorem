@@ -1,7 +1,7 @@
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
 import Mathlib
 import Definitions.Def_AlgebraicCurve_CurveModel
 import P2M.Sol.S_AlgebraicGeometry_genericPoint_mem_preimage_comp_pullback_fst_of_injective_algebraMap
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_CurveModel_exists_ringHom_functionField_ffEquiv_symm_stalkMap_eq_of_isIso_pullback
 
 set_option autoImplicit false

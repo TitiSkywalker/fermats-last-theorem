@@ -1,6 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_ThetaGroupLaw
-import Definitions.Def_AlgebraicGeometry_PolarisedAbelianSchemeOfType
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_eq_comp_of_memKernel_of_isOfType_of_isAlgClosed
 
 set_option autoImplicit false

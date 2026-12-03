@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_GroupCohomology_Kummer
 import Theorems.Thm_groupCohomology_Kummer_exists_kummerCocycle_eq_of_isMulCocycle1_of_level
-import P2M.Util
 namespace P2MW.S_groupCohomology_Kummer_exists_kummerCocycle_eq_of_isMulCocycle1_fixingSubgroup
 
 set_option autoImplicit false

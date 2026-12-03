@@ -1,6 +1,7 @@
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import P2M.Sol.S_CerednikDrinfeld_FormalOmega_frobTwo_frobTwo_and_exists_generator
-import P2M.Util
 
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_algHom_eq_or_eq_comp_frobTwo_of_isLocalRing
 

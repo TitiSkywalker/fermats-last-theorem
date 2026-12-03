@@ -1,11 +1,9 @@
 import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib.RingTheory.Bialgebra.Convolution
-import Mathlib.RingTheory.Bialgebra.Equiv
 import Mathlib.RingTheory.Localization.Away.Basic
 import Mathlib.Data.ZMod.QuotientRing
 import Mathlib.RingTheory.Flat.TorsionFree
 import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
-import Mathlib.Data.Fin.VecNotation
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.CategoryTheory.Sites.EpiMono
@@ -13,11 +11,20 @@ import Definitions.Def_AlgebraicGeometry_FppfKummerCalculus
 import Definitions.Def_GaloisRep_Flat
 import Theorems.Thm_AlgebraicGeometry_fppfCohomologyMap_one_injective_of_shortExact_of_subsingleton_over
 import Theorems.Thm_HopfAlgebra_prime_and_exists_isLocalizationAway_of_not_module_finite_of_natCard_algHom_eq_two
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.CategoryTheory.Enriched.Limits.HasConicalTerminal
+import Mathlib.CategoryTheory.Groupoid.Grpd.Basic
+import Mathlib.CategoryTheory.Groupoid.VertexGroup
+import Mathlib.CategoryTheory.Limits.SmallComplete
+import Mathlib.CategoryTheory.Pi.Monoidal
+import Mathlib.CategoryTheory.Sites.LocalSite
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.RingTheory.Perfection
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Theorems.Thm_AlgebraicGeometry_exists_sectionsEquiv_algHom_constantZMod_of_algEquiv_pi_two
 import Theorems.Thm_AlgebraicGeometry_exists_sectionsEquiv_algHom_muP_of_bialgEquiv_monoidAlgebra_two
 import Theorems.Thm_AlgebraicGeometry_subsingleton_fppfH1_constantZMod_specZ_of_prime
 import Theorems.Thm_AlgebraicGeometry_natCard_fppfH1_Gm_specZ_eq_one
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_natCard_fppfH_one_of_not_finite_of_sectionsEquiv_algHom_two
 attribute [-simp] Algebra.DescentCofaces.i₁_apply Algebra.DescentCofaces.i₂_apply Algebra.DescentCofaces.c₁₂_tmul Algebra.DescentCofaces.c₂₃_tmul Algebra.DescentCofaces.c₁₃_tmul
 

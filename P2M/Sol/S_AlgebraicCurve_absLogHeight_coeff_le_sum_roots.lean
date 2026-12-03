@@ -1,8 +1,21 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.Order.Category.Semilat
+import Mathlib.Order.Partition.Basic
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroHeightForm
 import P2M.Sol.S_Height_inv_finrank_mul_logHeight_inclusion
 import P2M.Sol.S_Polynomial_log_norm_coeff_le_logMahlerMeasure_add
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_absLogHeight_coeff_le_sum_roots
 
 set_option autoImplicit false

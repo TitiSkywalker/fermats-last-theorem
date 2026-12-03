@@ -1,9 +1,9 @@
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Data.Finset.Functor
 import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
 import P2M.Sol.S_Polynomial_coeff_countP_roots_isDominant_of_isAlgClosed
 import Theorems.Thm_CerednikDrinfeld_Omega_exists_forall_v_apply_eq_on_circle_of_mem_holOn
 import Theorems.Thm_CerednikDrinfeld_Omega_continuous_of_mem_holOn
-import Mathlib
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_mem_holOn_mul_eq_one_of_forall_apply_ne_zero
 
 set_option autoImplicit false

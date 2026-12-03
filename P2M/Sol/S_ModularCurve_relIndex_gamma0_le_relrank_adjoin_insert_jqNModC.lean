@@ -1,3 +1,38 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.GroupWithZero.Action.ConjAct
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Complex.UnitDisc.Basic
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.Data.Int.Star
+import Mathlib.Data.Seq.Defs
+import Mathlib.FieldTheory.Relrank
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.ModelTheory.Basic
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.NumberTheory.Pell
+import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Probability.Kernel.Defs
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.Topology.Algebra.ProperAction.Basic
+import Mathlib.Topology.Category.Compactum
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularCurve_JqCoeff
@@ -8,7 +43,6 @@ import P2M.Sol.S_Matrix_exists_specialLinearGroup_mul_upperTriangular
 import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
 import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
 import Theorems.Thm_ModularCurve_coeff_jqModC_pow_of_lt
-import P2M.Util
 namespace P2MW.S_ModularCurve_relIndex_gamma0_le_relrank_adjoin_insert_jqNModC
 
 set_option linter.unusedSectionVars false

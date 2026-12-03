@@ -1,6 +1,6 @@
 import Definitions.Def_ModularCurve_CoeffSemilinearAut
 import Theorems.Thm_ModularCurve_modularFunctionFieldC_algHom_ext
-import P2M.Util
+import Mathlib.Algebra.Ring.Action.ConjAct
 namespace P2MW.S_ModularCurve_arithFrobC_smul_eq_of_apply_eq_coeffMap_frobenius_univ
 
 set_option autoImplicit false

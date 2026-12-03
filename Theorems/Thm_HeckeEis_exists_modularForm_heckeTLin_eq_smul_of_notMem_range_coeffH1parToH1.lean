@@ -4,7 +4,6 @@ import Definitions.Def_Gamma0CoeffCohomology
 import Definitions.Def_HeckeEis_BinaryFormRep
 import Definitions.Def_Gamma0CoeffCohomologyEigen
 import Definitions.Def_ModularForm_HeckeOperatorForms
-import P2M.Util
 import P2M.Sol.S_HeckeEis_exists_modularForm_heckeTLin_eq_smul_of_notMem_range_coeffH1parToH1
 attribute [-simp] HeckeEis.coe_linePow
 

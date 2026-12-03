@@ -1,7 +1,25 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.GroupWithZero.Action.ConjAct
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.Int.Star
+import Mathlib.Data.Seq.Defs
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.NumberTheory.ModularForms.LFunction
+import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib
 import Definitions.Def_PeriodPair_Uniformization
 import P2M.Sol.S_PeriodPair_lattice_eq_of_g2_eq_of_g3_eq
-import P2M.Util
 
 namespace P2MW.S_ModularForm_exists_gamma0_apply_mul_apply_ne_of_forall_smul_ne
 

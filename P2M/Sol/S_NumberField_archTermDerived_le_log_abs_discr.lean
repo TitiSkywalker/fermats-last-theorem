@@ -1,7 +1,13 @@
+import Mathlib.Analysis.SpecialFunctions.Complex.Arctan
+import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Order
+import Mathlib.Analysis.SpecialFunctions.RegularizedHypergeometric
+import Mathlib.Data.NNRat.BigOperators
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.LinearAlgebra.FreeProduct.Basic
+import Mathlib.NumberTheory.Harmonic.Bounds
 import Mathlib
 import P2M.Sol.S_NumberField_exists_completedDedekindZeta_package
 import P2M.Sol.S_NumberField_exists_hadamard_logDeriv_expansion_of_completedZeta_package
-import P2M.Util
 
 namespace P2MW.S_NumberField_archTermDerived_le_log_abs_discr
 

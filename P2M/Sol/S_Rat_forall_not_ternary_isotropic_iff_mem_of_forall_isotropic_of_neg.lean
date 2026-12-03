@@ -1,6 +1,5 @@
 import Mathlib
 import P2M.Sol.S_Rat_hilbertReciprocity_even_card_not_ternary_isotropic
-import P2M.Util
 
 namespace P2MW.S_Rat_forall_not_ternary_isotropic_iff_mem_of_forall_isotropic_of_neg
 

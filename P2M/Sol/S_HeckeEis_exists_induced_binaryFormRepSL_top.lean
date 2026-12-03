@@ -1,9 +1,14 @@
+import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
+import Mathlib.NumberTheory.ModularForms.Cusps
+import Mathlib.Order.Category.Semilat
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.MvPowerSeries.Evaluation
 import Mathlib
 import Definitions.Def_HeckeEis_BinaryFormRep
 
 import Theorems.Thm_HeckeEis_exists_pairing_binaryForm_linePow
 import Theorems.Thm_HeckeEis_binaryFormRepSL_neg_one_apply
-import P2M.Util
 namespace P2MW.S_HeckeEis_exists_induced_binaryFormRepSL_top
 
 set_option autoImplicit false

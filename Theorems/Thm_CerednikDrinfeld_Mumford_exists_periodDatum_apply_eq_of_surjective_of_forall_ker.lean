@@ -1,5 +1,4 @@
 import Definitions.Def_CerednikDrinfeld_MumfordPeriod
-import Mathlib.GroupTheory.Abelianization.Defs
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_Mumford_exists_periodDatum_apply_eq_of_surjective_of_forall_ker
 

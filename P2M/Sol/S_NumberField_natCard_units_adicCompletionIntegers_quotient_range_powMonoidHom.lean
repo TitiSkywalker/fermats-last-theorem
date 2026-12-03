@@ -1,8 +1,9 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.NumberTheory.NumberField.Ideal.Basic
 import Mathlib
 import P2M.Sol.S_IsDiscreteValuationRing_index_range_powMonoidHom_units_eq
 import P2M.Sol.S_IsDedekindDomain_HeightOneSpectrum_isAdicComplete_adicCompletionIntegers
 import P2M.Sol.S_IsDedekindDomain_HeightOneSpectrum_finite_residueField_adicCompletionIntegers
-import P2M.Util
 
 namespace P2MW.S_NumberField_natCard_units_adicCompletionIntegers_quotient_range_powMonoidHom
 attribute [-simp] IsLocalRing.principalUnits_zero

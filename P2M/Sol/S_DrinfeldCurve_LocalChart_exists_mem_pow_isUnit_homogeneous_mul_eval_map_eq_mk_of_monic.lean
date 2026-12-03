@@ -1,8 +1,16 @@
+import Mathlib.Algebra.Quaternion
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.FormalGroup.Basic
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_DrinfeldCurve_LocalChart
 import P2M.Sol.S_MvPowerSeries_mul_pow_mem_span_X_pow_and_sum_coeff_mul_pow_eq_constantCoeff_mul_pow
-import P2M.Sol.S_MvPowerSeries_mem_span_X_pow_iff_forall_coeff_eq_zero_of_degree_lt
-import P2M.Util
 namespace P2MW.S_DrinfeldCurve_LocalChart_exists_mem_pow_isUnit_homogeneous_mul_eval_map_eq_mk_of_monic
 
 set_option autoImplicit false

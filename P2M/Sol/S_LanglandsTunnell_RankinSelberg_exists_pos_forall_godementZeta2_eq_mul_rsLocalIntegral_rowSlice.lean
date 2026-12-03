@@ -26,6 +26,7 @@ import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
 import Definitions.Def_HaarQuotient
 import Definitions.Def_AutomorphicForm_ConstantTerm
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_pos_forall_godementZeta2_eq_mul_rsLocalIntegral_rowSlice
 
 set_option autoImplicit false

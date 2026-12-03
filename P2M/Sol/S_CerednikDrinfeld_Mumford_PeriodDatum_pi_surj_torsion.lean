@@ -1,5 +1,9 @@
 import Definitions.Def_CerednikDrinfeld_MumfordPeriod
 import P2M.Util
+import Lean
+import Mathlib.Algebra.Exact
+import Mathlib.Combinatorics.SimpleGraph.Acyclic
+import Mathlib.Data.ZMod.QuotientRing
 namespace P2MW.S_CerednikDrinfeld_Mumford_PeriodDatum_pi_surj_torsion
 
 set_option autoImplicit false

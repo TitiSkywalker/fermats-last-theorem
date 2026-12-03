@@ -1,7 +1,6 @@
 import Mathlib
 import P2M.Sol.S_MvPowerSeries_subst_injective_of_finite_projective_quotient_of_X_pow_mem_span
 import P2M.Sol.S_MvPowerSeries_exists_algEquiv_quotient_sum_tensorProduct_quotient_apply_mk_rename_mul_rename
-import P2M.Util
 
 namespace P2MW.S_MvPowerSeries_subst_sumElim_injective_of_finite_projective_quotient_of_X_pow_mem_span
 attribute [-instance] instTopologicallyFGOfFiniteType

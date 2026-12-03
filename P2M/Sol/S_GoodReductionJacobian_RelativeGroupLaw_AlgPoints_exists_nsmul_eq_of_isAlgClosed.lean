@@ -1,8 +1,9 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Computability.TuringMachine.Computable
 import Mathlib
 import Definitions.Def_JacJ1Iface
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawAlgPointsV2
 import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_nsmul_surjective_of_isAlgClosed_of_connectedSpace
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_AlgPoints_exists_nsmul_eq_of_isAlgClosed
 
 set_option autoImplicit false

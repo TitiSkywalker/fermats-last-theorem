@@ -1,5 +1,4 @@
 import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
 import P2M.Util
 import P2M.Sol.S_WeierstrassProjModel_kw_pcmpin_outerCompat_dense_witness
 

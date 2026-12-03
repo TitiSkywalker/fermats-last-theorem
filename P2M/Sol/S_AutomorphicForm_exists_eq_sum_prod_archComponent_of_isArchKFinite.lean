@@ -4,6 +4,7 @@ import Definitions.Def_AutomorphicForm_ArchKFinite
 import Definitions.Def_AutomorphicForm_BorelSubgroup
 import Definitions.Def_NumberField_TateGlobalZeta
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_exists_eq_sum_prod_archComponent_of_isArchKFinite
 
 set_option autoImplicit false

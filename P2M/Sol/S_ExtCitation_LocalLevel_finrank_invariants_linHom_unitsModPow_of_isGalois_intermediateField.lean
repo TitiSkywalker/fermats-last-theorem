@@ -1,9 +1,9 @@
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.FieldTheory.Galois.NormalBasis
 import Mathlib
 import Definitions.Def_ExtCitation_LocalLevelResidues
 import Definitions.Def_LocalRing_PrincipalUnits
 import Theorems.Thm_ExtCitation_LocalLevel_finrank_invariants_linHom_unitsModPow_Kw_of_basis
-import Theorems.Thm_ExtCitation_LocalLevel_algEquiv_apply_mem_Rw_iff
-import P2M.Util
 
 namespace P2MW.S_ExtCitation_LocalLevel_finrank_invariants_linHom_unitsModPow_of_isGalois_intermediateField
 

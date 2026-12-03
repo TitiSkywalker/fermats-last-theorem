@@ -1,7 +1,16 @@
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 import Mathlib
 import Definitions.Def_LanglandsTunnell_TateLocalZeta
 import Theorems.Thm_AutomorphicForm_exists_localZeta_line_eq_mul_GammaReal_mul_of_bihomogeneous_mul_gaussian
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_exists_sum_mul_localZeta_line_polynomial_mul_gaussian_eq_eval
 
 set_option autoImplicit false

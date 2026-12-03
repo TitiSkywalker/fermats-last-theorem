@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_FLTPrelim_Ramification
 import Theorems.Thm_ValuationSubring_exists_admissible_smallConstants_stable
-import P2M.Util
 namespace P2MW.S_ValuationSubring_exists_admissible_smallConstants
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 

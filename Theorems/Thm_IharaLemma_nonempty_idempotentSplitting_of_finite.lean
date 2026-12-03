@@ -1,6 +1,5 @@
 import Definitions.Def_IharaLemma_IdempotentSplitting
 import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.RingTheory.Finiteness.Defs
 import Mathlib.RingTheory.Noetherian.Defs
 import P2M.Util
 import P2M.Sol.S_IharaLemma_nonempty_idempotentSplitting_of_finite

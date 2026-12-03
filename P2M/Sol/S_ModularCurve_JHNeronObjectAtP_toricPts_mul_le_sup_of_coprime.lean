@@ -1,6 +1,18 @@
+import Mathlib.Algebra.Category.CoalgCat.Basic
+import Mathlib.Algebra.CharP.Pi
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.GroupTheory.Schreier
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.Category.OmegaCompletePartialOrder
+import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import P2M.Util
 namespace P2MW.S_ModularCurve_JHNeronObjectAtP_toricPts_mul_le_sup_of_coprime
 
 set_option autoImplicit false

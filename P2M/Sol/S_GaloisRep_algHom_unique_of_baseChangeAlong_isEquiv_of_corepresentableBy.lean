@@ -1,3 +1,5 @@
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
 import Mathlib
 import Definitions.Def_GaloisRep_DeformationCondition
 import Definitions.Def_GaloisRep_ConditionLifts
@@ -7,7 +9,6 @@ import Definitions.Def_Deformations_MatrixRepresentation
 import Theorems.Thm_GaloisRepAdic_galoisActionIsAdicContinuous_toLin_of_continuous
 import Theorems.Thm_Deformation_isLocalProartinianAlgebra_of_isAdicComplete
 import Theorems.Thm_Deformation_exists_residuallyTrivial_conj_of_conj
-import P2M.Util
 namespace P2MW.S_GaloisRep_algHom_unique_of_baseChangeAlong_isEquiv_of_corepresentableBy
 
 set_option autoImplicit false

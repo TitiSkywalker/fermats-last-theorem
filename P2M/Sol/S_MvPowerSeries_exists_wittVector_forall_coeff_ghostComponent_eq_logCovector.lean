@@ -1,7 +1,19 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Order.Sub.Prod
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.Data.Num.Lemmas
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import P2M.Sol.S_WittVector_exists_forall_ghostComponent_eq_of_sub_frobeniusLift_mem
 import P2M.Sol.S_MvPowerSeries_expand_sub_pow_mem_span_natCast
-import P2M.Util
 
 namespace P2MW.S_MvPowerSeries_exists_wittVector_forall_coeff_ghostComponent_eq_logCovector
 

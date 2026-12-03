@@ -1,3 +1,15 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.ModelTheory.Order
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import Definitions.Def_HopfAlgebra_CartierDual
 import Definitions.Def_HopfAlgebra_CharacterClosure

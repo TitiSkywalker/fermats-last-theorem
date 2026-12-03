@@ -1,8 +1,10 @@
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_TwoCocycle
 import Theorems.Thm_MvFormalGroup_exists_toPowerSeries_eq_subst_eps_smul_and_exists_isSymmTwoCocycle_of_map_fstHom_eq
-import P2M.Util
 namespace P2MW.S_MvFormalGroup_exists_deformations_dualNumber_span_of_forall_isSymmTwoCocycle
 
 set_option autoImplicit false

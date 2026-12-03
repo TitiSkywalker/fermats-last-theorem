@@ -5,7 +5,6 @@ import Definitions.Def_Gamma0CoeffCohomology
 import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
 import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
 import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffParabolicCocycles
-import P2M.Util
 namespace P2MW.S_HeckeEis_exists_coeffH1par_linearMap_coeffHeckeFun
 
 set_option autoImplicit false

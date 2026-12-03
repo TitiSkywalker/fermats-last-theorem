@@ -1,9 +1,7 @@
 import Theorems.Thm_GaloisRep_finiteFlat_point_eq_of_decomposition_fixed_of_valuation_sub_lt_one_of_pow_eq_one
+import Mathlib.Data.Finsupp.Pointwise
 import Definitions.Def_ModularCurve_StepThreeDoorPredicates
 import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_Flat
-import P2M.Util
 namespace P2MW.S_ModularCurve_raynaudFor_of_le_finiteFlat_model_eisensteinQuotient
 
 set_option autoImplicit false

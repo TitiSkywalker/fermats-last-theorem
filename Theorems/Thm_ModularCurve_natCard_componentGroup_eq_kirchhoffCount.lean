@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_ComponentGroupKirchhoff
-import P2M.Util
 import P2M.Sol.S_ModularCurve_natCard_componentGroup_eq_kirchhoffCount
 
 open ModularCurve

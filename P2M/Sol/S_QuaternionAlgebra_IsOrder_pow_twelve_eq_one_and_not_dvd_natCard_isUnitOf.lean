@@ -1,8 +1,21 @@
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Quandle
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Algebra.Ring.Subring.Order
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Data.FinEnum
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.ModelTheory.Order
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import Definitions.Def_QuaternionAlgebra_Order
 import Definitions.Def_QuaternionAlgebra_ReducedNorm
 import Theorems.Thm_QuaternionAlgebra_IsOrder_finite_isUnitOf_and_nrd_eq_one
-import P2M.Util
 namespace P2MW.S_QuaternionAlgebra_IsOrder_pow_twelve_eq_one_and_not_dvd_natCard_isUnitOf
 
 set_option autoImplicit false

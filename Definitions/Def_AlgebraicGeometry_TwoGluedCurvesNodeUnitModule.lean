@@ -1,3 +1,6 @@
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor

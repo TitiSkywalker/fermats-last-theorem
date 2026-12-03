@@ -1,10 +1,30 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.Finset.Functor
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib
-import Definitions.Def_ModularCurve_ReductionModL
-import Definitions.Def_EllipticCurve_FrobeniusTrace
+import Definitions.Def_ModularCurve_ArithmeticGalois
+import Definitions.Def_AlgebraicCurve_BaseChangeGalois
+import Definitions.Def_ModularCurve_X0ModL
+import Definitions.Def_FLTPrelim_Ramification
+import Definitions.Def_FLTPrelim_FreyPackage
+import Definitions.Def_FLTPrelim_GaloisRep
 import Definitions.Def_AlgebraicCurve_RegularProlongation
 import Theorems.Thm_ModularCurve_transcendental_jqModC
 import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_regularProlongation_modularFunctionFieldBar
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL

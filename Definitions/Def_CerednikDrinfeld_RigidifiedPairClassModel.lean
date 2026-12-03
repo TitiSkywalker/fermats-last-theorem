@@ -1,7 +1,6 @@
 import Definitions.Def_CerednikDrinfeld_QMRigidification
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
+import Mathlib.RingTheory.Trace.Quotient
 import Definitions.Def_CerednikDrinfeld_QMFineModuliT
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneCharts
 
 set_option autoImplicit false
 

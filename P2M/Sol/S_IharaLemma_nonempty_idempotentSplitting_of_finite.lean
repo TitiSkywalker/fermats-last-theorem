@@ -2,14 +2,7 @@ import Definitions.Def_IharaLemma_IdempotentSplitting
 import P2M.Sol.S_IharaLemma_isPrecomplete_of_finite
 import Mathlib.RingTheory.Artinian.Module
 import Mathlib.RingTheory.Artinian.Ring
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 import Mathlib.RingTheory.AdicCompletion.Noetherian
-import Mathlib.RingTheory.Ideal.Over
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
-import Mathlib.Tactic.LinearCombination
-import P2M.Util
 namespace P2MW.S_IharaLemma_nonempty_idempotentSplitting_of_finite
 
 set_option autoImplicit false

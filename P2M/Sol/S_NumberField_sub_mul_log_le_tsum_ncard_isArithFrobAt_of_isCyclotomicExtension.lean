@@ -1,9 +1,10 @@
+import Mathlib.NumberTheory.Cyclotomic.CyclotomicCharacter
+import Mathlib.RingTheory.Polynomial.UniversalFactorizationRing
 import Mathlib
 import Definitions.Def_FrobeniusDensity_PrimeSums
 import Definitions.Def_NumberField_PrimeNormSums
 import Theorems.Thm_FrobeniusDensity_tailSum_le
 import P2M.Sol.S_NumberField_exists_forall_abs_tsum_absNorm_rpow_neg_sub_inv_finrank_mul_log_le_of_isCyclotomicExtension
-import P2M.Util
 
 namespace P2MW.S_NumberField_sub_mul_log_le_tsum_ncard_isArithFrobAt_of_isCyclotomicExtension
 attribute [-instance] Deep.NTSupply.instNormalRayClassSubgroup NumberField.NormResidueChar.fintype_G NumberField.NormResidueChar.finite_G

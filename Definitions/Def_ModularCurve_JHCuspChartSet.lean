@@ -1,6 +1,12 @@
 import Mathlib
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
+import Definitions.Def_ModularCurve_XH
+import Definitions.Def_ModularCurve_XHDifferentialsModL
+import Definitions.Def_AlgebraicCurve_PolarDifferentials
+import Definitions.Def_CuspForm_TwoCuspLattice
+import Definitions.Def_ModularCurve_HeckeDifferential
+import Definitions.Def_ModularCurve_QExpFrobeniusModL
+import Definitions.Def_ModularCurve_SupersingularModuli
+import Definitions.Def_ModularCurve_XHDiamondModL
 
 set_option autoImplicit false
 

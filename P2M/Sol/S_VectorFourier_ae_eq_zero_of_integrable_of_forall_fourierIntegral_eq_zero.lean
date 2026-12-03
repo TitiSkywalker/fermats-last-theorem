@@ -2,11 +2,8 @@ import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
 import Mathlib.Analysis.Fourier.FourierTransform
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 import Mathlib.Algebra.Module.ZLattice.Basic
-import Mathlib.LinearAlgebra.Matrix.BilinearForm
-import Mathlib.Topology.Algebra.Module.FiniteDimension
 import P2M.Sol.S_SchwartzMap_exists_coe_eq_vectorFourierIntegral
 import P2M.Sol.S_VectorFourier_fourierIntegral_flip_fourierIntegral_eq
-import P2M.Util
 
 namespace P2MW.S_VectorFourier_ae_eq_zero_of_integrable_of_forall_fourierIntegral_eq_zero
 

@@ -1,3 +1,8 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Data.FinEnum
+import Mathlib.Data.Int.Star
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_ModularCurve_KatzLevelP
 import P2M.Util

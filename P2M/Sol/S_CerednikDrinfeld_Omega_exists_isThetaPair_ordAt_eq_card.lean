@@ -1,3 +1,5 @@
+import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
+import Mathlib.RepresentationTheory.Continuous.TopRep
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_ThetaMer
 import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
@@ -7,7 +9,6 @@ import Theorems.Thm_CerednikDrinfeld_Omega_exists_blaschke_denominators
 import Theorems.Thm_CerednikDrinfeld_Omega_finite_setOf_pmoebius_mem_affinoid
 import Theorems.Thm_CerednikDrinfeld_Omega_eventually_cofinite_forall_mem_affinoid_v_thetaFactor_sub_one_lt
 import Theorems.Thm_CerednikDrinfeld_Omega_isDomain_holRing
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_isThetaPair_ordAt_eq_card
 
 set_option autoImplicit false

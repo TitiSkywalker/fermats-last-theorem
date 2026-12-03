@@ -1,5 +1,4 @@
 import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
 import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_QM_IsFineModuli_nilpPoints_quotient_surjective_and_iff_of_isAlgClosed_of_isMaximalOrder

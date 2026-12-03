@@ -5,6 +5,7 @@ import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
 import Definitions.Def_LanglandsTunnell_CubicInduction_AdditiveJacquet
 import Mathlib
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_forall_apply_iotaGL_diagUnitGL2_mul_eq_zero_of_lt_valued_of_isGL3PsiWhittakerFn
 
 set_option autoImplicit false

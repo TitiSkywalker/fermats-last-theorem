@@ -1,3 +1,8 @@
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.NumberTheory.SumTwoSquares
 import Mathlib
 import Definitions.Def_HopfAlgebra_HopfKer
 import Definitions.Def_HopfAlgebra_HopfKerHopf
@@ -8,7 +13,6 @@ import P2M.Sol.S_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_of_ho
 import Theorems.Thm_HopfAlgebra_toConv_comp_hopfKer_val_mul_and_eq_iff_existsUnique
 import Theorems.Thm_HopfAlgebra_exists_algHom_comp_hopfKer_val_eq_of_surjective_of_isAlgClosed
 import P2M.Sol.S_Algebra_TensorProduct_eq_zero_of_forall_lift_apply_eq_zero
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_exists_bialgHom_surjective_points_eq_of_submonoid_of_bijective_evalPoints_of_perfectField
 
 set_option autoImplicit false

@@ -1,8 +1,9 @@
 import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
 import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_NumberField_AdelicLevel
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.Order.LawsonTopology
 import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_WhittakerModel_span_translates_stable_and_law_and_smooth_and_central
 
 set_option autoImplicit false

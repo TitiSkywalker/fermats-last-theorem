@@ -1,10 +1,28 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.Algebra.Order.PUnit
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.EffectiveEpi.Comp
+import Mathlib.CategoryTheory.ExtremalEpi
+import Mathlib.CategoryTheory.Groupoid.Grpd.Basic
+import Mathlib.CategoryTheory.Groupoid.VertexGroup
+import Mathlib.CategoryTheory.Limits.SmallComplete
+import Mathlib.CategoryTheory.Monoidal.Cartesian.Normal
+import Mathlib.LinearAlgebra.SymmetricAlgebra.Basis
+import Mathlib.LinearAlgebra.TensorAlgebra.Basis
+import Mathlib.ModelTheory.Graph
+import Mathlib.Order.Category.OmegaCompletePartialOrder
+import Mathlib.RingTheory.Coalgebra.CoassocSimps
+import Mathlib.RingTheory.WittVector.Isocrystal
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import Definitions.Def_PDivisibleGroup_Points
 import Definitions.Def_PDivisibleGroup_Dimension
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
 import P2M.Sol.S_AlgHom_exists_cotangent_linearMap_of_fst_eq
 import P2M.Sol.S_AlgHom_existsUnique_lift_trivSqZeroExt_of_cotangent_linearMap
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_hasDimension_of_point_equiv_torsionSubset_of_smoothOfRelativeDimension
 
 set_option autoImplicit false

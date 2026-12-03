@@ -1,7 +1,14 @@
 import Definitions.Def_QuaternionAlgebra_EichlerOrder
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Int.Star
+import Mathlib.Data.Rat.Star
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 import Definitions.Def_CerednikDrinfeld_ShimuraCurve
 import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
-import P2M.Util
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_exists_generator_of_alternating_starAdjoint_forms
 
 set_option autoImplicit false

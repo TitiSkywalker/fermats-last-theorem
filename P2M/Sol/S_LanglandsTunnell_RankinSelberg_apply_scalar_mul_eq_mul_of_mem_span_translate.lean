@@ -23,6 +23,7 @@ import Definitions.Def_NumberField_AdelicLevel
 import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
 import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_apply_scalar_mul_eq_mul_of_mem_span_translate
 
 set_option autoImplicit false

@@ -1,3 +1,8 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.RingTheory.HopfAlgebra.Quotient
+import Mathlib.RingTheory.HopfAlgebra.TensorProduct
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_MumfordTower
 import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
@@ -5,7 +10,6 @@ import P2M.Sol.S_CerednikDrinfeld_UnramQuad_free_finrank_two_equalizer_frobenius
 import P2M.Sol.S_CerednikDrinfeld_UnramQuad_exists_frobenius_quotient_and_finite_flat_quotientMap
 import P2M.Sol.S_CerednikDrinfeld_FormalOmega_exists_finite_quotient_and_even_vdet_of_mem
 import Theorems.Thm_CerednikDrinfeld_FormalOmega_MumfordTower_exists_monoidHom_aut_forall_q_eq_q_comp_of_le
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_MumfordTower_exists_twistedTower
 
 set_option autoImplicit false

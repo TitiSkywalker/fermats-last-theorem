@@ -1,6 +1,16 @@
-import Mathlib.RingTheory.MvPowerSeries.Inverse
+import Mathlib.RingTheory.MvPowerSeries.Basic
+import Mathlib.Algebra.MvPolynomial.Basic
+import Mathlib.Algebra.Order.Antidiag.Finsupp
+import Mathlib.Data.ENat.Basic
+import Mathlib.Data.Finsupp.Lex
+import Mathlib.Data.Finsupp.Weight
+import Mathlib.LinearAlgebra.Pi
+import Mathlib.RingTheory.LocalRing.Basic
+import Mathlib.SetTheory.Cardinal.Order
+import Mathlib.Tactic.NormNum
 import Mathlib.RingTheory.Regular.RegularSequence
 import P2M.Util
+import Mathlib.Data.Fintype.Order
 
 namespace P2MW.S_MvPowerSeries_isRegular_C_cons_X
 

@@ -1,7 +1,8 @@
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Order.CompletePartialOrder
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_exists_etale_nhd_section_of_smooth
 import P2M.Sol.S_HenselianLocalRing_exists_algHom_lift_of_etale
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_exists_section_comp_eq_of_smooth_of_henselianLocalRing
 

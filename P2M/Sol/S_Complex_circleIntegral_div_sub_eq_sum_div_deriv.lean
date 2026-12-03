@@ -1,6 +1,15 @@
+import Mathlib.Analysis.Analytic.Order
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 import Mathlib
 import P2M.Sol.S_Complex_circleIntegral_eq_sum_residue_of_simplePole
-import P2M.Util
 
 namespace P2MW.S_Complex_circleIntegral_div_sub_eq_sum_div_deriv
 

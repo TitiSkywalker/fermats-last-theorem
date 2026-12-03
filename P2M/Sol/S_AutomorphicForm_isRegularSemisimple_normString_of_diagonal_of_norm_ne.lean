@@ -1,5 +1,6 @@
 import Definitions.Def_AutomorphicForm_TwistedOrbital
 import Theorems.Thm_Algebra_TensorProduct_algebraMap_norm_eq_prod_congr_apply_of_isGalois
+import Lean
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_isRegularSemisimple_normString_of_diagonal_of_norm_ne
 

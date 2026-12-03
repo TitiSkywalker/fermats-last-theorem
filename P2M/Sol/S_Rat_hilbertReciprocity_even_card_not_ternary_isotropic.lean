@@ -1,9 +1,26 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.CharP.Pi
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.FinEnum
+import Mathlib.Data.Int.Star
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.ModelTheory.Basic
+import Mathlib.NumberTheory.Padics.HeightOneSpectrum
+import Mathlib.NumberTheory.Padics.ValuativeRel
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import P2M.Sol.S_Padic_exists_ternary_isotropic_of_norm_eq_one_of_ne_two
 import P2M.Sol.S_Padic_exists_ternary_isotropic_prime_mul_iff_isSquare_of_ne_two
 import P2M.Sol.S_Padic_exists_ternary_isotropic_iff_of_norm_eq_one_two
 import P2M.Sol.S_Padic_exists_ternary_isotropic_two_mul_iff_of_norm_eq_one
-import P2M.Util
 
 namespace P2MW.S_Rat_hilbertReciprocity_even_card_not_ternary_isotropic
 

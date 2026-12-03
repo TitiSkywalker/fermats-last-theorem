@@ -1,3 +1,11 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Algebra.Quandle
+import Mathlib.LinearAlgebra.Eigenspace.Pi
+import Mathlib.ModelTheory.Basic
+import Mathlib.NumberTheory.DirichletCharacter.Orthogonality
+import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_ModularForm_HeckeOperator
 import Definitions.Def_FLTPrelim_Modularity
@@ -14,7 +22,6 @@ import Theorems.Thm_CuspFormClass_isZeroAt_heckeT
 import Theorems.Thm_UpperHalfPlane_qCoeff_heckeU
 import Theorems.Thm_UpperHalfPlane_qCoeff_comp_heckeDiagMatrix_smul
 import Theorems.Thm_UpperHalfPlane_eq_of_forall_qCoeff_eq
-import P2M.Util
 namespace P2MW.S_CuspForm_exists_basis_hasNebentypus_qCoeff_hecke_eigen
 attribute [-instance] FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2
 attribute [-simp] FLT.TruncatedDomainPartition.unipotentDiagonalSum_zero

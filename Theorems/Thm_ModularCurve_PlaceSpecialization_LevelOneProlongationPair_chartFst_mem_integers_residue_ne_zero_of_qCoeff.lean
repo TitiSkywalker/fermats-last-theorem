@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_LevelOneChartFst
-import P2M.Util
 import P2M.Sol.S_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_chartFst_mem_integers_residue_ne_zero_of_qCoeff
 
 set_option autoImplicit false

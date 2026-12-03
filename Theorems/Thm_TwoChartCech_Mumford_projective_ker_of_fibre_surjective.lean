@@ -1,8 +1,5 @@
 import Definitions.Def_AlgebraicGeometry_TwoChartCech
 import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.Noetherian.Basic
-import Mathlib.Algebra.Module.Projective
-import Mathlib.LinearAlgebra.Dimension.Finrank
 import P2M.Util
 import P2M.Sol.S_TwoChartCech_Mumford_projective_ker_of_fibre_surjective
 attribute [-simp] TwoChartCech.Mumford.dK_apply TwoChartCech.Mumford.ι0_apply TwoChartCech.Mumford.ι1_apply TwoChartCech.KerCoprod.dK_apply TwoChartCech.KerCoprod.ι1_apply TwoChartCech.KerCoprod.ι0_apply

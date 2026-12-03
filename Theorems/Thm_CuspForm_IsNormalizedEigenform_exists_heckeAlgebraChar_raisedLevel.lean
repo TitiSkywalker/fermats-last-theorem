@@ -1,7 +1,8 @@
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_CuspForm_HeckeAlgebra
-import P2M.Util
 import P2M.Sol.S_CuspForm_IsNormalizedEigenform_exists_heckeAlgebraChar_raisedLevel
+import Definitions.Def_FreyPackage_ModMCarrier_LatticeRed
+import Definitions.Def_FreyPackage_ModMCarrier_Rescale
 attribute [-simp] FreyPackage.ModMCarrier.coe_levelInclusionLin FreyPackage.ModMCarrier.atkinLehnerDatumOfPrimeNotDvd_R FreyPackage.ModMCarrier.latticeRed.mk_eq_tmul FreyPackage.ModMCarrier.coe_rescaleLin_apply ModularForm.AtkinLehnerDatum.mk.injEq ModularForm.AtkinLehnerDatum.alGL_coe ModularForm.AtkinLehnerDatum.mk.sizeOf_spec ModularForm.AtkinLehnerDatum.sqUnitSL_coe ModularForm.AtkinLehnerDatum.det_sqUnit ModularForm.AtkinLehnerDatum.det_mat PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU
 
 set_option autoImplicit false

@@ -1,12 +1,21 @@
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Quandle
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Algebra.Ring.Subring.Order
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Complex.AbsMax
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.Data.PNat.Order
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.Category.OmegaCompletePartialOrder
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib
 import P2M.Sol.S_UpperHalfPlane_denom_eq_of_smul_eq_self
 import P2M.Sol.S_UpperHalfPlane_finite_stabilizer_and_isCyclic_of_det_eq_one
 import P2M.Sol.S_UpperHalfPlane_two_dvd_natCard_stabilizer_of_neg_one_mem
 import P2M.Sol.S_UpperHalfPlane_natCard_stabilizer_dvd_two_mul_of_meromorphicOrderAt_eq_of_det_eq_one
 import Theorems.Thm_ModularCurve_exists_modularForm_peak_sub_le_of_discreteTopology
-import P2M.Util
-import Mathlib.NumberTheory.ModularForms.Basic
-import Mathlib.Analysis.Meromorphic.Order
 
 namespace P2MW.S_ModularCurve_exists_modularForm_separate_and_localParameter_of_discreteTopology
 

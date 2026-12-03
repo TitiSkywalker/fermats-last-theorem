@@ -1,9 +1,7 @@
 import Mathlib.RingTheory.DedekindDomain.SelmerGroup
-import Mathlib.RingTheory.ClassGroup
+import Mathlib.RingTheory.ClassGroup.Basic
 import Mathlib.RingTheory.DedekindDomain.Factorization
 import Mathlib.GroupTheory.FiniteAbelian.Basic
-import Mathlib.GroupTheory.Torsion
-import Mathlib.GroupTheory.QuotientGroup.Finite
 import P2M.Util
 
 namespace P2MW.S_IsDedekindDomain_selmerGroup_finite_of_finite_classGroup_of_fg_units

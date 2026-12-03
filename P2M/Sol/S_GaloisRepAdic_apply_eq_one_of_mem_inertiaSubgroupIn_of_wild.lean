@@ -1,9 +1,18 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Quandle
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.Order.Category.Semilat
+import Mathlib.RepresentationTheory.Rep.Basic
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_GaloisRep_Adic
-import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_EllipticCurve_FrobeniusTrace
 import Theorems.Thm_ValuationSubring_exists_forall_pow_prime_pow_apply_eq_self_of_wild
-import P2M.Util
 namespace P2MW.S_GaloisRepAdic_apply_eq_one_of_mem_inertiaSubgroupIn_of_wild
 
 set_option autoImplicit false

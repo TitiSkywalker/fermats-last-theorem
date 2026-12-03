@@ -3,6 +3,7 @@ import Definitions.Def_AutomorphicForm_AdelicLsXi
 
 import Definitions.Def_NumberField_AdelicVolume
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_exists_centralScalar_mem_adelicMaximalCompact_det_archComponent_mul_eq_one
 
 set_option autoImplicit false

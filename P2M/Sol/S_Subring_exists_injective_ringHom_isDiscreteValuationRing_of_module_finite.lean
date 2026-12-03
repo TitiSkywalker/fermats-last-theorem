@@ -1,10 +1,19 @@
 import Definitions.Def_NumberField_Completion_HenselianLocalRing
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
+import Mathlib.Analysis.Complex.UnitDisc.Basic
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.NumberTheory.Pell
+import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
 import P2M.Util
-import Mathlib.Data.Complex.Basic
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Defs
-import Mathlib.RingTheory.Finiteness.Defs
 
 namespace P2MW.S_Subring_exists_injective_ringHom_isDiscreteValuationRing_of_module_finite
 

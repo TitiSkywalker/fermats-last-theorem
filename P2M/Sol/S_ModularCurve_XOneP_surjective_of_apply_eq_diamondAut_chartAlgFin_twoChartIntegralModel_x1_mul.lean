@@ -1,3 +1,4 @@
+import Mathlib.ModelTheory.Graph
 import Mathlib
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 import Definitions.Def_ModularCurve_X1
@@ -5,7 +6,6 @@ import Definitions.Def_ModularCurve_X1Diamond
 import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
 import Theorems.Thm_ModularCurve_exists_monoidHom_diamondAut_mem_x1x0FunctionFieldC_iff
 import Theorems.Thm_ModularCurve_exists_isDiamondAut
-import P2M.Util
 namespace P2MW.S_ModularCurve_XOneP_surjective_of_apply_eq_diamondAut_chartAlgFin_twoChartIntegralModel_x1_mul
 
 set_option autoImplicit false

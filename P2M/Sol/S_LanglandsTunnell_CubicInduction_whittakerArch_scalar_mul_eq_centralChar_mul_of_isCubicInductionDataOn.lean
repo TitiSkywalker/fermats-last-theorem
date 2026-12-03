@@ -37,6 +37,7 @@ import Definitions.Def_LanglandsTunnell_LambdaSquared
 import Definitions.Def_M4aHerbrand_GenuineDescent
 import Definitions.Def_LanglandsTunnell_CubicInduction_DataOn
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_whittakerArch_scalar_mul_eq_centralChar_mul_of_isCubicInductionDataOn
 
 set_option autoImplicit false

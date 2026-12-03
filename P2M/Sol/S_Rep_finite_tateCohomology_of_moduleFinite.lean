@@ -1,8 +1,10 @@
+import Mathlib.Algebra.Azumaya.Defs
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
 import P2M.Sol.S_groupCohomology_finite_groupCohomology_succ_of_moduleFinite_int
-import Theorems.Thm_Rep_card_smul_eq_zero_of_tateCohomology
-import P2M.Util
 namespace P2MW.S_Rep_finite_tateCohomology_of_moduleFinite
 attribute [-simp] Rep.coe_tateδneg2_apply
 

@@ -1,7 +1,15 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
 import P2M.Sol.S_LocalizedModule_exists_linearMap_mk_tmul_eq_smul_of_forall_exists_eq_mk
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_DrinfeldDatum_exists_compatible_linearMap_pair_mk_tmul_eq_smul
 
 set_option autoImplicit false

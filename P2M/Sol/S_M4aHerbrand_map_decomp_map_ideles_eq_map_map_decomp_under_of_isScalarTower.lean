@@ -1,3 +1,4 @@
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
 import Mathlib
 import Definitions.Def_M4aHerbrand_SIdeleClassGroup
 import Definitions.Def_NumberField_PlaceDecompositionAction

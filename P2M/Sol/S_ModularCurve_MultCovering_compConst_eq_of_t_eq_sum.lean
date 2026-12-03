@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_MultCoveringFamily
 import Definitions.Def_ModularCurve_MultCoveringLink
 import P2M.Sol.S_ValuationSubring_ratCast_mem_iff_padicValRat_nonneg
-import P2M.Util
 namespace P2MW.S_ModularCurve_MultCovering_compConst_eq_of_t_eq_sum
 
 set_option autoImplicit false

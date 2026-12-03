@@ -1,9 +1,11 @@
 import Definitions.Def_GaloisRep_Flat
 import P2M.Sol.S_HopfAlgebra_exists_signTwist_withConv_equiv_formula_of_linearEquiv_padicInt
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
 import P2M.Sol.S_HopfAlgebra_withConv_mul_signTwist_of_formula_of_linearEquiv_padicInt
 import P2M.Sol.S_HopfAlgebra_signTwist_galois_of_formula_of_linearEquiv_padicInt
-import P2M.Util
-import Mathlib
 
 namespace P2MW.S_HopfAlgebra_exists_signTwist_withConv_mulEquiv_of_linearEquiv_padicInt
 

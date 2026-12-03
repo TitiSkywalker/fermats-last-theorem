@@ -1,5 +1,4 @@
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 import P2M.Util
 import P2M.Sol.S_AlgebraicCurve_Pic0_mk_eq_zero_iff_exists_pow
 

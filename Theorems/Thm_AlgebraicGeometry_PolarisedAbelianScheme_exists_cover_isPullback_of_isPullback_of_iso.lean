@@ -1,6 +1,7 @@
 import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
 import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_cover_isPullback_of_isPullback_of_iso
+import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_neg AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
 
 set_option autoImplicit false

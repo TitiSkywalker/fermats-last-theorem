@@ -1,7 +1,7 @@
+import Mathlib.Computability.TuringMachine.Computable
 import Mathlib
 import Definitions.Def_FLTPrelim_Ramification
 import P2M.Sol.S_ValuationSubring_exists_dvr_subring_of_forall_mem_decompositionSubgroup
-import P2M.Util
 namespace P2MW.S_ValuationSubring_isDiscreteValuationRing_inf_fixedField_decompositionSubgroup
 
 set_option autoImplicit false

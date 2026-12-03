@@ -1,6 +1,18 @@
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Analysis.Quaternion
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.ModelTheory.Basic
+import Mathlib.NumberTheory.ModularForms.Derivative
 import Mathlib
 import P2M.Sol.S_ModularCurve_exists_smul_eq_of_E4_cube_div_discriminant_eq
-import P2M.Util
 
 namespace P2MW.S_ModularCurve_meromorphicOrderAt_E4_cube_div_discriminant_sub_eq_card_stabilizer_div_two
 attribute [-simp] PeriodPair.weierstrassCurve_a₆ PeriodPair.weierstrassCurve_a₃ PeriodPair.weierstrassCurve_a₁ PeriodPair.ofTau_ω₂ PeriodPair.scale_ω₂ PeriodPair.ofTau_ω₁ PeriodPair.toPoint_zero PeriodPair.toPoint_of_mem PeriodPair.weierstrassCurve_a₂ PeriodPair.ofTau_lattice PeriodPair.scale_ω₁ PeriodPair.weierstrassCurve_a₄

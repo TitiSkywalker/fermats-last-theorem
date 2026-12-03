@@ -2,7 +2,6 @@ import Definitions.Def_GaloisRep_LocalConditions
 import Theorems.Thm_GaloisRepAdic_detIsCyclotomic_of_forall_quotient
 import Theorems.Thm_GaloisRepAdic_isOrdinaryAt_of_forall_quotient
 import Theorems.Thm_GaloisRepAdic_isUnramifiedAt_of_forall_quotient
-import P2M.Util
 namespace P2MW.S_GaloisRep_ordinaryCondition_of_forall_quotient
 
 theorem solution

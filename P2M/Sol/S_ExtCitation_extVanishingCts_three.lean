@@ -1,6 +1,8 @@
 import Definitions.Def_ExtCitation_AdmissibleExtension_v2
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.Order.Category.FinBddDistLat
 import Theorems.Thm_AlgebraicClosure_stabilizer_primitiveRoot_three_le_of_isOpen_of_forall_inertia_inf_le
-import P2M.Util
 namespace P2MW.S_ExtCitation_extVanishingCts_three
 
 set_option autoImplicit false

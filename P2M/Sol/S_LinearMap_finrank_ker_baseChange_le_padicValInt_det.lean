@@ -3,8 +3,6 @@ import Mathlib.NumberTheory.Padics.PadicVal.Basic
 import Mathlib.LinearAlgebra.FreeModule.PID
 import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.Algebra.CharP.Basic
-import Mathlib.RingTheory.TensorProduct.Finite
 import P2M.Util
 
 namespace P2MW.S_LinearMap_finrank_ker_baseChange_le_padicValInt_det

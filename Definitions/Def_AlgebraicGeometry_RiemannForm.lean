@@ -1,4 +1,8 @@
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawAlgPointsV2
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Tactic.ENatToNat
 import Definitions.Def_EllipticCurve_TateModule
 
 set_option autoImplicit false

@@ -1,7 +1,7 @@
 import P2M.Sol.S_MeasureTheory_integral_mul_eq_integral_mul_of_integral_subgroup_translate_eq_one
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Tactic.Monotonicity.Lemmas
 import P2M.Sol.S_MeasureTheory_integrable_mul_of_integral_subgroup_translate_eq_one
-import P2M.Util
-import Mathlib
 
 namespace P2MW.S_MeasureTheory_integrable_and_integral_mul_mul_eq_of_integral_subgroup_translate_eq_one_of_continuous
 

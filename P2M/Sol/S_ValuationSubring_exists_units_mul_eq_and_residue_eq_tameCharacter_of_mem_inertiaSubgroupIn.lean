@@ -1,8 +1,10 @@
 import Definitions.Def_GaloisRep_TameCharacter
 import Definitions.Def_FLTPrelim_Ramification
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.Tactic.Monotonicity.Lemmas
 import P2M.Sol.S_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
 import Theorems.Thm_ValuationSubring_tameCharacter_eq_of_div_mem_of_div_mem
-import P2M.Util
 namespace P2MW.S_ValuationSubring_exists_units_mul_eq_and_residue_eq_tameCharacter_of_mem_inertiaSubgroupIn
 attribute [-instance] WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
 attribute [-simp] WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply

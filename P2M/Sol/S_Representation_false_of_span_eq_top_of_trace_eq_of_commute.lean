@@ -1,7 +1,7 @@
 import Mathlib.Algebra.MonoidAlgebra.Basic
 import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.Dimension.Free
 import P2M.Util
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
 
 namespace P2MW.S_Representation_false_of_span_eq_top_of_trace_eq_of_commute
 

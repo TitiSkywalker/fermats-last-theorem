@@ -1,6 +1,4 @@
 import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_FLTPrelim_Ramification
 import P2M.Util
 import P2M.Sol.S_ModularCurve_FullLevel_isUnit_levelAutBar_jBar_sub_algebraMap_of_gauss
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA

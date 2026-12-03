@@ -1,6 +1,10 @@
+import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import P2M.Sol.S_Topology_IsConstructible_mem_of_mem_closure_of_forall_specializes
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_mem_image_of_mem_closure_image_of_forall_specializes
 
 set_option autoImplicit false

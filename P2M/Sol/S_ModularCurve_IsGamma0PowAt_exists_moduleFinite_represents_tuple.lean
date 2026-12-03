@@ -1,10 +1,11 @@
+import Mathlib.ModelTheory.Basic
+import Mathlib.RingTheory.PicardGroup
 import Mathlib
 import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
 import Definitions.Def_ModularCurve_WeierstrassGamma0Sqf
 import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
 import Theorems.Thm_WeierstrassCurve_IsCyclicGenKernel_exists_moduleFinite_represents
 import Theorems.Thm_WeierstrassCurve_IsTwoKernel_exists_moduleFinite_represents
-import P2M.Util
 namespace P2MW.S_ModularCurve_IsGamma0PowAt_exists_moduleFinite_represents_tuple
 
 set_option autoImplicit false

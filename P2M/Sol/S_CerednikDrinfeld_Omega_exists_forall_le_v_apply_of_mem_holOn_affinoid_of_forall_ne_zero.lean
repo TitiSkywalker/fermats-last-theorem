@@ -1,7 +1,6 @@
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
 import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Theorems.Thm_CerednikDrinfeld_Omega_exists_forall_le_v_apply_of_v_sub_lt_of_forall_ne_zero
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_forall_le_v_apply_of_mem_holOn_affinoid_of_forall_ne_zero
 
 set_option autoImplicit false

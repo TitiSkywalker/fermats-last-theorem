@@ -1,7 +1,9 @@
+import Mathlib.Algebra.Polynomial.Bivariate
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
 import Mathlib
 import P2M.Sol.S_Polynomial_abv_eval_le_gaussNorm
 import Theorems.Thm_Polynomial_exists_mem_roots_gaussNorm_mul_abv_sub_pow_le
-import P2M.Util
 
 namespace P2MW.S_Polynomial_exists_mem_roots_gaussNorm_mul_abv_sub_pow_le_of_evalEval_eq_zero
 

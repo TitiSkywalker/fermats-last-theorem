@@ -1,8 +1,13 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_KroneckerTransport
 import Definitions.Def_ModularCurve_QExpansionDiff
 import Theorems.Thm_ModularCurve_pow_char_eq_map_frobenius_qExpand
-import P2M.Util
 namespace P2MW.S_ModularCurve_thetaL_laurentMap_dworkQuotient
 
 set_option autoImplicit false

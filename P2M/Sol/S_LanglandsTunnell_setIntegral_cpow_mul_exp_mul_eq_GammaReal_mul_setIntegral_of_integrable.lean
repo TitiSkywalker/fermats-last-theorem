@@ -1,8 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Integral.Prod
 import P2M.Util
 
 namespace P2MW.S_LanglandsTunnell_setIntegral_cpow_mul_exp_mul_eq_GammaReal_mul_setIntegral_of_integrable

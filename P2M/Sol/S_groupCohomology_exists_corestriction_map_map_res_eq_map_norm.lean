@@ -1,7 +1,13 @@
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Combinatorics.SimpleGraph.Extremal.Turan
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.ModelTheory.Graph
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RepresentationTheory.FiniteIndex
+import Mathlib.RingTheory.Coalgebra.CoassocSimps
 import Mathlib
 import P2M.Sol.S_groupCohomology_map_coindFunctor_map_comp_coindIso_hom
-import P2M.Sol.S_groupCohomology_coindIso_hom_eq_map_subtype_comp_map_eval_one
-import P2M.Util
 
 namespace P2MW.S_groupCohomology_exists_corestriction_map_map_res_eq_map_norm
 set_option autoImplicit false

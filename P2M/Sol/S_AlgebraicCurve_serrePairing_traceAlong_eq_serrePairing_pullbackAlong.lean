@@ -1,3 +1,5 @@
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
 import Mathlib
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Definitions.Def_AlgebraicCurve_Repartitions

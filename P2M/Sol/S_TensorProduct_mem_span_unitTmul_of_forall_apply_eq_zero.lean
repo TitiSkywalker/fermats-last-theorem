@@ -1,10 +1,11 @@
 import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.LinearAlgebra.TensorProduct.Map
 import Mathlib.LinearAlgebra.DirectSum.Finsupp
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.RingTheory.Localization.FractionRing
 import Mathlib.RingTheory.Localization.BaseChange
 import P2M.Util
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
+import Mathlib.Algebra.Ring.Hom.InjSurj
 
 namespace P2MW.S_TensorProduct_mem_span_unitTmul_of_forall_apply_eq_zero
 

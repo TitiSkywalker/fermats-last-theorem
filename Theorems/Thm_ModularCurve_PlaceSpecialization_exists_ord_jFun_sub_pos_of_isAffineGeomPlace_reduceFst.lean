@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_ProlongationTuple
-import P2M.Util
 import P2M.Sol.S_ModularCurve_PlaceSpecialization_exists_ord_jFun_sub_pos_of_isAffineGeomPlace_reduceFst
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000

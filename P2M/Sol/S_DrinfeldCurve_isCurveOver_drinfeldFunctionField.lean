@@ -1,26 +1,10 @@
 import Definitions.Def_DrinfeldCurve_FunctionField
 import Definitions.Def_AlgebraicCurve_IsCurveOver
 import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental
-import Mathlib.RingTheory.Polynomial.Eisenstein.Basic
-import Mathlib.Algebra.Polynomial.Reverse
-import Mathlib.Algebra.Polynomial.Degree.Units
-import Mathlib.Algebra.Polynomial.Eval.Coeff
-import Mathlib.Algebra.MvPolynomial.Equiv
-import Mathlib.Algebra.MvPolynomial.Division
-import Mathlib.Algebra.Ring.Associated
-import Mathlib.RingTheory.Polynomial.UniqueFactorization
-import Mathlib.RingTheory.Polynomial.GaussLemma
-import Mathlib.RingTheory.Ideal.Maximal
-import Mathlib.RingTheory.Ideal.Quotient.Basic
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
-import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
-import Mathlib.FieldTheory.Separable
-import Mathlib.FieldTheory.SeparableDegree
-import Mathlib.Tactic.ComputeDegree
-import P2M.Util
+import Mathlib.GroupTheory.MonoidLocalization.Order
+import Mathlib.ModelTheory.Order
+import Mathlib.RepresentationTheory.Maschke
+import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
 namespace P2MW.S_DrinfeldCurve_isCurveOver_drinfeldFunctionField
 set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 400000

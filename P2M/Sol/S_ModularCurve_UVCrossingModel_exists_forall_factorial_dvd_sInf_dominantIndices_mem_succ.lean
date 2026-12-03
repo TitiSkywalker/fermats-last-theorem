@@ -1,10 +1,20 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.FinEnum
+import Mathlib.Data.Int.Star
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.Interval.Finset.Box
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import Definitions.Def_ModularCurve_UVCrossingModel
 import Definitions.Def_ModularCurve_UVCrossingGaussOrder
 import Definitions.Def_ModularCurve_UVCrossingDominantIndices
 import Theorems.Thm_ModularCurve_UVCrossingModel_repGaussOrder_normalForm_eq_iInf_termOrder
 import Theorems.Thm_ModularCurve_UVCrossingModel_dominantIndices_scale
-import P2M.Util
 namespace P2MW.S_ModularCurve_UVCrossingModel_exists_forall_factorial_dvd_sInf_dominantIndices_mem_succ
 
 set_option autoImplicit false

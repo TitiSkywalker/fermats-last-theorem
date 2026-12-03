@@ -1,7 +1,22 @@
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Quandle
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.ModelTheory.Graph
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RepresentationTheory.Induced
+import Mathlib.RingTheory.Bialgebra.Equiv
+import Mathlib.RingTheory.WittVector.Isocrystal
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
 import P2M.Util
-import Definitions.Def_Compat_Mathlib430
 namespace P2MW.S_Rep_subsingleton_tateHneg1_ind_bot
 
 set_option autoImplicit false

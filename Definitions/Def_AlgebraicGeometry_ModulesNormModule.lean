@@ -1,3 +1,4 @@
+import Mathlib.CategoryTheory.Category.Cat.CartesianClosed
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ModulesDet
 import Definitions.Def_SheafOfModules_Monoidal

@@ -1,11 +1,9 @@
 import P2M.Sol.S_ArithmeticFunction_sum_moebius_filter_dvd
-import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 import Mathlib.GroupTheory.QuotientGroup.Basic
 import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.GroupTheory.Coset.Card
-import Mathlib.Data.Set.Card
 import Mathlib.Tactic.Group
-import P2M.Util
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
+import Mathlib.Order.Atoms
 
 namespace P2MW.S_FrobeniusDensity_weight_eq
 

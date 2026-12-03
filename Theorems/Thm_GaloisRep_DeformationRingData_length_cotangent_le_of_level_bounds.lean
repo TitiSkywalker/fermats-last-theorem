@@ -1,7 +1,5 @@
 import Definitions.Def_GaloisRep_DeformationRingData
 import Mathlib.RingTheory.Ideal.Cotangent
-import Mathlib.RingTheory.Length
-import Mathlib.LinearAlgebra.BilinearMap
 import P2M.Util
 import P2M.Sol.S_GaloisRep_DeformationRingData_length_cotangent_le_of_level_bounds
 

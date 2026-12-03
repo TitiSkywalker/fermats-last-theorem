@@ -1,6 +1,7 @@
 import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
 import Definitions.Def_LanglandsTunnell_CubicInduction_DataOn
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_dualWhittaker_eq_dualWhittakerFn3_whittakerArch_mul_prod_of_isCubicInductionDataOn
 
 set_option autoImplicit false

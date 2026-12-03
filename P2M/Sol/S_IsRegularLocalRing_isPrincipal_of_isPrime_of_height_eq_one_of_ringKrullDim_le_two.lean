@@ -1,7 +1,8 @@
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
 import Mathlib
 import P2M.Sol.S_IsRegularLocalRing_isDomain
 import P2M.Sol.S_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
-import P2M.Util
 
 namespace P2MW.S_IsRegularLocalRing_isPrincipal_of_isPrime_of_height_eq_one_of_ringKrullDim_le_two
 

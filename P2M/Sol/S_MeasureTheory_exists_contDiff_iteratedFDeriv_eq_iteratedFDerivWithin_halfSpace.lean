@@ -1,7 +1,6 @@
 import Mathlib
 import P2M.Sol.S_MeasureTheory_exists_contDiff_forall_iteratedFDerivWithin_sub_sum_pow_smul_halfSpace_eq_zero
 import P2M.Sol.S_MeasureTheory_exists_contDiff_forall_iteratedFDeriv_sub_sum_pow_smul_eq_zero
-import P2M.Util
 
 namespace P2MW.S_MeasureTheory_exists_contDiff_iteratedFDeriv_eq_iteratedFDerivWithin_halfSpace
 

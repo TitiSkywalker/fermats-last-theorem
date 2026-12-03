@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import P2M.Util
 import P2M.Sol.S_ModularCurve_JHNeronObjectAtP_ptsSp_symm_eq_zero_of_mem_toricPts_pow
 
 set_option autoImplicit false

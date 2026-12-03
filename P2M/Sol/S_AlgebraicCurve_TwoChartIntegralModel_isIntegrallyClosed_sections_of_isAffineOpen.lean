@@ -1,8 +1,9 @@
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
 import Mathlib
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegral
 import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegrallyClosed_stalk
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_isIntegrallyClosed_sections_of_isAffineOpen
 
 set_option autoImplicit false

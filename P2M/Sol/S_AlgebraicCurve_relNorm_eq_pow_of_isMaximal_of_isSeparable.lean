@@ -1,6 +1,7 @@
 import Mathlib.RingTheory.Ideal.Norm.RelNorm
-import Mathlib.FieldTheory.SeparableClosure
 import P2M.Util
+import Std.Sync.Broadcast
+import Std.Sync.Channel
 
 namespace P2MW.S_AlgebraicCurve_relNorm_eq_pow_of_isMaximal_of_isSeparable
 

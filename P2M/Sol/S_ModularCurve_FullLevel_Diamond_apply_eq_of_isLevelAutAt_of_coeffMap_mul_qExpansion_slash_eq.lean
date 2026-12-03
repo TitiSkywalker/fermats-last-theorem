@@ -1,13 +1,19 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.BrauerGroup.Defs
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.CharP.Pi
+import Mathlib.Algebra.GroupWithZero.Action.ConjAct
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.StructureSheaf
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.ModelTheory.Graph
+import Mathlib.NumberTheory.ModularForms.LevelOne.Basic
+import Mathlib.Probability.Kernel.Defs
 import Mathlib
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularCurve_XH
 import Definitions.Def_ModularCurve_FullLevelJacobian
 import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_FLTPrelim_Modularity
 import P2M.Util
 namespace P2MW.S_ModularCurve_FullLevel_Diamond_apply_eq_of_isLevelAutAt_of_coeffMap_mul_qExpansion_slash_eq
 

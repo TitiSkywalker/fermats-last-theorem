@@ -1,6 +1,7 @@
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import P2M.Sol.S_WeierstrassCurve_card_torsion_of_isAlgClosed
-import P2M.Util
+import Definitions.Def_FLTPrelim_GaloisRep
 
 namespace P2MW.S_WeierstrassCurve_finite_torsionBy_of_natCast_ne_zero
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly

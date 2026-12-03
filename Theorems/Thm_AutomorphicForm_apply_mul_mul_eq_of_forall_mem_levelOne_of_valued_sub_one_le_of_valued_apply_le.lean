@@ -1,5 +1,4 @@
 import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_NumberField_AdelicLevel
 import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
 import P2M.Util
 import P2M.Sol.S_AutomorphicForm_apply_mul_mul_eq_of_forall_mem_levelOne_of_valued_sub_one_le_of_valued_apply_le

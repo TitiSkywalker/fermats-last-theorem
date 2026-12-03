@@ -4,11 +4,21 @@ import Theorems.Thm_CohCarrier_heckeT_comp_coeff
 import Theorems.Thm_CohCarrier_HeckeData_nonempty_idempotentSplitting_opSubalgebra
 import P2M.Sol.S_IsLocalRing_exists_fin_points_dvr_iInf_ker_eq_bot
 import P2M.Sol.S_DeligneSerre_OperatorAlgebra_exists_eigenvector_baseChange_of_algHom
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import P2M.Util
+import Mathlib.Algebra.Azumaya.Defs
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Ring.Subring.Order
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
 namespace P2MW.S_CohCarrier_HeckeData_exists_eigenvector_H1_of_toML_ne_zero
 
 set_option autoImplicit false

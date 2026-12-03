@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_HeckeModule
 import Definitions.Def_ModularCurve_SpecializationWitness
 import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_EllipticCurve_FrobeniusTrace
 import Definitions.Def_ModularCurve_JZeroGoodReductionV2
 
 set_option autoImplicit false

@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import P2M.Util
 import P2M.Sol.S_ModularCurve_JHNeronObjectAtP_toricPts_mul_le_sup_of_coprime
 
 set_option autoImplicit false

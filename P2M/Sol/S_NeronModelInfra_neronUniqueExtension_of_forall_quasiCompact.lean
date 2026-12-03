@@ -1,7 +1,7 @@
+import Mathlib.AlgebraicGeometry.Sites.Proetale
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 import Theorems.Thm_NeronModelInfra_genericFibreRestrict_injective_of_flat_of_isSeparated
-import P2M.Util
 namespace P2MW.S_NeronModelInfra_neronUniqueExtension_of_forall_quasiCompact
 
 set_option autoImplicit false

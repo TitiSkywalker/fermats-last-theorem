@@ -1,7 +1,12 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.NumberTheory.Padics.Complex
 import Mathlib
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularCurve_HeckeDifferential
-import Definitions.Def_ModularCurve_LaurentCoeff
 import P2M.Util
 namespace P2MW.S_ModularCurve_diffQExp_map_eq_coeffMap_diffQExp
 

@@ -1,4 +1,6 @@
 import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmooth3
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RepresentationTheory.Continuous.TopRep
 
 set_option autoImplicit false
 

@@ -1,18 +1,12 @@
 import Mathlib.GroupTheory.Transfer
 import Mathlib.GroupTheory.Abelianization.Defs
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.Tactic.Group
 import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
 import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.GroupTheory.Coset.Card
 import Theorems.Thm_Ihara_hasTrivialSchurMultiplier_SL2_ZMod_step
-import Mathlib.Data.ZMod.QuotientGroup
-import Mathlib.Data.Int.GCD
 import Theorems.Thm_Ihara_hasTrivialSchurMultiplier_SL2_ZMod_sq
 import Theorems.Thm_Ihara_exists_pow_prime_pow_eq_one_of_sl2_stem
 import P2M.Sol.S_Ihara_isPerfect_SL2_ZMod_prime_pow
-import P2M.Util
 namespace P2MW.S_Ihara_hasTrivialSchurMultiplier_SL2_ZMod_prime_pow
 
 set_option Elab.async false

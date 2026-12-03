@@ -1,5 +1,4 @@
 import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
-import Mathlib.Algebra.Module.Hom
 
 namespace ModularCurve.Period
 

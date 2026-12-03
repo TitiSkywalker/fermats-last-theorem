@@ -1,7 +1,12 @@
+import Mathlib.Algebra.Category.CoalgCat.Basic
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.CategoryTheory.Groupoid.VertexGroup
+import Mathlib.CategoryTheory.Limits.SmallComplete
+import Mathlib.CategoryTheory.Monoidal.Cartesian.Normal
+import Mathlib.Order.Category.OmegaCompletePartialOrder
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
 import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_eq_comp_of_hom_spec_addMonoidAlgebra_pi_int
-import P2M.Util
 namespace P2MW.S_NeronSpecialFibreInfra_exists_mapDomainRingHom_comp_eq_comp_of_comp_one_of_forall_torsion_mul
 
 set_option autoImplicit false

@@ -1,6 +1,5 @@
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_Scheme_exists_section_comp_eq_of_exists_mem_closure_range
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Scheme_isClosed_range_of_not_exists_section_comp_eq
 

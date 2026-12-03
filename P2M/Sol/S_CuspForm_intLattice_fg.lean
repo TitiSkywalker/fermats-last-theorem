@@ -1,8 +1,32 @@
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_CuspForm_IntegralStructure
 import P2M.Sol.S_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
+import Mathlib.Algebra.Category.Ring.FilteredColimits
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.CategoryTheory.Preadditive.CommGrp_
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Probability.Kernel.Defs
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Category.LightProfinite.Basic
 import P2M.Sol.S_ModularForm_sturm_bound_Gamma0
-import P2M.Util
 namespace P2MW.S_CuspForm_intLattice_fg
 
 set_option autoImplicit false

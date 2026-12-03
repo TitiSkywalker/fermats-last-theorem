@@ -1,7 +1,6 @@
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_Scheme_isFinite_flat_etale_of_free_of_quotient
 import P2M.Sol.S_AlgebraicGeometry_Scheme_exists_open_eq_comp_aut_of_comp_eq_of_free_of_quotient
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Scheme_finite_flat_and_locally_eq_comp_of_free_of_quotient
 

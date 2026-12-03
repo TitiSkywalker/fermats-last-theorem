@@ -1,3 +1,20 @@
+import Mathlib.Algebra.Lie.Derivation.Basic
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
+import Mathlib.ModelTheory.Basic
+import Mathlib.NumberTheory.SumTwoSquares
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import Definitions.Def_CuspForm_PrimitiveFormGamma1
 import Definitions.Def_CuspForm_Gamma1HeckeOperators
@@ -7,7 +24,6 @@ import Theorems.Thm_CuspForm_heckeTLinOne_slashOfMemGamma0
 import P2M.Sol.S_CuspForm_finiteDimensional_of_isArithmetic
 import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
 import P2M.Sol.S_DeligneSerre_exists_eigenvector_of_mem_minimalPrimes_of_faithfulSMul
-import P2M.Util
 namespace P2MW.S_DeligneSerre_exists_hecke_eigen_reduction_eq_of_qCoeff_hecke_congr
 
 set_option autoImplicit false

@@ -1,5 +1,4 @@
 import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_ModularCurve_FinitePlaceLift
 import Definitions.Def_ModularCurve_JZeroHeightForm
 import P2M.Util
 import P2M.Sol.S_ModularCurve_exists_uniform_window_smul_mem_integers_of_qCoeff_criterion_of_mem_riemannRochSpace

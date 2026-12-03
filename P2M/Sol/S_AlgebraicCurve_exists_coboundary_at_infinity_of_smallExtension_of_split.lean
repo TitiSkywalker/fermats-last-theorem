@@ -1,6 +1,12 @@
+import Mathlib.LinearAlgebra.Lagrange
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.Category.Semilat
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import Mathlib
 import Theorems.Thm_AlgebraicCurve_exists_local_coboundary_of_smallExtension_of_monogenic_fibre
-import P2M.Util
 
 namespace P2MW.S_AlgebraicCurve_exists_coboundary_at_infinity_of_smallExtension_of_split
 

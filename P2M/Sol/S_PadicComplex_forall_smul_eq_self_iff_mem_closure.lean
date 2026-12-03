@@ -1,7 +1,7 @@
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
 import Mathlib
 import Definitions.Def_PadicComplex_GaloisAction
 import P2M.Sol.S_PadicAlgCl_exists_mem_intermediateField_norm_sub_le_mul_of_forall_norm_algEquiv_sub_le
-import P2M.Util
 
 namespace P2MW.S_PadicComplex_forall_smul_eq_self_iff_mem_closure
 

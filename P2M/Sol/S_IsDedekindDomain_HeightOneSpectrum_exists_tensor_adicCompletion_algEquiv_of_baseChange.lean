@@ -1,3 +1,6 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.NumberTheory.NumberField.CMField
 import Mathlib
 import Definitions.Def_DedekindDomain_Completion_BaseChange
 import P2M.Util

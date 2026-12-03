@@ -1,5 +1,7 @@
 import Definitions.Def_CerednikDrinfeld_QMStructureOnPolarised
-import P2M.Util
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Order.Category.PartOrdEmb
 namespace P2MW.S_AlgebraicGeometry_PolarisedAbelianScheme_QMStructure_act_laws_of_forall_comp_eq_of_forall_away
 
 set_option autoImplicit false

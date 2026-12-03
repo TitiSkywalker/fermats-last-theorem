@@ -1,9 +1,18 @@
+import Mathlib.Algebra.Category.CoalgCat.Basic
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.CharP.Pi
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.GroupTheory.Schreier
+import Mathlib.ModelTheory.Order
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_ModularCurve_JZeroNeronAtPData
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_ModularCurve_ToricMonodromyPart
-import P2M.Util
 namespace P2MW.S_ModularCurve_JZeroNeronObjectAtP_exists_mem_toricPts_mul_nsmul_eq
 
 set_option autoImplicit false

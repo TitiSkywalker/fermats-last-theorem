@@ -1,6 +1,5 @@
 import Mathlib
 import P2M.Sol.S_groupCohomology_finite_groupCohomology_of_shortExact
-import P2M.Util
 
 namespace P2MW.S_groupCohomology_finite_H1_of_shortExact
 

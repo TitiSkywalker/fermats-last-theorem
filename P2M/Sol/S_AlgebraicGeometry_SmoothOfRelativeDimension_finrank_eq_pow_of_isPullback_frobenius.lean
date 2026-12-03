@@ -1,8 +1,13 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
+import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
 import Mathlib
 import P2M.Sol.S_RingHom_Etale_isPushout_frobenius
 import P2M.Sol.S_MvPolynomial_finite_and_flat_and_finrank_expand_eq_pow
 import P2M.Sol.S_Algebra_IsStandardSmoothOfRelativeDimension_exists_etale_aeval
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_SmoothOfRelativeDimension_finrank_eq_pow_of_isPullback_frobenius
 

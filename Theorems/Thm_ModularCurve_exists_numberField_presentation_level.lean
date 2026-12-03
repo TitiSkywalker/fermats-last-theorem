@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_NodeLocalized
 import Definitions.Def_ModularCurve_NodeDescent
-import Definitions.Def_ModularCurve_CuspidalClass
 import Definitions.Def_ModularCurve_ArithmeticGalois
 import P2M.Util
 import P2M.Sol.S_ModularCurve_exists_numberField_presentation_level

@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_AbelFibreSumOf
-import P2M.Util
 import P2M.Sol.S_ModularCurve_eventually_abelFibreSumOf_sub_mem_periodLatticeOf
 
 set_option autoImplicit false

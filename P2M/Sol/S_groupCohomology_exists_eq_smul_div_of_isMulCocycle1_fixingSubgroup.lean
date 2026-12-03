@@ -1,6 +1,5 @@
 import Mathlib
 import P2M.Sol.S_groupCohomology_isMulCoboundary1_of_isMulCocycle1_of_level
-import P2M.Util
 
 namespace P2MW.S_groupCohomology_exists_eq_smul_div_of_isMulCocycle1_fixingSubgroup
 

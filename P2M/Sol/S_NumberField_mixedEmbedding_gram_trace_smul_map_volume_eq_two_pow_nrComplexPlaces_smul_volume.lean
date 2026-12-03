@@ -1,6 +1,25 @@
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.Normed.Unbundled.AlgebraNorm
+import Mathlib.CategoryTheory.Bicategory.Product
+import Mathlib.CategoryTheory.Sums.Basic
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.MeasureTheory.Category.MeasCat
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.PolarCoord
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Topology.Algebra.ProperAction.Basic
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import P2M.Sol.S_MeasureTheory_Measure_gram_smul_map_volume_eq_of_span_eq
-import P2M.Util
 
 namespace P2MW.S_NumberField_mixedEmbedding_gram_trace_smul_map_volume_eq_two_pow_nrComplexPlaces_smul_volume
 

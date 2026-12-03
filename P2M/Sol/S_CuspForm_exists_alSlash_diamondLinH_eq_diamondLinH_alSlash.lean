@@ -1,7 +1,12 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.CharP.Pi
+import Mathlib.Data.Int.Star
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
-import Definitions.Def_CuspForm_TwoCuspLattice
+import Definitions.Def_ModularForm_AtkinLehnerDatum
+import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
 import Theorems.Thm_CuspForm_stableD
-import P2M.Util
 namespace P2MW.S_CuspForm_exists_alSlash_diamondLinH_eq_diamondLinH_alSlash
 
 set_option autoImplicit false

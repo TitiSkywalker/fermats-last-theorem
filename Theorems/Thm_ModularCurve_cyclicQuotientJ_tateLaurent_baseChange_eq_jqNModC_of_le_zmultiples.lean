@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_JqCoeff
 import Definitions.Def_WeierstrassCurve_CyclicQuotientJ
 import P2M.Util
 import P2M.Sol.S_ModularCurve_cyclicQuotientJ_tateLaurent_baseChange_eq_jqNModC_of_le_zmultiples

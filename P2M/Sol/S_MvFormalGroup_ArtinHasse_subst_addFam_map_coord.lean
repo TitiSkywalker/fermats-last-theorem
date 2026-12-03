@@ -1,10 +1,13 @@
+import Mathlib.Algebra.Algebra.Field
+import Mathlib.Data.Rat.Star
+import Mathlib.ModelTheory.Graph
+import Mathlib.RepresentationTheory.Invariants
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_CartierModule
 import Definitions.Def_MvFormalGroup_BigWittLaw
 import Definitions.Def_MvFormalGroup_ArtinHasse
 import Theorems.Thm_MvFormalGroup_ArtinHasse_map_series_eq_map_exp_subst
-import P2M.Util
 namespace P2MW.S_MvFormalGroup_ArtinHasse_subst_addFam_map_coord
 
 set_option autoImplicit false

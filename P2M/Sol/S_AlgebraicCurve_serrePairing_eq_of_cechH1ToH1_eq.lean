@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Definitions.Def_AlgebraicCurve_Repartitions
 import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Definitions.Def_AlgebraicCurve_IsCurveOver
 import Definitions.Def_ModularCurve_CanonicalDivisor
 import Definitions.Def_AlgebraicCurve_CanonicalDivisor
 import Definitions.Def_AlgebraicCurve_LocalResidue
@@ -11,7 +10,6 @@ import Definitions.Def_AlgebraicCurve_RegularDifferentials
 import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
 import Definitions.Def_AlgebraicCurve_SerrePairing
 import Theorems.Thm_AlgebraicCurve_weilOfKaehler_mem_omegaSpace_of_residueTheorem
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_serrePairing_eq_of_cechH1ToH1_eq
 
 set_option autoImplicit false

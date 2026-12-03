@@ -7,6 +7,7 @@ import Definitions.Def_NumberField_AdelicHaar
 import Definitions.Def_NumberField_AdelicBox
 import Definitions.Def_Mathlib_LinearAlgebra_Countable
 import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
+import Lean
 import P2M.Util
 namespace P2MW.S_EisensteinGeneral_Unfolding_whittakerCoefficient_bruhatSeries_eq_of_isInducedSection
 

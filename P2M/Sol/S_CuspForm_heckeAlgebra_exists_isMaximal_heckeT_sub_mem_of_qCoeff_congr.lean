@@ -1,11 +1,19 @@
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_ModularForm_HeckeOperatorForms
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Complex.UnitDisc.Basic
+import Mathlib.NumberTheory.Pell
+import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Theorems.Thm_ModularFormClass_qCoeff_heckeT
 import P2M.Sol.S_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
 import Mathlib.NumberTheory.ModularForms.NormTrace
-import P2M.Util
 namespace P2MW.S_CuspForm_heckeAlgebra_exists_isMaximal_heckeT_sub_mem_of_qCoeff_congr
 
 set_option autoImplicit false

@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_IgusaScheme
-import Definitions.Def_GaloisRep_Flat
 import Definitions.Def_ModularCurve_SupersingularModuli
 import P2M.Util
 import P2M.Sol.S_ModularCurve_IgusaScheme_map_jChartFin_mem_ssJSet_of_exists_two_minimalPrimes_span_natCast_le_of_forall_of_not_dvd

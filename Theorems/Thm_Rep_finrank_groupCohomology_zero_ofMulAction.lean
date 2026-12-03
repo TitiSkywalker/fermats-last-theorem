@@ -1,7 +1,6 @@
 import Mathlib
 import P2M.Util
 import P2M.Sol.S_Rep_finrank_groupCohomology_zero_ofMulAction
-import Definitions.Def_Compat_Mathlib430
 
 set_option autoImplicit false
 theorem Rep.finrank_groupCohomology_zero_ofMulAction {G : Type} [Group G]

@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
 import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
 import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAtVia

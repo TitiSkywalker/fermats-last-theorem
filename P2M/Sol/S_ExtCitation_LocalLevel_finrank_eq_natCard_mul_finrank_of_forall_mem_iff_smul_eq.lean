@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ExtCitation_LocalLevelResidues
-import Definitions.Def_GroupCohomology_CyclicCarry
 import P2M.Util
 
 namespace P2MW.S_ExtCitation_LocalLevel_finrank_eq_natCard_mul_finrank_of_forall_mem_iff_smul_eq

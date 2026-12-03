@@ -1,5 +1,6 @@
 import Mathlib.RingTheory.Valuation.ValuationSubring
 import P2M.Util
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
 
 namespace P2MW.S_ValuationSubring_mem_iff_exists_integralClosure_valuation_eq_one_mul_eq_of_isAlgebraic
 

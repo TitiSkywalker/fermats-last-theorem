@@ -1,7 +1,9 @@
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
 import Mathlib
 import Definitions.Def_AlgebraicCurve_AdelicIndex
 import Theorems.Thm_AlgebraicCurve_exists_flagAdaptedBasisAt_lSpace_nsmul_poleDivisor_succ
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_exists_flagAdaptedBasisAt_lSpace_nsmul_poleDivisor
 
 set_option autoImplicit false

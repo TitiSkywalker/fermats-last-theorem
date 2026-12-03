@@ -1,6 +1,9 @@
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Theorems.Thm_Algebra_FormallySmooth_of_maximalIdeal_eq_span_of_perfectField
-import P2M.Util
 
 namespace P2MW.S_Algebra_Smooth_of_isIntegrallyClosed_of_krullDimLE_one_of_perfectField
 

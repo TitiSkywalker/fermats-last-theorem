@@ -1,6 +1,7 @@
 import Mathlib
 import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
 import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+import Lean
 import P2M.Sol.S_NumberField_AdicCompletion_map_matrix_mulVec_pi_eq_smul_pi
 import P2M.Util
 namespace P2MW.S_LanglandsTunnell_CubicInduction_colFourier23_comp_colwise_eq

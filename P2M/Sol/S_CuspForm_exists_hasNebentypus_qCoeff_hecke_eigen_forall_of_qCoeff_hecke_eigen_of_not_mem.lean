@@ -1,3 +1,16 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Data.FinEnum
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
+import Mathlib.ModelTheory.Basic
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.Order.Category.FinBddDistLat
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.Probability.Kernel.Defs
 import Mathlib
 import Definitions.Def_ModularForm_HeckeOperator
 import Definitions.Def_FLTPrelim_Modularity
@@ -11,7 +24,6 @@ import Theorems.Thm_UpperHalfPlane_qCoeff_heckeU
 import Theorems.Thm_UpperHalfPlane_qCoeff_comp_heckeDiagMatrix_smul
 import Theorems.Thm_UpperHalfPlane_eq_of_forall_qCoeff_eq
 import Theorems.Thm_CuspForm_exists_gamma1_coe_eq_heckeU_of_dvd
-import P2M.Util
 namespace P2MW.S_CuspForm_exists_hasNebentypus_qCoeff_hecke_eigen_forall_of_qCoeff_hecke_eigen_of_not_mem
 
 set_option autoImplicit false

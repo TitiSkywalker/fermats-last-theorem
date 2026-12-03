@@ -3,8 +3,12 @@ import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import Definitions.Def_FLTPrelim_Ramification
 import Theorems.Thm_NumberField_stabilizer_primitiveRoot_three_le_of_forall_inertia_inf_le
 import P2M.Sol.S_NumberField_exists_lift_mem_inertia_integralClosure
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.Topology.Category.Compactum
 import Theorems.Thm_ValuationSubring_exists_liesOverPrime_mem_inertiaSubgroupIn
-import P2M.Util
 namespace P2MW.S_AlgebraicClosure_stabilizer_primitiveRoot_three_le_of_isOpen_of_forall_inertia_inf_le
 
 set_option autoImplicit false

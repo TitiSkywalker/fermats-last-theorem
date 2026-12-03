@@ -1,8 +1,9 @@
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
 import P2M.Sol.S_AlgebraicGeometry_map_appTop_mem_nonZeroDivisors_of_flat
 import Theorems.Thm_AlgebraicGeometry_isIntegral_of_mem_nonZeroDivisors_of_isIntegral_basicOpen
-import P2M.Util
 namespace P2MW.S_ModularCurve_XHDRModelAtP_isIntegral_xO
 
 set_option autoImplicit false

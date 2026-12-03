@@ -1,3 +1,4 @@
+import Mathlib.ModelTheory.Basic
 import Mathlib
 import Definitions.Def_FLTPrelim_Modularity
 import P2M.Sol.S_WLight_frickeFunction_modularity_package
@@ -9,8 +10,6 @@ import P2M.Sol.S_WLight_exists_qExpansion_coeff_mem_of_mdifferentiable_levelFrac
 import P2M.Sol.S_WLight_linearIndependent_complex_of_qExpansion_rational
 import P2M.Sol.S_ModularForm_exists_mul_E4_pow_mul_E6_pow_eq_iff
 import P2M.Sol.S_ModularForm_exists_gamma1_frickeRational_sigmaTransport
-import P2M.Sol.S_ModularFunction_exists_mdifferentiable_sigmaTransport_of_frickeQuotient
-import P2M.Util
 namespace P2MW.S_ModularForm_exists_gamma1_qCoeff_eq_algEquiv_apply_of_even
 
 set_option autoImplicit false

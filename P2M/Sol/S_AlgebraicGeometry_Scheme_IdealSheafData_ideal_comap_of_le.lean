@@ -1,12 +1,5 @@
 import Mathlib.AlgebraicGeometry.Morphisms.Flat
-import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
 import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
-import Mathlib.RingTheory.RingHom.Flat
-import Mathlib.RingTheory.LocalProperties.Basic
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
-import Mathlib.Algebra.Category.Ring.Constructions
-import Mathlib.LinearAlgebra.TensorProduct.RightExactness
-import Mathlib.RingTheory.IsTensorProduct
 import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_ideal_comap_of_le

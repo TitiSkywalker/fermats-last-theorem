@@ -1,6 +1,4 @@
 import Definitions.Def_CuspForm_HeckeLocal
-import P2M.Sol.S_Algebra_finite_maximalSpectrum_and_bijective_localization_of_module_finite
-import P2M.Util
 namespace P2MW.S_CuspForm_heckeLocal_adjoin_range_pi
 
 open CuspForm

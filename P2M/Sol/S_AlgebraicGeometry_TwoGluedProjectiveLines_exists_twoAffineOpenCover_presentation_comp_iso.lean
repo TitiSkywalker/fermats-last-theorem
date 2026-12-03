@@ -1,3 +1,7 @@
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Combinatorics.Quiver.ReflQuiver
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
 import Definitions.Def_AlgebraicCurve_CurveModel

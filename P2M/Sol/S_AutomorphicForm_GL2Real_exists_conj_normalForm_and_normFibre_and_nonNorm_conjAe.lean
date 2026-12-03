@@ -2,6 +2,7 @@ import Definitions.Def_AutomorphicForm_TwistedOrbital
 import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_GL2Real_exists_conj_normalForm_and_normFibre_and_nonNorm_conjAe
 
 set_option autoImplicit false

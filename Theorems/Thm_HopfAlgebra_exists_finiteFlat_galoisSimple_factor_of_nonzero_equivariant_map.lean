@@ -1,6 +1,4 @@
 import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_FLTPrelim_Ramification
 import P2M.Util
 import P2M.Sol.S_HopfAlgebra_exists_finiteFlat_galoisSimple_factor_of_nonzero_equivariant_map
 attribute [-instance] instIsScalarTowerTensorProduct_definitions

@@ -2,6 +2,7 @@ import Definitions.Def_LanglandsTunnell_JLData
 import Definitions.Def_LanglandsTunnell_ArchEpsilon
 import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
 import Definitions.Def_AutomorphicForm_ArithCuspRealization
+import Definitions.Def_AutomorphicForm_SmoothCuspRealization
 import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
 
 set_option autoImplicit false

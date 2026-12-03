@@ -1,6 +1,7 @@
 import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
 import Definitions.Def_AutomorphicForm_SplitFibreIntegral
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_SplitPlace_exists_equiv_extension_algEquiv_forall_psi_eq_and_mem_adicCompletionIntegers_iff_and_norm_eq
 
 set_option autoImplicit false

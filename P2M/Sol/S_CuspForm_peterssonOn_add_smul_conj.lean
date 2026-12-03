@@ -1,3 +1,7 @@
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.NumberTheory.ModularForms.Bounds
 import Mathlib
 import Definitions.Def_CuspForm_PeterssonOn
 import Definitions.Def_AutomorphicForm_HyperbolicMeasure

@@ -1,7 +1,11 @@
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.RingTheory.Bialgebra.Equiv
 import Mathlib
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_stalk_iso_localization_chartAlgFin
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_exists_asIdeal_eq_and_germ_mem_maximalIdeal_stalk_of_isMaximal_of_mem
 
 set_option autoImplicit false

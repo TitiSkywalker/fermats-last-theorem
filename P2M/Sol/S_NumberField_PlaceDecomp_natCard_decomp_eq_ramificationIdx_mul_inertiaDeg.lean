@@ -1,9 +1,11 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.NumberTheory.NumberField.Ideal.Basic
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
 import Mathlib
 import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_ExtCitation_LocalLevelResidues
 import Theorems.Thm_NumberField_PlaceTransport_stabilizer_eq_decomp
-import P2M.Util
 namespace P2MW.S_NumberField_PlaceDecomp_natCard_decomp_eq_ramificationIdx_mul_inertiaDeg
 
 set_option autoImplicit false

@@ -1,27 +1,16 @@
 import Definitions.Def_ModularCurve_CharPReduction
-import Definitions.Def_ModularCurve_ArithmeticGalois
+import Definitions.Def_AlgebraicCurve_BaseChangeGalois
 import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ModularCurve_X0
 import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
 import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_mul_eq_zero
+import Mathlib.Algebra.BrauerGroup.Defs
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.Order.Grade
+import Mathlib.Topology.Algebra.Ring.Compact
 import Theorems.Thm_ModularCurve_modularPolynomial_kronecker
 import Theorems.Thm_ModularCurve_jqNModC_mul_eq_pow
 import Theorems.Thm_ModularCurve_ModularPolynomialData_irreducible_map_ratFunc_of_natCast_ne_zero
 import Theorems.Thm_ModularCurve_ModularPolynomialData_separable_map_ratFunc_of_natCast_ne_zero
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Mathlib.RingTheory.Nakayama
-import Mathlib.RingTheory.Jacobson.Ideal
-import Mathlib.RingTheory.Ideal.Quotient.Basic
-import Mathlib.FieldTheory.Minpoly.Field
-import Mathlib.FieldTheory.Separable
-import Mathlib.FieldTheory.RatFunc.AsPolynomial
-import Mathlib.Algebra.Polynomial.Expand
-import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.Data.ZMod.Basic
-import Mathlib.RingTheory.Algebraic.Basic
-import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
-import P2M.Util
 namespace P2MW.S_ModularCurve_jqNModC_mem_modularLocalized_mul_of_not_dvd
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.qExpandAlgHomC_apply
 

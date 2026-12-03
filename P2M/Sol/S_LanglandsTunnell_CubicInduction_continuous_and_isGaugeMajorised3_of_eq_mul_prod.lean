@@ -1,6 +1,7 @@
 import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
 import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_continuous_and_isGaugeMajorised3_of_eq_mul_prod
 
 set_option autoImplicit false

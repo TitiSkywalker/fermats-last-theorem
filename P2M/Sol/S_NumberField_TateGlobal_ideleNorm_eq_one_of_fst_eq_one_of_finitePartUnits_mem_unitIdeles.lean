@@ -1,6 +1,7 @@
 import Definitions.Def_NumberField_TateGlobalZeta
 import Definitions.Def_NumberField_IdeleBox
 import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
+import Lean
 import P2M.Util
 namespace P2MW.S_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
 attribute [-instance] instCountableOfNumberField_definitions

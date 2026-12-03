@@ -1,5 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_ToricDescentData
+import Definitions.Def_ModularCurve_DeligneRapoport
 
 set_option autoImplicit false
 

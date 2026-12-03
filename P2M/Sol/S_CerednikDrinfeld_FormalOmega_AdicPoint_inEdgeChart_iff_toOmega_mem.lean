@@ -1,8 +1,9 @@
+import Mathlib.Algebra.Divisibility.Finite
 import Mathlib
+import Definitions.Def_CerednikDrinfeld_OmegaTubes
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
 import Theorems.Thm_CerednikDrinfeld_FormalOmega_AdicPoint_toOmega_act
 import Theorems.Thm_CerednikDrinfeld_FormalOmega_AdicPoint_toOmega_mem_upperHalfPlane
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_AdicPoint_inEdgeChart_iff_toOmega_mem
 
 set_option autoImplicit false

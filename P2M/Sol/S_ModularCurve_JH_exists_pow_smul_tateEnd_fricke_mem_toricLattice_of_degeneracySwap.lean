@@ -1,10 +1,9 @@
+import Mathlib.NumberTheory.Cyclotomic.CyclotomicCharacter
 import Mathlib
 import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_XHOperators
+import Definitions.Def_AlgebraicCurve_Correspondence
+import Definitions.Def_CohCarrier_Inst
 import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
 namespace P2MW.S_ModularCurve_JH_exists_pow_smul_tateEnd_fricke_mem_toricLattice_of_degeneracySwap
 
 set_option autoImplicit false

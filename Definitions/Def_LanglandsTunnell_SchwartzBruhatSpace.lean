@@ -1,6 +1,4 @@
 import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Mathlib.Topology.Clopen
-import Mathlib.Topology.Compactness.Compact
 
 set_option autoImplicit false
 

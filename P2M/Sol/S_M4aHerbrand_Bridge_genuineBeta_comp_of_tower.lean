@@ -1,8 +1,9 @@
 import Mathlib
-import Definitions.Def_M4aHerbrand_GenuineDescent
+import Definitions.Def_M4aHerbrand_GenuineBeta
+import Definitions.Def_M4aHerbrand_ArchSemilocal
+import Definitions.Def_M4aHerbrand_FiniteConorm
 import P2M.Sol.S_IsDedekindDomain_HeightOneSpectrum_under_under_ringOfIntegers
 import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_adicCompletionSemialgHom_comp_of_tower
-import P2M.Util
 namespace P2MW.S_M4aHerbrand_Bridge_genuineBeta_comp_of_tower
 
 set_option autoImplicit false

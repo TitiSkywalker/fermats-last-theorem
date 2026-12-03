@@ -1,5 +1,6 @@
 import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
-import Definitions.Def_GaloisRep_Residual
+import Definitions.Def_FLTPrelim_Modularity
+import Definitions.Def_FLTPrelim_Ramification
 import P2M.Util
 import P2M.Sol.S_WeierstrassCurve_valuation_torsion_of_coeff_prePsi_dvd
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly

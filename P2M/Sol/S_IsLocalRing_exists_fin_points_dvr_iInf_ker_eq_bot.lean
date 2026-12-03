@@ -1,25 +1,9 @@
 import Mathlib.RingTheory.DedekindDomain.IntegralClosure
 import Mathlib.RingTheory.DiscreteValuationRing.TFAE
-import Mathlib.RingTheory.Algebraic.Integral
-import Mathlib.RingTheory.Ideal.MinimalPrime.Localization
 import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
-import Mathlib.Algebra.CharP.Algebra
 import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
-import Mathlib.RingTheory.AdicCompletion.Algebra
 import Mathlib.RingTheory.LocalRing.Quotient
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.Ideal.Over
-import Mathlib.RingTheory.Artinian.Module
 import P2M.Sol.S_IsLocalRing_of_isDomain_of_module_finite_of_isAdicComplete
-import P2M.Util
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Defs
-import Mathlib.RingTheory.LocalRing.RingHom.Basic
-import Mathlib.RingTheory.Finiteness.Defs
-import Mathlib.RingTheory.Ideal.Maps
-import Mathlib.RingTheory.Nilpotent.Defs
-import Mathlib.Algebra.NoZeroSMulDivisors.Defs
 
 namespace P2MW.S_IsLocalRing_exists_fin_points_dvr_iInf_ker_eq_bot
 

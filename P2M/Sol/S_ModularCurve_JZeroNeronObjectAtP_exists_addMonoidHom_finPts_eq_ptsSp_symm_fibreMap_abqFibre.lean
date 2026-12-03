@@ -1,8 +1,10 @@
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
+import Mathlib.GroupTheory.Schreier
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
 import Theorems.Thm_ModularCurve_JZeroNeronObjectAtP_mem_finPts_iff
 import Theorems.Thm_AlgebraicGeometry_SchemeHomOver_ext_of_forall_algebraicClosure_point_of_isReduced_of_flat
-import P2M.Util
 namespace P2MW.S_ModularCurve_JZeroNeronObjectAtP_exists_addMonoidHom_finPts_eq_ptsSp_symm_fibreMap_abqFibre
 
 set_option autoImplicit false

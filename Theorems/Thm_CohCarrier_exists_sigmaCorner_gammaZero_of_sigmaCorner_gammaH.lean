@@ -3,10 +3,7 @@ import Definitions.Def_CohCarrier_LevelPairing
 import Definitions.Def_ModularCurve_PeriodMap
 import Definitions.Def_CohCarrier_Lower
 import Definitions.Def_CohCarrier_Inst
-import Definitions.Def_GaloisRep_Residual
 import Definitions.Def_GaloisRep_LocalConditions
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import P2M.Util
 import P2M.Sol.S_CohCarrier_exists_sigmaCorner_gammaZero_of_sigmaCorner_gammaH
 
 set_option autoImplicit false

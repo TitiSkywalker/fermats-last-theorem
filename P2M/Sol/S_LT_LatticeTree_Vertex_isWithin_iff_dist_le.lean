@@ -1,8 +1,12 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Combinatorics.SimpleGraph.Metric
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.Order.Category.FinBddDistLat
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import Definitions.Def_LatticeTreeBaseChange
 import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_connected_and_colorable_two
-import P2M.Util
 namespace P2MW.S_LT_LatticeTree_Vertex_isWithin_iff_dist_le
 
 set_option autoImplicit false

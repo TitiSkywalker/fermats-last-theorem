@@ -1,3 +1,6 @@
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.Order.Category.OmegaCompletePartialOrder
 import Mathlib
 import Definitions.Def_M4aHerbrand_SIdeleClassGroup
 import Definitions.Def_NumberField_FiniteSIdeleModule
@@ -6,8 +9,6 @@ import Definitions.Def_M4aHerbrand_GenuineDescent
 import Theorems.Thm_NumberField_FiniteSIdele_exists_addEquiv_coind_localIntegerUnits
 import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
 import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_snd_apply
-import Theorems.Thm_NumberField_PlaceTransport_under_smul
-import P2M.Util
 namespace P2MW.S_M4aHerbrand_nonempty_unitIdelesTrivialOn_iso_pi_coind_localIntegerUnits
 
 set_option autoImplicit false

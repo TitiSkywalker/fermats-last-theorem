@@ -1,12 +1,9 @@
+import Mathlib.AlgebraicGeometry.Morphisms.Etale
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
 import Definitions.Def_MvPolynomial_CrossingResolutionScheme
 import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_ModularCurve_ArithmeticGalois
 import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import P2M.Util
 namespace P2MW.S_ModularCurve_XHDRModelAtP_exists_isUnit_section_read_eq_stalkRead_of_isUnit
 
 set_option autoImplicit false

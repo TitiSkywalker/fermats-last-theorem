@@ -2,16 +2,8 @@ import Definitions.Def_AutomorphicForm_LocalOrbitalBase
 import Definitions.Def_AutomorphicForm_SigmaCentralizer
 import Definitions.Def_LatticeTreeOrbital
 import Theorems.Thm_LT_LatticeTree_exists_act_stdVertex_eq
-import Mathlib.GroupTheory.GroupAction.Quotient
-import Mathlib.GroupTheory.Index
-import Mathlib.Algebra.Group.Subgroup.Actions
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Set.Card
-import Mathlib.Tactic.Group
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
-import Mathlib.Algebra.Group.Subgroup.Pointwise
 import Mathlib.RingTheory.Ideal.Quotient.Index
-import P2M.Util
 namespace P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_relIndex_mul_sum_relIndex_of_det_eq_algebraMap
 
 set_option autoImplicit false

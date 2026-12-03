@@ -1,7 +1,22 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.ModelTheory.Order
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_Dieudonne_DatumAndHonda
 import Theorems.Thm_Deformation_DieudonneDatum_exists_free_cover_of_isNilpotent
-import P2M.Util
 namespace P2MW.S_Deformation_DieudonneDatum_exists_free_cover_of_isNilpotent_V
 
 universe u v

@@ -1,4 +1,7 @@
 import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.Category.Semilat
+import Mathlib.Order.SuccPred.Tree
 import Definitions.Def_AutomorphicForm_TruncationOperator
 
 set_option autoImplicit false

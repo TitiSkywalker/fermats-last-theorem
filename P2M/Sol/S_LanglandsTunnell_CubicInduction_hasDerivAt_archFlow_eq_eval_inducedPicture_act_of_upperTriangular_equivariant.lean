@@ -1,8 +1,15 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RepresentationTheory.Invariants
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Topology.Algebra.ProperAction.Basic
+import Mathlib.Topology.Connected.Separation
 import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmooth3
+import Definitions.Def_AutomorphicForm_SmoothingKernel
 import P2M.Sol.S_Matrix_exists_contDiffOn_upperTriangular_pos_diag_mul_orthogonal_eq
-import P2M.Util
 namespace P2MW.S_LanglandsTunnell_CubicInduction_hasDerivAt_archFlow_eq_eval_inducedPicture_act_of_upperTriangular_equivariant
 
 set_option autoImplicit false

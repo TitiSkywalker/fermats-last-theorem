@@ -1,5 +1,4 @@
 import Definitions.Def_LanglandsTunnell_CubicInduction_Growth
-import Definitions.Def_NumberField_AdelicHaar
 import P2M.Util
 import P2M.Sol.S_LanglandsTunnell_CubicInduction_measurable_gauge3
 attribute [-instance] instCountableHeightOneSpectrumRingOfIntegers_definitions instCountableHeightOneSpectrumRingOfIntegersRat_definitions

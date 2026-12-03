@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_DoubleComplex
 import Theorems.Thm_DoubleComplex_nonempty_HTot_equiv_of_levelwise_equiv
-import P2M.Util
 namespace P2MW.S_DoubleComplex_nonempty_HTot_equiv_prod_of_levelwise_equiv_prod
 
 set_option autoImplicit false

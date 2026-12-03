@@ -1,7 +1,15 @@
-import Mathlib.RingTheory.LocalRing.RingHom.Basic
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import P2M.Util
+import Mathlib.Algebra.Order.Kleene
+import Mathlib.RingTheory.LocalRing.Basic
+import Mathlib.RingTheory.TwoSidedIdeal.Operations
+import Lean.Elab.Tactic.Omega
+import Mathlib.GroupTheory.QuotientGroup.Finite
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.RingTheory.Ideal.Basic
+import Mathlib.RingTheory.Ideal.Nonunits
+import Mathlib.RingTheory.Ideal.Quotient.Defs
 import Mathlib.RingTheory.LocalRing.Defs
+import Mathlib.RingTheory.TwoSidedIdeal.Lattice
+import P2M.Util
 import Mathlib.RingTheory.Ideal.Quotient.Basic
 
 namespace P2MW.S_IsLocalRing_quotient_of_ne_top

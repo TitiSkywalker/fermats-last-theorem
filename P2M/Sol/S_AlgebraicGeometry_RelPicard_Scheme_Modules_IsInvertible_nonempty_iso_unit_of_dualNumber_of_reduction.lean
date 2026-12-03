@@ -1,7 +1,8 @@
+import Mathlib.Algebra.DualNumber
+import Mathlib.Analysis.Normed.Algebra.TrivSqZeroExt
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_nonempty_iso_unit_of_pullback_squareZero
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_RelPicard_Scheme_Modules_IsInvertible_nonempty_iso_unit_of_dualNumber_of_reduction
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app
 

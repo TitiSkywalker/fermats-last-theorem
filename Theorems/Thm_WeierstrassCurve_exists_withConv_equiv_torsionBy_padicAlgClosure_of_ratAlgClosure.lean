@@ -1,7 +1,5 @@
 import Mathlib
 import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_FLTPrelim_GaloisRep
 import P2M.Util
 import P2M.Sol.S_WeierstrassCurve_exists_withConv_equiv_torsionBy_padicAlgClosure_of_ratAlgClosure
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly

@@ -1,3 +1,16 @@
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.Data.Int.Star
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
 import Mathlib
 import Definitions.Def_AlgebraicCurve_IsCurveOver
 import Definitions.Def_AlgebraicCurve_DivisorPushPull
@@ -5,7 +18,7 @@ import Definitions.Def_AlgebraicCurve_RatFuncPlaces
 import Definitions.Def_AlgebraicCurve_FrobeniusEndo
 import Definitions.Def_AlgebraicCurve_FrobeniusEndoPic0
 import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_FibrePoly
+import Definitions.Def_ModularCurve_KroneckerTransport
 import Definitions.Def_HeckeGalois_EichlerShimura
 import Theorems.Thm_ModularCurve_frobenius_identity_geom_unconditional
 

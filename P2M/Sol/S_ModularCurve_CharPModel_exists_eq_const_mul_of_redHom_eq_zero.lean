@@ -1,26 +1,17 @@
 import Mathlib.FieldTheory.Relrank
-import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
-import Mathlib.Algebra.Polynomial.Reverse
-import Mathlib.Algebra.Polynomial.Eval.Degree
-import Mathlib.Algebra.Polynomial.Monic
-import Mathlib.Algebra.Polynomial.Bivariate
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.FieldTheory.IntermediateField.Algebraic
-import Mathlib.RingTheory.AlgebraTower
-import Mathlib.RingTheory.Algebraic.Basic
 import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-import Mathlib.Algebra.Polynomial.Div
-import Mathlib.Algebra.Ring.Subring.Basic
-import Mathlib.RingTheory.Polynomial.Basic
-import Mathlib.RingTheory.Polynomial.IsIntegral
-import Mathlib.RingTheory.Valuation.LocalSubring
-import Mathlib.RingTheory.IntegralClosure.GoingDown
-import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
-import Mathlib.RingTheory.Ideal.GoingUp
+import Mathlib.RingTheory.Localization.Integral
+import Mathlib.RingTheory.Valuation.ValuationRing
+import Mathlib.Topology.Homeomorph.Defs
+import Mathlib.Data.ZMod.Basic
+import Mathlib.RingTheory.Bezout
+import Mathlib.RingTheory.Valuation.Integers
+import Mathlib.Topology.ContinuousMap.Defs
+import Mathlib.Topology.Maps.OpenQuotient
+import Lean.Elab.Declaration
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import P2M.Util
+import Mathlib.LinearAlgebra.Dual.Lemmas
 
 namespace P2MW.S_ModularCurve_CharPModel_exists_eq_const_mul_of_redHom_eq_zero
 

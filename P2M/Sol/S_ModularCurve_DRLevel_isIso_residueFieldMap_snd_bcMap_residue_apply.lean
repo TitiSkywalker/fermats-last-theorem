@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_DRModelPackageLevelCrossingFrame
-import P2M.Util
 namespace P2MW.S_ModularCurve_DRLevel_isIso_residueFieldMap_snd_bcMap_residue_apply
 
 set_option autoImplicit false

@@ -2,10 +2,12 @@ import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
 import Definitions.Def_AutomorphicForm_FormalBaseChange
 import Definitions.Def_NumberField_TateGlobalZeta
 import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+import Definitions.Def_AbstractHeckeOperator
 import Mathlib.NumberTheory.RamificationInertia.Basic
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_rsEulerPoly_induced_eq_finprod_twist_formalBaseChange
 
 set_option autoImplicit false

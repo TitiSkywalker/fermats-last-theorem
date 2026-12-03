@@ -1,8 +1,6 @@
 import Definitions.Def_LatticeTreeBaseChange
 import Theorems.Thm_LT_LatticeTree_exists_act_stdVertex_eq
 import Mathlib.RingTheory.Polynomial.RationalRoot
-import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
-import P2M.Util
 namespace P2MW.S_LT_LatticeTree_fixedVertexSet_eq_setOf_exists_isWithin_one_of_coe_eq_one_add_pow_succ_smul
 
 set_option autoImplicit false

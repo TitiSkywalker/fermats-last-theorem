@@ -1,6 +1,5 @@
 import Mathlib.Combinatorics.SimpleGraph.Metric
 import Mathlib.Algebra.Group.Subgroup.Defs
-import Mathlib.GroupTheory.GroupAction.Defs
 import Mathlib.Data.ZMod.Defs
 
 set_option autoImplicit false

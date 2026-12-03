@@ -1,6 +1,10 @@
 import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionSheaf
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.ModelTheory.Graph
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.RingTheory.Nullstellensatz
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
-import P2M.Util
 namespace P2MW.S_ModularCurve_JZeroNeronPrimaryTorsionCore_pow_nsmul_sections_eq_zero
 
 set_option autoImplicit false

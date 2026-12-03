@@ -1,11 +1,18 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.GCDMonoid.PUnit
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib
 import Definitions.Def_ModularCurve_DRModelPackageLevel
-import Definitions.Def_FLTPrelim_Ramification
+import Definitions.Def_FieldTheory_RatAlgClosureGalois
 import Theorems.Thm_ValuationSubring_exists_liesOverPrime_algebraicClosure_rat
 import Theorems.Thm_ValuationSubring_exists_ratLocalizedAt_ringHom_of_liesOverPrime
 import Theorems.Thm_ValuationSubring_charP_residueField_of_liesOverPrime
 import P2M.Sol.S_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
-import P2M.Util
 namespace P2MW.S_ModularCurve_DRLevel_exists_place_residueField_ringHom_comp_eq
 
 set_option autoImplicit false

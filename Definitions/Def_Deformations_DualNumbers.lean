@@ -1,3 +1,6 @@
+import Mathlib.Analysis.Normed.Algebra.TrivSqZeroExt
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.RingTheory.DualNumber
 import Mathlib
 import Definitions.Def_Deformations_ProartinianCat
 

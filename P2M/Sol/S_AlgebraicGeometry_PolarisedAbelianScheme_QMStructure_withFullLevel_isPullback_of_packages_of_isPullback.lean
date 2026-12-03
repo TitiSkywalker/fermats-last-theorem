@@ -1,5 +1,7 @@
 import Definitions.Def_CerednikDrinfeld_QMStructureOnPolarised
-import P2M.Util
+import Definitions.Def_QuaternionAlgebra_EichlerOrder
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
+import Mathlib.AlgebraicGeometry.Geometrically.Integral
 namespace P2MW.S_AlgebraicGeometry_PolarisedAbelianScheme_QMStructure_withFullLevel_isPullback_of_packages_of_isPullback
 
 set_option autoImplicit false

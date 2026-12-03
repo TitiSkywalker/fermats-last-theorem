@@ -1,3 +1,5 @@
+import Mathlib.CategoryTheory.Functor.Functorial
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
 import Mathlib
 import Definitions.Def_GroupCohomology_ContinuousH2
 import Definitions.Def_GroupCohomology_ContinuousH2Map
@@ -5,7 +7,6 @@ import Definitions.Def_GroupCohomology_ContinuousH1
 import Definitions.Def_GroupCohomology_CupProduct
 import Definitions.Def_GroupCohomology_ContinuousDuality
 import Theorems.Thm_groupCohomology_cup_mem_levelCocycles2
-import P2M.Util
 namespace P2MW.S_groupCohomology_bijective_theta_of_retract
 
 set_option autoImplicit false

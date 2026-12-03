@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import P2M.Util
 import P2M.Sol.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_seedDatum_of_nodeCoordinates_nodeEquation
 set_option synthInstance.maxHeartbeats 400000
 set_option autoImplicit false

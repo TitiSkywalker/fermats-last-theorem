@@ -1,3 +1,19 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Data.Seq.Computation
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.Category.HeytAlg
+import Mathlib.RingTheory.RingInvo
+import Mathlib.Topology.Algebra.Group.CompactOpen
+import Mathlib.Topology.Algebra.RestrictedProduct.Basic
+import Mathlib.Topology.ContinuousMap.CompactlySupported
+import Mathlib.Topology.Hom.Open
+import Mathlib.Topology.Order.Hom.Esakia
 import Mathlib
 import Definitions.Def_AlgebraicCurve_PlaceCompletion
 

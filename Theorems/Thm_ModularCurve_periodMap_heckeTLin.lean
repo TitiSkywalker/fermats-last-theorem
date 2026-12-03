@@ -1,7 +1,6 @@
 import Definitions.Def_ModularCurve_PeriodMapBundled
 import Definitions.Def_Gamma0HeckeOperatorHom
 import Definitions.Def_ModularForm_HeckeOperatorForms
-import P2M.Util
 import P2M.Sol.S_ModularCurve_periodMap_heckeTLin
 
 theorem ModularCurve.periodMap_heckeTLin {N : ℕ} {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓN : ¬ ℓ ∣ N)

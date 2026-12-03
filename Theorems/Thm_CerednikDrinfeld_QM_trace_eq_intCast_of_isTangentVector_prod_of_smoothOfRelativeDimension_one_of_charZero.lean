@@ -1,6 +1,5 @@
 import Definitions.Def_CerednikDrinfeld_QMModuli
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawProd
-import Definitions.Def_QuaternionAlgebra_Order
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_QM_trace_eq_intCast_of_isTangentVector_prod_of_smoothOfRelativeDimension_one_of_charZero
 

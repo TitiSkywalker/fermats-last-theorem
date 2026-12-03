@@ -1,3 +1,8 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
+import Mathlib.LinearAlgebra.RootSystem.Defs
 import Mathlib
 import Definitions.Def_WeierstrassCurve_VeluQuotientMap
 

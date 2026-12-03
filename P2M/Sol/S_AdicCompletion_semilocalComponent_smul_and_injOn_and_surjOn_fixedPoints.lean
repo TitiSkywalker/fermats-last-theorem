@@ -1,3 +1,6 @@
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.RingTheory.AdicCompletion.Functoriality
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_SemilocalAdicCompletion
 import Definitions.Def_AdicCompletionGaloisAction

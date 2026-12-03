@@ -1,9 +1,11 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.CategoryTheory.MarkovCategory.Positive
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_HilbertFunctor
 import Definitions.Def_Nat_MacaulayPow
 import Theorems.Thm_MvPolynomial_finrank_piece_succ_le_macaulayPow
 import Theorems.Thm_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le
-import P2M.Util
 namespace P2MW.S_MvPolynomial_exists_forall_eval_ne_zero_mem_of_mul_mem_and_finrank_piece_sup_eq_macaulayPow
 
 set_option autoImplicit false

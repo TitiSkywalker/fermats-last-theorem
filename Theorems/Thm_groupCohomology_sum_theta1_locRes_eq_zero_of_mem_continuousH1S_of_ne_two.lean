@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_GroupCohomology_ContinuousUnramified
 import Definitions.Def_GroupCohomology_ContinuousDuality
-import Definitions.Def_DualSelmer_ExtConditions
 import Definitions.Def_GroupCohomology_LocalInvariant
 import P2M.Util
 import P2M.Sol.S_groupCohomology_sum_theta1_locRes_eq_zero_of_mem_continuousH1S_of_ne_two

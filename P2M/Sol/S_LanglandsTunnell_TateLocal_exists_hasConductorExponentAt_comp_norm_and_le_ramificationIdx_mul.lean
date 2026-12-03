@@ -1,5 +1,10 @@
 import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.RingTheory.Valuation.AlgebraInstances
+import Mathlib.RingTheory.Valuation.Integral
+import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
+import Definitions.Def_LanglandsTunnell_TateLocalZeta
+import Definitions.Def_NumberField_AdelicLevel
 import P2M.Util
 namespace P2MW.S_LanglandsTunnell_TateLocal_exists_hasConductorExponentAt_comp_norm_and_le_ramificationIdx_mul
 

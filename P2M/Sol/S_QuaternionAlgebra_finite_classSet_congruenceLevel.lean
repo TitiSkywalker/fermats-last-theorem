@@ -1,14 +1,26 @@
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Algebra.QuaternionBasis
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.Analysis.SpecialFunctions.RegularizedHypergeometric
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.Data.Rat.Star
+import Mathlib.GroupTheory.FiniteAbelian.Basic
+import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_QuaternionAlgebra_ClassSetHecke
 import Definitions.Def_QuaternionAlgebra_Order
 import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_Submodule_FiniteAdeleBox
 import Theorems.Thm_Submodule_ofFiniteIdele_eq_ofFiniteIdele_iff
 import Theorems.Thm_Submodule_ofFiniteIdele_diagonal_mul
 import Theorems.Thm_Submodule_ofFiniteIdele_one
 import Theorems.Thm_Submodule_exists_ne_zero_natCast_smul_mem_finiteAdeleBox
 import P2M.Sol.S_IsDedekindDomain_FiniteAdeleRing_exists_forall_sub_algebraMap_mem_adicCompletionIntegers
-import P2M.Util
 namespace P2MW.S_QuaternionAlgebra_finite_classSet_congruenceLevel
 
 open scoped TensorProduct Pointwise Quaternion

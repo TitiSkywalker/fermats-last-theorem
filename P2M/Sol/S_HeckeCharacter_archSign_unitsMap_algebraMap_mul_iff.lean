@@ -1,7 +1,9 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.Order.Category.PartOrdEmb
 import Mathlib
 import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
 import Theorems.Thm_HeckeCharacter_archRealProjTau_unitsMap_algebraMap
-import P2M.Util
 namespace P2MW.S_HeckeCharacter_archSign_unitsMap_algebraMap_mul_iff
 
 set_option autoImplicit false

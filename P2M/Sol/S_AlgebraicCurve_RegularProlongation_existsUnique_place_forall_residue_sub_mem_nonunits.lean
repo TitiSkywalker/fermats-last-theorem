@@ -1,7 +1,13 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Data.Int.Star
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.Polynomial.IsIntegral
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib
 import Definitions.Def_AlgebraicCurve_RegularProlongation
 import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_Repartitions
 import Definitions.Def_AlgebraicCurve_PlacesOverDVR
 import P2M.Sol.S_ValuationSubring_exists_le_forall_mem_iff_apply_mem
 import Theorems.Thm_AlgebraicCurve_RegularProlongation_eq_integers_of_forall_mem_adjoin_iff
@@ -9,7 +15,6 @@ import P2M.Sol.S_ValuationSubring_isAlgClosed_residueField
 import P2M.Sol.S_AlgebraicCurve_exists_separating_transcendental_of_perfectField
 import Theorems.Thm_AlgebraicCurve_Place_exists_forall_ord_eq
 import Theorems.Thm_AlgebraicCurve_Place_mem_toValuationSubring_of_isIntegral_adjoin
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_existsUnique_place_forall_residue_sub_mem_nonunits
 
 set_option autoImplicit false

@@ -1,11 +1,25 @@
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Algebra.QuaternionBasis
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.Data.Int.Star
+import Mathlib.Data.NNRat.BigOperators
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.ModelTheory.Order
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.PiTensorProduct
 import Mathlib
 import Definitions.Def_Submodule_FiniteAdeleBox
 import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_QuaternionAlgebra_Order_FiniteIdele
 import P2M.Sol.S_IsDedekindDomain_FiniteAdeleRing_exists_mem_nonZeroDivisors_forall_mul_apply_mem_adicCompletionIntegers
 import P2M.Sol.S_IsDedekindDomain_FiniteAdeleRing_exists_forall_sub_algebraMap_mem_adicCompletionIntegers
 import Theorems.Thm_Submodule_ofFiniteIdele_one
-import P2M.Util
 namespace P2MW.S_QuaternionAlgebra_IsOrder_isUnitOf_conjByFiniteIdele_iff
 
 open scoped TensorProduct Pointwise nonZeroDivisors

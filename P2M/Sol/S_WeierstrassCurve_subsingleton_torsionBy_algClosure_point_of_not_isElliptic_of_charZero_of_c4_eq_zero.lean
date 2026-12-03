@@ -1,9 +1,16 @@
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Data.FinEnum
+import Mathlib.ModelTheory.Basic
+import Mathlib.RingTheory.LittleWedderburn
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
-import Definitions.Def_GaloisRep_Flat
 import P2M.Sol.S_WeierstrassCurve_exists_variableChange_smul_eq_zero_of_c4_eq_zero_of_c6_eq_zero
 import P2M.Sol.S_WeierstrassCurve_nonempty_addEquiv_affine_point_zero_of_charZero
 import P2M.Sol.S_WeierstrassCurve_VariableChange_nonempty_addEquiv_affine_point
-import P2M.Util
 
 namespace P2MW.S_WeierstrassCurve_subsingleton_torsionBy_algClosure_point_of_not_isElliptic_of_charZero_of_c4_eq_zero
 attribute [-simp] WeierstrassCurve.Affine.vcY_vcYInv WeierstrassCurve.Affine.vcXInv_vcX WeierstrassCurve.Affine.Point.vcFun_zero WeierstrassCurve.Affine.vcX_vcXInv WeierstrassCurve.Affine.vcYInv_vcY WeierstrassCurve.Affine.Point.vcInvFun_zero

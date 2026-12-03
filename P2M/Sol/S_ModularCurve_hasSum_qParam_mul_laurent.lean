@@ -1,8 +1,6 @@
 import Mathlib.NumberTheory.ModularForms.QExpansion
 import Mathlib.RingTheory.LaurentSeries
 import P2M.Sol.S_ModularCurve_hasSum_qParam_mul
-import P2M.Util
-import Mathlib.Analysis.Complex.UpperHalfPlane.Exp
 
 namespace P2MW.S_ModularCurve_hasSum_qParam_mul_laurent
 

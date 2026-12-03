@@ -1,7 +1,7 @@
+import Mathlib.CategoryTheory.MarkovCategory.Positive
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 import P2M.Sol.S_MvPowerSeries_finite_and_finrank_quotient_span_range_subst_eq_mul
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_SpecialFormalODModule_finite_and_finrank_kerAlgebra_varpi
 attribute [-instance] instTopologicallyFGOfFiniteType
 

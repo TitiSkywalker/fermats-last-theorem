@@ -1,11 +1,7 @@
 import Definitions.Def_CuspForm_HeckeLocal
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
 import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_CohCarrier_Tower
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.Data.Nat.Factorization.Basic
-import P2M.Util
 namespace P2MW.S_CuspForm_heckeLocal_exists_algEquiv_apply_pi_T_eq_of_dvd_of_sq_dvd_of_not_cube_dvd
 
 set_option autoImplicit false

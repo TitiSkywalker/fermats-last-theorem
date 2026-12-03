@@ -1,7 +1,8 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.LinearAlgebra.RootSystem.Defs
 import Mathlib
 import Definitions.Def_HeckeEis_BinaryFormRep
 import Theorems.Thm_HeckeEis_exists_eq_smul_X_pow_of_binaryFormRepSL_T_zpow_eq_self
-import P2M.Util
 namespace P2MW.S_HeckeEis_exists_eq_smul_X_pow_of_binaryFormRepSL_lowerUnipotent_eq_self
 
 set_option autoImplicit false

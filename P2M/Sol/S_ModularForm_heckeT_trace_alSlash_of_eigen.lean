@@ -3,7 +3,6 @@ import Definitions.Def_ModularForm_HeckeOperatorForms
 import Theorems.Thm_ModularForm_alSlash_alSlash
 import Theorems.Thm_ModularForm_alSlash_heckeT_comm
 import Theorems.Thm_ModularFormClass_heckeT_heckeU_comm
-import P2M.Util
 namespace P2MW.S_ModularForm_heckeT_trace_alSlash_of_eigen
 
 set_option autoImplicit false

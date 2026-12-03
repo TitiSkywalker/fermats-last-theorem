@@ -1,16 +1,16 @@
-import Definitions.Def_CuspForm_HeckeGaloisRepDatum
+import Definitions.Def_CuspForm_HeckeAlgebra
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Algebra.Quandle
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Definitions.Def_GaloisRep_Adic
+import Theorems.Thm_CuspForm_heckeTLin_comm
+import Theorems.Thm_CuspForm_heckeTLin_heckeULin_comm
+import Theorems.Thm_CuspForm_heckeULin_comm
 import Definitions.Def_HeckeGalois_EichlerShimura
 import Definitions.Def_GaloisRep_Flat
 import Theorems.Thm_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection
 import Theorems.Thm_GaloisRep_exists_finiteFlat_quotient_of_equivariant_surjection
-import Mathlib.RingTheory.Localization.BaseChange
-import Mathlib.LinearAlgebra.Dimension.Localization
-import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import Mathlib.LinearAlgebra.Charpoly.BaseChange
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import P2M.Util
 namespace P2MW.S_W54_exists_galoisRepAdic_of_eigenPiece_flat
 
 set_option autoImplicit false

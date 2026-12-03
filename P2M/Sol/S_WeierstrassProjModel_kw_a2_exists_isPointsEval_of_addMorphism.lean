@@ -2,7 +2,6 @@ import Definitions.Def_WeierstrassCurve_ProjModel
 import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
 import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
 import Theorems.Thm_WeierstrassProjModel_kw_a2_map_mul_of_delta_ne_zero
-import P2M.Util
 namespace P2MW.S_WeierstrassProjModel_kw_a2_exists_isPointsEval_of_addMorphism
 
 set_option autoImplicit false

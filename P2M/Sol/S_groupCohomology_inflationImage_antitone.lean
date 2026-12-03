@@ -1,7 +1,10 @@
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.Order.Category.PartOrdEmb
 import Mathlib
 import Definitions.Def_GroupCohomology_LocallyConstantClasses
 import Theorems.Thm_groupCohomology_map_inflationImage_le
-import P2M.Util
 namespace P2MW.S_groupCohomology_inflationImage_antitone
 
 open CategoryTheory Module groupCohomology

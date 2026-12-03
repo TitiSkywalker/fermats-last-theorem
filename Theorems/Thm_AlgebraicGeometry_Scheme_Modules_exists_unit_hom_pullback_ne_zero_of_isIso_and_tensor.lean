@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_exists_unit_hom_pullback_ne_zero_of_isIso_and_tensor
 
 set_option autoImplicit false

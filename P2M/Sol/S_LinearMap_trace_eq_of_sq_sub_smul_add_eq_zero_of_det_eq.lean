@@ -1,10 +1,4 @@
 import P2M.Sol.S_LinearMap_charpoly_of_finrank_eq_two
-import Mathlib.LinearAlgebra.Charpoly.Basic
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.Tactic.Module
-import Mathlib.Tactic.LinearCombination
-import P2M.Util
 
 namespace P2MW.S_LinearMap_trace_eq_of_sq_sub_smul_add_eq_zero_of_det_eq
 

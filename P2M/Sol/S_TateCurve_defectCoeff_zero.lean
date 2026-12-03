@@ -1,6 +1,5 @@
 import Definitions.Def_TateCurve_Defect
 import Theorems.Thm_TateCurve_nodal_xfun_yfun
-import P2M.Util
 namespace P2MW.S_TateCurve_defectCoeff_zero
 open TateCurve
 open scoped NNReal

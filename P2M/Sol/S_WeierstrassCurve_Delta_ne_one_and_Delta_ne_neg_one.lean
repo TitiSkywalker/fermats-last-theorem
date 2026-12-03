@@ -1,9 +1,5 @@
 import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
 import Mathlib.Data.Nat.Squarefree
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Positivity
 import P2M.Util
 
 namespace P2MW.S_WeierstrassCurve_Delta_ne_one_and_Delta_ne_neg_one

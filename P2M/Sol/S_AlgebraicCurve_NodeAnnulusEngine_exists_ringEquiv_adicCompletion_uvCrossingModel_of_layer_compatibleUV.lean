@@ -1,3 +1,5 @@
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib
 import Definitions.Def_ModularCurve_UVCrossingModel
 import Definitions.Def_AdicCompletionLocalRing
@@ -6,7 +8,6 @@ import P2M.Sol.S_IsLocalRing_faithfullyFlat_adicCompletion_maximalIdeal
 import P2M.Sol.S_IsLocalRing_exists_mvPowerSeries_algHom_apply_X_eq_and_surjective_of_span
 import Theorems.Thm_IsLocalRing_exists_ringEquiv_adicCompletion_uvCrossingModel_of_mul_eq_pow_mul_unit
 import P2M.Sol.S_IsLocalRing_two_le_ringKrullDim_adicCompletion_of_two_le
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_NodeAnnulusEngine_exists_ringEquiv_adicCompletion_uvCrossingModel_of_layer_compatibleUV
 attribute [-instance] instTopologicallyFGOfFiniteType
 

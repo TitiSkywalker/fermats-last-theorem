@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_JqCoeff
 import Definitions.Def_ModularCurve_LaurentCoeff
 import Definitions.Def_ModularCurve_ModPFormFn
-import P2M.Util
 import P2M.Sol.S_ModularCurve_exists_rational_basis_isModPFormFn_of_forall_coeffMap_mem
 
 set_option autoImplicit false

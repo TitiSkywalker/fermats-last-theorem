@@ -1,8 +1,8 @@
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.RingTheory.KrullDimension.Regular
 import Mathlib
 import Definitions.Def_ModularCurve_DRResolvedModelPackageLevel
-import Definitions.Def_AlgebraicCurve_RelCartier
 import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_isInvertible_ker_of_comp_eq_id_of_mem_opens
-import P2M.Util
 namespace P2MW.S_ModularCurve_DRResolvedModelPackageLevel_eta_notMem_range_of_comp_toBase_eq_id
 
 set_option autoImplicit false

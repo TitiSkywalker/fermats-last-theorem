@@ -1,6 +1,7 @@
 import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
 import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_forall_mem_gl3CyclicSubspace_exists_gauge_and_exists_gauge_dualWhittakerFn3
 
 set_option autoImplicit false

@@ -1,5 +1,4 @@
 import Definitions.Def_IharaLemma_IdempotentSplitting
-import Mathlib.RingTheory.Finiteness.Cardinality
 import P2M.Util
 import P2M.Sol.S_IharaLemma_IdempotentSplitting_finite_cornerRing
 

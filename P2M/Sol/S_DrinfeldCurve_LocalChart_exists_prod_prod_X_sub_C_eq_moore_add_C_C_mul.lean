@@ -1,6 +1,6 @@
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import P2M.Sol.S_DrinfeldCurve_LocalChart_prod_prod_X_sub_C_natCast_mul_add_eq_moore
-import P2M.Util
 namespace P2MW.S_DrinfeldCurve_LocalChart_exists_prod_prod_X_sub_C_eq_moore_add_C_C_mul
 
 set_option autoImplicit false

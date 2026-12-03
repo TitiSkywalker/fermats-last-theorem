@@ -1,6 +1,5 @@
 import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
-import Mathlib.FieldTheory.Separable
-import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Algebra.Lie.Basic
 import Mathlib.Algebra.Algebra.Rat
 import P2M.Util
 

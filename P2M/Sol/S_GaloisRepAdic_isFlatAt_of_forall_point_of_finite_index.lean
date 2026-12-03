@@ -5,9 +5,10 @@ import Mathlib.RingTheory.Artinian.Ring
 import Mathlib.RingTheory.Ideal.Quotient.Index
 import Definitions.Def_GaloisRep_Flat
 import Theorems.Thm_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection
+import Mathlib.Algebra.Quandle
+import Mathlib.Algebra.Ring.IsFormallyReal
 import Theorems.Thm_GaloisRep_exists_finiteFlat_quotient_of_equivariant_surjection
 import P2M.Sol.S_HopfAlgebra_exists_withConv_tensorProduct_equiv_prod
-import P2M.Util
 namespace P2MW.S_GaloisRepAdic_isFlatAt_of_forall_point_of_finite_index
 
 open scoped TensorProduct

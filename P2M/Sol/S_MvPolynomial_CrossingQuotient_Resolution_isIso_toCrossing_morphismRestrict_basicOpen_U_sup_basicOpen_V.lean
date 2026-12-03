@@ -1,3 +1,5 @@
+import Mathlib.Order.Category.CompleteLat
+import Mathlib.Order.SuccPred.Tree
 import Mathlib
 import Definitions.Def_MvPolynomial_CrossingResolutionScheme
 import P2M.Util

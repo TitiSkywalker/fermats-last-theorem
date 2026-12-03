@@ -1,4 +1,7 @@
 import Definitions.Def_AlgebraicCurve_ConstantFieldPullback
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Tactic.Polynomial.Basic
 import Definitions.Def_ModularCurve_DegeneracyVp
 
 set_option autoImplicit false

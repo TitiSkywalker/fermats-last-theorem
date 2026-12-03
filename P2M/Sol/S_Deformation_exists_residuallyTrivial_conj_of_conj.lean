@@ -1,8 +1,15 @@
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Data.FinEnum
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.ModelTheory.Graph
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import Definitions.Def_Representation_AbsolutelyIrreducible
 import Definitions.Def_Deformations_MatrixRepresentation
 import Theorems.Thm_Deformation_exists_eq_smul_one_of_commute
-import P2M.Util
 namespace P2MW.S_Deformation_exists_residuallyTrivial_conj_of_conj
 
 set_option autoImplicit false

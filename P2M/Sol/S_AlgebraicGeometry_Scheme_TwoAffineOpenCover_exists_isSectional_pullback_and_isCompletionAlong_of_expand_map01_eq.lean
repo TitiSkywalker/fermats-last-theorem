@@ -1,9 +1,19 @@
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
+import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.CategoryTheory.Sites.Descent.DescentDataPrime
+import Mathlib.Data.Nat.Cast.SetInterval
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_TwoChartCechLaurentChart
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverSectional
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverH1BaseChange
 import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_baseChangeIsos_structureSheaf
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_isSectional_pullback_and_isCompletionAlong_of_expand_map01_eq
 
 set_option autoImplicit false

@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
 import Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule
 import Theorems.Thm_ProjSpaceCech_GradedModule_Hom_secMap_bijective_of_saturated
-import P2M.Util
 namespace P2MW.S_ProjSpaceCech_GradedModule_Hom_cochainMap_bijective_of_saturated
 
 set_option autoImplicit false

@@ -1,10 +1,10 @@
+import Mathlib.Data.Seq.Defs
 import Mathlib
 import P2M.Sol.S_WLight_frickeFunction_modularity_package
 import P2M.Sol.S_WLight_isBoundedAtImInfty_iff_qExpansion_coeff_lt
 import P2M.Sol.S_ModularCurve_surjective_specialLinearGroup_map_zmod
 import P2M.Sol.S_ModularForm_exists_mul_E4_pow_mul_E6_pow_eq_iff
 import P2M.Sol.S_ModularFunction_exists_mdifferentiable_sigmaTransport_of_frickeQuotient
-import P2M.Util
 
 namespace P2MW.S_ModularForm_exists_gamma1_frickeRational_sigmaTransport
 

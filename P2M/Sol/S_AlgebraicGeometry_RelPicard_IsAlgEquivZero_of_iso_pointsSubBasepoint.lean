@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelPicardAbelJacobiFamily
 import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
 import Theorems.Thm_AlgebraicGeometry_RelPicard_isAlgEquivZero_pointSubBasepoint
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_RelPicard_IsAlgEquivZero_of_iso_pointsSubBasepoint
 
 set_option autoImplicit false

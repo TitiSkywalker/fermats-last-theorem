@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionSheaf
 import Definitions.Def_ModularCurve_MultiplicativeType
-import Definitions.Def_FLTPrelim_Ramification
 import P2M.Util
 import P2M.Sol.S_ModularCurve_natCard_eisensteinPrimaryTorsionBar_quotient_eq_pow_alpha_of_multiplicativeTypeNat
 attribute [-instance] instIsScalarTowerTensorProduct_definitions

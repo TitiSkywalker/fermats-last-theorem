@@ -1,6 +1,5 @@
 import Definitions.Def_AlgebraicCurve_IsCurveOver
 import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
 import P2M.Util
 import P2M.Sol.S_AlgebraicCurve_SemilinearAut_eq_of_forall_smul_place_eq
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation

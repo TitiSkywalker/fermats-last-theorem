@@ -1,8 +1,19 @@
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.HopfAlgebra.GroupLike
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.Spectrum.Prime.Chevalley
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import P2M.Sol.S_HopfAlgebra_bijective_translate_and_map_mem_and_exists_comp_translate_eq
 import P2M.Sol.S_PrimeSpectrum_eq_univ_of_isOpen_of_nonempty_of_forall_isMaximal
-import P2M.Sol.S_HopfAlgebra_antipode_antipode
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_faithfullyFlat_of_flat_of_injective_of_isAlgClosed
 

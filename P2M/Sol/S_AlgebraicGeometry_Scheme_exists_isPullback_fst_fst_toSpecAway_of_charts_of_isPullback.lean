@@ -1,6 +1,9 @@
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.RingTheory.Bialgebra.Equiv
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
 import P2M.Sol.S_AlgebraicGeometry_Scheme_exists_isPullback_fst_toSpecAway_of_charts_of_isPullback
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_isPullback_fst_fst_toSpecAway_of_charts_of_isPullback
 

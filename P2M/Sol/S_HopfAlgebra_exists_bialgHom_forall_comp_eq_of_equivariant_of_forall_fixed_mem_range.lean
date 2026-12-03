@@ -1,6 +1,15 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Category.CoalgCat.ComonEquivalence
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.Data.FinEnum
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import P2M.Sol.S_Algebra_TensorProduct_eq_zero_of_forall_lift_apply_eq_zero
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_exists_bialgHom_forall_comp_eq_of_equivariant_of_forall_fixed_mem_range
 

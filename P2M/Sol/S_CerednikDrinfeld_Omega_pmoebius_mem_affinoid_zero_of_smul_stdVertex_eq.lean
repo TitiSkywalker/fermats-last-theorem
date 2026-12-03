@@ -1,4 +1,5 @@
 import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
 import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Omega_pmoebius_mem_affinoid_zero_of_smul_stdVertex_eq

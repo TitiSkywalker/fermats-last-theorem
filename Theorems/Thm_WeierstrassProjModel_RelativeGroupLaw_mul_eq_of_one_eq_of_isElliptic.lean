@@ -1,4 +1,5 @@
 import Mathlib
+import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
 import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
 import P2M.Util
 import P2M.Sol.S_WeierstrassProjModel_RelativeGroupLaw_mul_eq_of_one_eq_of_isElliptic

@@ -1,6 +1,5 @@
 import Mathlib
 import P2M.Sol.S_Module_Invertible_of_isLocalizedModule_of_span_eq_top
-import P2M.Util
 
 namespace P2MW.S_Module_Invertible_of_isLocalizedModule_of_span_range_eq_top
 

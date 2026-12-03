@@ -1,7 +1,5 @@
 import Mathlib
 import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_GaloisRep_Residual
 import P2M.Util
 import P2M.Sol.S_GaloisRepAdic_isOrdinaryAt_of_isFlatAt_of_isOrdinaryAt_ofResidualGaloisRep_residual
 attribute [-instance] instIsScalarTowerTensorProduct_definitions AlgebraicClosure.Rat.isGalois CuspForm.heckeAlgebra.instCommRing CuspForm.heckeAlgebra.instIsMulCommutative CuspForm.heckeAlgebra.instIsAddTorsionFree

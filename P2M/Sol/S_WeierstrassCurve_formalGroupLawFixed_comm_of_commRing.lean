@@ -1,8 +1,10 @@
 import Definitions.Def_WeierstrassCurve_FormalGroupLaw
 import Definitions.Def_WeierstrassCurve_FormalGroup
 import Theorems.Thm_WeierstrassCurve_formalW_map_and_formalGroupLawFixed_map
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib.AlgebraicGeometry.EllipticCurve.ModelsWithJ
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_formalGroupLawFixed_comm_of_commRing
 
 set_option autoImplicit false

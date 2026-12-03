@@ -1,8 +1,20 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Order.UpperLowerSetTopology
+import Mathlib.Topology.Separation.AlexandrovDiscrete
 import Mathlib
 import Definitions.Def_LocalRing_PrincipalUnits
 import Theorems.Thm_IsDiscreteValuationRing_exists_mem_principalUnits_pow_eq
 import P2M.Sol.S_IsDedekindDomain_HeightOneSpectrum_isAdicComplete_adicCompletionIntegers
-import P2M.Util
 
 namespace P2MW.S_NumberField_isOpen_range_powMonoidHom_units_adicCompletion
 

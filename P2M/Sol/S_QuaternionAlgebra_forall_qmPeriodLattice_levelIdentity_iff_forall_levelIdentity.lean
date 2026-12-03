@@ -1,7 +1,6 @@
 import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
 import Definitions.Def_QuaternionAlgebra_EichlerOrder
 import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
 import P2M.Util
 namespace P2MW.S_QuaternionAlgebra_forall_qmPeriodLattice_levelIdentity_iff_forall_levelIdentity
 

@@ -1,9 +1,9 @@
+import Mathlib.LinearAlgebra.SymplecticGroup
 import Definitions.Def_CuspForm_AdelicLift
 import Definitions.Def_LocalNewvector_AdelicSpanCarrier
 import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
 import Definitions.Def_LocalNewvector_CharConductor
 import Theorems.Thm_CuspForm_IsAdelicLiftOf_levelZero_inv
-import P2M.Util
 namespace P2MW.S_CuspForm_IsAdelicLiftOf_isUnramified_mul_of_linearMap_psCarrier_ne_zero
 
 set_option autoImplicit false

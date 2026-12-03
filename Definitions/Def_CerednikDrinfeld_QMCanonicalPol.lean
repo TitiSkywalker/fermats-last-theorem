@@ -1,4 +1,6 @@
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
+import Definitions.Def_CerednikDrinfeld_QMModuli
+import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+import Definitions.Def_JacJ1Iface
 import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
 import Definitions.Def_AlgebraicGeometry_PolarisationRosati
 

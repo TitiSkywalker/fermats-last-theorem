@@ -1,7 +1,9 @@
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Data.Int.Star
+import Mathlib.NumberTheory.ModularForms.Basic
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
-import Definitions.Def_FreyPackage_ModMCarrier_LatticeRed
-import Definitions.Def_FreyPackage_ModMCarrier_Rescale
-import Definitions.Def_CuspForm_IntegralStructure
 import Definitions.Def_ModularForm_AtkinLehnerDatum
 
 set_option autoImplicit false

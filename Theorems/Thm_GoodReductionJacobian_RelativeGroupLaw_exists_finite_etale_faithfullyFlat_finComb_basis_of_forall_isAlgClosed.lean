@@ -1,5 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_PolarisedAbelianSchemeOfType
-import P2M.Util
 import P2M.Sol.S_GoodReductionJacobian_RelativeGroupLaw_exists_finite_etale_faithfullyFlat_finComb_basis_of_forall_isAlgClosed
 
 set_option autoImplicit false

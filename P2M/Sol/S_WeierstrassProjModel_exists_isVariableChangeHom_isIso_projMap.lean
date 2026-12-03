@@ -1,3 +1,6 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Functor
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
 import Mathlib
 import Definitions.Def_WeierstrassCurve_ProjModel
 import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal

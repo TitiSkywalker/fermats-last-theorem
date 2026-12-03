@@ -1,6 +1,21 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Data.FinEnum
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.ModelTheory.Bundled
+import Mathlib.NumberTheory.ModularForms.Basic
+import Mathlib.Order.Category.Semilat
+import Mathlib.Probability.Kernel.Defs
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import P2M.Sol.S_CongruenceSubgroup_Gamma_div_le_gamma1_inf_Gamma_sup_zpowers
-import P2M.Util
 namespace P2MW.S_CuspForm_exists_sum_eq_forall_gamma1_div_slash_eq
 
 set_option autoImplicit false

@@ -1,6 +1,10 @@
 import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMCanonicalPol
-import P2M.Util
+import Definitions.Def_AlgebraicGeometry_PolarisationRosati
+import Definitions.Def_CerednikDrinfeld_QMModuli
+import Definitions.Def_CerednikDrinfeld_Ribbon
+import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
+import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+import Definitions.Def_SheafOfModules_MonoidalV2
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_geomFibreH0Finrank_pullback_inv_of_iso
 
 set_option autoImplicit false

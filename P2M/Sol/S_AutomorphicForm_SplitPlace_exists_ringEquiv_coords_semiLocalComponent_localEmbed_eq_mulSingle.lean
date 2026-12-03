@@ -2,6 +2,7 @@ import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
 import Definitions.Def_AutomorphicForm_SplitFibreIntegral
 import Definitions.Def_AdelicDock_LocalEmbedding
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_SplitPlace_exists_ringEquiv_coords_semiLocalComponent_localEmbed_eq_mulSingle
 
 set_option autoImplicit false

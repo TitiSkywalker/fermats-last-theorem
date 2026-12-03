@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation

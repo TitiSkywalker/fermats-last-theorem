@@ -1,10 +1,8 @@
 import Mathlib.Algebra.Polynomial.Basic
-import Mathlib.Algebra.BigOperators.Finprod
 import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 import Mathlib.NumberTheory.RamificationInertia.Inertia
 import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.Tactic.Ring
 import Definitions.Def_LanglandsTunnell_HonestLDatum
 
 noncomputable section

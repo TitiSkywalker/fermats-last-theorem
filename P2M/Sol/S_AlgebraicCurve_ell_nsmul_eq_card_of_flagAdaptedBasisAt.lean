@@ -1,3 +1,9 @@
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.Order.Category.PartOrdEmb
 import Mathlib
 import Definitions.Def_AlgebraicCurve_AdelicIndex
 import P2M.Util

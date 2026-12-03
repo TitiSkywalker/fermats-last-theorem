@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_WeierstrassCurve_GenusOnePlaceGateCentred
 import Theorems.Thm_AlgebraicCurve_Place_eq_ofHeightOneSpectrum_of_XClass_mem_nonunits_of_YClass_mem_nonunits
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_Affine_placeOfPoint_some_eq_ofHeightOneSpectrum
 
 set_option autoImplicit false

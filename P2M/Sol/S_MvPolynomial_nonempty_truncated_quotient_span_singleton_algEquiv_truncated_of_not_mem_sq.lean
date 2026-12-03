@@ -1,6 +1,13 @@
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.FinEnum
+import Mathlib.ModelTheory.Basic
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.MvPowerSeries.Evaluation
 import Mathlib
 import P2M.Sol.S_MvPolynomial_bijective_algHom_truncated_of_forall_exists_sub_mem_sq
-import P2M.Util
 
 namespace P2MW.S_MvPolynomial_nonempty_truncated_quotient_span_singleton_algEquiv_truncated_of_not_mem_sq
 

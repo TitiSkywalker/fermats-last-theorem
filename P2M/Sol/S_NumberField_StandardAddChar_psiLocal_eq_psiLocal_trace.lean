@@ -1,7 +1,6 @@
 import Definitions.Def_DedekindDomain_Completion_BaseChange
 import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
 import Theorems.Thm_NumberField_AdelicTrace_traceFinHom_apply_eq_sum_trace
-import P2M.Util
 namespace P2MW.S_NumberField_StandardAddChar_psiLocal_eq_psiLocal_trace
 
 set_option autoImplicit false

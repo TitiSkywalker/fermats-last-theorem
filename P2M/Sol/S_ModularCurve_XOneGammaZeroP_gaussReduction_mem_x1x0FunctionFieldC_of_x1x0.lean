@@ -1,3 +1,20 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Data.Pi.Interval
+import Mathlib.Data.Seq.Defs
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.ModelTheory.Order
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularCurve_JqCoeff
@@ -6,7 +23,6 @@ import Theorems.Thm_ModularCurve_exists_gaussValuationSubring_laurentBaseChange_
 import P2M.Sol.S_ValuationSubring_exists_ringHom_laurentSeries_residueField_of_forall_mem_iff_exists_powerSeries
 import Theorems.Thm_ModularCurve_mem_qExpFunctionFieldC_rat_iff_mem_intFormRatiosC
 import Theorems.Thm_ModularCurve_mem_laurentBaseChange_iff_exists_eq_sum_smul_coeffEmb
-import P2M.Util
 namespace P2MW.S_ModularCurve_XOneGammaZeroP_gaussReduction_mem_x1x0FunctionFieldC_of_x1x0
 
 set_option autoImplicit false

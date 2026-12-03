@@ -1,8 +1,8 @@
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
 import Mathlib
 import Definitions.Def_ModularCurve_X1HeckeModule
-import Definitions.Def_EllipticCurve_TateModule
 import Definitions.Def_ModularCurve_X1PrimitiveSpecializationAtP
-import P2M.Util
 namespace P2MW.S_ModularCurve_card_normFreeRepsAt_eq_sub_one
 
 set_option autoImplicit false

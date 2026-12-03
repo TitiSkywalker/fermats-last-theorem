@@ -1,6 +1,6 @@
+import Mathlib.RingTheory.WittVector.IsPoly
 import Mathlib
 import P2M.Sol.S_Algebra_FiniteType_finite_quotient_and_exists_charP_of_isMaximal_int
-import P2M.Util
 
 namespace P2MW.S_Algebra_FiniteType_exists_prime_charP_residueField_of_isMaximal_of_faithfullyFlat
 

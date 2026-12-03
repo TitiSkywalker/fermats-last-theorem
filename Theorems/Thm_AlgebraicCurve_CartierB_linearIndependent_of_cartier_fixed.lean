@@ -1,5 +1,4 @@
 import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Mathlib.FieldTheory.Perfect
 import P2M.Util
 import P2M.Sol.S_AlgebraicCurve_CartierB_linearIndependent_of_cartier_fixed
 

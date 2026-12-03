@@ -1,5 +1,5 @@
 import Definitions.Def_ModularCurve_ComponentGroupKirchhoff
-import P2M.Util
+import Definitions.Def_ModularCurve_ComponentGroupOrder
 namespace P2MW.S_ModularCurve_gramMatrixOf_diffChar_marked_apply
 
 open ModularCurve Module

@@ -1,9 +1,9 @@
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_NeronModelInfra_WeakNeronModel
 import Definitions.Def_NeronModelInfra_SmoothnessDefect
 
 import Theorems.Thm_NeronModelInfra_exists_algHom_comap_maximalIdeal_eq_primeIdealOf_of_apply_closedPoint_mem
-import P2M.Util
 namespace P2MW.S_NeronModelInfra_mem_vanishingIdeal_closure_of_forall_indexOne_algHom
 
 set_option autoImplicit false

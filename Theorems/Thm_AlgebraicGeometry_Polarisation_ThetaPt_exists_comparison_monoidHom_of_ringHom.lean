@@ -1,5 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_ThetaGroupLaw
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Polarisation_ThetaPt_exists_comparison_monoidHom_of_ringHom
 
 set_option autoImplicit false

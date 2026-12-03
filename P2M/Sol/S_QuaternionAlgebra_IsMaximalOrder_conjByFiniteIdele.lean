@@ -1,10 +1,7 @@
 import Mathlib
 import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_Submodule_LocalBox
 import Theorems.Thm_QuaternionAlgebra_IsOrder_conjByFiniteIdele
 import Theorems.Thm_Submodule_finiteAdeleBox_conjByFiniteIdele
-import P2M.Util
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_conjByFiniteIdele
 
 set_option autoImplicit false

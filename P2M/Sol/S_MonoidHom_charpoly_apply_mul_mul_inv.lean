@@ -1,7 +1,5 @@
 import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 import P2M.Util
-import Mathlib.LinearAlgebra.Charpoly.Basic
 
 namespace P2MW.S_MonoidHom_charpoly_apply_mul_mul_inv
 

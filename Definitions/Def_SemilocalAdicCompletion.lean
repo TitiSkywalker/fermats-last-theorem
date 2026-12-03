@@ -1,5 +1,14 @@
-import Mathlib.RingTheory.Noetherian.Nilpotent
+import Mathlib.RingTheory.Finiteness.Ideal
+import Mathlib.Algebra.Group.Pointwise.Finset.Scalar
+import Mathlib.RingTheory.Finiteness.Finsupp
+import Mathlib.RingTheory.Nilpotent.Lemmas
+import Mathlib.RingTheory.Noetherian.Defs
 import Definitions.Def_AdicCompletionRingFunctoriality
+import Mathlib.Data.Fintype.Order
+import Mathlib.GroupTheory.GroupAction.Ring
+import Mathlib.RingTheory.DiscreteValuationRing.Basic
+import Mathlib.Algebra.DirectSum.Internal
+import Mathlib.Algebra.Lie.Subalgebra
 
 universe u₁ u₂
 

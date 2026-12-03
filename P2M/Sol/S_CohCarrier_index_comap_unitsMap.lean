@@ -1,5 +1,4 @@
 import Mathlib.Data.ZMod.Units
-import Mathlib.GroupTheory.Index
 import P2M.Util
 
 namespace P2MW.S_CohCarrier_index_comap_unitsMap

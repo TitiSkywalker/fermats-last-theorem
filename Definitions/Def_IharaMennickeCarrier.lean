@@ -1,7 +1,6 @@
 import Definitions.Def_Gamma0Away
 import Definitions.Def_IharaAmalgamMap
 import Definitions.Def_Gamma0AwayUnitsChar
-import Mathlib.GroupTheory.Subgroup.Simple
 
 open Matrix
 

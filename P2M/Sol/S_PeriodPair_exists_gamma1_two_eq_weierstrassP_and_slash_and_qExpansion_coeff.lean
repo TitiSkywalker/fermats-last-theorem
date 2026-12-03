@@ -1,7 +1,9 @@
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.Probability.Kernel.Defs
+import Mathlib.Topology.UniformSpace.Uniformizable
 import Mathlib
 import P2M.Sol.S_PeriodPair_weierstrassP_torsion_modularForm_slash_tendsto_atImInfty
-import P2M.Sol.S_WLight_weierstrassP_qExpansion_package
-import P2M.Util
 
 namespace P2MW.S_PeriodPair_exists_gamma1_two_eq_weierstrassP_and_slash_and_qExpansion_coeff
 

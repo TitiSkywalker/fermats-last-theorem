@@ -1,8 +1,12 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Ring.WithZero
+import Mathlib.GroupTheory.FiniteAbelian.Basic
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import P2M.Sol.S_M4aHerbrand_finrank_sUnit_eq_univ
 import P2M.Sol.S_MonoidHom_index_range_powMonoidHom_eq_mul_of_exact
 import P2M.Sol.S_CommGroup_index_range_powMonoidHom_eq_pow_finrank
-import P2M.Util
 
 namespace P2MW.S_NumberField_natCard_sUnit_quotient_range_powMonoidHom
 

@@ -1,7 +1,14 @@
-import Definitions.Def_NumberField_AdelicFourier
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+import Mathlib.NumberTheory.NumberField.InfiniteAdeleRing
+import Mathlib.Topology.Algebra.ValuativeRel.ValuativeTopology
+import Mathlib.Topology.JacobsonSpace
+import Mathlib.Algebra.Group.Pi.Units
+import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
+import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
+import Mathlib.RingTheory.Valuation.ValuativeRel.Basic
+import Mathlib.Topology.Algebra.Valued.ValuationTopology
+import Mathlib.Topology.Algebra.WithZeroTopology
 import P2M.Util
+import Mathlib.Analysis.CStarAlgebra.Classes
 
 namespace P2MW.S_NumberField_AdelicFourier_map_ringEquiv_mixedSpace_pi_eq_volume
 

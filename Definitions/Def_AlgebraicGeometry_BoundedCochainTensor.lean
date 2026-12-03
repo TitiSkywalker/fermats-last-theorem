@@ -1,3 +1,7 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
 import Definitions.Def_AlgebraicGeometry_DoubleComplex

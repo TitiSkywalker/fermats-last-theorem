@@ -1,6 +1,10 @@
+import Mathlib.Algebra.Ring.Subring.Order
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_existsUnique_lift_fromNormalization_kummer_of_isAffineOpen
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_exists_root_fromNormalization_kummer_existsUnique_lift
 
 set_option autoImplicit false

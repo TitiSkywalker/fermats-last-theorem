@@ -1,7 +1,9 @@
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import P2M.Sol.S_IsLocalRing_exists_adicCompletion_ringHom_finite_of_moduleFinite
 import P2M.Sol.S_IsLocalRing_exists_isLocalRing_adicCompletion_isAdicComplete_map_maximalIdeal_eq
-import P2M.Util
 
 namespace P2MW.S_IsLocalRing_exists_isLocalRing_adicCompletion_tensorProduct_residueField_equiv
 

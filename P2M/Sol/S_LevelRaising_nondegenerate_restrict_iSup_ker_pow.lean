@@ -1,8 +1,14 @@
-import Mathlib.LinearAlgebra.BilinearForm.Properties
+import Mathlib.Algebra.NoZeroSMulDivisors.Basic
+import Mathlib.Algebra.Order.Ring.Abs
+import Mathlib.LinearAlgebra.Basis.VectorSpace
+import Mathlib.LinearAlgebra.Dimension.Free
+import Mathlib.LinearAlgebra.Matrix.ToLin
+import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.RingTheory.Artinian.Module
-import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Algebra.Lie.Basic
 import P2M.Util
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
 
 namespace P2MW.S_LevelRaising_nondegenerate_restrict_iSup_ker_pow
 

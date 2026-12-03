@@ -1,8 +1,32 @@
 import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Quandle
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.FinEnum
+import Mathlib.Geometry.Manifold.ChartedSpace
+import Mathlib.GroupTheory.Nilpotent
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 import Theorems.Thm_LT_LatticeTree_finite_setOf_isWithin_and_card_eq
 import Theorems.Thm_LT_LatticeTree_Vertex_isWithin_stdVertex_act_of_isInteger_of_det_eq
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Omega_isDiscrete_of_finite_stabilizer_stdVertex
 
 set_option autoImplicit false

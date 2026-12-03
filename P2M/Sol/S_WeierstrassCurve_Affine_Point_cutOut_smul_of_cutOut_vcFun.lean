@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
 import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
 import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_Affine_Point_cutOut_smul_of_cutOut_vcFun
 
 set_option autoImplicit false

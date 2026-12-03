@@ -1,3 +1,4 @@
+import Mathlib.CategoryTheory.Groupoid.Discrete
 import Mathlib
 import Definitions.Def_WeierstrassCurve_ProjModel
 import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
@@ -5,7 +6,6 @@ import Definitions.Def_WeierstrassCurve_SectionAtOrigin
 import Definitions.Def_WeierstrassCurve_FormalGroupLaw
 import Definitions.Def_FormalGroup_NSeries
 import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_IsOriginChartSection_comap_ker_originChartInclusion
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_IsOriginChartSection_map_ideal_comap_ker_eq_ker
 
 set_option autoImplicit false

@@ -1,3 +1,5 @@
+import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+import Mathlib.CategoryTheory.Triangulated.HomologicalFunctor
 import Mathlib
 import Definitions.Def_GroupCohomology_RepCokernel
 import Definitions.Def_GroupCohomology_RepImage

@@ -1,3 +1,7 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
 import Definitions.Def_HeckeEis_BinaryFormRep
 import Definitions.Def_Gamma0CoeffCohomology
@@ -6,8 +10,6 @@ import Theorems.Thm_HeckeEis_coeffH1par_map_int_rat_injective
 import Theorems.Thm_HeckeEis_exists_ne_zero_smul_eq_coeffH1par_map_int_rat
 import Theorems.Thm_HeckeEis_mem_span_range_coeffH1par_map_rat_complex
 import Theorems.Thm_HeckeEis_linearIndependent_coeffH1par_map_rat_complex
-import Theorems.Thm_HeckeEis_coeffH1par_binaryFormRepSL_int_eq_zero_of_smul_eq_zero
-import P2M.Util
 namespace P2MW.S_HeckeEis_exists_basis_coeffH1par_int_complex
 
 set_option autoImplicit false

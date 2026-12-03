@@ -1,3 +1,6 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib
 import Definitions.Def_Module_CommFamilyAnnPart
 import Definitions.Def_LaurentSeries_HeckeU

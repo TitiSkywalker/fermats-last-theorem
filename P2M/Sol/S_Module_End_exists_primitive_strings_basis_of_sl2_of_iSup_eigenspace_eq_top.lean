@@ -1,9 +1,6 @@
 import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
-import Mathlib.Algebra.DirectSum.Module
-import Mathlib.LinearAlgebra.Dimension.Finite
 import P2M.Util
 
 namespace P2MW.S_Module_End_exists_primitive_strings_basis_of_sl2_of_iSup_eigenspace_eq_top

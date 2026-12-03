@@ -1,4 +1,6 @@
 import Definitions.Def_DedekindDomain_Completion_BaseChange
+import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
+import Mathlib.RingTheory.Valuation.LocalSubring
 import Definitions.Def_NumberField_AdelicTraceFin
 import P2M.Util
 namespace P2MW.S_NumberField_AdelicTrace_traceFinHom_apply_eq_sum_trace

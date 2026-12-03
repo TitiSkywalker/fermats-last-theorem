@@ -1,7 +1,8 @@
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
 import Mathlib
 import Definitions.Def_Deformations_LocalSplitting
 import Theorems.Thm_TaylorWiles_isEigenIdempotent_smul_sub
-import P2M.Util
 namespace P2MW.S_TaylorWiles_exists_isEigenIdempotent_of_isUnit
 
 set_option autoImplicit false

@@ -1,6 +1,10 @@
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Data.Int.Star
+import Mathlib.Data.NNRat.BigOperators
+import Mathlib.Data.Rat.Star
 import Mathlib
 import P2M.Sol.S_ModularCurve_SiegelUnit_mem_span_levelBernoulliWeight_dilate_iff_even
-import P2M.Util
 
 namespace P2MW.S_ModularCurve_SiegelUnit_exists_exponent_sum_levelBernoulliWeight_mul_eq_indicator_sub
 

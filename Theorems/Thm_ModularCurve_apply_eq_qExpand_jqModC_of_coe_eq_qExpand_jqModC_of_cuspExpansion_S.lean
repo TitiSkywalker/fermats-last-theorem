@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_X0
 import Definitions.Def_ModularCurve_JqCoeff
 import P2M.Util
 import P2M.Sol.S_ModularCurve_apply_eq_qExpand_jqModC_of_coe_eq_qExpand_jqModC_of_cuspExpansion_S

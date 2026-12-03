@@ -1,3 +1,9 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.CategoryTheory.Limits.Shapes.ConcreteCategory
+import Mathlib.Data.FinEnum
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_FormalGroup_NSeries
 import P2M.Util

@@ -1,3 +1,8 @@
+import Mathlib.Algebra.Polynomial.Bivariate
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_KroneckerTransport
 import Definitions.Def_ModularCurve_PhiGen

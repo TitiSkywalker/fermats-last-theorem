@@ -1,9 +1,5 @@
 import Theorems.Thm_flt_regular
 import P2M.Sol.S_IsCyclotomicExtension_Rat_thirteen_pid
-import Mathlib.NumberTheory.NumberField.ClassNumber
-import Mathlib.NumberTheory.Cyclotomic.Basic
-import P2M.Util
-import Mathlib
 
 namespace P2MW.S_fermatLastTheoremThirteen
 

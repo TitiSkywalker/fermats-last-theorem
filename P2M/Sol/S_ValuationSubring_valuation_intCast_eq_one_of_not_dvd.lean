@@ -1,8 +1,5 @@
 import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.Data.Nat.Prime.Basic
 import P2M.Sol.S_ValuationSubring_valuation_natCast_eq_one_of_not_dvd
-import P2M.Util
-import Mathlib
 
 namespace P2MW.S_ValuationSubring_valuation_intCast_eq_one_of_not_dvd
 

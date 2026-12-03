@@ -4,7 +4,6 @@ import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
 import Definitions.Def_AlgebraicCurve_Repartitions
 import Theorems.Thm_AlgebraicCurve_Place_evalEval_C_add_X_mk_taylorCoeff_eq_zero
 import P2M.Sol.S_IsLocalRing_hensel_lift_unique
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_Place_eq_map_mk_taylorCoeff_of_evalEval_C_add_X_eq_zero
 
 set_option autoImplicit false

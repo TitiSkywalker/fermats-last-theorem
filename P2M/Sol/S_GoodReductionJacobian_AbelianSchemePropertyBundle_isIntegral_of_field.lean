@@ -1,9 +1,9 @@
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.ModelTheory.Graph
 import Mathlib
 import Definitions.Def_JacJ1Iface
 import P2M.Sol.S_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
 import P2M.Sol.S_AlgebraicGeometry_isIntegral_of_isLocallyNoetherian_of_connectedSpace_of_forall_isDomain_stalk
-import P2M.Sol.S_IsRegularLocalRing_isDomain
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_AbelianSchemePropertyBundle_isIntegral_of_field
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 

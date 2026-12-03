@@ -2,6 +2,7 @@ import Definitions.Def_AutomorphicForm_BaseChangePlaces
 import Definitions.Def_NumberField_AdelicHeight
 import Definitions.Def_AutomorphicForm_WeylIntertwining
 import P2M.Util
+import Lean
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_AutomorphicForm_neg_log_archHeight_archIdentGL_sub_log_archHeight_adelicWeyl_mul_eq_sum_mult_mul_log
 

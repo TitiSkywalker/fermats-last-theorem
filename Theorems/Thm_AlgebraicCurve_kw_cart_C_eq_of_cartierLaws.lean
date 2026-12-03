@@ -1,5 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_KwCartierOperatorTCoordEngine
-import Definitions.Def_AlgebraicCurve_IsCurveOver
 import P2M.Util
 import P2M.Sol.S_AlgebraicCurve_kw_cart_C_eq_of_cartierLaws
 attribute [-simp] AlgebraicCurve.KwCfx.kw_cfx_tau_coe AlgebraicCurve.kw_hwcd_dlog_zero AlgebraicCurve.kw_hwcd_mem_regularDifferentials_iff AlgebraicCurve.kw_hwcd_dlog_one

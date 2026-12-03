@@ -1,3 +1,4 @@
+import Mathlib.Order.Category.Semilat
 import Mathlib
 import Definitions.Def_CohCarrier_Level
 import Definitions.Def_ModularCurve_CupPairing
@@ -7,7 +8,6 @@ import Theorems.Thm_ModularCurve_CupPairing_pair_eq_cuspSum_div_of_isPrimitive
 import Theorems.Thm_ModularCurve_CupPairing_mult_mul_pair_coresAdd_eq
 import Theorems.Thm_ModularCurve_CupPairing_cuspSum_comp_eq_of_conjRel
 import Theorems.Thm_ModularCurve_Period_existsUnique_isParabolicHom_sup_zpowers_neg_one_apply_eq
-import P2M.Util
 namespace P2MW.S_ModularCurve_CupPairing_pair_comp_eq_of_conjRel
 
 set_option autoImplicit false

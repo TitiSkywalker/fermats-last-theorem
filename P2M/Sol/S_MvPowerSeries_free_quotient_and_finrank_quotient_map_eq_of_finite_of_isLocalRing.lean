@@ -1,7 +1,5 @@
 import Mathlib
 import P2M.Sol.S_MvPowerSeries_exists_basis_subst_of_finite_quotient_of_isLocalRing
-import P2M.Sol.S_MvPowerSeries_exists_algEquiv_tensorProduct_quotient_span_map_of_X_pow_mem
-import P2M.Util
 
 namespace P2MW.S_MvPowerSeries_free_quotient_and_finrank_quotient_map_eq_of_finite_of_isLocalRing
 attribute [-instance] instTopologicallyFGOfFiniteType

@@ -1,9 +1,12 @@
 import Mathlib.RingTheory.MvPowerSeries.Substitution
 import Mathlib.LinearAlgebra.Matrix.Defs
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.RingTheory.Ideal.Span
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.Algebra.CharP.Defs
+import Lean.Elab.Tactic.Omega.Frontend
+import Lean.Elab.Tactic.FalseOrByContra
+import Lean.Elab.Tactic.Omega.Core
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 
 set_option autoImplicit false
 

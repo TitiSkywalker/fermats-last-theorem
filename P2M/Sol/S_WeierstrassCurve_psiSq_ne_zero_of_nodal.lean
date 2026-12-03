@@ -1,7 +1,9 @@
 import P2M.Sol.S_WeierstrassCurve_Affine_Point_eq_zero_of_prime_smul_eq_zero_of_isNode
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.ModelTheory.Order
 import P2M.Sol.S_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
-import P2M.Util
-import Mathlib
 
 namespace P2MW.S_WeierstrassCurve_psiSq_ne_zero_of_nodal
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly

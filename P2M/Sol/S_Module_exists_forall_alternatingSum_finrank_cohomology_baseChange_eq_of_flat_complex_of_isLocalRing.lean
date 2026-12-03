@@ -2,7 +2,6 @@ import Mathlib
 import P2M.Sol.S_Module_exists_projective_complex_quasiIso_of_flat_complex
 import P2M.Sol.S_Module_quasiIso_baseChange_of_quasiIso_of_flat
 import P2M.Sol.S_Module_finrank_add_alternatingSum_finrank_eq_of_finite_complex
-import P2M.Util
 
 namespace P2MW.S_Module_exists_forall_alternatingSum_finrank_cohomology_baseChange_eq_of_flat_complex_of_isLocalRing
 

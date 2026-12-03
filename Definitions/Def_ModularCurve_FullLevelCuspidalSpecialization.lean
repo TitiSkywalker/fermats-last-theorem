@@ -1,4 +1,5 @@
 import Definitions.Def_ModularCurve_FullLevelJacobian
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
 import Definitions.Def_DrinfeldCurve_TateRep
 
 set_option autoImplicit false

@@ -1,3 +1,4 @@
+import Mathlib.CategoryTheory.Preadditive.Mat
 import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
 import Definitions.Def_NumberField_ArchimedeanIdeleModule
@@ -6,7 +7,6 @@ import Theorems.Thm_GroupCohomology_RepPi_subsingleton_tateHneg1_obj
 import Theorems.Thm_Rep_nonempty_tateH0_coind_linearEquiv
 import Theorems.Thm_Rep_nonempty_tateHneg1_coind_linearEquiv
 import Theorems.Thm_NumberField_InfPlaceDecomp_card_tateH0_units_eq_card_and_subsingleton_tateHneg1
-import P2M.Util
 namespace P2MW.S_NumberField_ArchIdele_card_tateH0_obj_eq_prod_and_subsingleton_tateHneg1
 
 set_option autoImplicit false

@@ -2,6 +2,7 @@ import Definitions.Def_AutomorphicForm_CuspidalConstituent
 import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
 import Definitions.Def_AutomorphicForm_ArchWeightChar
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_finiteDimensional_span_rightTranslate_of_mem_archCutSubmodule
 
 set_option autoImplicit false

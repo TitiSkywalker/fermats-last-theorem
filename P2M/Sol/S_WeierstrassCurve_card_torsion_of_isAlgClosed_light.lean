@@ -1,7 +1,4 @@
 import P2M.Sol.S_WeierstrassCurve_card_torsion_of_isAlgClosed
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Definitions.Def_FLTPrelim_GaloisRep
-import P2M.Util
 
 namespace P2MW.S_WeierstrassCurve_card_torsion_of_isAlgClosed_light
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly

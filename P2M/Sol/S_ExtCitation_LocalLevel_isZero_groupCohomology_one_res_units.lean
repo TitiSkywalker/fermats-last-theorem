@@ -1,8 +1,9 @@
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.RepresentationTheory.Coinduced
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90
 import Mathlib
 import Definitions.Def_ExtCitation_LocalLevelResidues
-import Definitions.Def_GroupCohomology_CyclicCarry
 import P2M.Sol.S_groupCohomology_subsingleton_H1_ofMulDistribMulAction
-import P2M.Util
 
 namespace P2MW.S_ExtCitation_LocalLevel_isZero_groupCohomology_one_res_units
 

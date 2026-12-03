@@ -1,6 +1,6 @@
-import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
+import Definitions.Def_CerednikDrinfeld_QMModuliProps
+import Definitions.Def_CerednikDrinfeld_QMModuli
 import P2M.Sol.S_AlgebraicGeometry_isIso_of_isClosedImmersion_of_finrank_comp_eq
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_factorsThrough_levK_of_exists_comp_eq_of_isPullback
 
 set_option autoImplicit false

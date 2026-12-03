@@ -1,8 +1,9 @@
+import Mathlib.AlgebraicGeometry.Morphisms.Etale
+import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_Scheme_PartialMap_mem_domain_toRationalMap_of_valuationRing_stalk
 import P2M.Sol.S_AlgebraicGeometry_valuationRing_stalk_of_smoothOfRelativeDimension_one
 import P2M.Sol.S_AlgebraicGeometry_smoothOfRelativeDimension_of_irreducibleSpace
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_iso_comp_eq_of_isOpenImmersion_of_isProper
 

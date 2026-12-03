@@ -1,8 +1,13 @@
 import Definitions.Def_CuspForm_Petersson
+import Mathlib.NumberTheory.ModularForms.Bounds
 import Definitions.Def_ModularForm_HeckeOperatorForms
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.RingTheory.PiTensorProduct
 import Definitions.Def_FreyPackage_ModMCarrier_Rescale
 import Definitions.Def_AutomorphicForm_ModularFundamentalDomain
-import P2M.Util
 namespace P2MW.S_CuspForm_petersson_heckeTLin
 
 set_option autoImplicit false

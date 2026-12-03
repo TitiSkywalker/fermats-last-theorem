@@ -1,3 +1,20 @@
+import Mathlib.Algebra.Algebra.Subalgebra.Unitization
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.Category.Semilat
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Coalgebra.Quotient
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.Smooth.Field
 import Mathlib
 import Definitions.Def_Dieudonne_WittVectorHom
 import Definitions.Def_HopfAlgebra_HopfKer
@@ -6,7 +23,6 @@ import Definitions.Def_HopfAlgebra_CartierDualInstances
 import Definitions.Def_HopfAlgebra_CartierDualMap
 import Definitions.Def_HopfAlgebra_HopfKerHopf
 import Theorems.Thm_CartierDual_exists_bialgEquiv_bidual
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_exists_wittOrthogonal_unipotent_splitting_of_perfectField
 
 set_option autoImplicit false

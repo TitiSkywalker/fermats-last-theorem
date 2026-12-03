@@ -1,7 +1,7 @@
+import Mathlib.CategoryTheory.Preadditive.Mat
 import Mathlib
 import Definitions.Def_PDivisibleGroup_Points
 import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualInstances
 
 set_option autoImplicit false
 

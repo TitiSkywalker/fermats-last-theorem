@@ -1,8 +1,27 @@
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Complex.UpperHalfPlane.Metric
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.ModelTheory.Order
+import Mathlib.NumberTheory.ModularForms.Bounds
+import Mathlib.Order.Category.Semilat
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.ExtremallyDisconnected
+import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
+import Mathlib.Topology.Order.Priestley
+import Mathlib.Topology.Separation.Lemmas
 import Mathlib
 import Definitions.Def_ModularCurve_XH
 import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
 import P2M.Sol.S_CuspForm_finiteDimensional_of_isArithmetic
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_cuspForm_petersson_eq_gammaH
 
 set_option autoImplicit false

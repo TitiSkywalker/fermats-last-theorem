@@ -1,6 +1,7 @@
 import Mathlib
 import P2M.Sol.S_isSMulRegular_iff_of_free
 import P2M.Util
+import Lean
 namespace P2MW.S_RingTheory_Sequence_isWeaklyRegular_of_free_aux
 
 open scoped Pointwise TensorProduct

@@ -1,6 +1,4 @@
 import Definitions.Def_ModularCurve_X0
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.BigOperators.Intervals
 import P2M.Util
 namespace P2MW.S_ModularCurve_one_le_coeff_jq
 

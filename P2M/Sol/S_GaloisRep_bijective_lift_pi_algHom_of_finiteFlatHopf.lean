@@ -1,8 +1,8 @@
+import Mathlib.NumberTheory.NumberField.CMField
 import Mathlib
 import Definitions.Def_GaloisRep_Flat
 import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
 import Theorems.Thm_GaloisRep_natCard_withConv_algHom_eq_finrank_of_finiteFlatHopf
-import P2M.Util
 namespace P2MW.S_GaloisRep_bijective_lift_pi_algHom_of_finiteFlatHopf
 
 set_option autoImplicit false

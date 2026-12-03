@@ -1,7 +1,7 @@
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
 import Definitions.Def_AlgebraicGeometry_DescentAction
 import P2M.Sol.S_AlgebraicGeometry_Scheme_exists_quotient_of_finiteLocallyFree_equivalenceRelation
 import Theorems.Thm_AlgebraicGeometry_DescentAction_effective_of_isPullback_of_flat_surjective
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_DescentAction_effective_of_finiteEtale
 
 set_option autoImplicit false

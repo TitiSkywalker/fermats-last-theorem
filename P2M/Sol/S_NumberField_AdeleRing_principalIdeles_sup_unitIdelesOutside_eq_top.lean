@@ -1,9 +1,9 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
 import Mathlib
 import Definitions.Def_IsDedekindDomain_FiniteUnitIdeles
 import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
 import Definitions.Def_M4aHerbrand_IdeleClassVocab
 import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_unitIdelesOutside_sup_range_eq_top
-import P2M.Util
 namespace P2MW.S_NumberField_AdeleRing_principalIdeles_sup_unitIdelesOutside_eq_top
 
 set_option autoImplicit false

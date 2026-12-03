@@ -1,9 +1,15 @@
 import Definitions.Def_AutomorphicForm_RightConvolution
 import Definitions.Def_AutomorphicForm_FactorizableTestFn
 import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+import Mathlib.CategoryTheory.Galois.IsFundamentalgroup
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Definitions.Def_AutomorphicForm_ArchType
 import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_exists_isFactorizableTestFn_rightConv_ne_zero_of_levelOne_invariant
 
 open NumberField NumberField.AdelicLevel

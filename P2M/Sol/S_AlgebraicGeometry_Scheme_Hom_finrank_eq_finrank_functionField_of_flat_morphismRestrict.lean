@@ -1,7 +1,24 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.Data.FinEnum
+import Mathlib.ModelTheory.Graph
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Hom_finrank_morphismRestrict_eq_finrank
 import P2M.Sol.S_AlgebraicCurve_germToFunctionField_app_eq_of_fromSpecStalk_comp_eq
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Scheme_Hom_finrank_eq_finrank_functionField_of_flat_morphismRestrict
 

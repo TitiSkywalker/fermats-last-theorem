@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_TwoChartModel
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularCurve_X1Diamond
-import Definitions.Def_ModularCurve_ArithmeticGalois
 import Definitions.Def_AlgebraicCurve_CurveModel
 import Definitions.Def_AlgebraicCurve_CurveModelConstruction
 import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase

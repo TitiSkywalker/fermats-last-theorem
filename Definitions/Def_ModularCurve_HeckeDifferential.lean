@@ -1,5 +1,20 @@
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import Definitions.Def_ModularCurve_HeckeOperator
+import Definitions.Def_ModularCurve_ArithmeticGalois
 import Definitions.Def_AlgebraicCurve_DifferentialPushPull
 import Definitions.Def_AlgebraicCurve_RegularDifferentials
 

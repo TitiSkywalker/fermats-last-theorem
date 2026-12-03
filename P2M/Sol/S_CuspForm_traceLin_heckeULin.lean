@@ -4,7 +4,6 @@ import Definitions.Def_ModularForm_HeckeOperatorForms
 import Definitions.Def_CuspForm_AtkinLehnerOperator
 import Theorems.Thm_CuspForm_atkinLehnerLin_heckeULin
 import Theorems.Thm_CuspForm_heckeULin_comm
-import P2M.Util
 namespace P2MW.S_CuspForm_traceLin_heckeULin
 
 set_option autoImplicit false

@@ -1,7 +1,5 @@
 import Definitions.Def_AlgebraicGeometry_DescentAction
 import Theorems.Thm_AlgebraicGeometry_DescentAction_effective_of_finiteEtale
-import P2M.Util
-import Mathlib
 
 namespace P2MW.S_AlgebraicGeometry_exists_representableBy_of_representableBy_restrict_finiteEtale
 

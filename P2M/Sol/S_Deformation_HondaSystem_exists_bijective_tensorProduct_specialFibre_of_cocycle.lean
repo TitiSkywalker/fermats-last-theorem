@@ -1,11 +1,17 @@
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.RingTheory.Coalgebra.CoassocSimps
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_Dieudonne_DatumAndHonda
 import Definitions.Def_Dieudonne_WittVectorHom
 import Definitions.Def_Dieudonne_WittHomColimit
-import Definitions.Def_Dieudonne_FontaineHodge
-import Definitions.Def_Dieudonne_UnipotentWittCovector
-import Definitions.Def_Dieudonne_FontaineFunctor
-import Definitions.Def_HopfAlgebra_CartierDual
 import Definitions.Def_PDivisibleGroup_Basic
 import Definitions.Def_MvFormalGroup_BasicV2
 import Definitions.Def_MvFormalGroup_EndRingV2
@@ -14,7 +20,6 @@ import Definitions.Def_MvFormalGroup_PointsV2
 import Definitions.Def_Deformation_SplitCoordinates
 import P2M.Sol.S_IsAdicComplete_of_module_finite_free_span_natCast
 import Theorems.Thm_MvFormalGroup_algHom_apply_eq_adicEval_of_forall_apply_X_mem_radical
-import P2M.Util
 namespace P2MW.S_Deformation_HondaSystem_exists_bijective_tensorProduct_specialFibre_of_cocycle
 
 set_option autoImplicit false

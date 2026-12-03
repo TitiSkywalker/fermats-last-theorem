@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDifferentialsModL
 import Definitions.Def_ModularCurve_QExpCoeffSemilinearAut
-import P2M.Util
 import P2M.Sol.S_ModularCurve_comap_ne_top_and_mem_ssPlacesQExp_of_mem_and_mem_ssPlacesQExp_of_comap_eq
 
 set_option autoImplicit false

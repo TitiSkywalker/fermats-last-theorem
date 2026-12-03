@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_MultCoveringLink
-import P2M.Util
 import P2M.Sol.S_ModularCurve_MultCovering_eq_sum_linkMatrix_smul_goodFamily
 set_option autoImplicit false
 

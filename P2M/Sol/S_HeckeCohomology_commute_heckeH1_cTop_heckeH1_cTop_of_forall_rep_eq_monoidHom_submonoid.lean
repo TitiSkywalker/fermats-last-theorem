@@ -1,9 +1,7 @@
 import Definitions.Def_CohCarrier_Level
 import Definitions.Def_GroupCohomology_DClassCoeff
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
 import Theorems.Thm_HeckeCohomology_heckeH1_eq_of_section
 import P2M.Sol.S_ModularCurve_surjective_specialLinearGroup_map_zmod
-import P2M.Util
 namespace P2MW.S_HeckeCohomology_commute_heckeH1_cTop_heckeH1_cTop_of_forall_rep_eq_monoidHom_submonoid
 
 set_option autoImplicit false

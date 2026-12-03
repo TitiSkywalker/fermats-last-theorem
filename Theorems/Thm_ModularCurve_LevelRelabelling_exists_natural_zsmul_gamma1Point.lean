@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
 import Definitions.Def_WeierstrassCurve_PointChart
-import Definitions.Def_ModularCurve_KatzLevelP
 import Definitions.Def_ModularCurve_LevelRelabelling
 import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
 import P2M.Util

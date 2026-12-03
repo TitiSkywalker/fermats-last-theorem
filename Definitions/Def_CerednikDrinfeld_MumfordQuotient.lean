@@ -1,9 +1,7 @@
 import Mathlib.FieldTheory.Fixed
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.RingTheory.Localization.Basic
-import Mathlib.Algebra.Ring.Action.Group
 import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_CerednikDrinfeld_MumfordVertexType
+import Mathlib.Combinatorics.SimpleGraph.Basic
+import Mathlib.Combinatorics.SimpleGraph.Init
 
 set_option autoImplicit false
 

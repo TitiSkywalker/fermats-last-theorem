@@ -1,6 +1,9 @@
+import Mathlib.Data.FinEnum
+import Mathlib.LinearAlgebra.SymmetricAlgebra.Basic
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import P2M.Sol.S_Module_Grassmannian_exists_chart_equiv_linearMap
-import P2M.Util
 
 namespace P2MW.S_Module_Grassmannian_exists_chart_equiv_algHom_symmetricAlgebra_quotient
 

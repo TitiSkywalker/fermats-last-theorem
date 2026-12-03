@@ -1,3 +1,4 @@
+import Mathlib.LinearAlgebra.TensorAlgebra.Grading
 import Mathlib
 import Definitions.Def_WeierstrassCurve_ProjModel
 import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
@@ -6,7 +7,6 @@ import Definitions.Def_WeierstrassCurve_SectionAtOrigin
 import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
 import Definitions.Def_WeierstrassCurve_DrinfeldBasisRelative
 import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_one_comp_projMap_eq_of_isOriginChartSection
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_GroupLaws_one_comp_projMap_eq_of_isCoefficientHom
 
 set_option autoImplicit false

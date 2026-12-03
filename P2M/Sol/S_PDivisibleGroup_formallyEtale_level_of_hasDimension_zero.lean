@@ -1,7 +1,14 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Category.ModuleCat.Projective
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.Etale.Finite
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.Smooth.Fiber
 import Mathlib
 import Definitions.Def_PDivisibleGroup_Dimension
 import P2M.Sol.S_HopfAlgebra_formallyUnramified_of_isIdempotentElem_ker_counit
-import P2M.Util
 namespace P2MW.S_PDivisibleGroup_formallyEtale_level_of_hasDimension_zero
 
 set_option autoImplicit false

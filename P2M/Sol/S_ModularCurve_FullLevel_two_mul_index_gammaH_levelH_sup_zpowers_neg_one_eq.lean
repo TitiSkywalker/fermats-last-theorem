@@ -1,10 +1,11 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.CharP.Pi
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Order.Category.Semilat
 import Mathlib
 import Definitions.Def_ModularCurve_FullLevelJacobian
 import Theorems.Thm_CohCarrier_index_gammaH_eq_index_gamma0_mul_index
 import Theorems.Thm_ModularCurve_Gamma0_index
-import Theorems.Thm_ModularCurve_dedekindPsi_mul_of_coprime
-import Theorems.Thm_ModularCurve_dedekindPsi_prime_pow
-import P2M.Util
 namespace P2MW.S_ModularCurve_FullLevel_two_mul_index_gammaH_levelH_sup_zpowers_neg_one_eq
 attribute [-instance] ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.ProjectiveLine.map_mk ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ

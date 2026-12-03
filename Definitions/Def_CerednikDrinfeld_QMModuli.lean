@@ -3,11 +3,9 @@ import Mathlib.AlgebraicGeometry.Morphisms.Finite
 import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
 import Mathlib.AlgebraicGeometry.FunctionField
-import Mathlib.Topology.KrullDimension
 import Mathlib.Algebra.DualNumber
-import Mathlib.LinearAlgebra.Trace
 import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
 import Definitions.Def_CerednikDrinfeld_ShimuraCurve
 
 set_option autoImplicit false

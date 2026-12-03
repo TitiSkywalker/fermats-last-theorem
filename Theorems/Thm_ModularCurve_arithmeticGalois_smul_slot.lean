@@ -1,7 +1,6 @@
 import Definitions.Def_ModularCurve_PhiGen
 import Definitions.Def_ModularCurve_QAdicPlace
 import Definitions.Def_ModularCurve_AtkinLehner
-import Definitions.Def_ModularCurve_ArithmeticGalois
 import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import P2M.Util
 import P2M.Sol.S_ModularCurve_arithmeticGalois_smul_slot

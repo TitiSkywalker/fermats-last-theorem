@@ -1,4 +1,9 @@
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.ModelTheory.Basic
+import Mathlib.Order.Category.PartOrdEmb
 import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_equiv_of_span_singleton_eq
 

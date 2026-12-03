@@ -1,9 +1,16 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Data.Seq.Defs
+import Mathlib.Order.Category.OmegaCompletePartialOrder
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
 import Definitions.Def_CohCarrier_Level
 import Definitions.Def_CohCarrier_Inst
 import Definitions.Def_Gamma0CoeffCohomologyEigen
 import Theorems.Thm_CohCarrier_heckeT_top_apply_eq_heckeOperatorHom
-import P2M.Util
 namespace P2MW.S_CohCarrier_isEigensystemH1_one_of_heckeT_eq_smul
 
 set_option autoImplicit false

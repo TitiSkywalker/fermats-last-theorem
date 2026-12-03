@@ -1,10 +1,11 @@
+import Mathlib.Algebra.GroupWithZero.Action.ConjAct
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
 import Mathlib
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularForm_HeckeOperator
 import P2M.Sol.S_ModularCurve_exists_ratCast_qExpansion_comp_smul_of_mem_Gamma0_of_dvd
 import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_of_ratCast_qExpansion
 import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_isIntegralQExp_smul_atkinLehnerSlash_of_even
 
 set_option autoImplicit false

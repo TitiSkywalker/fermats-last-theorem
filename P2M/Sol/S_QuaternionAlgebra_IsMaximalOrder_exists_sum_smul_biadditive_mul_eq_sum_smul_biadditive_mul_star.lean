@@ -1,9 +1,18 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Int.Star
+import Mathlib.Data.Rat.Star
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.ModelTheory.Bundled
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import Definitions.Def_QuaternionAlgebra_EichlerOrder
 import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
 import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
-import P2M.Util
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_exists_sum_smul_biadditive_mul_eq_sum_smul_biadditive_mul_star
 
 set_option autoImplicit false

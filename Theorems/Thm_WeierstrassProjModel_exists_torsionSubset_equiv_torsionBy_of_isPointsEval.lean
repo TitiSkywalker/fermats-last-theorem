@@ -1,5 +1,4 @@
 import Definitions.Def_WeierstrassCurve_ProjModel
-import Mathlib.Algebra.Module.Torsion.Basic
 import P2M.Util
 import P2M.Sol.S_WeierstrassProjModel_exists_torsionSubset_equiv_torsionBy_of_isPointsEval
 

@@ -1,5 +1,4 @@
 import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.Data.ZMod.Basic
 
 namespace Ihara
 

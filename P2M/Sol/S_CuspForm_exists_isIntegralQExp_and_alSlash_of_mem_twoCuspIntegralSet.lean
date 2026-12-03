@@ -1,5 +1,11 @@
 import Mathlib
-import Definitions.Def_ModularCurve_XHDifferentialsModL
+import Definitions.Def_CuspForm_TwoCuspLattice
+import Definitions.Def_ModularCurve_X1
+import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
+import Definitions.Def_FLTPrelim_Modularity
+import Definitions.Def_ModularCurve_ArithmeticGalois
+import Definitions.Def_ModularForm_AtkinLehnerDatum
+import Lean
 import P2M.Util
 namespace P2MW.S_CuspForm_exists_isIntegralQExp_and_alSlash_of_mem_twoCuspIntegralSet
 

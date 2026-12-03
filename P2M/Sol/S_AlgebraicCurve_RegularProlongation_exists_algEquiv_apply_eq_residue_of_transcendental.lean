@@ -1,7 +1,15 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.ModelTheory.Graph
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import Mathlib
 import Definitions.Def_AlgebraicCurve_RegularProlongation
 import Theorems.Thm_AlgebraicCurve_RegularProlongation_sum_finrank_adjoin_residue_le
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_exists_algEquiv_apply_eq_residue_of_transcendental
 
 set_option autoImplicit false

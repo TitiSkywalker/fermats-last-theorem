@@ -1,9 +1,22 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.Analysis.Complex.Periodic
+import Mathlib.Data.Int.Star
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_ModularForm_HeckeOperator
 import Definitions.Def_ModularForm_AtkinLehnerDatum
 import Definitions.Def_ModularForm_HeckeOperatorForms
 import Definitions.Def_CuspForm_AtkinLehnerOperator
-import P2M.Util
 namespace P2MW.S_CuspForm_atkinLehnerLin_heckeULin
 
 set_option autoImplicit false

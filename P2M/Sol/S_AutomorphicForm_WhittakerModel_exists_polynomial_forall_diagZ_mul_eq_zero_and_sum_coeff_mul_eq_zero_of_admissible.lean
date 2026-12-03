@@ -1,12 +1,14 @@
 import Mathlib.LinearAlgebra.Matrix.Charpoly.LinearMap
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Ring.WithZero
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.Topology.Category.LightProfinite.Basic
+import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
 import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
 import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_NumberField_AdelicLevel
 import Theorems.Thm_NumberField_StandardAddChar_psiLocal_rat_eq_psiV
-import P2M.Util
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_WhittakerModel_exists_polynomial_forall_diagZ_mul_eq_zero_and_sum_coeff_mul_eq_zero_of_admissible
 

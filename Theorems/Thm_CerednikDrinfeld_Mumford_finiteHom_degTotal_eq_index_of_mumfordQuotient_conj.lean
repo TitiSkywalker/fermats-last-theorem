@@ -1,9 +1,7 @@
 import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 import Definitions.Def_CerednikDrinfeld_MumfordVertexType
 import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_CerednikDrinfeld_MumfordPeriod
 import Definitions.Def_AlgebraicCurve_TotallyDegenerateCovering_Hom
-import Mathlib.GroupTheory.Index
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_Mumford_finiteHom_degTotal_eq_index_of_mumfordQuotient_conj
 attribute [-simp] LT.LatticeTree.IntegralHom.mk.sizeOf_spec LT.LatticeTree.Vertex.baseChange_mk LT.LatticeTree.vecMap_apply LT.LatticeTree.vecMap_refl LT.LatticeTree.IntegralHom.mk.injEq

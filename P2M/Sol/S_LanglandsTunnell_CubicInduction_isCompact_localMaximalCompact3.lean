@@ -1,5 +1,6 @@
 import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_isCompact_localMaximalCompact3
 
 set_option autoImplicit false

@@ -1,6 +1,7 @@
 import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
 import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_closedImmersionBySections_of_forall_isPullback_away
+import Definitions.Def_AlgebraicGeometry_FramedPolarisedAbelianScheme
 attribute [-simp] AlgebraicGeometry.FramedPolarisedAbelianScheme.mk.sizeOf_spec AlgebraicGeometry.FramedPolarisedAbelianScheme.mk.injEq
 
 set_option autoImplicit false

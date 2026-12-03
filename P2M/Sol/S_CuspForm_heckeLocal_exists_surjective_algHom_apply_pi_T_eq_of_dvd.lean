@@ -1,9 +1,9 @@
 import Definitions.Def_CuspForm_HeckeLocal
 import Definitions.Def_FreyPackage_ModMCarrier_Rescale
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
 import Theorems.Thm_CuspForm_heckeTLin_rescaleLin
 import Theorems.Thm_CuspForm_heckeAlgebra_ringHom_ext_of_primeFactors_subset
-import Mathlib
-import P2M.Util
 namespace P2MW.S_CuspForm_heckeLocal_exists_surjective_algHom_apply_pi_T_eq_of_dvd
 
 set_option autoImplicit false

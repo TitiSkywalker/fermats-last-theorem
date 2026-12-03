@@ -1,3 +1,6 @@
+import Mathlib.Order.Category.CompleteLat
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RingTheory.PowerSeries.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_UVCrossingModel
 

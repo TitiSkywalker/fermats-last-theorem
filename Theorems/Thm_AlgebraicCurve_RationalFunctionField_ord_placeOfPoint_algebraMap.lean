@@ -1,6 +1,4 @@
 import Mathlib
-import Mathlib.FieldTheory.RatFunc.Degree
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
 import Definitions.Def_AlgebraicCurve_RatFuncPlaces
 import Definitions.Def_AlgebraicCurve_PlaceEvaluation

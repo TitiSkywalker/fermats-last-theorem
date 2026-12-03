@@ -3,7 +3,6 @@ import Definitions.Def_Dieudonne_DatumAndHonda
 import Definitions.Def_Dieudonne_WittVectorHom
 import Definitions.Def_Dieudonne_WittHomColimit
 import Theorems.Thm_Deformation_DieudonneModule_map_apply_eq_add_of_toLinearMap_eq_mul_comp_map_comp_comul
-import P2M.Util
 namespace P2MW.S_Deformation_DieudonneModule_exists_ringHom_addMonoidEnd_apply_eq_map
 
 set_option autoImplicit false

@@ -1,7 +1,6 @@
 import Definitions.Def_CuspidalType_IsCuspidalOfType
 import Mathlib.RepresentationTheory.Character
 import Theorems.Thm_CuspidalType_finrank_eq_of_irreducible_of_cuspidal
-import P2M.Util
 namespace P2MW.S_CuspidalType_character_unipotent
 
 set_option autoImplicit false

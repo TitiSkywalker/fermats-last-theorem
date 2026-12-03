@@ -4,7 +4,6 @@ import P2M.Sol.S_PowerSeries_norm_coeff_mul_mul_pow_le
 import P2M.Sol.S_PowerSeries_norm_coeff_taylorShift_mul_pow_le
 import P2M.Sol.S_PowerSeries_tsum_coeff_taylorShift_mul_pow_eq
 import P2M.Sol.S_PowerSeries_eq_of_forall_tsum_coeff_mul_pow_eq
-import P2M.Util
 
 namespace P2MW.S_PowerSeries_taylorShift_mul
 

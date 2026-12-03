@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_GroupCohomology_Kummer
 import Theorems.Thm_groupCohomology_Kummer_kummerClass_eq_zero_iff
-import P2M.Util
 namespace P2MW.S_groupCohomology_Kummer_ker_kummerHom
 
 set_option autoImplicit false

@@ -1,6 +1,11 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Theorems.Thm_PadicInt_exists_eq_one_add_prime_pow_mul_pow
-import P2M.Util
 namespace P2MW.S_Padic_exists_eq_prime_pow_mul_one_add_prime_pow_mul_pow
 
 open Polynomial

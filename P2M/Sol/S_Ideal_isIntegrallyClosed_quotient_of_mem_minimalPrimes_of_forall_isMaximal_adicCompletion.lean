@@ -1,7 +1,14 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Analysis.Normed.Field.UnitBall
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import P2M.Sol.S_IsIntegrallyClosed_localization_atPrime_of_adicCompletion
 import P2M.Sol.S_AdicCompletion_exists_ringEquiv_of_isLocalization_atPrime_of_isMaximal
-import P2M.Util
 
 namespace P2MW.S_Ideal_isIntegrallyClosed_quotient_of_mem_minimalPrimes_of_forall_isMaximal_adicCompletion
 attribute [-simp] AdicCompletion.evalₐ_ofLevelwiseEquiv AdicCompletion.evalₐ_levelwiseHom AdicCompletion.localizationEquiv_of AdicCompletion.evalₐ_ofLevelwiseEquiv_symm Localization.AtPrime.quotientPowEquiv_mk AdicCompletion.evalₐ_mapₐ AdicCompletion.mapAlgEquivOfBijective_apply AdicCompletion.levelMapₐ_mk AdicCompletion.mapₐ_of AdicCompletion.mapAlgEquiv_symm_apply AdicCompletion.mapAlgEquiv_apply

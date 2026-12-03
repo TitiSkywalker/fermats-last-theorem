@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_JZeroNeronIdentityComponent
-import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
 import P2M.Util
 import P2M.Sol.S_ModularCurve_JZeroNeronIdentityComponent_schemeHomOverComp_mul_eq_mul_of_sectionsEquiv_end
 

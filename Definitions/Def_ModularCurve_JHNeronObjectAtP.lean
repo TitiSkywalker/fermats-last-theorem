@@ -1,12 +1,9 @@
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
+import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_AlgebraicGeometry_NeronSpecialFibreRestriction
 import Definitions.Def_ModularCurve_XHDifferentialsModL
 import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FLTPrelim_Ramification
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000

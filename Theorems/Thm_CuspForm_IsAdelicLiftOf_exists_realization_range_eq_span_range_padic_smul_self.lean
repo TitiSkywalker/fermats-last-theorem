@@ -1,5 +1,4 @@
 import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_LocalNewvector_CongruenceSubgroupK1
 import Definitions.Def_LocalNewvector_ConductorDatum
 import Definitions.Def_LocalNewvector_AdelicSpanCarrier
 import P2M.Util

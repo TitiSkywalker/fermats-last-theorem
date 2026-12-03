@@ -1,6 +1,4 @@
 import Definitions.Def_NumberField_AdelicLevel
-import Mathlib.Analysis.Calculus.ContDiff.Defs
-import Mathlib.Topology.LocallyConstant.Basic
 
 open NumberField IsDedekindDomain
 

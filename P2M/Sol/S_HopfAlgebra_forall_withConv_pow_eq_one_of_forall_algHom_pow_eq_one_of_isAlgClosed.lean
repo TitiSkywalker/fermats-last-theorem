@@ -1,8 +1,8 @@
+import Mathlib.Algebra.Module.StablyFree.Basic
 import Mathlib
 import P2M.Sol.S_HopfAlgebra_forall_withConv_pow_eq_one_iff_toConv_id_pow_eq_one
 import P2M.Sol.S_HopfAlgebra_algebra_etale_of_module_finite_of_charZero
 import P2M.Sol.S_Algebra_Etale_natCard_algHom_eq_finrank_of_isAlgClosed
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_forall_withConv_pow_eq_one_of_forall_algHom_pow_eq_one_of_isAlgClosed
 

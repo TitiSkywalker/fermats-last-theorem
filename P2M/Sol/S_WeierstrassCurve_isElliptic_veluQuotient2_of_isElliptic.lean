@@ -1,7 +1,12 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import Definitions.Def_WeierstrassCurve_VeluOrderTwo
 import Theorems.Thm_WeierstrassCurve_veluQuotient2_Delta_ne_zero
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_isElliptic_veluQuotient2_of_isElliptic
 
 open WeierstrassCurve WeierstrassCurve.Affine in

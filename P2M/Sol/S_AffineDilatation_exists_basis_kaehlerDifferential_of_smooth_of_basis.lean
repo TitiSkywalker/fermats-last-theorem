@@ -1,9 +1,11 @@
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.MvPolynomial
 import Mathlib
 import Definitions.Def_RingTheory_AffineDilatation
 import P2M.Sol.S_Algebra_Etale_of_basis_eq_D
 import Theorems.Thm_AffineDilatation_nonempty_algEquiv_mvPolynomial_sum
 import Theorems.Thm_AffineDilatation_nonempty_algEquiv_tensorProduct_of_flat_of_map_eq
-import P2M.Util
 namespace P2MW.S_AffineDilatation_exists_basis_kaehlerDifferential_of_smooth_of_basis
 
 set_option autoImplicit false

@@ -1,7 +1,10 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Combinatorics.SimpleGraph.Extremal.Turan
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.LinearAlgebra.RootSystem.Defs
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodOf
 import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitiveOf
-import P2M.Util
 namespace P2MW.S_ModularCurve_sum_periodAlongOf_mem_periodLatticeOf_of_boundary_eq_zero
 
 set_option autoImplicit false

@@ -2,6 +2,7 @@ import Definitions.Def_DirichletCharacter_DirichletIdeleChar
 import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
 import Definitions.Def_NumberField_TateGlobalZeta
 import P2M.Util
+import Lean
 namespace P2MW.S_DirichletCharacter_hasConductorExponentAt_localChar_dirichletIdeleChar
 
 set_option autoImplicit false

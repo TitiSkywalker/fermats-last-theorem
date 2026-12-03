@@ -1,3 +1,29 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.WithZero
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
+import Mathlib.Analysis.Normed.Field.Instances
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.LaurentSeries
+import Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.EMetricSpace.Paracompact
+import Mathlib.Topology.ExtremallyDisconnected
+import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
+import Mathlib.Topology.Order.Completion
+import Mathlib.Topology.Order.LawsonTopology
+import Mathlib.Topology.Order.Priestley
+import Mathlib.Topology.Separation.AlexandrovDiscrete
+import Mathlib.Topology.Separation.Lemmas
+import Mathlib.Topology.Separation.LinearUpperLowerSetTopology
+import Mathlib.Topology.UniformSpace.Uniformizable
 import Mathlib
 import Definitions.Def_HaarQuotient
 import Definitions.Def_AutomorphicForm_LocalOrbitalBase
@@ -7,7 +33,6 @@ import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
 import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
 import Theorems.Thm_HaarQuotient_lintegral_density_mul_eq_one
 import Theorems.Thm_LocalGL2_iwasawa_decomposition_diag
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_lintegral_mul_density_eq_tsum_torusShells_localGL2
 
 set_option autoImplicit false

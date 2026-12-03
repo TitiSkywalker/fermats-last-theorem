@@ -1,8 +1,11 @@
 import Definitions.Def_LocalLanglands_HeckeCosetSystem
+import Definitions.Def_AbstractHeckeOperator
 import Definitions.Def_AutomorphicForm_ProductionPinsCompact
 import Definitions.Def_LocalLanglands_PadicHeckeCosetSystem
+import Definitions.Def_LocalLanglands_CartanDecomposition
 import Definitions.Def_AdelicDock_LocalEmbedding
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_exists_heckeCosetSystem_productionPinsCompact_of_not_dvd
 
 set_option autoImplicit false

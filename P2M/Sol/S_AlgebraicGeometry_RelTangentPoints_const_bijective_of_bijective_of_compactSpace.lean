@@ -1,8 +1,26 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.DualNumber
+import Mathlib.Algebra.TrivSqZeroExt.Ideal
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.CategoryTheory.Enriched.Limits.HasConicalTerminal
+import Mathlib.CategoryTheory.Groupoid.Grpd.Basic
+import Mathlib.CategoryTheory.Groupoid.VertexGroup
+import Mathlib.CategoryTheory.Limits.SmallComplete
+import Mathlib.CategoryTheory.Monoidal.Cartesian.Normal
+import Mathlib.CategoryTheory.Pi.Monoidal
+import Mathlib.CategoryTheory.Sites.Descent.DescentDataPrime
+import Mathlib.CategoryTheory.Sites.LocalSite
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
 import Definitions.Def_AlgebraicGeometry_SquareZeroRelTangent
 import P2M.Sol.S_AlgebraicGeometry_isHomeomorph_of_isPullback_of_surjective_of_isNilpotent_ker
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_RelTangentPoints_const_bijective_of_bijective_of_compactSpace
 
 set_option autoImplicit false

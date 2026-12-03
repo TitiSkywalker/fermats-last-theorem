@@ -1,6 +1,7 @@
 import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
 import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_isTwistedWeightedOrbitalIntegralOn_comp_scalar_mul_iff
 
 set_option autoImplicit false

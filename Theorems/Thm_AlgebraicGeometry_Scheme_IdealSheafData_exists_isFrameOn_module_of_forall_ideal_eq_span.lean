@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_IdealSheafModule
 import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_exists_isFrameOn_module_of_forall_ideal_eq_span
 
 set_option autoImplicit false

@@ -1,7 +1,8 @@
+import Mathlib.Combinatorics.Quiver.ReflQuiver
 import Mathlib
 import P2M.Sol.S_Rep_finiteDimensional_coind_and_finrank_coind_eq_index_mul
 import P2M.Sol.S_Rep_exists_level_coind_apply_eq_self
-import P2M.Util
+import Definitions.Def_GroupCohomology_ContinuousH2
 
 namespace P2MW.S_Rep_exists_shortExact_coind_res
 

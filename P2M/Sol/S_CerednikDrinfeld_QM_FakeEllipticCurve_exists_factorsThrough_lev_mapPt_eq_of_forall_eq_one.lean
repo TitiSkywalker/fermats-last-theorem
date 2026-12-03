@@ -1,7 +1,16 @@
-import Definitions.Def_CerednikDrinfeld_QMModuliProps
-import Mathlib
+import Definitions.Def_CerednikDrinfeld_QMModuli
+import Mathlib.AlgebraicGeometry.Artinian
+import Mathlib.AlgebraicGeometry.QuasiAffine
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.CategoryTheory.Groupoid.Grpd.Basic
+import Mathlib.CategoryTheory.Groupoid.VertexGroup
+import Mathlib.CategoryTheory.Limits.SmallComplete
+import Mathlib.CategoryTheory.Monoidal.Cartesian.Normal
+import Mathlib.Order.Category.OmegaCompletePartialOrder
+import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+import Definitions.Def_JacJ1Iface
 import P2M.Sol.S_AlgebraicGeometry_isIso_of_isClosedImmersion_of_finrank_comp_eq
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_factorsThrough_lev_mapPt_eq_of_forall_eq_one
 
 set_option autoImplicit false

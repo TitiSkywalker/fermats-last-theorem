@@ -1,7 +1,7 @@
+import Mathlib.AlgebraicGeometry.Properties
 import Mathlib
 import P2M.Sol.S_DeligneSerre_exists_minimalPrime_le
 import P2M.Sol.S_DeligneSerre_charZero_quotient
-import P2M.Util
 
 namespace P2MW.S_DeligneSerre_exists_factorization_charZero_quotient
 

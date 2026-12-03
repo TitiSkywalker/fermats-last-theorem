@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodOf
 import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
-import P2M.Util
 import P2M.Sol.S_ModularCurve_integral_petersson_gammaFundamentalSet_eq_sum_conj_periodOf_mul_edgeIntegral
 
 set_option autoImplicit false

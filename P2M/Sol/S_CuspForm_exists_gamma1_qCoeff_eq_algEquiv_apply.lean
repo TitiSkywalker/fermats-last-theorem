@@ -2,8 +2,6 @@ import Mathlib
 import Definitions.Def_FLTPrelim_Modularity
 import Theorems.Thm_CuspForm_exists_gamma1_qCoeff_eq_algEquiv_apply_of_even
 import Theorems.Thm_ModularCurve_exists_gamma1_eisenstein_isIntegralQExp_and_slash_eq
-import Theorems.Thm_WLight_exists_mdifferentiable_div_of_monicRel
-import P2M.Util
 namespace P2MW.S_CuspForm_exists_gamma1_qCoeff_eq_algEquiv_apply
 
 set_option autoImplicit false

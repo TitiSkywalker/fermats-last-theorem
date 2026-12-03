@@ -1,17 +1,9 @@
 import Mathlib.Analysis.Normed.Field.Basic
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.Data.Real.Sqrt
-import Mathlib.Algebra.Order.Round
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Topology.Instances.NNReal.Lemmas
+import Mathlib.Tactic.Positivity.Finset
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Abel
 import P2M.Util
 
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_mul_eq_unipotent_mul_diagonal_mul_orthogonal_real

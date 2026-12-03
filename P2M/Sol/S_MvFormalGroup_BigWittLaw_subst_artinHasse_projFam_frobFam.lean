@@ -1,10 +1,13 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.MvPolynomial.Division
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Data.PNat.Find
 import Mathlib
 import Definitions.Def_MvFormalGroup_BigWittLaw
 import Definitions.Def_MvFormalGroup_BigWittFrobenius
-import Definitions.Def_MvFormalGroup_CartierModule
 import Definitions.Def_MvFormalGroup_ArtinHasse
 import Theorems.Thm_MvFormalGroup_ArtinHasse_map_series_eq_map_exp_subst
-import P2M.Util
 namespace P2MW.S_MvFormalGroup_BigWittLaw_subst_artinHasse_projFam_frobFam
 
 set_option autoImplicit false

@@ -1,8 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_JacJ1Iface
-import P2M.Util
 import P2M.Sol.S_ModularCurve_JHNeronObjectAtP_LevelData_exists_verschiebung_comp_frobenius_eq_schemeNsmul
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply AlgebraicGeometry.schemeFibreEndo_snd AlgebraicGeometry.schemeFibreEndo_fst

@@ -1,7 +1,11 @@
 import Definitions.Def_DualSelmer_ExtConditions
 import Definitions.Def_ExtCitation_KummerBridge
 import Theorems.Thm_ExtCitation_cycloChar_eq_one_of_apply_eq_self_of_isPrimitiveRoot
-import P2M.Util
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.RingTheory.LittleWedderburn
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
 namespace P2MW.S_groupCohomology_exists_level_ofChar_cycloChar_comp
 
 set_option autoImplicit false

@@ -1,6 +1,6 @@
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
 import Mathlib
 import P2M.Sol.S_Complex_forall_cpow_mul_eval_mul_eval_eq_and_exists_finset_forall_eq_mul_of_infinite
-import P2M.Util
 
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_forall_cleared_fe_of_laurent_fe_of_rational_forms
 

@@ -1,3 +1,6 @@
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.NumberTheory.Padics.Complex
 import Mathlib
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Definitions.Def_AlgebraicCurve_Repartitions
@@ -8,7 +11,6 @@ import Theorems.Thm_AlgebraicCurve_RiemannGenusReachedAt_eq_of_ge
 import Theorems.Thm_AlgebraicCurve_adeleSpace_eq_of_genusReached
 import Theorems.Thm_AlgebraicCurve_one_le_deg
 import Theorems.Thm_AlgebraicCurve_ell_add_of_forall_eq_ord
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_exists_forall_adicValuation_sub_le_of_riemannGenusReachedAt
 
 set_option autoImplicit false

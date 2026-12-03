@@ -1,12 +1,21 @@
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
+import Mathlib.CategoryTheory.Sigma.Basic
+import Mathlib.CategoryTheory.Sites.Descent.DescentDataPrime
+import Mathlib.CategoryTheory.SmallObject.Construction
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.ModelTheory.Basic
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_WeierstrassCurve_ProjModel
 import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_PointChart
 import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
 import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Hom_exists_lift_schemeTheoreticImage_of_isReduced
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_exists_isClosedImmersion_finrank_eq_of_nsmul_eq_one_of_not_reducesToOrigin
 
 set_option autoImplicit false

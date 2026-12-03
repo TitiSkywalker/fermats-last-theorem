@@ -1,7 +1,11 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.RingTheory.AdicCompletion.LocalRing
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
+import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
 import Theorems.Thm_CerednikDrinfeld_FormalOmega_Omega_action_scalarGL
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_OmegaNr_exists_isTwistedAct_iff_exists_even_isPullback
 
 set_option autoImplicit false

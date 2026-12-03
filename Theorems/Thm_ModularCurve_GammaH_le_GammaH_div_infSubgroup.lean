@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XH
 import Definitions.Def_ModularCurve_XHDifferentialsModL
-import P2M.Util
 import P2M.Sol.S_ModularCurve_GammaH_le_GammaH_div_infSubgroup
 
 set_option autoImplicit false

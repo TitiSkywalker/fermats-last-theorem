@@ -1,9 +1,19 @@
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.Order.Category.Semilat
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib
 import P2M.Sol.S_MvPolynomial_bijective_algHom_truncated_of_forall_exists_sub_mem_sq
 import P2M.Sol.S_MvPolynomial_nonempty_truncated_quotient_span_singleton_algEquiv_truncated_of_not_mem_sq
 import P2M.Sol.S_Ideal_exists_map_mk_span_singleton_eq_span_of_not_mem_smul
 import P2M.Sol.S_Algebra_exists_algEquiv_comp_eq_of_surjective_of_ker_le_sq_truncated
-import P2M.Util
 
 namespace P2MW.S_Algebra_exists_ker_eq_span_of_surjective_truncated_of_ker_eq_span
 

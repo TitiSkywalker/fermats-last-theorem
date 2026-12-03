@@ -4,11 +4,6 @@ import Definitions.Def_ModularCurve_PhiGen
 import Theorems.Thm_ModularCurve_coeffMap_qExpand
 import Theorems.Thm_ModularCurve_PhiGen_splits_prime_at_slot
 import P2M.Sol.S_Polynomial_mem_range_of_unique_common_root
-import Theorems.Thm_ModularCurve_exists_phiIrreducible_evalSymm
-import Theorems.Thm_ModularCurve_coeffMap_injective
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import Mathlib.NumberTheory.Cyclotomic.Basic
-import P2M.Util
 namespace P2MW.S_ModularCurve_jqN_mem_modularFunctionField_sq
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 

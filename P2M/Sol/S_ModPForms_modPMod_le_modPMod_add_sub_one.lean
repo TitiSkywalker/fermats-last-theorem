@@ -1,6 +1,5 @@
 import Definitions.Def_CuspForm_ModPForms
 import Theorems.Thm_ModularForm_exists_gamma0_qCoeff_intCast_and_dvd_sub_one_of_five_le
-import P2M.Util
 namespace P2MW.S_ModPForms_modPMod_le_modPMod_add_sub_one
 set_option autoImplicit false
 

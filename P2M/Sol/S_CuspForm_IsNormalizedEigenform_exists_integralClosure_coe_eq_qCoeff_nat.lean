@@ -1,8 +1,11 @@
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_CuspForm_IntegralStructure
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Quaternion
+import Mathlib.RepresentationTheory.Continuous.TopRep
 import Theorems.Thm_CuspForm_qCoeff_zero
 import Theorems.Thm_CuspForm_IsNormalizedEigenform_exists_integralClosure_coe_eq_qCoeff
-import P2M.Util
 namespace P2MW.S_CuspForm_IsNormalizedEigenform_exists_integralClosure_coe_eq_qCoeff_nat
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 

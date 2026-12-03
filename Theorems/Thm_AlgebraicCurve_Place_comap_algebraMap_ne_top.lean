@@ -2,5 +2,8 @@ import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import P2M.Util
 import P2M.Sol.S_AlgebraicCurve_Place_comap_algebraMap_ne_top
 import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
+import Definitions.Def_ModularCurve_FibrePoly
+import Lean
+import Mathlib
 
 open AlgebraicCurve

@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_DRModelPackageLevel
-import P2M.Util
 import P2M.Sol.S_ModularCurve_DRModelPackageLevel_isIntegral_fibre_of_charZero
 set_option autoImplicit false
 set_option maxHeartbeats 800000

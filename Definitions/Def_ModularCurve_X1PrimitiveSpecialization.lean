@@ -1,3 +1,6 @@
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_ModularCurve_X1Diamond

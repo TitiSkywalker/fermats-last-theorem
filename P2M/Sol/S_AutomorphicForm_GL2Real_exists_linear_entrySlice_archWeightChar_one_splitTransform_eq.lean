@@ -1,12 +1,15 @@
+import Mathlib.CategoryTheory.Countable
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
+import Mathlib.Topology.Compactness.Paracompact
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.ExtremallyDisconnected
+import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
+import Mathlib.Topology.Order.Priestley
+import Mathlib.Topology.Separation.Lemmas
+import Mathlib.Topology.Separation.LinearUpperLowerSetTopology
 import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
 import Theorems.Thm_AutomorphicForm_GL2Real_exists_linear_entrySlice_archWeightChar_zero_splitTransform_eq
-import P2M.Sol.S_exists_linear_contDiff_hasCompactSupport_apply_sq_eq_of_even_of_odd
-import Mathlib.Analysis.CStarAlgebra.Classes
-import Mathlib.Data.Real.StarOrdered
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
-import Mathlib.Topology.UniformSpace.Uniformizable
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_GL2Real_exists_linear_entrySlice_archWeightChar_one_splitTransform_eq
 
 set_option autoImplicit false

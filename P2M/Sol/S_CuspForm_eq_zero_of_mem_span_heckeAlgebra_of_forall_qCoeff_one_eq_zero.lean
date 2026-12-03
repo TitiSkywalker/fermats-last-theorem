@@ -1,3 +1,13 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Quandle
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.Data.Int.Star
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.WittVector.Isocrystal
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_ModularForm_HeckeOperator
@@ -9,8 +19,6 @@ import Theorems.Thm_CuspForm_qExpansion_heckeTLin
 import Theorems.Thm_ModularFormClass_qCoeff_heckeU
 import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
 import Theorems.Thm_CuspForm_qCoeff_zero
-import P2M.Sol.S_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
-import P2M.Util
 namespace P2MW.S_CuspForm_eq_zero_of_mem_span_heckeAlgebra_of_forall_qCoeff_one_eq_zero
 
 set_option autoImplicit false

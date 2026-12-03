@@ -1,8 +1,14 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Data.FinEnum
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import Definitions.Def_RingTheory_AffineDilatation
 import Theorems.Thm_AffineDilatation_nonempty_algHom_and_subsingleton_of_isSMulRegular
 import Theorems.Thm_AffineDilatation_isSMulRegular_and_map_eq_span_singleton
-import P2M.Util
 namespace P2MW.S_AffineDilatation_nonempty_algEquiv_tensorProduct_of_flat_of_map_eq
 
 set_option autoImplicit false

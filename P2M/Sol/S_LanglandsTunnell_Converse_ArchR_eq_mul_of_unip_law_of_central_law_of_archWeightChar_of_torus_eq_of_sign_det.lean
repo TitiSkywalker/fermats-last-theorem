@@ -6,6 +6,7 @@ import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
 import Definitions.Def_AutomorphicForm_ArchWeightChar
 import Definitions.Def_NumberField_TateGlobalZeta
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_Converse_ArchR_eq_mul_of_unip_law_of_central_law_of_archWeightChar_of_torus_eq_of_sign_det
 
 set_option autoImplicit false

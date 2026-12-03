@@ -1,7 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_AlgebraicCurve_Correspondence
-import P2M.Util
 import P2M.Sol.S_ModularCurve_XHDRModelAtP_ramificationIndexAlong_degeneracyEmb_pointEquivPlace_eq_one_of_formallyUnramified
 
 set_option autoImplicit false

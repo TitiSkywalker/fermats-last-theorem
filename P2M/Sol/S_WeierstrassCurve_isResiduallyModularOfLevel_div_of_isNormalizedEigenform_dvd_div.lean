@@ -1,6 +1,8 @@
 import Definitions.Def_FLTPrelim_ModularRep
 import Theorems.Thm_CuspForm_exists_isNormalizedEigenform_of_dvd
-import P2M.Util
+import Mathlib.Analysis.Complex.UnitDisc.Basic
+import Mathlib.NumberTheory.Pell
+import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 namespace P2MW.S_WeierstrassCurve_isResiduallyModularOfLevel_div_of_isNormalizedEigenform_dvd_div
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 

@@ -1,6 +1,4 @@
 import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.GroupTheory.GroupAction.Quotient
-import Mathlib.Data.Finite.Prod
 
 namespace ModularCurve
 

@@ -1,3 +1,8 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.CharP.Pi
+import Mathlib.Data.Int.Star
+import Mathlib.Order.Category.FinBddDistLat
+import Mathlib.RingTheory.WittVector.DiscreteValuationRing
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_CartierModule
@@ -9,9 +14,7 @@ import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
 import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
 import P2M.Sol.S_WittVector_exists_ringHom_forall_ghostComponent_eq_iterate_of_frobeniusLift
-import P2M.Sol.S_WittVector_coeff_eq_coeff_of_forall_ghostComponent_eq
 import Theorems.Thm_CerednikDrinfeld_FormalODModule_endAct_actEnd_eq_map_smul_of_frobenius_eq_of_isNilpotent
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_isCompl_gradedPiece_zero_one_of_isNilpotent
 
 set_option autoImplicit false

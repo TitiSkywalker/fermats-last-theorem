@@ -1,13 +1,9 @@
 import Definitions.Def_ModularCurve_ModularUnit
 import Definitions.Def_ModularForm_HeckeOperator
 import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import Mathlib.NumberTheory.ModularForms.LevelOne.Basic
-import Mathlib.Analysis.Complex.TaylorSeries
 import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
 import P2M.Sol.S_ModularCurve_hasSum_qParam_mul_laurent
 import P2M.Sol.S_ModularCurve_laurent_qParam_coeff_unique
-import P2M.Util
 namespace P2MW.S_ModularCurve_hasSum_modularUnitSeries_qParam
 
 set_option autoImplicit false

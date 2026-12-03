@@ -1,9 +1,24 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.Data.FinEnum
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import P2M.Sol.S_IsLocalRing_isAdicComplete_of_module_finite
 import P2M.Sol.S_HenselianLocalRing_of_isAdicComplete_maximalIdeal
 import P2M.Sol.S_HenselianLocalRing_exists_algHom_lift_of_etale
 import P2M.Sol.S_Algebra_FormallyUnramified_ext_of_isHausdorff
-import P2M.Util
 
 namespace P2MW.S_Algebra_Etale_exists_algEquiv_residue_eq_of_isLocalRing_of_isAdicComplete
 

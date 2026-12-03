@@ -1,7 +1,14 @@
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.CategoryTheory.Subobject.Lattice
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_HopfAlgebra_CartierDual
 import Theorems.Thm_CartierDual_exists_isIdempotentElem_eq_sum_single_of_coalgHom_addMonoidAlgebra
-import P2M.Util
 
 namespace P2MW.S_CoalgHom_addMonoidAlgebra_eq_of_mapAlgHom_residueField_comp_eq
 

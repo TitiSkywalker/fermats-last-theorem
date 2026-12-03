@@ -1,6 +1,5 @@
 import Mathlib
 import P2M.Sol.S_AdicCompletion_exists_isLocalRing_and_existsUnique_lift_of_isArtinianRing
-import P2M.Util
 
 namespace P2MW.S_AdicCompletion_finite_residueField_and_card_eq_of_isMaximal
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal

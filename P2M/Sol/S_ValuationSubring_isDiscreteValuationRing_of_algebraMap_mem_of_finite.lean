@@ -1,6 +1,6 @@
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
 import Mathlib
 import P2M.Sol.S_Subalgebra_isNoetherianRing_and_dimensionLEOne_of_isFractionRing_of_finite
-import P2M.Util
 
 namespace P2MW.S_ValuationSubring_isDiscreteValuationRing_of_algebraMap_mem_of_finite
 

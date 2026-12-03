@@ -1,3 +1,6 @@
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_ComplexPlaceDictionaryOf
 import P2M.Util

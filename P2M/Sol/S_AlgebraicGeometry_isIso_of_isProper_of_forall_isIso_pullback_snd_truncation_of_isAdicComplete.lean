@@ -1,7 +1,10 @@
+import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.Order.Category.Semilat
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ProjSpace
 import P2M.Sol.S_AlgebraicGeometry_isIso_of_isFinite_of_forall_isIso_pullback_snd_truncation_of_isAdicComplete
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_isIso_of_isProper_of_forall_isIso_pullback_snd_truncation_of_isAdicComplete
 
 set_option autoImplicit false

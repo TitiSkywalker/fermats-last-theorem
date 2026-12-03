@@ -1,7 +1,5 @@
 import Definitions.Def_CerednikDrinfeld_OmegaOrdAt
 import Theorems.Thm_CerednikDrinfeld_Omega_eq_zero_of_mem_holOn_affinoid_of_forall_v_sub_lt_imp_eq_zero
-import Mathlib
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Omega_bddAbove_setOf_coordSub_pow_dvd
 
 set_option autoImplicit false

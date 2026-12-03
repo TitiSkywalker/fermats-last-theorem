@@ -1,3 +1,7 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
 import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechCup
@@ -5,7 +9,6 @@ import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
 import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechOrdered
 import P2M.Sol.S_Equiv_Perm_exists_comp_succAbove_eq_succAbove_comp_and_sign_eq
 import P2M.Sol.S_Tuple_succAbove_sort_comp_succAbove_eq
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_od_oext
 
 set_option autoImplicit false

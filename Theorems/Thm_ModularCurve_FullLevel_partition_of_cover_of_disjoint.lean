@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_AlgebraicCurve_SemistableCharts
 import P2M.Util
 import P2M.Sol.S_ModularCurve_FullLevel_partition_of_cover_of_disjoint
 

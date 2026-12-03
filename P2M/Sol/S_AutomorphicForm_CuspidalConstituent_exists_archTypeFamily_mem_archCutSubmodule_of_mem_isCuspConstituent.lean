@@ -17,6 +17,7 @@ import Definitions.Def_AutomorphicForm_WhittakerModelLocal
 import Definitions.Def_AutomorphicForm_CuspidalConstituent
 import Definitions.Def_AutomorphicForm_ArchDerivCasimir
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_CuspidalConstituent_exists_archTypeFamily_mem_archCutSubmodule_of_mem_isCuspConstituent
 
 set_option autoImplicit false

@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import P2M.Util
 import P2M.Sol.S_ModularCurve_JZeroNeronObjectAtP_schemeHomOverComp_mul_torusPt_fibreRestrictAlong_of_torsion
 
 set_option autoImplicit false

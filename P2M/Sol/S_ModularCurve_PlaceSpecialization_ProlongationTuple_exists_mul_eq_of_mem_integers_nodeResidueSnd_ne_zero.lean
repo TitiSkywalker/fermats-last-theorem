@@ -1,6 +1,6 @@
+import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
 import Mathlib
 import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import P2M.Util
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_mul_eq_of_mem_integers_nodeResidueSnd_ne_zero
 
 set_option autoImplicit false

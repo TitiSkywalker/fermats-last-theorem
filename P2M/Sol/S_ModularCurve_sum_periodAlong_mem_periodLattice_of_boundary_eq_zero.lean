@@ -1,8 +1,10 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Combinatorics.SimpleGraph.Extremal.Turan
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodLattice
 import Definitions.Def_ModularCurve_PeriodMapBundled
 import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitive
-import P2M.Util
 namespace P2MW.S_ModularCurve_sum_periodAlong_mem_periodLattice_of_boundary_eq_zero
 
 noncomputable section

@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_GaloisRep_Flat
 import P2M.Sol.S_HopfAlgebra_exists_signTwist_linearEquiv_padicInt_of_odd
 import P2M.Sol.S_HopfAlgebra_exists_signTwist_withConv_mulEquiv_of_linearEquiv_padicInt
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_exists_signTwist_withConv_mulEquiv_padicInt_of_odd_of_not_isSquare
 

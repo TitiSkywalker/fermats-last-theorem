@@ -1,5 +1,4 @@
 import Definitions.Def_SchurMultiplierTrivial
-import Mathlib.Algebra.Group.Nat.Even
 import P2M.Util
 import P2M.Sol.S_Ihara_ker_pow_eq_one_of_stem
 

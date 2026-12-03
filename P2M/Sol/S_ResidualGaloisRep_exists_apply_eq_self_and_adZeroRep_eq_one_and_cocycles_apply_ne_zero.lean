@@ -1,3 +1,5 @@
+import Mathlib.NumberTheory.Cyclotomic.Gal
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
 import Definitions.Def_GaloisRep_AdZero
 import Definitions.Def_GroupCohomology_Selmer
@@ -7,7 +9,6 @@ import Theorems.Thm_ResidualGaloisRep_eq_zero_of_forall_map_adZeroRep_eq_smul
 import Theorems.Thm_Rep_dualTwist_of_invariants_eq_bot_of_forall_linearMap_eq_zero
 import Theorems.Thm_ResidualGaloisRep_baseChange_submodule_eq_bot_or_eq_top_of_forall_apply_eq_self
 import Theorems.Thm_ExtCitation_cycloChar_eq_one_of_apply_eq_self_of_isPrimitiveRoot
-import P2M.Util
 namespace P2MW.S_ResidualGaloisRep_exists_apply_eq_self_and_adZeroRep_eq_one_and_cocycles_apply_ne_zero
 attribute [-simp] ModularCurve.upperElem_zero ModularCurve.lowerElem_coe ModularCurve.lowerElem_zero ModularCurve.upperElem_coe ResidualGaloisRep.Equiv.mk.sizeOf_spec ResidualGaloisRep.Equiv.mk.injEq
 

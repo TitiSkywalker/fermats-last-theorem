@@ -1,9 +1,10 @@
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
 import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
 import Definitions.Def_AlgebraicCurve_Repartitions
 import Theorems.Thm_AlgebraicCurve_Place_taylorRem_eq_mul_inv_pow_of_forall_taylorCoeff_eq_zero
 import Theorems.Thm_AlgebraicCurve_Place_forall_lt_taylorCoeff_eq_zero_iff_le_ord
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_Place_taylorCoeff_ord_ne_zero
 
 set_option autoImplicit false

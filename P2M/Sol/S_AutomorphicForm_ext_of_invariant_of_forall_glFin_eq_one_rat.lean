@@ -1,7 +1,6 @@
 import Definitions.Def_LanglandsTunnell_DeltaLift
 import Definitions.Def_AdelicDock_LocalEmbedding
 import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_ext_of_invariant_of_forall_glFin_eq_one_rat
 
 set_option autoImplicit false

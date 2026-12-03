@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronObjectAtP_NeronExtension
-import P2M.Util
 import P2M.Sol.S_ModularCurve_JZeroNeronObjectAtP_exists_neronGlue
 attribute [-instance] NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_zp
 attribute [-simp] ModularCurve.coordOf_apply ModularCurve.coordOfEquiv_apply ModularCurve.diffChar_coe_apply ModularCurve.gramRangeBasisOf_coe ModularCurve.gramMatrixOf_apply

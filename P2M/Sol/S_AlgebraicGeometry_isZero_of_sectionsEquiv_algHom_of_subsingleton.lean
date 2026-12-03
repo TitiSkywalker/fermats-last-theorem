@@ -1,9 +1,12 @@
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
 import Definitions.Def_GaloisRep_Flat
 import P2M.Sol.S_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
 import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_isZero_of_sectionsEquiv_algHom_of_subsingleton
 
 set_option autoImplicit false

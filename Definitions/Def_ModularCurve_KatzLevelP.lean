@@ -1,3 +1,7 @@
+import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.Data.Pi.Interval
+import Mathlib.NumberTheory.NumberField.CMField
 import Mathlib
 import Definitions.Def_ModularForm_KatzLevelOne
 

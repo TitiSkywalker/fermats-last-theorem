@@ -1,6 +1,9 @@
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Computability.Reduce
+import Mathlib.Geometry.Manifold.Sheaf.Smooth
+import Mathlib.Order.SuccPred.Tree
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Polarisation_LocIsoOnBase_equivalence
 
 set_option autoImplicit false

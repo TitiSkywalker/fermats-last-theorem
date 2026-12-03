@@ -1,3 +1,4 @@
+import Mathlib.Algebra.CharP.MixedCharZero
 import Mathlib
 import Definitions.Def_GroupCohomology_Selmer
 import Definitions.Def_ModularCurve_SL2Elementary
@@ -6,7 +7,6 @@ import P2M.Sol.S_groupCohomology_subsingleton_H1_of_isUnit_card
 import P2M.Sol.S_groupCohomology_subsingleton_H1_of_subsingleton_H1_res_of_isUnit_index
 import P2M.Sol.S_groupCohomology_subsingleton_H1_dual_traceZero_twist_of_injective_of_not_nine_dvd_card
 import Theorems.Thm_groupCohomology_subsingleton_H1_dual_traceZero_of_toMatrix_eq_conj_specialLinearGroup_map
-import P2M.Util
 namespace P2MW.S_groupCohomology_H1pi_dualTwist_adjointTraceZero_eq_zero_of_finite_range
 
 set_option autoImplicit false

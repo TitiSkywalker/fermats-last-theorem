@@ -6,7 +6,6 @@ import Definitions.Def_NumberField_IdeleLocalInvariant
 import Definitions.Def_NumberField_PlaceTransport
 import Theorems.Thm_M4aHerbrand_exists_hom_res_decomp_ideles_adicCompletion_apply
 import Theorems.Thm_NumberField_PlaceTransport_stabilizer_eq_decomp
-import P2M.Util
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_NumberField_IdeleLocalInv_hasLocalInv_map_of_ringEquiv

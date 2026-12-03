@@ -1,8 +1,8 @@
-import Definitions.Def_ModularCurve_LevelOneGlueData
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import Definitions.Def_ModularCurve_NodeDepth
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
+import Definitions.Def_ModularCurve_JZeroSemistableSpecialization
+import Definitions.Def_ModularCurve_PlaceSpecialization
+import Definitions.Def_ModularCurve_NodeDescent
 import Definitions.Def_ModularCurve_ProlongationTuple
+import Definitions.Def_ModularCurve_NodeLocalizedPlaces
 set_option autoImplicit false
 
 noncomputable section

@@ -1,7 +1,5 @@
 import Definitions.Def_FLTPrelim_Modularity
 import P2M.Sol.S_WeierstrassCurve_Delta_ne_one_and_Delta_ne_neg_one
-import Mathlib.Data.Nat.Prime.Int
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_c4_ne_zero_and_c6_ne_zero_of_isSemistableModel
 
 namespace M4cP4E2

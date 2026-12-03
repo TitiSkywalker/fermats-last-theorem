@@ -1,9 +1,9 @@
 import Definitions.Def_EllipticCurve_FrobeniusTrace
+import Definitions.Def_FLTPrelim_Ramification
 import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
+import Mathlib.Algebra.Lie.Basic
 import P2M.Util
+import Mathlib.Algebra.Ring.Action.ConjAct
 namespace P2MW.S_ValuationSubring_isFrobeniusAt_of_forall_smul_sub_pow_mem
 
 set_option autoImplicit false

@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDifferentialsModL
-import P2M.Util
 import P2M.Sol.S_CuspForm_exists_isIntegralQExp_and_alSlash_of_mem_twoCuspIntegralSet
 
 set_option autoImplicit false

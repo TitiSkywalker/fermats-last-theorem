@@ -1,8 +1,15 @@
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+import Definitions.Def_GaloisRep_Residual
 import Definitions.Def_ModularCurve_JZeroTateModule
 import Theorems.Thm_AlgebraicCurve_Place_exists_equiv_comap_eq_and_ord_eq_and_deg_eq_of_ringEquiv
-import Mathlib
-import P2M.Util
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.Data.Num.Lemmas
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 namespace P2MW.S_AlgebraicCurve_Pic0_exists_equiv_addEquiv_mk_eq_and_smul_of_ringEquiv
 
 set_option autoImplicit false

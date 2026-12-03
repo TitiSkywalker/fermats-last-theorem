@@ -1,13 +1,6 @@
 import Definitions.Def_EllipticCurve_RubinSilverbergFamily
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.RingTheory.DedekindDomain.AdicValuation
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.Algebra.Polynomial.Lifts
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.Data.Nat.Prime.Int
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.Algebra.Algebra.Rat
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import P2M.Util
 namespace P2MW.S_RubinSilverberg_not_dvd_den_coeff
 

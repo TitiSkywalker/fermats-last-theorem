@@ -1,3 +1,5 @@
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_GradedOAlgebraToProj
 import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
@@ -5,7 +7,6 @@ import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Theorems.Thm_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_comp_projMap
 import Theorems.Thm_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_comp_of_commSq
 import P2M.Sol.S_AlgebraicGeometry_Proj_basicOpen_mul_eq_basicOpen_awayToSection
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_preimage_basicOpen_comp_projMap_eq
 
 set_option autoImplicit false

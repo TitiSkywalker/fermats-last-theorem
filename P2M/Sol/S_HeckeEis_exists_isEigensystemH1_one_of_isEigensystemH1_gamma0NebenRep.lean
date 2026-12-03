@@ -1,3 +1,6 @@
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.RingTheory.PiTensorProduct
 import Mathlib
 import Definitions.Def_Gamma0HeckeOperatorHom
 import Definitions.Def_Gamma0CoeffCohomology
@@ -10,7 +13,6 @@ import Theorems.Thm_HeckeEis_isEigensystemH1_of_isEigensystemH1_of_surjective
 import Theorems.Thm_HeckeEis_isEigensystemH1_or_of_isEigensystemH1_of_injective
 import Theorems.Thm_HeckeEis_isEigensystemH1_one_natCast_add_one
 import Theorems.Thm_HeckeEis_exists_isEigensystemH1_one_natCast_mul_of_isEigensystemH1_one_of_three_dvd
-import P2M.Util
 namespace P2MW.S_HeckeEis_exists_isEigensystemH1_one_of_isEigensystemH1_gamma0NebenRep
 
 set_option autoImplicit false

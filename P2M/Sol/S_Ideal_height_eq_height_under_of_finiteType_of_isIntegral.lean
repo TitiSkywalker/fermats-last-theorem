@@ -1,6 +1,25 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.CategoryTheory.Abelian.Basic
+import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.CategoryTheory.Preadditive.CommGrp_
+import Mathlib.Data.FinEnum
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.RepresentationTheory.Maschke
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.NoetherNormalization
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import P2M.Sol.S_Ideal_height_eq_height_under_of_isIntegrallyClosed_of_isIntegral
-import P2M.Util
 
 namespace P2MW.S_Ideal_height_eq_height_under_of_finiteType_of_isIntegral
 

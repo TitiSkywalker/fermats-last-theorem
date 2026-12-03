@@ -4,7 +4,6 @@ import Definitions.Def_TateCurve_KeystoneVocab
 import Theorems.Thm_TateCurve_ks17_D2_exports
 import Theorems.Thm_TateCurve_symAdd_sum_regional
 import Theorems.Thm_TateCurve_diffHyp_unconditional
-import P2M.Util
 namespace P2MW.S_TateCurve_symAdd_sum_allParams_unconditional
 attribute [-simp] WeierstrassCurve.Affine.Point.netCol_one WeierstrassCurve.Affine.Point.xOrZero_zero WeierstrassCurve.Affine.Point.netPairing_zero_right WeierstrassCurve.Affine.Point.netW20_some WeierstrassCurve.Affine.Point.netCol_zero WeierstrassCurve.Affine.Point.netPairing_zero_left WeierstrassCurve.Affine.Point.xOrZero_some WeierstrassCurve.Affine.Point.netW20_zero
 

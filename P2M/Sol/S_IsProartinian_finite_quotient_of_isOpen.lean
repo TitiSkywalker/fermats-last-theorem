@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_Deformations_IsProartinian
 import P2M.Sol.S_IsArtinianRing_finite_of_finite_residueField
-import P2M.Util
 namespace P2MW.S_IsProartinian_finite_quotient_of_isOpen
 
 universe u

@@ -1,4 +1,9 @@
-import Definitions.Def_CerednikDrinfeld_JPrimeTorsionDatum
+import Definitions.Def_CerednikDrinfeld_Ribbon
+import Definitions.Def_HeckeGalois_EichlerShimura
+import Definitions.Def_EllipticCurve_FrobeniusTrace
+import Definitions.Def_ModularCurve_ComponentGroup
+import Mathlib.NumberTheory.RamificationInertia.Galois
+import Mathlib.RepresentationTheory.Rep.Basic
 import Definitions.Def_Compat_Mathlib430
 
 set_option autoImplicit false

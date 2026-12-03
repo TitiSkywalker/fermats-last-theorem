@@ -1,7 +1,11 @@
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.GroupTheory.Schreier
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodMap
 import P2M.Sol.S_Matrix_SpecialLinearGroup_exists_addMonoidHom_conj_T_pow_minimalPeriod_eq_of_finsum_eq_zero
-import P2M.Util
 namespace P2MW.S_ModularCurve_Period_finrank_parabolicHoms_add_natCard_le_finrank_addMonoidHom_add_one
 
 set_option autoImplicit false

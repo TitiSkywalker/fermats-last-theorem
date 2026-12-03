@@ -1,4 +1,22 @@
 import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+import Mathlib.Analysis.Normed.Field.Instances
+import Mathlib.CategoryTheory.Countable
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.Order.Category.Semilat
+import Mathlib.Order.Grade
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
+import Mathlib.Topology.Category.Compactum
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.EMetricSpace.Paracompact
+import Mathlib.Topology.ExtremallyDisconnected
+import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
+import Mathlib.Topology.Order.Priestley
+import Mathlib.Topology.Separation.AlexandrovDiscrete
+import Mathlib.Topology.Separation.Lemmas
+import Mathlib.Topology.Separation.LinearUpperLowerSetTopology
+import Mathlib.Topology.UniformSpace.Uniformizable
 import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_pseudoUniformizer_isExhausted_of_isCompact
 

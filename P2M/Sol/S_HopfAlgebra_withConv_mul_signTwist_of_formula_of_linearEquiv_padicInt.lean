@@ -1,8 +1,16 @@
-import Definitions.Def_GaloisRep_Flat
+import Definitions.Def_GaloisRep_Residual
+import Definitions.Def_EllipticCurve_FrobeniusTrace
+import Definitions.Def_FLTPrelim_Modularity
+import Mathlib.RingTheory.Bialgebra.Convolution
+import Mathlib.RingTheory.Flat.Basic
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import P2M.Sol.S_HopfAlgebra_antipode_antipode
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.NumberTheory.Padics.PadicIntegers
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Theorems.Thm_HopfAlgebra_map_antipode_comul_of_isCocomm
-import P2M.Util
-import Mathlib
 
 namespace P2MW.S_HopfAlgebra_withConv_mul_signTwist_of_formula_of_linearEquiv_padicInt
 

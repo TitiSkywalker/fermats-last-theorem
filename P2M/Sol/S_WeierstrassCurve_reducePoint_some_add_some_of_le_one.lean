@@ -1,11 +1,24 @@
 import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
 import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.Tactic.LinearCombination
 import Definitions.Def_EllipticCurve_PointReduction
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Data.FinEnum
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.ModelTheory.Basic
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import P2M.Sol.S_WeierstrassCurve_valuation_le_one_of_equation
 import Theorems.Thm_WeierstrassCurve_reducePoint_some
 import Theorems.Thm_WeierstrassCurve_reducePoint_some_eq_zero_iff
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_reducePoint_some_add_some_of_le_one
 
 namespace WeierstrassCurve

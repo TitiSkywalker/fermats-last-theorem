@@ -1,8 +1,13 @@
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.NumberTheory.Cyclotomic.CyclotomicCharacter
 import Mathlib
 import Definitions.Def_GaloisRep_CompletionBridge
 import Definitions.Def_GroupCohomology_Kummer
 import Theorems.Thm_groupCohomology_Kummer_exists_kummerCocycle_eq_of_isMulCocycle1_of_level
-import P2M.Util
 namespace P2MW.S_PadicAlgCl_exists_kummer_datum_of_triangular_package
 
 set_option autoImplicit false

@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import P2M.Util
 import P2M.Sol.S_ModularCurve_JHNeronObjectAtP_schemeHomOverComp_torusFibre_degeneracyHom_eq_one
 
 set_option autoImplicit false

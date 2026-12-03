@@ -1,6 +1,7 @@
 import Mathlib
 import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
 import P2M.Sol.S_LanglandsTunnell_CubicInduction_integral_colHarmonic_pow_mul_gaussian_mul_fourierChar_fin_two
+import Lean
 import P2M.Util
 namespace P2MW.S_LanglandsTunnell_CubicInduction_integral_dualConfig_eq_of_detPow_colHarmonic_gaussian3
 

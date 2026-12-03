@@ -1,17 +1,19 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.GradedAlgebra.Noetherian
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_ModularCurve_FullLevelSemistableCovering
 import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
 import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 
 import Theorems.Thm_ModularCurve_mem_range_algebraMap_of_isAlgebraic_qExpFunctionFieldC
 import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import P2M.Util
 namespace P2MW.S_ModularCurve_FullLevel_exists_mem_asIdeal_and_residue_ne_zero_of_goodPt_twoChartIntegralModel_of_eq_three
 
 set_option autoImplicit false

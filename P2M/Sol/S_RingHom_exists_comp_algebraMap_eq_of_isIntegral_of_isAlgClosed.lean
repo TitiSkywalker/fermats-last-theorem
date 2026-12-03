@@ -1,7 +1,7 @@
 import Mathlib.RingTheory.Ideal.GoingUp
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import P2M.Util
-import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
+import Mathlib.LinearAlgebra.Dual.Lemmas
 
 namespace P2MW.S_RingHom_exists_comp_algebraMap_eq_of_isIntegral_of_isAlgClosed
 

@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
 import P2M.Sol.S_AlgebraicGeometry_IsClosedImmersion_existsUnique_comp_eq_of_range_subset_of_isReduced
-import P2M.Util
 namespace P2MW.S_ModularCurve_XHDRLevel_eq_comp_zero_of_isClosedImmersion_of_comp_fibreMap_eq_id
 
 set_option autoImplicit false

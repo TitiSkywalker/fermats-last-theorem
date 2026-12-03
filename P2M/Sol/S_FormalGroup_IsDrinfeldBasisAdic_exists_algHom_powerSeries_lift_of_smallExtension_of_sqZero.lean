@@ -1,3 +1,7 @@
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Order.Category.FinBddDistLat
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import Mathlib
 import Definitions.Def_FormalGroup_NSeries
 import Definitions.Def_FormalGroup_DrinfeldBasis
@@ -6,7 +10,6 @@ import Definitions.Def_IsLocalRing_SmallExtensionTangent
 import Definitions.Def_FormalGroup_FibreProductGluing
 import P2M.Sol.S_PowerSeries_existsUnique_algHom_apply_X_eq_of_isNilpotent
 import Theorems.Thm_FormalGroup_exists_lawIso_series_eq_of_isUnit_coeff_one
-import P2M.Util
 namespace P2MW.S_FormalGroup_IsDrinfeldBasisAdic_exists_algHom_powerSeries_lift_of_smallExtension_of_sqZero
 
 set_option autoImplicit false

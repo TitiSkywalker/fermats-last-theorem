@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKerPair
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import P2M.Util
 import P2M.Sol.S_ModularCurve_JZeroNeronObjectAtP_isFinite_schemeKerStr_kerPairLaw_special_and_finrank_le
 
 set_option autoImplicit false

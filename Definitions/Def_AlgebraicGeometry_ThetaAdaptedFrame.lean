@@ -1,4 +1,5 @@
 import Definitions.Def_AlgebraicGeometry_ThetaGroupAction
+import Definitions.Def_AlgebraicGeometry_FramedPolarisedAbelianScheme
 
 set_option autoImplicit false
 

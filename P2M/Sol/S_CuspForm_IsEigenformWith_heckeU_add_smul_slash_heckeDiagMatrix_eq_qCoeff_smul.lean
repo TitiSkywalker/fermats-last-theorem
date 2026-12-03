@@ -2,10 +2,12 @@ import Definitions.Def_CuspForm_PrimitiveFormGamma1
 import Definitions.Def_CuspForm_AdelicLiftGamma1
 import Definitions.Def_CuspForm_AdelicLift
 import Definitions.Def_CuspForm_Newforms
+import Definitions.Def_FreyPackage_LevelRaising
 import Definitions.Def_AutomorphicForm_CuspidalConstituent
 import Definitions.Def_ModularForm_HeckeOperator
 
 import Theorems.Thm_UpperHalfPlane_qCoeff_heckeU
+import Lean
 import Theorems.Thm_UpperHalfPlane_qCoeff_heckeT
 import Theorems.Thm_UpperHalfPlane_eq_of_forall_qCoeff_eq
 import Theorems.Thm_ModularForm_mdifferentiable_heckeU

@@ -1,7 +1,16 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.HahnSeries.Multiplication
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_AlgebraicCurve_RegularProlongation
 import Theorems.Thm_AlgebraicCurve_RegularProlongation_coeff_mem_of_aeval_mem_integers
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_mem_adjoin_iff_mem_integers_iff_of_transcendental_residue
 
 set_option autoImplicit false

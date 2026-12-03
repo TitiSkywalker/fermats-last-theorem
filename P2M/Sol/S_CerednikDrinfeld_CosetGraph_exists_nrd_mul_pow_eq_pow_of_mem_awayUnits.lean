@@ -1,9 +1,9 @@
+import Mathlib.Data.Int.Star
 import Mathlib
 import Definitions.Def_QuaternionAlgebra_Order
 import Definitions.Def_QuaternionAlgebra_ReducedNorm
 import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
 import Theorems.Thm_CerednikDrinfeld_CosetGraph_padicValRat_nrd_eq_zero_of_mem_awayUnits
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_CosetGraph_exists_nrd_mul_pow_eq_pow_of_mem_awayUnits
 
 set_option autoImplicit false

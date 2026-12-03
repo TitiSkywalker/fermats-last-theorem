@@ -1,3 +1,5 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.ModelTheory.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
 import Definitions.Def_ModularCurve_WeierstrassLevelComponents
@@ -6,7 +8,6 @@ import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
 import P2M.Sol.S_WeierstrassCurve_eval_prePsi_variableChange
 import P2M.Sol.S_WeierstrassCurve_eval_PsiSq_variableChange
 import P2M.Sol.S_WeierstrassCurve_eval_Phi_variableChange
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_IsCyclicGenKernel_variableChange
 
 set_option autoImplicit false

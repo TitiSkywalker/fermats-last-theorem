@@ -1,11 +1,13 @@
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Algebra.Polynomial.Degree.Lemmas
-import Mathlib.Algebra.Polynomial.BigOperators
-import Mathlib.Algebra.Polynomial.Eval.Degree
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
+import Mathlib.Algebra.Lie.Basic
+import Mathlib.Data.SetLike.Fintype
+import Mathlib.SetTheory.Ordinal.Arithmetic
+import Mathlib.SetTheory.Ordinal.Basic
 import P2M.Util
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.SimpUtil
+import Mathlib.Data.Fintype.Order
 
 namespace P2MW.S_Polynomial_exists_branch_near_root
 

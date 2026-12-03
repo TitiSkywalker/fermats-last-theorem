@@ -1,8 +1,8 @@
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
 import Definitions.Def_CuspForm_HeckeAlgebra
 import Definitions.Def_CuspForm_IntegralStructure
 import Definitions.Def_FLTPrelim_ModularRep
 import Theorems.Thm_WeierstrassCurve_isResiduallyModularOfLevel_iff_exists_ideal_heckeAlgebra
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_exists_residual_eigensystem_of_isResiduallyModularOfLevel
 
 noncomputable section

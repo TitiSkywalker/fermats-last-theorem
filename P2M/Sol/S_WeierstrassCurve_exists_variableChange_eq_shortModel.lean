@@ -1,7 +1,5 @@
 import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
 import Mathlib.Data.Int.ModEq
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FieldSimp
 import P2M.Util
 
 namespace P2MW.S_WeierstrassCurve_exists_variableChange_eq_shortModel

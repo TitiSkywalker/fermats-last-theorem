@@ -1,6 +1,6 @@
 import Mathlib
+import Definitions.Def_AlgebraicGeometry_PolarisationRosati
 import Definitions.Def_CerednikDrinfeld_QMStructureOnPolarised
-import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_QM_pushPt_act_eq_nsmul_mul_pushPt_act_star_pushPt_act_of_eq_smul_one_add_star_mul
 
 set_option autoImplicit false

@@ -1,5 +1,22 @@
-import Definitions.Def_AlgebraicGeometry_FramedPolarisedAbelianScheme
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
+import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.Analysis.Normed.Unbundled.AlgebraNorm
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
+import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
+import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+import Definitions.Def_JacJ1Iface
 import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_setOf_finComb_injective_and_forall_torsion_exists_baseChange_eq_preimage
 

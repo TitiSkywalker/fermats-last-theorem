@@ -1,6 +1,9 @@
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Sheaves.Presheaf
 import Mathlib
 import P2M.Sol.S_Algebra_IsPushout_slice_ext_and_exists_of_flat
-import P2M.Util
 
 namespace P2MW.S_Algebra_IsPushout_exists_algHom_slice_eq_of_flat
 

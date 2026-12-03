@@ -1,6 +1,4 @@
 import Mathlib.NumberTheory.NumberField.Discriminant.Different
-import Mathlib.RingTheory.DedekindDomain.Different
-import Mathlib.RingTheory.Localization.Integral
 import P2M.Util
 
 namespace P2MW.S_NumberField_finrank_eq_one_of_forall_isUnramifiedAt

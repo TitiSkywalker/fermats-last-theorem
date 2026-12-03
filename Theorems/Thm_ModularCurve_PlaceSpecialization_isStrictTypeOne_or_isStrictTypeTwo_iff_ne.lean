@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_LevelOneGlueData
-import P2M.Util
 import P2M.Sol.S_ModularCurve_PlaceSpecialization_isStrictTypeOne_or_isStrictTypeTwo_iff_ne
 
 open AlgebraicCurve ModularCurve

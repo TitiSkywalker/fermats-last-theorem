@@ -3,7 +3,6 @@ import Definitions.Def_ModularCurve_DRModelPackage
 import Definitions.Def_ModularCurve_ProlongationTuple
 import Definitions.Def_ModularCurve_NodeLocalizedPlaces
 import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
-import P2M.Util
 import P2M.Sol.S_ModularCurve_DRModelPackage_not_isClosed_of_forall_stalk_mem_integersFst
 
 set_option autoImplicit false

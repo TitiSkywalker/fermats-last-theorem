@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ResolvedModelGlueComponents
 import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
-import Definitions.Def_ModularCurve_DRModelPackage
 import Definitions.Def_MvPolynomial_CrossingResolutionScheme
 import Definitions.Def_MvPolynomial_CrossingResolutionFibrePoints
 

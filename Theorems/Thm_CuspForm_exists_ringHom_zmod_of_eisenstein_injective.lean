@@ -1,6 +1,5 @@
 import Definitions.Def_HeckeGalois_EichlerShimura
 import Definitions.Def_ModularCurve_HeckeProj
-import P2M.Util
 import P2M.Sol.S_CuspForm_exists_ringHom_zmod_of_eisenstein_injective
 
 open ModularCurve

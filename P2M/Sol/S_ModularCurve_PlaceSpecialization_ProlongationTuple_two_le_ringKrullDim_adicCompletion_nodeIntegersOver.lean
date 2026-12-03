@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_NodeLocalizedPlaces
 import P2M.Sol.S_IsLocalRing_two_le_ringKrullDim_adicCompletion_of_two_le
-import P2M.Util
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_two_le_ringKrullDim_adicCompletion_nodeIntegersOver
 set_option autoImplicit false
 open AlgebraicCurve IsLocalRing ModularCurve

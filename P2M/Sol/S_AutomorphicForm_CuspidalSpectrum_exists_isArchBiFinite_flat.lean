@@ -1,5 +1,6 @@
 import Definitions.Def_AutomorphicForm_CuspidalSpectrumSubrep
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_CuspidalSpectrum_exists_isArchBiFinite_flat
 
 set_option autoImplicit false

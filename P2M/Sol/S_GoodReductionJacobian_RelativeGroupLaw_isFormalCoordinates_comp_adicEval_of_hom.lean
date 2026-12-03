@@ -1,8 +1,12 @@
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.Category.PartOrdEmb
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
 import Definitions.Def_MvFormalGroup_PointsV2
 import Theorems.Thm_MvFormalGroup_nilEval_eq_adicEval_of_pow_succ_eq_bot
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_isFormalCoordinates_comp_adicEval_of_hom
 
 set_option autoImplicit false

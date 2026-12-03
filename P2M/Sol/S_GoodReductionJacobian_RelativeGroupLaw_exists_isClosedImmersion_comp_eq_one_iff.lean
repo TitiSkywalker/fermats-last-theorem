@@ -1,3 +1,4 @@
+import Mathlib.GroupTheory.IsPerfect
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw

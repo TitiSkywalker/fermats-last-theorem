@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_NumberField_TateGlobalZeta
 import Definitions.Def_NumberField_IdeleBox
 import P2M.Util
+import Lean
 namespace P2MW.S_NumberField_TateGlobal_apply_eq_one_of_forall_isUnramifiedCharAt_of_continuous
 set_option autoImplicit false
 set_option maxHeartbeats 1600000

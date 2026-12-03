@@ -1,11 +1,11 @@
 import Definitions.Def_FLTPrelim_ModularRep
-import Definitions.Def_CuspForm_Newforms
+import Mathlib.NumberTheory.NumberField.Basic
+import Mathlib.Algebra.Quandle
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.ModelTheory.Graph
 import Definitions.Def_CuspForm_HeckeAlgebra
 import Theorems.Thm_CuspForm_isNormalizedEigenform_iff_heckeT
 import Theorems.Thm_CuspForm_moduleFinite_heckeAlgebra_two
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_exists_ideal_heckeAlgebra_of_isNormalizedEigenform
 attribute [-simp] PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU
 

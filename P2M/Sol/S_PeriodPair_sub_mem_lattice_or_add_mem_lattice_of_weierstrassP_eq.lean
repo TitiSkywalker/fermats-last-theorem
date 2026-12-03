@@ -1,8 +1,7 @@
+import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
 import Mathlib
 import Definitions.Def_PeriodPair_Uniformization
 import Theorems.Thm_PeriodPair_isUniformization_toPoint
-import Theorems.Thm_PeriodPair_discriminant_ne_zero
-import P2M.Util
 
 namespace P2MW.S_PeriodPair_sub_mem_lattice_or_add_mem_lattice_of_weierstrassP_eq
 

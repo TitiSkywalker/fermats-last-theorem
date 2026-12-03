@@ -1,6 +1,7 @@
 import Definitions.Def_AutomorphicForm_TwistedOrbital
 import Definitions.Def_AutomorphicForm_BaseChangePlaces
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_unitsMap_sigmaTensor_eq_self_iff_mem_range_unitsMap_includeRight
 
 set_option autoImplicit false

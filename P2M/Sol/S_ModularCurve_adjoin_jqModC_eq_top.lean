@@ -1,6 +1,8 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import Definitions.Def_ModularCurve_X0ModL
-import P2M.Util
 namespace P2MW.S_ModularCurve_adjoin_jqModC_eq_top
 
 set_option autoImplicit false

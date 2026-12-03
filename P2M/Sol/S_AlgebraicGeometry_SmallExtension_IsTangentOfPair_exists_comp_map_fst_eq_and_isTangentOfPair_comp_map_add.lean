@@ -1,3 +1,19 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Analysis.Normed.Algebra.TrivSqZeroExt
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_isPushout_specMap_of_isPullback_of_surjective_of_isNilpotent
 import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
@@ -5,7 +21,6 @@ import Definitions.Def_AlgebraicGeometry_SquareZeroRelTangent
 import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
 import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPair
 import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_SmallExtension_IsTangentOfPair_exists_comp_map_fst_eq_and_isTangentOfPair_comp_map_add
 
 set_option autoImplicit false

@@ -1,16 +1,9 @@
 import P2M.Sol.S_Polynomial_exists_approximants_at_infty
 import P2M.Sol.S_Polynomial_exists_branch_near_root
 import P2M.Sol.S_exists_polynomial_eq_on_arithProg
-import Mathlib.Algebra.Polynomial.Degree.Lemmas
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.FieldTheory.Separable
 import Mathlib.RingTheory.Polynomial.RationalRoot
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.Algebra.Order.Floor.Defs
-import P2M.Util
 
 namespace P2MW.S_Polynomial_exists_forall_not_isRoot_of_weighted
 

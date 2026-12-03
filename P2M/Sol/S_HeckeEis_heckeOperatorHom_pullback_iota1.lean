@@ -1,7 +1,6 @@
 import Definitions.Def_Gamma0HeckeOperatorHom
 import Definitions.Def_IharaIota
 import Mathlib.RingTheory.Int.Basic
-import Mathlib.RingTheory.PrincipalIdealDomain
 import P2M.Util
 namespace P2MW.S_HeckeEis_heckeOperatorHom_pullback_iota1
 

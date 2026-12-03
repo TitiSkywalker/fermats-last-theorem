@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_GaloisRep_Residual
 import P2M.Util
 import P2M.Sol.S_ResidualGaloisRep_baseChange_submodule_eq_bot_or_eq_top_of_forall_apply_eq_self
+import Definitions.Def_GaloisRep_ResidualEquiv
 attribute [-simp] ResidualGaloisRep.Equiv.mk.sizeOf_spec ResidualGaloisRep.Equiv.mk.injEq
 
 set_option autoImplicit false

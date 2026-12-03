@@ -1,6 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_ThetaAdaptedFrame
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import P2M.Util
+import Definitions.Def_AlgebraicGeometry_ThetaGroupAction
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Data.FinEnum
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
+import Definitions.Def_AlgebraicGeometry_PolarisedAbelianSchemeOfType
 namespace P2MW.S_AlgebraicGeometry_Polarisation_SchrodingerFrame_exists_sigma_eq_baseScalar_smul_of_isUnit
 
 set_option autoImplicit false

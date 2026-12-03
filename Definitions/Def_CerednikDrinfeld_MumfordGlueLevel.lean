@@ -1,4 +1,7 @@
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
+import Mathlib.AlgebraicGeometry.Morphisms.Flat
+import Mathlib.AlgebraicGeometry.Morphisms.Separated
+import Mathlib.Combinatorics.Quiver.ReflQuiver
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
 
 set_option autoImplicit false

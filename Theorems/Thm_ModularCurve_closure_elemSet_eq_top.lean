@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_SL2Elementary
-import Mathlib.Data.ZMod.Basic
 import P2M.Util
 import P2M.Sol.S_ModularCurve_closure_elemSet_eq_top
 

@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDifferentialsModL
-import P2M.Util
 namespace P2MW.S_ModularCurve_genDiffModL_dia_inv_smul_D
 
 set_option autoImplicit false

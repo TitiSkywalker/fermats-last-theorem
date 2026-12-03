@@ -1,13 +1,15 @@
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_GroupCohomology_ContinuousUnramified
 import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
 import Definitions.Def_FieldTheory_RatAlgClosureGalois
-import Definitions.Def_FLTPrelim_Ramification
 import Theorems.Thm_ValuationSubring_exists_liesOverPrime_algebraicClosure_rat
 import Theorems.Thm_IntermediateField_IsUnramifiedOutside_normalClosure
 import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_cycloChar_ne_one
-import P2M.Util
 namespace P2MW.S_groupCohomology_continuousH2S_ofChar_cycloChar_eq_zero_of_not_mem
 
 set_option autoImplicit false

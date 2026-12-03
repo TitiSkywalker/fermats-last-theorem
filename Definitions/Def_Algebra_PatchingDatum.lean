@@ -1,6 +1,15 @@
 import Mathlib.RingTheory.MvPowerSeries.Basic
-import Mathlib.RingTheory.Ideal.Maps
-import Mathlib.RingTheory.Ideal.Operations
+import Lean.Elab.Tactic.Omega.Frontend
+import Mathlib.RingTheory.Ideal.Span
+import Lean.Elab.Tactic.FalseOrByContra
+import Lean.Elab.Tactic.Omega.Core
+import Mathlib.Algebra.Ring.Idempotent
+import Mathlib.RingTheory.Ideal.Lattice
+import Mathlib.Tactic.Ring
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 
 structure Algebra.PatchingLevel (𝒪 : Type) [CommRing 𝒪] (r : ℕ) (R : Type) [CommRing R]
     [Algebra 𝒪 R] (M : Type) [AddCommGroup M] [Module R M]

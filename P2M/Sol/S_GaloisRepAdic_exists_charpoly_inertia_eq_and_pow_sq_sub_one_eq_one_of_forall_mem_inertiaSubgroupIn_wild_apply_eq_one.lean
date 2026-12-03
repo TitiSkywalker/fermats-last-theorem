@@ -1,8 +1,11 @@
 import Definitions.Def_GaloisRep_Adic
 import Theorems.Thm_ValuationSubring_exists_algEquiv_conj_mul_pow_inv_wild_of_liesOverPrime
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.ModelTheory.Basic
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.PiTensorProduct
 import P2M.Sol.S_MonoidHom_charpoly_apply_mul_mul_inv
 import P2M.Sol.S_LinearMap_charpoly_of_finrank_eq_two
-import P2M.Util
 namespace P2MW.S_GaloisRepAdic_exists_charpoly_inertia_eq_and_pow_sq_sub_one_eq_one_of_forall_mem_inertiaSubgroupIn_wild_apply_eq_one
 
 set_option autoImplicit false

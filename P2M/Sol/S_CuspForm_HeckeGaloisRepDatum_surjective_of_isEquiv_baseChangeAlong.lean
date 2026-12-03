@@ -1,8 +1,9 @@
 import Definitions.Def_CuspForm_HeckeGaloisRepDatum
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Tactic.ENatToNat
 import Theorems.Thm_GaloisRepAdic_charpoly_baseChangeAlong
 import Theorems.Thm_GaloisRepAdic_charpoly_eq_of_isEquiv
 import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_rat
-import P2M.Util
 namespace P2MW.S_CuspForm_HeckeGaloisRepDatum_surjective_of_isEquiv_baseChangeAlong
 
 open Polynomial

@@ -5,14 +5,6 @@ import Theorems.Thm_WeierstrassProjModel_sixU_toE_over
 import Theorems.Thm_WeierstrassProjModel_projModelStrCR_smoothOfRelativeDimension_one
 import Theorems.Thm_WeierstrassProjModel_kw_hgi_geometricallyIntegral_of_baseChangeIso
 import Theorems.Thm_WeierstrassProjModel_projModel_pullback_iso_baseChange
-import Mathlib.RingTheory.Noetherian.Defs
-import Mathlib.AlgebraicGeometry.FunctionField
-import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
-import Mathlib.AlgebraicGeometry.Geometrically.Integral
-import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Point
-import Mathlib.AlgebraicGeometry.Limits
-import P2M.Util
 namespace P2MW.S_WeierstrassProjModel_kw_lrThird_toE3_compat_of_isDomain
 
 set_option Elab.async false

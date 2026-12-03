@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
 import Definitions.Def_AlgebraicGeometry_RelPicardPullback
 import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import P2M.Util
 import P2M.Sol.S_ModularCurve_XHDRModelAtP_isFinite_flat_finrank_curveChange_heckeDegeneracy_rat
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
 attribute [-simp] ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul

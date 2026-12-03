@@ -2,23 +2,11 @@ import Mathlib.RingTheory.MvPowerSeries.Inverse
 import Mathlib.RingTheory.AdicCompletion.Noetherian
 import Mathlib.RingTheory.DiscreteValuationRing.Basic
 import Mathlib.RingTheory.Ideal.Cotangent
-import Mathlib.RingTheory.Length
-import Mathlib.RingTheory.FiniteLength
-import Mathlib.RingTheory.Nakayama
 import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.Matrix.Adjugate
 import Mathlib.LinearAlgebra.Quotient.Pi
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.LinearAlgebra.FreeModule.Finite.Quotient
-import Mathlib.RingTheory.Artinian.Module
-import Mathlib.RingTheory.Ideal.Over
 import Mathlib.RingTheory.Ideal.Quotient.Noetherian
-import Mathlib.RingTheory.LocalRing.RingHom.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Defs
-import Mathlib.RingTheory.Finiteness.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Data.Matrix.Block
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import P2M.Sol.S_MvPowerSeries_quotient_mk_det_mem_of_ne_bot
 import P2M.Sol.S_MvPowerSeries_isNoetherianRing_of_finite
 import P2M.Sol.S_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
@@ -26,12 +14,7 @@ import P2M.Sol.S_MvPowerSeries_exists_algHom_apply_X_eq
 import P2M.Sol.S_MvPowerSeries_algHom_surjective_of_apply_X_eq
 import P2M.Sol.S_IsLocalRing_isAdicComplete_map_maximalIdeal_quotient
 import P2M.Sol.S_Algebra_exists_presentation_of_residueField
-import P2M.Sol.S_AlgHom_injective_of_surjective_of_ker_le_map_maximalIdeal
-import P2M.Util
-import Mathlib.RingTheory.MvPowerSeries.Basic
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.RingTheory.TensorProduct.Basic
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+import Mathlib.LinearAlgebra.Dual.Lemmas
 
 namespace P2MW.S_AlgHom_bijective_and_exists_presentation_of_length_cotangent_le
 

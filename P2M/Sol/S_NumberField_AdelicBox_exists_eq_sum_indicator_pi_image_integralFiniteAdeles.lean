@@ -1,6 +1,5 @@
 import Definitions.Def_NumberField_AdelicBox
 import Theorems.Thm_NumberField_AdelicBox_exists_eq_sum_indicator_image_integralFiniteAdeles
-import P2M.Util
 namespace P2MW.S_NumberField_AdelicBox_exists_eq_sum_indicator_pi_image_integralFiniteAdeles
 
 set_option autoImplicit false

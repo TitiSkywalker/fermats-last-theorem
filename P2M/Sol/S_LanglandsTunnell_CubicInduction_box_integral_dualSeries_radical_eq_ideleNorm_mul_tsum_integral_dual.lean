@@ -1,5 +1,6 @@
 import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
 import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
+import Lean
 import P2M.Util
 namespace P2MW.S_LanglandsTunnell_CubicInduction_box_integral_dualSeries_radical_eq_ideleNorm_mul_tsum_integral_dual
 

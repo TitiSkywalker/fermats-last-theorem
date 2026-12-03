@@ -1,9 +1,10 @@
+import Mathlib.CategoryTheory.Groupoid.Discrete
 import Mathlib
 import Definitions.Def_JacJ1Iface
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
 import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
+import Lean
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_isClosedImmersion_lfp_chart_iff_of_descent
 

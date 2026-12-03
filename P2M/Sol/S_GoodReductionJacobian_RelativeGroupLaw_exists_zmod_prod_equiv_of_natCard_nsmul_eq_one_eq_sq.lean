@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
 import P2M.Sol.S_AddCommGroup_nonempty_zmod_prod_addEquiv_torsionBy_of_card_torsionBy_eq_sq
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_zmod_prod_equiv_of_natCard_nsmul_eq_one_eq_sq
 
 set_option autoImplicit false

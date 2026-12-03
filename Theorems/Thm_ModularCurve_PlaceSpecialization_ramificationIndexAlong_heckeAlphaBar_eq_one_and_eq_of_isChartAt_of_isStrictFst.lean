@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_ChartSemicontinuity
-import P2M.Util
 import P2M.Sol.S_ModularCurve_PlaceSpecialization_ramificationIndexAlong_heckeAlphaBar_eq_one_and_eq_of_isChartAt_of_isStrictFst
 
 set_option autoImplicit false

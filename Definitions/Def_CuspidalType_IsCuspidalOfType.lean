@@ -1,10 +1,6 @@
 import Mathlib.RepresentationTheory.Subrepresentation
 import Mathlib.LinearAlgebra.Projectivization.Action
 import Mathlib.LinearAlgebra.Projectivization.Cardinality
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.Charpoly.Basic
-import Mathlib.LinearAlgebra.Dimension.Free
 import Mathlib.FieldTheory.Finite.GaloisField
 import Definitions.Def_Compat_Mathlib430
 

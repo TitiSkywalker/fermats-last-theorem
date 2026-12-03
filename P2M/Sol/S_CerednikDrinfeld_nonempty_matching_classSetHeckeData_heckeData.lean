@@ -1,8 +1,6 @@
 import Definitions.Def_ModularCurve_SSDegeneracyHecke
 import Definitions.Def_CerednikDrinfeld_ClassSetGraph
 import Theorems.Thm_ModularCurve_SSLevelDatum_degeneracyData_b_eq_a_atkinLehnerPerm
-import Mathlib
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_nonempty_matching_classSetHeckeData_heckeData
 
 set_option autoImplicit false

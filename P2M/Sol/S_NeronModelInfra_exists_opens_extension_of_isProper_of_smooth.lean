@@ -1,8 +1,8 @@
+import Mathlib.AlgebraicGeometry.Sites.Proetale
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 import Theorems.Thm_NeronModelInfra_exists_nhds_extension_of_isProper_of_smooth
 import Theorems.Thm_NeronModelInfra_genericFibreRestrict_injective_of_flat_of_isSeparated
-import P2M.Util
 namespace P2MW.S_NeronModelInfra_exists_opens_extension_of_isProper_of_smooth
 
 set_option autoImplicit false

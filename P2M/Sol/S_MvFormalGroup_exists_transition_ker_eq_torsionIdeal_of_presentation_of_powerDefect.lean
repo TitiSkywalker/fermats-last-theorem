@@ -1,3 +1,8 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.RingTheory.PiTensorProduct
 import Mathlib
 import Definitions.Def_PDivisibleGroup_Basic
 import Definitions.Def_MvFormalGroup_BasicV2
@@ -8,7 +13,6 @@ import Theorems.Thm_MvFormalGroup_adicEval_add_sub_adicEval_sub_sum_mul_mem_span
 import Theorems.Thm_MvFormalGroup_algHom_apply_eq_adicEval_of_forall_apply_X_mem_radical
 import P2M.Sol.S_IsAdicComplete_exists_isDomain_isDiscreteValuationRing_of_span_natCast_isMaximal
 import P2M.Sol.S_IsAdicComplete_of_module_finite_free_span_natCast
-import P2M.Util
 namespace P2MW.S_MvFormalGroup_exists_transition_ker_eq_torsionIdeal_of_presentation_of_powerDefect
 
 set_option autoImplicit false

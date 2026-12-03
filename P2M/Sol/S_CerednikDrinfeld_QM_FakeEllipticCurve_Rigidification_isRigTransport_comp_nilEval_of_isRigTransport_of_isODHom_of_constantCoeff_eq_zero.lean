@@ -1,6 +1,7 @@
 import Definitions.Def_CerednikDrinfeld_QMRigidification
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
 import Theorems.Thm_MvFormalGroup_nilEval_subst_of_mem
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_isRigTransport_comp_nilEval_of_isRigTransport_of_isODHom_of_constantCoeff_eq_zero
 
 set_option autoImplicit false

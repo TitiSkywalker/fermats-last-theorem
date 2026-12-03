@@ -1,5 +1,6 @@
 import Definitions.Def_AutomorphicForm_TwistedOrbital
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_isNormOf_of_normString_eq_toTensorGL
 
 set_option autoImplicit false

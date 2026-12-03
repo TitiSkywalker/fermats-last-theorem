@@ -1,8 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelPicardAbelJacobiFamily
 import Theorems.Thm_AlgebraicGeometry_RelPicard_nonempty_ajFamily_fibre_iso
-import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_isInvertible_I
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_RelPicard_isAlgEquivZero_pointSubBasepoint
 
 set_option autoImplicit false

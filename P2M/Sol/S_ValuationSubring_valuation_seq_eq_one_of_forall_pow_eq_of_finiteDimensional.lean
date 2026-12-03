@@ -1,11 +1,7 @@
 import Mathlib.RingTheory.Valuation.ValuationSubring
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.FieldTheory.IntermediateField.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.NumberTheory.NumberField.Basic
 import Mathlib.RingTheory.DedekindDomain.Dvr
-import Mathlib.RingTheory.Localization.LocalizationLocalization
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
 import Mathlib.RingTheory.Valuation.Integral
 import P2M.Util
 

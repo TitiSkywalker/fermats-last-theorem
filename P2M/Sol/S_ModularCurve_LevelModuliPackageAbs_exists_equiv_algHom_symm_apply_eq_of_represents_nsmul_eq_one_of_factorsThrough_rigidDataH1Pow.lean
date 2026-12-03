@@ -1,7 +1,5 @@
 import Mathlib
 import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_FormalGroup_PointTransport
 import Definitions.Def_WeierstrassCurve_FormalGroupLaw
 import Definitions.Def_WeierstrassCurve_ProjModel
 import Definitions.Def_ModularCurve_LevelModuliPackage
@@ -18,7 +16,6 @@ import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
 import Definitions.Def_ModularCurve_WeierstrassH1Pow
 
 import P2M.Sol.S_IsLocalRing_residueMap_comp_algHom_eq_of_surjective
-import P2M.Util
 namespace P2MW.S_ModularCurve_LevelModuliPackageAbs_exists_equiv_algHom_symm_apply_eq_of_represents_nsmul_eq_one_of_factorsThrough_rigidDataH1Pow
 
 set_option autoImplicit false

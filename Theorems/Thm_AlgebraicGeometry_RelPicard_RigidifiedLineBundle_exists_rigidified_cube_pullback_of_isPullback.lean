@@ -3,7 +3,6 @@ import Definitions.Def_JacJ1Iface
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Definitions.Def_AlgebraicGeometry_PolarisationRosati
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawProd
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_rigidified_cube_pullback_of_isPullback
 
 set_option autoImplicit false

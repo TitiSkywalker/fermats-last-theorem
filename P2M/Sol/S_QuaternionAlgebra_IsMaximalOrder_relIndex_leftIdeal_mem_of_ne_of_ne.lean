@@ -1,9 +1,9 @@
+import Mathlib.Data.Seq.Defs
 import Mathlib
 import Definitions.Def_QuaternionAlgebra_EichlerOrder
 import Definitions.Def_QuaternionAlgebra_ReducedNorm
 import Definitions.Def_CerednikDrinfeld_ShimuraCurve
 import Theorems.Thm_QuaternionAlgebra_exists_linearMap_matrix_zmod_of_isMaximalOrder_of_ne
-import P2M.Util
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_relIndex_leftIdeal_mem_of_ne_of_ne
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 

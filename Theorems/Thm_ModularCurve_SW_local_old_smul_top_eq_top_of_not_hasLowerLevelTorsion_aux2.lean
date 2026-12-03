@@ -4,8 +4,6 @@ import Definitions.Def_ModularCurve_ToricMonodromyPart
 import Definitions.Def_ModularCurve_ToricDescentData
 import Definitions.Def_ModularCurve_ComponentGroupHecke
 import Definitions.Def_ModularCurve_SSDegeneracyHecke
-import Definitions.Def_ModularCurve_MazurPrincipleCore
-import P2M.Util
 import P2M.Sol.S_ModularCurve_SW_local_old_smul_top_eq_top_of_not_hasLowerLevelTorsion_aux2
 
 set_option autoImplicit false

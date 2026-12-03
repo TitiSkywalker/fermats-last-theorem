@@ -1,6 +1,7 @@
 import Definitions.Def_M4aHerbrand_IdeleClassVocab
 import Definitions.Def_M4aHerbrand_AdeleBaseChange
 import Definitions.Def_M4aHerbrand_GenuineTensorEquiv
+import Mathlib.AlgebraicGeometry.FunctionField
 import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
 
 set_option autoImplicit false

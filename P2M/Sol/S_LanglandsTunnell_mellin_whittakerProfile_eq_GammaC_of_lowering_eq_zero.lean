@@ -1,9 +1,5 @@
 import Mathlib.Analysis.MellinTransform
 import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deriv
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Analysis.Calculus.MeanValue
 import P2M.Util
 
 namespace P2MW.S_LanglandsTunnell_mellin_whittakerProfile_eq_GammaC_of_lowering_eq_zero

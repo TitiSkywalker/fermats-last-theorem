@@ -1,11 +1,8 @@
 import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib.RingTheory.Bialgebra.Convolution
-import Mathlib.RingTheory.Bialgebra.Equiv
 import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
-import Mathlib.Algebra.MonoidAlgebra.Basic
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels
 import Mathlib.Algebra.Category.Grp.Limits
-import Mathlib.CategoryTheory.Limits.FunctorCategory.Basic
 import Mathlib.CategoryTheory.Abelian.FunctorCategory
 import Definitions.Def_AlgebraicGeometry_FppfKummerProp17
 import P2M.Util

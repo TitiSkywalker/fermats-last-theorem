@@ -1,4 +1,5 @@
 import Definitions.Def_LocalLanglands_HeckeCosetLocal
+import Mathlib.Algebra.Category.CommBialgCat
 import Definitions.Def_LocalLanglands_HeckeCosetSystem
 import Definitions.Def_DedekindDomain_Completion_BaseChange
 import P2M.Util

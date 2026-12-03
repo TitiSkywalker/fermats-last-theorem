@@ -1,5 +1,6 @@
 import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_mk_sphericalTorusValue_mul_coe_eq_one_and_hasSum
 
 set_option autoImplicit false

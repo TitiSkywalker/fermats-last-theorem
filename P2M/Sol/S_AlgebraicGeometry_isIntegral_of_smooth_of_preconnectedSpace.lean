@@ -1,8 +1,9 @@
+import Mathlib.AlgebraicGeometry.Morphisms.Proper
+import Mathlib.CategoryTheory.GradedObject
+import Mathlib.CategoryTheory.Groupoid.Discrete
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
 import P2M.Sol.S_AlgebraicGeometry_isIntegral_of_isLocallyNoetherian_of_connectedSpace_of_forall_isDomain_stalk
-import P2M.Sol.S_IsRegularLocalRing_isDomain
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_isIntegral_of_smooth_of_preconnectedSpace
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply

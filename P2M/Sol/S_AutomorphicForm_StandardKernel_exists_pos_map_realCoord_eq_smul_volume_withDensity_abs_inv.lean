@@ -1,7 +1,17 @@
 import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Function.Jacobian
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.Topology.Category.LightProfinite.Basic
+import Mathlib.Topology.Category.TopCat.Monoidal
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.Order.Completion
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_StandardKernel_exists_pos_map_realCoord_eq_smul_volume_withDensity_abs_inv
 

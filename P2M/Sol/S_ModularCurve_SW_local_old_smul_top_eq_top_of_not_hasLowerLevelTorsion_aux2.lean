@@ -1,11 +1,10 @@
+import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import Mathlib
 import Definitions.Def_ModularCurve_HeckeModule
 import Definitions.Def_ModularCurve_ToricMonodromyPart
-import Definitions.Def_ModularCurve_ToricDescentData
 import Definitions.Def_ModularCurve_ComponentGroupHecke
 import Definitions.Def_ModularCurve_SSDegeneracyHecke
 import Definitions.Def_ModularCurve_MazurPrincipleCore
-import P2M.Util
 namespace P2MW.S_ModularCurve_SW_local_old_smul_top_eq_top_of_not_hasLowerLevelTorsion_aux2
 
 set_option autoImplicit false

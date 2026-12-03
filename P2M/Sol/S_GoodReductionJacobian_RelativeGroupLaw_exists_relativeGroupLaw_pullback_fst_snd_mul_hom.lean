@@ -1,3 +1,6 @@
+import Mathlib.AlgebraicTopology.Quasicategory.StrictBicategory
+import Mathlib.CategoryTheory.Bicategory.End
+import Mathlib.Order.CompletePartialOrder
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import P2M.Util

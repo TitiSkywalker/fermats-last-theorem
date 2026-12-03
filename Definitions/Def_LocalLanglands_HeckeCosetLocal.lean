@@ -1,7 +1,19 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Analysis.Normed.Unbundled.AlgebraNorm
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Std.Sat.CNF.Basic
 import Mathlib
 import Definitions.Def_LocalLanglands_LocalHeckeInstance
 import Definitions.Def_LocalLanglands_IntegralSubgroupOpen
-import Definitions.Def_AbstractHeckeOperator
 
 set_option autoImplicit false
 

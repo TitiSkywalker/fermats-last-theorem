@@ -1,7 +1,13 @@
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.Data.FinEnum
+import Mathlib.GroupTheory.Nilpotent
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isLocalization_chartAlg
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_isPullback_chartInf
 
 set_option autoImplicit false

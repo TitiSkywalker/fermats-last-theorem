@@ -1,8 +1,8 @@
+import Mathlib.RingTheory.FormalGroup.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_UVCrossingModel
 import Theorems.Thm_ModularCurve_UVCrossingModel_exists_ringEquiv_adjoinRoot
 import P2M.Sol.S_PowerSeries_quotient_span_X_sub_C_pow_of_irreducible
-import P2M.Util
 namespace P2MW.S_ModularCurve_UVCrossingModel_exists_eq_unit_mul_U_pow_mul_V_pow_mul_const_pow_of_dvd
 
 set_option autoImplicit false

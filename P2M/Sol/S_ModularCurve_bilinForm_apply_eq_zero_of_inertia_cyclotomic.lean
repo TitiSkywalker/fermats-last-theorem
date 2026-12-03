@@ -1,9 +1,8 @@
+import Mathlib.Algebra.CharP.Pi
 import Mathlib
 import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_FLTPrelim_Ramification
 import Theorems.Thm_ValuationSubring_exists_apply_eq_pow_and_apply_eq_self_of_mem_inertiaSubgroupIn_and_exists_mem_inertiaSubgroupIn_of_not_dvd
 import Theorems.Thm_ModularCurve_diamondHBar_apply_eq_self_of_mem
-import P2M.Util
 namespace P2MW.S_ModularCurve_bilinForm_apply_eq_zero_of_inertia_cyclotomic
 attribute [-simp] ModularCurve.qExpandAlgHomC_apply ModularCurve.jqNModC_one
 

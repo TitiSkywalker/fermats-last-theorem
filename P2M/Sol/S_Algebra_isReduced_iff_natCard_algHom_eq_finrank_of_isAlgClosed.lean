@@ -1,6 +1,9 @@
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.RepresentationTheory.Continuous.TopRep
 import Mathlib
 import P2M.Sol.S_AlgHom_natCard_eq_finrank_of_isReduced_of_isAlgClosed
-import P2M.Util
 
 namespace P2MW.S_Algebra_isReduced_iff_natCard_algHom_eq_finrank_of_isAlgClosed
 

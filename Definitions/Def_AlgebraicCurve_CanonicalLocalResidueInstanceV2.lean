@@ -1,9 +1,19 @@
+import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.FieldTheory.CardinalEmb
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.Probability.Kernel.Defs
+import Mathlib.RingTheory.AdicCompletion.LocalRing
+import Mathlib.RingTheory.GradedAlgebra.Noetherian
+import Mathlib.RingTheory.HopfAlgebra.Quotient
+import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib
 import Definitions.Def_AlgebraicCurve_LocalResidue
 import Definitions.Def_AlgebraicCurve_IsCurveOver
 import Definitions.Def_AlgebraicCurve_DivisorPushPull
 import Definitions.Def_AlgebraicCurve_PlaceCompletion
-import Definitions.Def_AlgebraicCurve_WeilOfKaehler
 
 set_option autoImplicit false
 set_option maxHeartbeats 1600000

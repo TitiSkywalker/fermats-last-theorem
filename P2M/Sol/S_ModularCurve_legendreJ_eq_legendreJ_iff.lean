@@ -1,8 +1,8 @@
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_LegendreJ
 import Theorems.Thm_ModularCurve_legendreJ_one_sub
 import Theorems.Thm_ModularCurve_legendreJ_inv
-import P2M.Util
 namespace P2MW.S_ModularCurve_legendreJ_eq_legendreJ_iff
 
 set_option autoImplicit false

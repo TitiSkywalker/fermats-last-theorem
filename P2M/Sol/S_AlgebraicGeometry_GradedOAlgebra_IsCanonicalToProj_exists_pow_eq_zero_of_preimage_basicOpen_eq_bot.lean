@@ -1,8 +1,13 @@
 import Definitions.Def_AlgebraicGeometry_GradedOAlgebraToProj
+import Definitions.Def_AlgebraicGeometry_GradedOAlgebraSectionRing
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.AlgebraicGeometry.QuasiAffine
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Topology.Category.Compactum
 import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import P2M.Sol.S_AlgebraicGeometry_Proj_basicOpen_mul_eq_basicOpen_awayToSection
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_exists_pow_eq_zero_of_preimage_basicOpen_eq_bot
 
 set_option autoImplicit false

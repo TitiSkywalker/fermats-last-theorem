@@ -1,9 +1,18 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Probability.Kernel.Defs
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_CuspForm_PrimitiveFormGamma1
 import Theorems.Thm_UpperHalfPlane_eq_of_forall_qCoeff_eq
 import Theorems.Thm_CuspForm_qCoeff_zero_eq_zero_gamma1
-import P2M.Util
 namespace P2MW.S_CuspForm_qCoeff_one_ne_zero_and_isEigenformWith_smul_of_hasNebentypus_of_qCoeff_hecke_eigen_forall
 
 set_option autoImplicit false

@@ -3,6 +3,7 @@ import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
 import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
 import P2M.Util
 import P2M.Sol.S_WeierstrassProjModel_RelativeGroupLaw_inv_val_eq_comp_negMor_of_one_eq_kwZeroSect
+import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
 attribute [-simp] WeierstrassProjModel.kw_lrThird_substHom_X WeierstrassCurve.DrinfeldGlobal.LevelTransport.mk.injEq WeierstrassCurve.DrinfeldGlobal.LevelTransport.mk.sizeOf_spec
 
 set_option autoImplicit false

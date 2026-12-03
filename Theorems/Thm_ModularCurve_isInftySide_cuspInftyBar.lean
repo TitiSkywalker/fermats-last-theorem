@@ -1,7 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_LevelOneProlongationPair
-import Definitions.Def_ModularCurve_CuspidalClass
-import P2M.Util
 import P2M.Sol.S_ModularCurve_isInftySide_cuspInftyBar
 
 open AlgebraicCurve IsLocalRing ModularCurve

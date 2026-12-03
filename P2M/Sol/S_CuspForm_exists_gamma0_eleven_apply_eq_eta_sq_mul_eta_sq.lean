@@ -1,7 +1,6 @@
+import Mathlib.Geometry.Manifold.Sheaf.Basic
 import Mathlib
 import P2M.Sol.S_ModularForm_etaProductEleven_transform
-import P2M.Sol.S_CuspForm_exists_gamma0_apply_eq_eta_mul_pow_twentyfour
-import P2M.Util
 
 namespace P2MW.S_CuspForm_exists_gamma0_eleven_apply_eq_eta_sq_mul_eta_sq
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL

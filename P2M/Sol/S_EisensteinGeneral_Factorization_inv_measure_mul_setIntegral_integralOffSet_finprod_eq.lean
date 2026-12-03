@@ -1,5 +1,4 @@
 import Definitions.Def_NumberField_AdelicBox
-import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.MeasureTheory.Integral.Pi
 import P2M.Util
 namespace P2MW.S_EisensteinGeneral_Factorization_inv_measure_mul_setIntegral_integralOffSet_finprod_eq

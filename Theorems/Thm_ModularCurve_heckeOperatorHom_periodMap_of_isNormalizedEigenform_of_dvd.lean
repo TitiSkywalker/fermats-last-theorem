@@ -1,8 +1,6 @@
 import Definitions.Def_ModularCurve_PeriodMapBundled
 import Definitions.Def_Gamma0HeckeOperatorHom
 import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_FLTPrelim_Modularity
-import P2M.Util
 import P2M.Sol.S_ModularCurve_heckeOperatorHom_periodMap_of_isNormalizedEigenform_of_dvd
 
 theorem ModularCurve.heckeOperatorHom_periodMap_of_isNormalizedEigenform_of_dvd {N : ℕ}

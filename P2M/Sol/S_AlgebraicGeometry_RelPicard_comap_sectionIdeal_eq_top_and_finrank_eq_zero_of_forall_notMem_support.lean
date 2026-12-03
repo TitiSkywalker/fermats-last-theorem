@@ -1,8 +1,10 @@
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.SuccPred.Tree
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Definitions.Def_AlgebraicGeometry_RelPicardThetaBundle
 import Definitions.Def_AlgebraicCurve_RelCartier
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_RelPicard_comap_sectionIdeal_eq_top_and_finrank_eq_zero_of_forall_notMem_support
 
 set_option autoImplicit false

@@ -6,6 +6,7 @@ import Definitions.Def_M4aHerbrand_SIdeleClassGroup
 import Definitions.Def_RatIdele_Normalizer
 import Definitions.Def_LanglandsTunnell_ArchBaseChange
 import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+import Definitions.Def_AutomorphicForm_ProductionPinsCompact
 import Definitions.Def_LanglandsTunnell_RSCarrier
 import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
 import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
@@ -13,6 +14,7 @@ import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
 import Definitions.Def_AutomorphicForm_ArchWeightChar
 
 import P2M.Sol.S_LanglandsTunnell_integral_ofReal_pow_mul_exp_neg_pi_mul_sq_mul_cexp_eq_iteratedDeriv
+import Lean
 import Mathlib.Analysis.MellinTransform
 import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
 import P2M.Util

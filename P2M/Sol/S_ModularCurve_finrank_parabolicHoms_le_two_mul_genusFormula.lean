@@ -1,3 +1,5 @@
+import Mathlib.Data.Int.Star
+import Mathlib.Data.Rat.Star
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodMap
 import Definitions.Def_ModularCurve_GenusNumerics
@@ -7,7 +9,6 @@ import Theorems.Thm_ModularCurve_natCard_fixedPoints_S_cosets_Gamma0_eq_nuTwo
 import Theorems.Thm_ModularCurve_natCard_fixedPoints_ST_cosets_Gamma0_eq_nuThree
 import Theorems.Thm_ModularCurve_Gamma0_index
 import Theorems.Thm_ModularCurve_CuspSpace_card_cuspSpace_eq_cuspCount
-import P2M.Util
 namespace P2MW.S_ModularCurve_finrank_parabolicHoms_le_two_mul_genusFormula
 attribute [-instance] ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.ProjectiveLine.map_mk ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff ModularCurve.coeffMap_id ModularCurve.coeffMap_single

@@ -1,8 +1,5 @@
 import Mathlib.RingTheory.PowerSeries.Basic
 import Mathlib.NumberTheory.Divisors
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.LinearAlgebra.Span.Defs
 
 set_option autoImplicit false
 

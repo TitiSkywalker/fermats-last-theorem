@@ -1,9 +1,15 @@
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import Definitions.Def_WeierstrassCurve_FullKernelQuotient
 import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
 import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
 import Theorems.Thm_WeierstrassCurve_fullKernelQuotient_variableChange_vcInvFun
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_heq_fullKernelHom_vcInvFun
 attribute [-simp] WeierstrassCurve.vcInvEmbedding_apply
 

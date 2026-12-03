@@ -1,3 +1,17 @@
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.Data.Int.Star
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.WittVector.Domain
+import Mathlib.RingTheory.WittVector.InitTail
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_CartierModule
@@ -7,7 +21,6 @@ import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
 import Definitions.Def_MvFormalGroup_WittPointFamily
 import Definitions.Def_MvFormalGroup_WittPointFamilyInt
 import Theorems.Thm_MvFormalGroup_CartierModule_presPi_verPt_sub_sum_wittSMulPt_frobIntPt_eq_presPi_frobIntPt_iterate
-import P2M.Util
 namespace P2MW.S_MvFormalGroup_CartierModule_exists_forall_le_order_coeff_sub_and_frobIntPt_iterate_of_forall_le_order_presPi
 
 set_option autoImplicit false

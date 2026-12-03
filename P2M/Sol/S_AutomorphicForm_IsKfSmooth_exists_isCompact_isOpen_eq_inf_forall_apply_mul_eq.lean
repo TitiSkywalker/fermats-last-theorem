@@ -1,8 +1,11 @@
+import Mathlib.Algebra.Ring.Subring.Order
+import Mathlib.Algebra.Ring.Subsemiring.Order
+import Mathlib.LinearAlgebra.SymplecticGroup
+import Mathlib.Order.SuccPred.Tree
 import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
 import Definitions.Def_AdelicDock_LocalEmbedding
 import Definitions.Def_AutomorphicForm_ArchType
 import Theorems.Thm_AutomorphicForm_isCompact_levelOne_inf_finiteAdelicGL2Subgroup
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_IsKfSmooth_exists_isCompact_isOpen_eq_inf_forall_apply_mul_eq
 
 set_option autoImplicit false

@@ -1,8 +1,6 @@
 import Mathlib
-import Definitions.Def_GaloisRep_Flat
 import P2M.Sol.S_HopfAlgebra_algebra_etale_of_module_finite_of_charZero
 import P2M.Sol.S_HopfAlgebra_exists_algEquiv_comul_of_etale_of_withConv_equiv_algClosure
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_exists_algEquiv_comul_of_withConv_equiv_algClosure_padic
 

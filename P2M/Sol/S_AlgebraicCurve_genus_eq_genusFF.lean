@@ -3,7 +3,6 @@ import Definitions.Def_AlgebraicCurve_Repartitions
 import Definitions.Def_AlgebraicCurve_RiemannRochRows
 import Theorems.Thm_AlgebraicCurve_indexOfSpecialty_eq_finrank_H1
 import Theorems.Thm_AlgebraicCurve_ell_canonicalDivisor_eq_genus_of_riemannRoch
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_genus_eq_genusFF
 
 open AlgebraicCurve KaehlerDifferential

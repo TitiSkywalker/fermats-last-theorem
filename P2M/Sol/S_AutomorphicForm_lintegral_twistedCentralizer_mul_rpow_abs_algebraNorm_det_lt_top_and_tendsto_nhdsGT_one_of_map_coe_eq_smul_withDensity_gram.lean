@@ -1,5 +1,6 @@
 import Definitions.Def_AutomorphicForm_TwistedOrbital
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_lintegral_twistedCentralizer_mul_rpow_abs_algebraNorm_det_lt_top_and_tendsto_nhdsGT_one_of_map_coe_eq_smul_withDensity_gram
 
 set_option autoImplicit false

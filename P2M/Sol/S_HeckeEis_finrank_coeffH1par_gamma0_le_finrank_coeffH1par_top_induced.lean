@@ -1,9 +1,29 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.CategoryTheory.Countable
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
+import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.RingTheory.WittVector.Isocrystal
+import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
 import Mathlib
 import Definitions.Def_Gamma0CoeffCohomology
 import Definitions.Def_HeckeEis_BinaryFormRep
 
 import P2M.Sol.S_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
-import P2M.Util
 namespace P2MW.S_HeckeEis_finrank_coeffH1par_gamma0_le_finrank_coeffH1par_top_induced
 
 set_option autoImplicit false

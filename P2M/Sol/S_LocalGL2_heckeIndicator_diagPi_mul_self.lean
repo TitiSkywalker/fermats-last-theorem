@@ -1,5 +1,9 @@
 import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckePair
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.NumberTheory.Padics.Complex
 import Definitions.Def_LocalLanglands_HeckeCosetSystem
 import P2M.Util
 namespace P2MW.S_LocalGL2_heckeIndicator_diagPi_mul_self

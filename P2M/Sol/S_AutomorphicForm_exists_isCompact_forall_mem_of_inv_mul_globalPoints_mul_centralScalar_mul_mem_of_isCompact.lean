@@ -3,6 +3,7 @@ import Definitions.Def_NumberField_PrincipalLevel
 import Definitions.Def_NumberField_TateGlobalZeta
 import Definitions.Def_LanglandsTunnell_ConverseData
 import Definitions.Def_LocalLanglands_HeckeCosetLocal
+import Definitions.Def_LocalLanglands_CartanDecomposition
 import Definitions.Def_AutomorphicForm_AdelicKernel
 import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
 import Definitions.Def_AutomorphicForm_GeometricRemainder
@@ -20,6 +21,7 @@ import Definitions.Def_NumberField_AdelicHaar
 import Definitions.Def_NumberField_AdelicBox
 import Definitions.Def_AutomorphicForm_RightConvolution
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_exists_isCompact_forall_mem_of_inv_mul_globalPoints_mul_centralScalar_mul_mem_of_isCompact
 
 set_option autoImplicit false

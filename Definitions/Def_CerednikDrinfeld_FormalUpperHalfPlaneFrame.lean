@@ -1,5 +1,8 @@
+import Mathlib.Topology.Category.Compactum
 import Mathlib
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
+import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+import Definitions.Def_CerednikDrinfeld_DrinfeldUpperHalfPlane
+import Definitions.Def_CerednikDrinfeld_MumfordQuotient
 
 set_option autoImplicit false
 

@@ -1,5 +1,6 @@
 import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 import Definitions.Def_CerednikDrinfeld_QMModuliWitnessD
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
 import Definitions.Def_CerednikDrinfeld_QMModuliProps
 
 set_option autoImplicit false

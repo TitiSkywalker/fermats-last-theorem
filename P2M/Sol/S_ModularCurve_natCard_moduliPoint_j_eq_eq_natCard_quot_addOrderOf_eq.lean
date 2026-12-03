@@ -1,8 +1,9 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Data.Num.Lemmas
 import Mathlib
 import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
 import Definitions.Def_ModularCurve_ModuliPoint
 import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import P2M.Util
 namespace P2MW.S_ModularCurve_natCard_moduliPoint_j_eq_eq_natCard_quot_addOrderOf_eq
 
 set_option autoImplicit false

@@ -1,11 +1,14 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.CategoryTheory.Monoidal.OfHasFiniteProducts
+import Mathlib.CategoryTheory.Pi.Monoidal
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
 import Definitions.Def_GroupCohomology_TateDimensionShift
 import Theorems.Thm_Rep_indBot_rho_indBotMk
 import Theorems.Thm_Rep_nonempty_tateCohomology_iso_of_iso
 import Theorems.Thm_Rep_isZero_tateCohomology_indBot
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
 namespace P2MW.S_Rep_isZero_tateCohomology_free_tensor
 
 set_option autoImplicit false

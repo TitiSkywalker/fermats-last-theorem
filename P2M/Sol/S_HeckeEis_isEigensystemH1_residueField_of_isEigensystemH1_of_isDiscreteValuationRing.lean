@@ -1,3 +1,12 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import Mathlib
 import Definitions.Def_Gamma0HeckeOperatorHom
 import Definitions.Def_Gamma0CoeffCohomology
@@ -6,7 +15,6 @@ import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
 import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
 import Theorems.Thm_HeckeEis_exists_addMonoidHom_coeffH1_of_equivariant_addMonoidHom
 import Theorems.Thm_HeckeEis_exists_basis_coeffH1_eq_and_mem_span_and_exists_matrix_of_basis_eq
-import P2M.Util
 namespace P2MW.S_HeckeEis_isEigensystemH1_residueField_of_isEigensystemH1_of_isDiscreteValuationRing
 
 set_option autoImplicit false

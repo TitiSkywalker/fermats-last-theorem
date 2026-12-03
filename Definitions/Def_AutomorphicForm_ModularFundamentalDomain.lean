@@ -1,3 +1,6 @@
+import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.StructureSheaf
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.RingTheory.AdicCompletion.Algebra
 import Mathlib
 import Definitions.Def_AutomorphicForm_Gamma0ExactVolume
 import Definitions.Def_AutomorphicForm_L2ProductionInstance

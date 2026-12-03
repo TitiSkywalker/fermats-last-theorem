@@ -1,6 +1,5 @@
 import P2M.Sol.S_WeierstrassCurve_card_torsion_of_isAlgClosed
-import P2M.Util
-import Mathlib
+import Definitions.Def_FLTPrelim_GaloisRep
 
 namespace P2MW.S_WeierstrassCurve_sum_eq_zero_of_forall_mem_iff_smul_eq_zero
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly

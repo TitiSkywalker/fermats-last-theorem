@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Category.GrpWithZero
 import Mathlib
 import Definitions.Def_ModularCurve_IgusaFunctionField
 import Definitions.Def_ModularCurve_X1

@@ -1,6 +1,7 @@
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import P2M.Util
+import Lean
 namespace P2MW.S_AlgebraicCurve_Place_deg_eq_one_of_isAlgClosed_of_finite
 
 open AlgebraicCurve

@@ -1,6 +1,7 @@
 import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
 import Definitions.Def_AutomorphicForm_FactorizableTestFn
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_CuspidalConstituent_finiteDimensional_span_rightTranslate_of_mem_iSup_archTypeSubmoduleAt
 
 set_option autoImplicit false

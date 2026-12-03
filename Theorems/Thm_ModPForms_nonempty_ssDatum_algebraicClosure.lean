@@ -1,5 +1,4 @@
 import Definitions.Def_ModPForms_SSDatum
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.FieldTheory.Finite.Basic
 import P2M.Util
 import P2M.Sol.S_ModPForms_nonempty_ssDatum_algebraicClosure

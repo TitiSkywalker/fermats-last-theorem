@@ -2,5 +2,6 @@ import Definitions.Def_AlgebraicCurve_FrobeniusEndo
 import P2M.Util
 import P2M.Sol.S_AlgebraicCurve_IsFrobeniusEndo_ramificationIndexAlong_eq
 import Definitions.Def_AlgebraicCurve_FrobeniusEndoPic0
+import Lean
 
 open AlgebraicCurve

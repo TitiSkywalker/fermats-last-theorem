@@ -7,6 +7,7 @@ import Definitions.Def_NumberField_AdelicHaar
 import Definitions.Def_NumberField_AdelicLevel
 import Definitions.Def_AutomorphicForm_LocalOrbitalBase
 import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
+import Lean
 import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 import P2M.Util
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_hasSum_cell_terms_rsLocalIntegral

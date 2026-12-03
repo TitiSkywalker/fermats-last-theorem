@@ -1,7 +1,6 @@
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
 import Mathlib
 import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import P2M.Util
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_isIntegrallyClosed_nodeIntegersOver
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000

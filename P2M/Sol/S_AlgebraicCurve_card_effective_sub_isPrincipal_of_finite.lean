@@ -1,8 +1,12 @@
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.LinearAlgebra.Projectivization.Cardinality
+import Mathlib.LinearAlgebra.Projectivization.Subspace
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.RingTheory.HahnSeries.Multiplication
 import Mathlib
 import Definitions.Def_AlgebraicCurve_IsCurveOver
 import Definitions.Def_AlgebraicCurve_AdelicIndex
 import Theorems.Thm_AlgebraicCurve_finiteDimensional_lSpace
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_card_effective_sub_isPrincipal_of_finite
 
 set_option autoImplicit false

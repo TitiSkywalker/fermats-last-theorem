@@ -1,8 +1,6 @@
 import Theorems.Thm_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
 import Theorems.Thm_GaloisRep_exists_finiteFlat_quotient_of_equivariant_surjection
-import Theorems.Thm_GaloisRep_natCard_withConv_algHom_eq_finrank_of_finiteFlatHopf
-import Mathlib.Algebra.Group.TypeTags.Basic
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_exists_finiteFlat_galoisSimple_factor_of_nonzero_equivariant_map
 
 set_option autoImplicit false

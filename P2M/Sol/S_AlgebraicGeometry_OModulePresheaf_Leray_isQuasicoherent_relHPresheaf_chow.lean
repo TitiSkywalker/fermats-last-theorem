@@ -1,3 +1,5 @@
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ProjSpaceCover
 import Definitions.Def_AlgebraicGeometry_OModulePresheafLerayBicomplex

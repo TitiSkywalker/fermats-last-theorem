@@ -1,6 +1,5 @@
 import Definitions.Def_AlgebraicGeometry_ThetaGroupLaw
 import Definitions.Def_AlgebraicGeometry_ThetaLevelGroup
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Polarisation_SchrodingerFrame_act_ofScalar_mul_lift_mul_dualLift_sigma
 
 set_option autoImplicit false

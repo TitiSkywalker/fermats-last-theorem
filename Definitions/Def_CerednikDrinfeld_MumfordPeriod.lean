@@ -1,10 +1,8 @@
 import Definitions.Def_CerednikDrinfeld_Ribbon
 import Mathlib.Combinatorics.SimpleGraph.Dart
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.GroupTheory.GroupAction.Quotient
-import Mathlib.GroupTheory.OrderOfElement
+import Mathlib.Data.Finset.Sym
+import Mathlib.Data.Set.Pairwise.List
 import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.LinearAlgebra.BilinearMap
 
 set_option autoImplicit false
 noncomputable section

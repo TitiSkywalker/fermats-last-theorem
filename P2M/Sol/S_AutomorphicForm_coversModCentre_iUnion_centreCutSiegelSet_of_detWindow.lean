@@ -1,5 +1,6 @@
 import Definitions.Def_AutomorphicForm_SiegelCovering
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_coversModCentre_iUnion_centreCutSiegelSet_of_detWindow
 
 set_option autoImplicit false

@@ -1,6 +1,5 @@
 import Definitions.Def_CerednikDrinfeld_QMModuliTower
 import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
-import Definitions.Def_AlgebraicCurve_CurveModel
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_QM_repT_surjective_and_injective_of_coarse_of_two_mul_dvd
 

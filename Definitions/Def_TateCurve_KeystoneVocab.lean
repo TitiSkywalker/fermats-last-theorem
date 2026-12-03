@@ -1,5 +1,10 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 import Mathlib
-import Definitions.Def_TateCurve_XMultIdentities
+import Definitions.Def_TateCurve_XMultStructure
+import Definitions.Def_TateCurve_QShift
+import Theorems.Thm_TateCurve_pointX_inv
+import Theorems.Thm_TateCurve_pointX_zpow_mul
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

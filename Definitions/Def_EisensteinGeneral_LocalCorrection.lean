@@ -1,4 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import Lean.Elab.Declaration
+import Mathlib.Algebra.Order.Algebra
+import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+import Mathlib.Tactic.Positivity.Finset
+import Lean.Elab.MutualDef
+import Lean.Elab.MutualInductive
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Tactic.Rify
 
 set_option autoImplicit false
 

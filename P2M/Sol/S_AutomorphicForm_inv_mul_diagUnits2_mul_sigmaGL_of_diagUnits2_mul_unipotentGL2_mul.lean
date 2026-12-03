@@ -4,6 +4,7 @@ import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
 import Definitions.Def_AutomorphicForm_RowIsometryInvariance
 import Definitions.Def_AutomorphicForm_ConstantTerm
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_inv_mul_diagUnits2_mul_sigmaGL_of_diagUnits2_mul_unipotentGL2_mul
 
 set_option autoImplicit false

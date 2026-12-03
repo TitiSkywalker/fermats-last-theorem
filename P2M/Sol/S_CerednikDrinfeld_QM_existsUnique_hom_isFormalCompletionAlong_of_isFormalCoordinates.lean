@@ -1,3 +1,4 @@
+import Mathlib.Order.Category.OmegaCompletePartialOrder
 import Mathlib
 import Definitions.Def_MvFormalGroup_PointsV2
 import Definitions.Def_CerednikDrinfeld_QMModuli
@@ -5,7 +6,6 @@ import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
 import Definitions.Def_CerednikDrinfeld_QMFormalCompletionAlong
 import Theorems.Thm_MvFormalGroup_nilEval_eq_adicEval_of_pow_succ_eq_bot
 import Theorems.Thm_MvFormalGroup_existsUnique_hom_apply_eq_adicEval_of_natural_of_isNilpotent
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_existsUnique_hom_isFormalCompletionAlong_of_isFormalCoordinates
 
 set_option autoImplicit false

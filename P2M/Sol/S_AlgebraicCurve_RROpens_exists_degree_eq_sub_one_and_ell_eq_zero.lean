@@ -1,9 +1,18 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.Algebra.Ring.Subring.Order
+import Mathlib.AlgebraicTopology.ModelCategory.Basic
+import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Basic
+import Mathlib.CategoryTheory.Galois.Basic
+import Mathlib.CategoryTheory.Limits.Shapes.Preorder.HasIterationOfShape
+import Mathlib.CategoryTheory.Presentable.LocallyPresentable
+import Mathlib.CategoryTheory.Triangulated.Pretriangulated
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.RingTheory.FilteredAlgebra.Basic
 import Mathlib
 import Definitions.Def_AlgebraicCurve_IsCurveOver
 import Definitions.Def_AlgebraicCurve_AdelicIndex
 import Theorems.Thm_AlgebraicCurve_RROpens_exists_finset_subset_ell_sub_sum_single_eq_zero
 import Theorems.Thm_AlgebraicCurve_Place_exists_sub_algebraMap_mem_maximalIdeal
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_RROpens_exists_degree_eq_sub_one_and_ell_eq_zero
 attribute [-simp] ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff ModularCurve.coeffMap_id ModularCurve.coeffMap_single
 

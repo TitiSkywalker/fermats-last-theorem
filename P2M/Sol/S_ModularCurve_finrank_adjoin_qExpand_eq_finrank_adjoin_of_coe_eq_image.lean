@@ -1,6 +1,11 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import Definitions.Def_ModularCurve_X0ModL
-import P2M.Util
 namespace P2MW.S_ModularCurve_finrank_adjoin_qExpand_eq_finrank_adjoin_of_coe_eq_image
 
 set_option autoImplicit false

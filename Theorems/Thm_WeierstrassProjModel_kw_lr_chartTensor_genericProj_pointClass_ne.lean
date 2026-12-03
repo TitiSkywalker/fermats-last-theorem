@@ -1,8 +1,5 @@
 import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Point
-import Mathlib.RingTheory.Localization.FractionRing
 import Theorems.Thm_WeierstrassProjModel_isDomain_chartTensor_of_isElliptic
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import P2M.Util
 import P2M.Sol.S_WeierstrassProjModel_kw_lr_chartTensor_genericProj_pointClass_ne
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra WeierstrassProjModel

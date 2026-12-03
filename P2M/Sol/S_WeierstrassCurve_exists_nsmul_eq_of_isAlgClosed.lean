@@ -1,6 +1,6 @@
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import P2M.Sol.S_WeierstrassCurve_Affine_Point_exists_zsmul_eq_of_isAlgClosed
-import P2M.Util
 
 namespace P2MW.S_WeierstrassCurve_exists_nsmul_eq_of_isAlgClosed
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly

@@ -1,6 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Complex.Basic
 import P2M.Util
 import P2M.Sol.S_LanglandsTunnell_norm_le_mul_rpow_of_torus_system_of_casimir_ne_of_re_eq
 

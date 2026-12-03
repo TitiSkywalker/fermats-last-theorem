@@ -3,6 +3,7 @@ import Definitions.Def_ModularCurve_LevelModuliPackage
 import Definitions.Def_ModularCurve_LevelModuliPackageAbs
 import P2M.Util
 import P2M.Sol.S_ModularCurve_LevelModuliPackageAbs_exists_coefficientRing_factorsThrough_adicCompletion_of_levelModuliDatum
+import Definitions.Def_FormalGroup_DrinfeldBasis
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
 attribute [-simp] MvPowerSeries.kw_coeff_pderiv FormalGroup.nthSeries_zero FormalGroup.evalNSMul_zero FormalGroup.DrinfeldLevel.mk.sizeOf_spec FormalGroup.DrinfeldLevel.mk.injEq
 

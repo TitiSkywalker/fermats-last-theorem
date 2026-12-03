@@ -1,8 +1,7 @@
+import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Functor
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_GradedOAlgebraToProj
-import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_comp_projMap
 
 set_option autoImplicit false

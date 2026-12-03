@@ -1,4 +1,16 @@
 import Definitions.Def_AutomorphicForm_HeckeEigensystem
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Analysis.Complex.UnitDisc.Basic
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.CategoryTheory.Limits.Shapes.ConcreteCategory
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.Data.FinEnum
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
+import Mathlib.NumberTheory.Pell
+import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
 import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
 
 open IsDedekindDomain NumberField

@@ -2,6 +2,7 @@ import Definitions.Def_AutomorphicForm_FactorizableTestFn
 import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
 import Definitions.Def_NumberField_PrincipalLevel
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_exists_isFactorizableTestFn_principalLevel_tendsto_rightConv
 
 set_option autoImplicit false

@@ -3,7 +3,6 @@ import Definitions.Def_ModularCurve_XHDifferentialsModL
 import Definitions.Def_ModularCurve_XH
 import Definitions.Def_ModularCurve_X1DegeneracyPullback
 import Theorems.Thm_AlgebraicCurve_Divisor_pullbackAlong_pullbackAlong
-import P2M.Util
 namespace P2MW.S_ModularCurve_JH_pullbackAlongHom_pullbackAlongHom_eq_degeneracyPullbackPair_pullbackAlongHom
 
 set_option autoImplicit false

@@ -1,6 +1,8 @@
 import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
 import P2M.Util
 import P2M.Sol.S_LocalNewvector_indicator_borelCell_mem_of_integralBorelInvariant_of_rightTranslate_stable
+import Definitions.Def_LocalLanglands_IntegralSubgroupCompact
+import Definitions.Def_LocalNewvector_CharConductor
 attribute [-instance] FLT.SpectralSide.instCompactSpaceMatrix
 attribute [-simp] LocalNewvector.unitValuation_apply LocalNewvector.valChar_apply
 

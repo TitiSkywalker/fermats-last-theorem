@@ -1,6 +1,7 @@
 import Definitions.Def_ModularCurve_FullLevelJacobian
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.RingTheory.PiTensorProduct
 import Theorems.Thm_ModularCurve_galois_smul_genOpH_comm
-import P2M.Util
 namespace P2MW.S_ModularCurve_FullLevel_tateHecke_mul_tateGal_comm
 
 set_option autoImplicit false

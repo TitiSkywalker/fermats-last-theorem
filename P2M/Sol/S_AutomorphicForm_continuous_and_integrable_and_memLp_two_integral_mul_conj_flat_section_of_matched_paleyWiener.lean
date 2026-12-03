@@ -3,6 +3,7 @@ import Definitions.Def_NumberField_PrincipalLevel
 import Definitions.Def_NumberField_TateGlobalZeta
 import Definitions.Def_LanglandsTunnell_ConverseData
 import Definitions.Def_LocalLanglands_HeckeCosetLocal
+import Definitions.Def_LocalLanglands_CartanDecomposition
 import Definitions.Def_AutomorphicForm_AdelicKernel
 import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
 import Definitions.Def_AutomorphicForm_GeometricRemainder
@@ -26,6 +27,7 @@ import Definitions.Def_NumberField_NormPowChar
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_continuous_and_integrable_and_memLp_two_integral_mul_conj_flat_section_of_matched_paleyWiener
 
 set_option autoImplicit false

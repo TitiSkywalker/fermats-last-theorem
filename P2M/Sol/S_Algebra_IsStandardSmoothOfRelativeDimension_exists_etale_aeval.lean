@@ -1,7 +1,11 @@
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.RingHom.Etale
 import Mathlib
 import P2M.Sol.S_Algebra_Etale_of_formallyUnramified_of_isStandardSmoothOfRelativeDimension
 import P2M.Sol.S_MvPolynomial_isStandardSmoothOfRelativeDimension_natCard
-import P2M.Util
 
 namespace P2MW.S_Algebra_IsStandardSmoothOfRelativeDimension_exists_etale_aeval
 

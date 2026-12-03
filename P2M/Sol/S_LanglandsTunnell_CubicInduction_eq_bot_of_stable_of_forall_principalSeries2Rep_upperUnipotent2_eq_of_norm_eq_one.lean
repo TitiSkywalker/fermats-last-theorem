@@ -1,6 +1,7 @@
 import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
 import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_eq_bot_of_stable_of_forall_principalSeries2Rep_upperUnipotent2_eq_of_norm_eq_one
 
 set_option autoImplicit false

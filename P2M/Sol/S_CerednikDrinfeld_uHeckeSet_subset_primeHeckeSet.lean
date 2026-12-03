@@ -1,7 +1,8 @@
 import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
 import Definitions.Def_QuaternionAlgebra_EichlerOrder
 import Theorems.Thm_Submodule_finiteAdeleBox_conjByFiniteIdele
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_uHeckeSet_subset_primeHeckeSet
 
 set_option autoImplicit false

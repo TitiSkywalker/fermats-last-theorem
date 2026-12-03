@@ -3,6 +3,7 @@ import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
 
 import Mathlib
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_apply_iotaGL_diagUnitGL2_mul_upperUnipotent3_mul_of_isGL3PsiWhittakerFn
 
 set_option autoImplicit false

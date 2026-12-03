@@ -1,11 +1,16 @@
+import Mathlib.Algebra.Homology.HomotopyCategory.HomComplex
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.AlgebraicGeometry.Morphisms.FormallyUnramified
+import Mathlib.Analysis.Normed.Lp.lpSpace
+import Mathlib.Analysis.Normed.Module.MStructure
+import Mathlib.NumberTheory.FunctionField
+import Mathlib.RingTheory.FormalGroup.Basic
 import Mathlib
 import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
 import Definitions.Def_NumberField_LevelArithmeticModP
 import Theorems.Thm_NumberField_LevelArith_inertia_apply_eq_of_dvd_valuation
 import Theorems.Thm_NumberField_existsUnique_heightOneSpectrum_forall_map_mem_iff_valuation_le_one
 import Theorems.Thm_IntermediateField_IsUnramifiedOutside_normalClosure
-import P2M.Util
 namespace P2MW.S_NumberField_LevelArith_exists_isUnramifiedOutside_map_isPrincipal_of_pow_eq_span
 
 set_option autoImplicit false

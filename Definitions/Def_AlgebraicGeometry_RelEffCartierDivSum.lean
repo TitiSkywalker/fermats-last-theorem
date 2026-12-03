@@ -1,6 +1,11 @@
 import Mathlib.AlgebraicGeometry.Limits
 import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_AlgebraicCurve_SymmetricPower
+import Mathlib.AlgebraicGeometry.Morphisms.Proper
+import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.RingTheory.RingHom.LocallyStandardSmooth
+import Mathlib.RingTheory.Smooth.Field
 
 set_option autoImplicit false
 

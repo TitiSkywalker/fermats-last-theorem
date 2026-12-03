@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_LambdaNodeLocalized
-import Definitions.Def_ModularCurve_CharPReduction
 import P2M.Util
 import P2M.Sol.S_ModularCurve_coeffRed_lambdaEval
 set_option autoImplicit false

@@ -1,7 +1,12 @@
+import Mathlib.CategoryTheory.Groupoid.Grpd.Basic
+import Mathlib.CategoryTheory.Groupoid.VertexGroup
+import Mathlib.CategoryTheory.Limits.SmallComplete
+import Mathlib.CategoryTheory.Monoidal.Cartesian.Normal
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.Order.CompletePartialOrder
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_DescentCharacter
 import Theorems.Thm_AlgebraicGeometry_DescentCharacter_isBaseScalar_pullback_map
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_DescentCharacter_hasValue_comp_of_comp_eq
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_neg AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
 

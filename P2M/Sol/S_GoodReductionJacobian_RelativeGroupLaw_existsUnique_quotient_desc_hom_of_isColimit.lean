@@ -1,5 +1,5 @@
 import Mathlib
-import Definitions.Def_JacJ1Iface
+import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawAction
 import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_existsUnique_quotient_desc_hom_of_isColimit

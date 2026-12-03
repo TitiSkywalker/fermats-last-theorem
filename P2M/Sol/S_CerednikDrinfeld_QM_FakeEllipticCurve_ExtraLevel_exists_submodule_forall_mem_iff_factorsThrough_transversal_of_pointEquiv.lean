@@ -1,8 +1,11 @@
+import Definitions.Def_QuaternionAlgebra_EichlerOrder
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Definitions.Def_CerednikDrinfeld_QMModuli
 import Definitions.Def_CerednikDrinfeld_QMModuliProps
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
 import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
 import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_ExtraLevel_exists_submodule_forall_mem_iff_factorsThrough_transversal_of_pointEquiv

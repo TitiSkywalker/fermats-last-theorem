@@ -8,7 +8,6 @@ import Definitions.Def_NumberField_PlaceTransport
 import Definitions.Def_NumberField_InfinitePlaceTransport
 
 import Theorems.Thm_NumberField_SArchIdele_injective_comp_toSIdele_and_mem_range_iff
-import P2M.Util
 namespace P2MW.S_NumberField_SArchIdele_existsUnique_hom_res_obj_comp_toSIdele_eq
 
 set_option autoImplicit false

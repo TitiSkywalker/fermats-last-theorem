@@ -2,6 +2,7 @@ import Definitions.Def_ModularCurve_AtkinLehnerPartial
 import Definitions.Def_ModularCurve_HeckeOperator
 import P2M.Util
 import P2M.Sol.S_ModularCurve_exists_algEquiv_comp_heckeAlphaBar_eq_heckeBetaBar
+import Definitions.Def_FieldTheory_RatAlgClosureGalois
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
 attribute [-simp] ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul
 

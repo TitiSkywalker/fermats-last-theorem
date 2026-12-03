@@ -1,3 +1,5 @@
+import Mathlib.Algebra.Category.BialgCat.Monoidal
+import Mathlib.CategoryTheory.Limits.Sifted
 import Mathlib
 import Definitions.Def_PDivisibleGroup_CharacterDifferential
 import P2M.Util

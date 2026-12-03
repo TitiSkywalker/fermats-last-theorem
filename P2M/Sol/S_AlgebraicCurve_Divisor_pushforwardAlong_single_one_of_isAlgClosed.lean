@@ -1,8 +1,9 @@
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_AlgebraicCurve_IsCurveOver
 import Definitions.Def_AlgebraicCurve_Correspondence
 import Theorems.Thm_AlgebraicCurve_Place_module_finite_residueField_restrict
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_Divisor_pushforwardAlong_single_one_of_isAlgClosed
 
 set_option autoImplicit false

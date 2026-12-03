@@ -1,8 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
 import Theorems.Thm_ModularCurve_arithFrobC_smul_eq_frobOnPlacesGeomLevel
-import P2M.Util
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_mem_and_hasValue_nodeResidueFst_of_hasValue
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000

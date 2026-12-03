@@ -1,9 +1,7 @@
 import Definitions.Def_CohCarrier_Lower
-import Mathlib.RingTheory.Coprime.Lemmas
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Group
-import Mathlib.Data.Nat.Prime.Int
 import P2M.Util
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.SimpUtil
 namespace P2MW.S_CohCarrier_heckeT_diamondRaw_comm
 
 set_option autoImplicit false

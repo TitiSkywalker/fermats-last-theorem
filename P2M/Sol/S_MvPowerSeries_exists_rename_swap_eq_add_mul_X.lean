@@ -1,9 +1,19 @@
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.CategoryTheory.Abelian.Basic
+import Mathlib.CategoryTheory.Limits.Shapes.ConcreteCategory
+import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.CategoryTheory.Preadditive.CommGrp_
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.Tactic.Polynomial.Basic
 import Definitions.Def_ModularCurve_UVCrossingChart
 import Theorems.Thm_ModularCurve_UVCrossingModel_chartHom_C
 import Theorems.Thm_ModularCurve_UVCrossingModel_range_chartHom_le_fixedSubring
-import Theorems.Thm_ModularCurve_UVCrossingModel_U_notMem_fixedSubring
-import P2M.Util
-import Mathlib
 
 namespace P2MW.S_MvPowerSeries_exists_rename_swap_eq_add_mul_X
 

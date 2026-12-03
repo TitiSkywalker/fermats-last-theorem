@@ -1,15 +1,8 @@
 import Mathlib.NumberTheory.ModularForms.DedekindEta
-import Mathlib.Analysis.SpecialFunctions.Log.Summable
-import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
-import Mathlib.Analysis.Normed.Group.FunctionSeries
-import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
-import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
-import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.Analysis.RCLike.Sqrt
 import P2M.Sol.S_ModularForm_eta_modular_S_smul
 import P2M.Sol.S_ModularForm_exp_logEta
 import P2M.Sol.S_ModularForm_continuous_logEta
-import P2M.Util
 
 namespace P2MW.S_ModularForm_logEta_modular_S_smul
 

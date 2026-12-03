@@ -1,7 +1,21 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.FieldTheory.PerfectClosure
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Henselian
 import Mathlib
 import Definitions.Def_ModularCurve_ArithmeticGalois
 import Theorems.Thm_ModularCurve_linearIndependent_coeffEmb_of_linearIndependent
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_algEquiv_laurentBaseChange_coeffMap_eq_of_arithmeticGalois_comm
 
 set_option autoImplicit false

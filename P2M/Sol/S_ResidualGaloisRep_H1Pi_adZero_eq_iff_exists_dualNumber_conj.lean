@@ -1,8 +1,16 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.ModelTheory.Order
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_GaloisRep_AdZero
 import Definitions.Def_GroupCohomology_TangentSpace
 import Theorems.Thm_groupCohomology_dualLiftToCochain_sub_mem_oneCoboundaries_iff
-import P2M.Util
 namespace P2MW.S_ResidualGaloisRep_H1Pi_adZero_eq_iff_exists_dualNumber_conj
 
 set_option autoImplicit false

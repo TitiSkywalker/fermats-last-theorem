@@ -1,9 +1,18 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.ModelTheory.Basic
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 import Mathlib
 import Definitions.Def_WeierstrassCurve_CyclicQuotientJ
 import Definitions.Def_WeierstrassCurve_VeluQuotientMap
 import Definitions.Def_WeierstrassCurve_VeluPointMap
 import Theorems.Thm_WeierstrassCurve_isOddVeluSet_oddOrderSummingSet
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_stepCurve_stepSubgroup_eq_of_prime_ne_two
 
 open WeierstrassCurve WeierstrassCurve.Affine

@@ -1,10 +1,11 @@
+import Mathlib.Algebra.GroupWithZero.Action.ConjAct
+import Mathlib.Combinatorics.SimpleGraph.Extremal.Turan
 import Mathlib
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_ModularCurve_X1
 import Theorems.Thm_CuspForm_exists_basis_gamma1_qCoeff_mem_range_ratCast
 import P2M.Sol.S_ModularCurve_exists_ratCast_qExpansion_slash_of_mem_Gamma0
 import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_of_ratCast_qExpansion
-import P2M.Util
 namespace P2MW.S_CuspForm_exists_basis_gamma1_qCoeff_slash_mem_range_intCast
 
 set_option autoImplicit false

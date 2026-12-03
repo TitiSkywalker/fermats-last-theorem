@@ -1,3 +1,9 @@
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Data.Int.Star
+import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RepresentationTheory.Character
 import Mathlib
 import Definitions.Def_CuspidalType_IsCuspidalOfType
 import Theorems.Thm_CuspidalType_NV3Arch_sum_elliptic_eq
@@ -5,7 +11,6 @@ import Theorems.Thm_CuspidalType_torus_unitsMap_algebraMap
 import Theorems.Thm_CuspidalType_exists_conj_apply_one_zero_eq_zero_of_isRoot_charpoly
 import Theorems.Thm_CuspidalType_eq_scalarElem_mul_unipotent_or_eq_unipotent_mul_scalarElem_mul_diagElem_of_apply_one_zero_eq_zero
 import Theorems.Thm_CuspidalType_natCard_not_mem_center_and_charpoly_eq_X_sub_C_sq
-import P2M.Util
 namespace P2MW.S_CuspidalType_sum_character_torus_and_sum_character_torus_mul_character_torus_inv
 
 set_option autoImplicit false

@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import P2M.Sol.S_AlgebraicGeometry_Scheme_isClosed_range_of_not_exists_section_comp_eq
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_isClosedImmersion_lift_fst_mul_of_not_exists_section
 
 set_option autoImplicit false

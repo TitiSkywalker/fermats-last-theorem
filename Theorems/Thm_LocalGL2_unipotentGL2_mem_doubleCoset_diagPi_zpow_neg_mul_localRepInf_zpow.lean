@@ -1,5 +1,4 @@
 import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckePair
 import Definitions.Def_AutomorphicForm_ConstantTerm
 import P2M.Util
 import P2M.Sol.S_LocalGL2_unipotentGL2_mem_doubleCoset_diagPi_zpow_neg_mul_localRepInf_zpow

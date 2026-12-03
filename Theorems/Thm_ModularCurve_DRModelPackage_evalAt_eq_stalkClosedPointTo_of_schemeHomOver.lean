@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_DRModelPackage
 import Definitions.Def_ModularCurve_ProlongationTuple
 import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import P2M.Util
 import P2M.Sol.S_ModularCurve_DRModelPackage_evalAt_eq_stalkClosedPointTo_of_schemeHomOver
 set_option autoImplicit false
 set_option maxHeartbeats 800000

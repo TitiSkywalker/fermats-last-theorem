@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_CartierModule
 import Theorems.Thm_MvFormalGroup_WittLaw_subst_addFam_eq_add_of_coeff_eq_ghost
-import P2M.Util
 namespace P2MW.S_MvFormalGroup_CartierModule_exists_tangent_eq_and_coeff_subst_eq_ghost_of_log
 
 set_option autoImplicit false

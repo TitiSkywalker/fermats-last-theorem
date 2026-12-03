@@ -1,6 +1,5 @@
 import Definitions.Def_M4aHerbrand_IdeleClassVocab
 import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
-import P2M.Util
 namespace P2MW.S_M4aHerbrand_ideleGaloisDescent_restrict_intermediateField
 
 set_option autoImplicit false

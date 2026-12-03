@@ -1,7 +1,6 @@
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_ProjSpace_exists_forall_app_awayToSection_eq_zero_of_app_awayToSection_eq_zero
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_ProjSpace_exists_iso_comp_eq_of_isClosedImmersion_of_forall_app_awayToSection_eq_zero_iff
 

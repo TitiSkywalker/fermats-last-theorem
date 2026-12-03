@@ -1,6 +1,7 @@
 import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
 import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_componentAt3_archRealLift3_eq_one_and_realMat_archComponent3_eq
 
 set_option autoImplicit false

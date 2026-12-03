@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_IgusaScheme
-import Definitions.Def_GaloisRep_Flat
 import P2M.Util
 import P2M.Sol.S_ModularCurve_IgusaScheme_exists_algHom_chartAlgInf_eq_coeff_zero
 

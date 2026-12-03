@@ -1,13 +1,6 @@
 import Mathlib.RingTheory.DedekindDomain.IntegralClosure
 import Mathlib.RingTheory.DedekindDomain.AdicValuation
-import Mathlib.RingTheory.Localization.Integral
 import Mathlib.RingTheory.Valuation.Integral
-import Mathlib.RingTheory.Polynomial.ScaleRoots
-import Mathlib.Algebra.Polynomial.Lifts
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
-import Mathlib.RingTheory.Adjoin.Polynomial.Basic
-import Mathlib.RingTheory.Algebraic.Basic
-import Mathlib.FieldTheory.Perfect
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 
 set_option autoImplicit false

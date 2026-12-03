@@ -1,6 +1,19 @@
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.AlgebraicGeometry.Morphisms.Integral
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.GroupTheory.Nilpotent
+import Mathlib.RingTheory.Bialgebra.Equiv
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import P2M.Sol.S_Algebra_IsInvariant_moduleFinite_and_finiteType_of_finiteType
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Scheme_locallyOfFiniteType_of_quotient_of_isNoetherianRing
 

@@ -1,9 +1,7 @@
 import Mathlib.Data.Matrix.Basic
-import Mathlib.Data.Fin.VecNotation
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import P2M.Util
-import Mathlib.LinearAlgebra.Matrix.Trace
 
 namespace P2MW.S_Matrix_exists_adapted_frob_shape
 

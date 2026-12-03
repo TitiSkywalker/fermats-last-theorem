@@ -1,3 +1,4 @@
+import Mathlib.Algebra.CharP.MixedCharZero
 import Mathlib
 import Definitions.Def_ExtEndgame_ProductionDatum
 import Definitions.Def_NumberField_SUnitsModule
@@ -9,7 +10,6 @@ import Theorems.Thm_NumberField_SUnits_algebraMap_mem_and_inv_mem_of_mem_sUnits_
 import Theorems.Thm_IntermediateField_isUnramifiedOutside_sup_adjoin_of_pow_eq
 import Theorems.Thm_IntermediateField_isUnramifiedOutside_normalClosure_1
 import Theorems.Thm_NumberField_exists_valuationSubring_algebraicClosure_forall_mem_iff_valuation_le_one
-import P2M.Util
 namespace P2MW.S_NumberField_SUnits_exists_sLevel_forall_sUnitsRep_map_val_eq_pow
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 set_option autoImplicit false

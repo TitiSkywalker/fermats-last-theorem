@@ -1,8 +1,22 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.Ring.FilteredColimits
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.Data.Num.Lemmas
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_JqCoeff
 import Definitions.Def_ModularCurve_CoeffSemilinearAut
 import Theorems.Thm_ModularCurve_jqNModC_pow_eq_jqNModC_mul_of_charP
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_mem_maximalIdeal_eq_coeff_jqNModC_mul_sub_pow
 
 set_option autoImplicit false

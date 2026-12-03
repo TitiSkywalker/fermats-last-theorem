@@ -1,7 +1,13 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.AlgebraicGeometry.Morphisms.Proper
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.ModelTheory.Order
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_Scheme_quotientInvariants_pullback_of_flat
 import P2M.Sol.S_AlgebraicGeometry_Scheme_orbit_iff_of_quotient_pullback_of_flat
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_iso_quotient_pullback_of_flat
 

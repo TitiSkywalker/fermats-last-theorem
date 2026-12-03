@@ -1,7 +1,6 @@
 import Mathlib
 import Theorems.Thm_Algebra_bijective_rTensor_dual_bezoutian_of_forall_field
 import P2M.Sol.S_Algebra_bijective_rTensor_dual_bezoutian_of_isAlgClosed
-import P2M.Util
 
 namespace P2MW.S_Algebra_bijective_rTensor_dual_bezoutian_of_square_presentation
 

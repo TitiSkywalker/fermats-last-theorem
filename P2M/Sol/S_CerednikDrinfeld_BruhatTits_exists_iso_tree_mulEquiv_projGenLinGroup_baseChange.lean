@@ -1,7 +1,6 @@
 import Definitions.Def_LatticeTreeBaseChange
 import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 import Theorems.Thm_CerednikDrinfeld_BruhatTits_exists_iso_tree_baseChange
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_BruhatTits_exists_iso_tree_mulEquiv_projGenLinGroup_baseChange
 
 set_option autoImplicit false

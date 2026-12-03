@@ -1,10 +1,16 @@
+import Mathlib.AlgebraicGeometry.Artinian
+import Mathlib.AlgebraicGeometry.QuasiAffine
+import Mathlib.CategoryTheory.Sites.Descent.DescentDataPrime
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import P2M.Sol.S_Module_Invertible_of_isLocalizedModule_span
 import P2M.Sol.S_Module_Invertible_of_ringEquiv
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_locallyTrivial_of_qcqs
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_bijective_unit_app_of_le_opensRange
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_moduleInvertible_sections_of_forall_exists_nonempty_pullback_preimage_iso_unit
 
 set_option autoImplicit false

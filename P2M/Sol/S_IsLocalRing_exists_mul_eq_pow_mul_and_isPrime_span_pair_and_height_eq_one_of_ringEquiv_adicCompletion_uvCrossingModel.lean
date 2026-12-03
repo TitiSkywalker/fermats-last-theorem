@@ -1,3 +1,9 @@
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Artinian.Instances
+import Mathlib.RingTheory.FormalGroup.Basic
+import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib
 import Definitions.Def_ModularCurve_UVCrossingModel
 import Theorems.Thm_ModularCurve_UVCrossingModel_exists_ringEquiv_quotient_span_V_powerSeries
@@ -8,7 +14,6 @@ import Theorems.Thm_ModularCurve_UVCrossingModel_ringKrullDim_le_two
 import P2M.Sol.S_IsLocalRing_ringKrullDim_adicCompletion_maximalIdeal_eq
 import P2M.Sol.S_Ideal_comap_map_adicCompletion_eq_of_isNoetherianRing
 import P2M.Sol.S_Ideal_height_eq_one_of_ne_bot_of_not_isMaximal_of_ringKrullDim_le_two
-import P2M.Util
 namespace P2MW.S_IsLocalRing_exists_mul_eq_pow_mul_and_isPrime_span_pair_and_height_eq_one_of_ringEquiv_adicCompletion_uvCrossingModel
 
 set_option autoImplicit false

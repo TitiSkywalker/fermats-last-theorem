@@ -1,3 +1,11 @@
+import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.GroupTheory.GroupExtension.Defs
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.PiTensorProduct
 import Mathlib
 import Definitions.Def_CohCarrier_Level
 import Definitions.Def_CohCarrier_Lower
@@ -7,7 +15,6 @@ import Theorems.Thm_CohCarrier_exists_gamma0_heckeTlower_eq_heckeT_diamondRaw
 import Theorems.Thm_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeTlower
 import Theorems.Thm_CohCarrier_jDeg_comp_iDegP_self
 import Theorems.Thm_CohCarrier_index_GammaHUpper_of_prime
-import P2M.Util
 namespace P2MW.S_CohCarrier_exists_atkinLehnerOp_iDegL_jDegL_five_identities_of_prime
 attribute [-simp] CohCarrier.frickeH1L_apply CohCarrier.frickeMat_apply_10 CohCarrier.frickeEquiv_symm_apply CohCarrier.frickeMat_apply_01 CohCarrier.coe_frickeHom CohCarrier.frickeMat_apply_00 CohCarrier.frickeMat_apply_11 CohCarrier.frickeEquiv_apply CohCarrier.frickeH1_apply
 

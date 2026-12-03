@@ -1,8 +1,7 @@
+import Mathlib.RepresentationTheory.Continuous.TopRep
 import Mathlib
 import Definitions.Def_ModularCurve_ModuliPlace
-import Definitions.Def_AlgebraicCurve_Correspondence
 import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import P2M.Util
 namespace P2MW.S_ModularCurve_moduliPlace_restrictAlong_inclusion
 
 set_option autoImplicit false

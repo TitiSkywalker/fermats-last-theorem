@@ -1,6 +1,7 @@
+import Mathlib.Algebra.CharP.Subring
+import Mathlib.Algebra.Ring.IsFormallyReal
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
-import P2M.Util
 namespace P2MW.S_ModularCurve_XHDRModelAtP_mem_smoothLocus_of_mem_range_fst_geomGeneric
 
 set_option autoImplicit false

@@ -1,7 +1,8 @@
-import Mathlib.NumberTheory.RamificationInertia.HilbertTheory
-import Mathlib.RingTheory.Frobenius
-import Mathlib.FieldTheory.Normal.Closure
-import Mathlib.GroupTheory.Perm.Sign
+import Mathlib.NumberTheory.RamificationInertia.Galois
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.Order.Northcott
+import Mathlib.RingTheory.Invariant.Galois
+import Mathlib.RingTheory.RamificationInertia.Basic
 import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
 import P2M.Util
 

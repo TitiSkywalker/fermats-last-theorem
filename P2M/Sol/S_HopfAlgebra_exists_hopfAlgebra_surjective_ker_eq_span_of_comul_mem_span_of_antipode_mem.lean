@@ -1,6 +1,13 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Lie.Derivation.Basic
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.RingTheory.HopfAlgebra.GroupLike
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import P2M.Sol.S_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_of_hopfIdeal
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_exists_hopfAlgebra_surjective_ker_eq_span_of_comul_mem_span_of_antipode_mem
 

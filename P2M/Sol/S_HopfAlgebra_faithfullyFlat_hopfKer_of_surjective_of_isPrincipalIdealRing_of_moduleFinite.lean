@@ -1,7 +1,8 @@
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import Definitions.Def_HopfAlgebra_HopfKer
 import Theorems.Thm_HopfAlgebra_finite_projective_hopfKer_of_surjective
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_faithfullyFlat_hopfKer_of_surjective_of_isPrincipalIdealRing_of_moduleFinite
 
 set_option autoImplicit false

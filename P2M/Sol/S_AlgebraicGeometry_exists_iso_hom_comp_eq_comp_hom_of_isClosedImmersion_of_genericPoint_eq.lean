@@ -1,6 +1,10 @@
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
+import Mathlib.AlgebraicGeometry.Geometrically.Integral
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_IsClosedImmersion_existsUnique_comp_eq_of_range_subset_of_isReduced
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_exists_iso_hom_comp_eq_comp_hom_of_isClosedImmersion_of_genericPoint_eq
 

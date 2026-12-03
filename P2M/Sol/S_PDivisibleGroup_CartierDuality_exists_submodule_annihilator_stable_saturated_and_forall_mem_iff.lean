@@ -1,9 +1,12 @@
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Data.Seq.Defs
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 import Mathlib
 import Definitions.Def_PDivisibleGroup_Points
 import Definitions.Def_PDivisibleGroup_CartierDuality
 import Theorems.Thm_PDivisibleGroup_CartierDuality_bijective_tateModule_pairing_of_isAlgClosed
 import Theorems.Thm_PDivisibleGroup_nonempty_basis_tateModule_points
-import P2M.Util
 namespace P2MW.S_PDivisibleGroup_CartierDuality_exists_submodule_annihilator_stable_saturated_and_forall_mem_iff
 
 set_option autoImplicit false

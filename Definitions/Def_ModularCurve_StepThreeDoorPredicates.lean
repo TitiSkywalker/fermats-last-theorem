@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_MazurStepThreeInputs
-import Definitions.Def_ModularCurve_HeckeModule
 
 set_option autoImplicit false
 

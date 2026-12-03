@@ -1,5 +1,6 @@
 import Definitions.Def_CuspForm_HeckeGaloisRepDatum
 import Definitions.Def_CuspForm_Newforms
+import Definitions.Def_FreyPackage_LevelRaising
 import Definitions.Def_GaloisRep_LocalConditions
 import Definitions.Def_WeierstrassCurve_ReductionMap
 import Theorems.Thm_CuspForm_exists_galoisRep_of_point_tateModule_jZero_quotient

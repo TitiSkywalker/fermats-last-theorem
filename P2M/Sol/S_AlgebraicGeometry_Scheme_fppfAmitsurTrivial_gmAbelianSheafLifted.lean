@@ -1,7 +1,9 @@
 import Definitions.Def_AlgebraicGeometry_FppfKummerProp17
 import Definitions.Def_AlgebraicGeometry_FppfAmitsurTrivial
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import P2M.Sol.S_Module_FaithfullyFlat_exists_eq_inv_tmul_of_amitsur_cocycle
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_fppfAmitsurTrivial_gmAbelianSheafLifted
 
 set_option autoImplicit false

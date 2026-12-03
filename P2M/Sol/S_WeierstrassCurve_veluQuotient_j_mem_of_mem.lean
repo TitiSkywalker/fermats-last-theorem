@@ -1,7 +1,9 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.RingTheory.LittleWedderburn
 import Mathlib
 import Definitions.Def_WeierstrassCurve_Velu
 import P2M.Sol.S_WeierstrassCurve_j_mem_of_a_mem
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_veluQuotient_j_mem_of_mem
 
 set_option autoImplicit false

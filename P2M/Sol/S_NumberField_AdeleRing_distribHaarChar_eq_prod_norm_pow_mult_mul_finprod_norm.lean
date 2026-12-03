@@ -1,11 +1,25 @@
 import Definitions.Def_NumberField_AdelicHaar
 import Mathlib.MeasureTheory.Measure.Haar.DistribChar
 import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_of_snd_eq_one
+import Mathlib.Algebra.Azumaya.Defs
+import Mathlib.Algebra.Ring.WithZero
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Normed.Field.Instances
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Dynamics.Ergodic.Action.Regular
+import Mathlib.Order.Category.CompleteLat
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.EMetricSpace.Paracompact
+import Mathlib.Topology.ExtremallyDisconnected
+import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
+import Mathlib.Topology.Order.Priestley
+import Mathlib.Topology.Separation.Lemmas
+import Mathlib.Topology.Separation.LinearUpperLowerSetTopology
+import Mathlib.Topology.UniformSpace.Uniformizable
 import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_Mathlib_LinearAlgebra_Countable
-import Mathlib
-import P2M.Util
 namespace P2MW.S_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
 
 set_option Elab.async false

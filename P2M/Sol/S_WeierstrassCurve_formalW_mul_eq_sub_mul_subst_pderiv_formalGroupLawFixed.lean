@@ -1,3 +1,5 @@
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Computability.TuringMachine.Computable
 import Mathlib
 import Definitions.Def_FormalGroup_NSeries
 import Definitions.Def_FormalGroup_DrinfeldBasis
@@ -10,7 +12,6 @@ import Theorems.Thm_MvPowerSeries_pderiv_subst
 import Theorems.Thm_WeierstrassCurve_subst_fgInv_formalW_mul_fgInvDenom
 import Theorems.Thm_WeierstrassCurve_subst_zero_X_fgSlope
 import Theorems.Thm_WeierstrassCurve_subst_zero_X_pderiv_fgSlope
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_formalW_mul_eq_sub_mul_subst_pderiv_formalGroupLawFixed
 
 set_option autoImplicit false

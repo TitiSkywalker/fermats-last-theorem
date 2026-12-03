@@ -6,6 +6,7 @@ import Definitions.Def_NumberField_PrincipalLevel
 import Definitions.Def_NumberField_TateGlobalZeta
 import Definitions.Def_NumberField_AdelicHaar
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_foldr_archDeriv_comm_of_ne_place
 
 set_option autoImplicit false

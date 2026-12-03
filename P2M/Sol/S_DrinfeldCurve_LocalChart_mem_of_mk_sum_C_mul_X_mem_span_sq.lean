@@ -1,7 +1,13 @@
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_DrinfeldCurve_LocalChart
 import P2M.Sol.S_MvPowerSeries_mem_span_X_pow_iff_forall_coeff_eq_zero_of_degree_lt
-import P2M.Util
 namespace P2MW.S_DrinfeldCurve_LocalChart_mem_of_mk_sum_C_mul_X_mem_span_sq
 
 set_option autoImplicit false

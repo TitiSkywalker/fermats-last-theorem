@@ -1,5 +1,5 @@
 import Mathlib
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Definitions.Def_AlgebraicCurve_DivisorPushPull
 import P2M.Util
 import P2M.Sol.S_AlgebraicCurve_Divisor_pushforward_div

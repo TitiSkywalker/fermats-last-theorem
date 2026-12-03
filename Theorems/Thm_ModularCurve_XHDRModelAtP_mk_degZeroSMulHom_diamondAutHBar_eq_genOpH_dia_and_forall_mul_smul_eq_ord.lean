@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
-import P2M.Util
 import P2M.Sol.S_ModularCurve_XHDRModelAtP_mk_degZeroSMulHom_diamondAutHBar_eq_genOpH_dia_and_forall_mul_smul_eq_ord
 
 set_option autoImplicit false

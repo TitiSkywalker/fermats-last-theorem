@@ -1,9 +1,17 @@
 import Mathlib.RingTheory.AdicCompletion.Functoriality
-import Mathlib.RingTheory.AdicCompletion.Noetherian
+import Mathlib.Algebra.Star.StarAlgHom
+import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import Mathlib.Tactic.Continuity.Init
+import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Mathlib.Tactic.Positivity.Finset
+import Mathlib.Algebra.Star.StarRingHom
+import Mathlib.Data.Finset.Density
+import Mathlib.LinearAlgebra.Basis.VectorSpace
+import Mathlib.LinearAlgebra.Dimension.Free
+import Mathlib.LinearAlgebra.TensorProduct.Basis
+import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 import Mathlib.RingTheory.LocalRing.RingHom.Basic
-import Mathlib.RingTheory.Finiteness.Cardinality
 import Mathlib.Algebra.Module.Projective
-import Mathlib.Algebra.BigOperators.Pi
 import P2M.Util
 
 namespace P2MW.S_Module_Finite_of_finite_quotient_map_maximalIdeal

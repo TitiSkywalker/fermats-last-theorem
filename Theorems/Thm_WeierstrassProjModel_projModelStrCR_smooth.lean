@@ -1,5 +1,4 @@
 import Definitions.Def_WeierstrassCurve_ProjModel
-import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 import P2M.Util
 import P2M.Sol.S_WeierstrassProjModel_projModelStrCR_smooth
 

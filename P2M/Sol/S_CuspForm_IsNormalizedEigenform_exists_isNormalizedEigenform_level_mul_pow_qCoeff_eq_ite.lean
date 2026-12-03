@@ -1,9 +1,15 @@
 import Definitions.Def_FreyPackage_ModMCarrier_Rescale
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.Order.Category.PartOrdEmb
 import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_FLTPrelim_Modularity
 import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
 import Theorems.Thm_ModularFormClass_qCoeff_heckeU
-import P2M.Util
 namespace P2MW.S_CuspForm_IsNormalizedEigenform_exists_isNormalizedEigenform_level_mul_pow_qCoeff_eq_ite
 
 set_option autoImplicit false

@@ -1,6 +1,7 @@
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_ModularCurve_SupportTransfer
-import P2M.Util
 namespace P2MW.S_ModularCurve_exitIdeal_ne_top_iff_exists_maximal
 
 theorem exitIdeal_le_iff_aux (N : ℕ) [NeZero N] (W : WeierstrassCurve ℤ) (p : ℕ)

@@ -1,6 +1,11 @@
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Data.Num.Lemmas
+import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import P2M.Sol.S_WeierstrassCurve_natCard_stabilizer_variableChange_eq_natCard_rootsOfUnity_four_of_j_eq_1728
-import P2M.Util
 
 namespace P2MW.S_WeierstrassCurve_natCard_stabilizer_variableChange_dvd_four_of_j_eq_1728
 

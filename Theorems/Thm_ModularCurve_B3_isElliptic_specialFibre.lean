@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_SpecialisationVocab
-import Definitions.Def_ModularCurve_TatePoint
 import P2M.Util
 import P2M.Sol.S_ModularCurve_B3_isElliptic_specialFibre
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly

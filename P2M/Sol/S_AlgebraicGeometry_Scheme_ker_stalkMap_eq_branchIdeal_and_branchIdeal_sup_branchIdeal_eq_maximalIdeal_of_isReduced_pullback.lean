@@ -1,8 +1,12 @@
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.AlgebraicGeometry.IdealSheaf.IrreducibleComponent
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.Order.Category.Semilat
+import Mathlib.RingTheory.IntegralClosure.GoingDown
 import Mathlib
 import Definitions.Def_ModularCurve_DRModelPackageCrossingFrame
 import P2M.Sol.S_AlgebraicCurve_infinite_setOf_isClosed_singleton
-import P2M.Sol.S_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_ker_stalkMap_eq_branchIdeal_and_branchIdeal_sup_branchIdeal_eq_maximalIdeal_of_isReduced_pullback
 
 set_option autoImplicit false

@@ -1,4 +1,5 @@
 import Definitions.Def_CerednikDrinfeld_QMRigidification
+import Definitions.Def_CerednikDrinfeld_QMFineModuli
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
 
 set_option autoImplicit false

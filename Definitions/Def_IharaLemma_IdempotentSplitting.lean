@@ -1,6 +1,10 @@
 import Mathlib.RingTheory.Idempotents
 import Mathlib.RingTheory.Localization.AtPrime.Basic
-import Mathlib.Tactic.LinearCombination
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
+import Mathlib.Algebra.Field.Subfield.Defs
 
 namespace IharaLemma
 

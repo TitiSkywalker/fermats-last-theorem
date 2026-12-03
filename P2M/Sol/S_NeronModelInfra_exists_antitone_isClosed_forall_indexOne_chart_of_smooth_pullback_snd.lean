@@ -1,3 +1,10 @@
+import Mathlib.AlgebraicGeometry.Morphisms.Etale
+import Mathlib.AlgebraicGeometry.QuasiAffine
+import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.NumberTheory.SumTwoSquares
+import Mathlib.Order.Grade
+import Mathlib.Topology.Order.Completion
 import Mathlib
 import Definitions.Def_NeronModelInfra_WeakNeronModel
 import Definitions.Def_NeronModelInfra_SmoothnessDefect
@@ -5,7 +12,6 @@ import Definitions.Def_NeronModelInfra_SmoothnessDefect
 import Theorems.Thm_NeronModelInfra_mem_vanishingIdeal_closure_of_forall_indexOne_algHom
 import P2M.Sol.S_NeronModelInfra_isSmoothAt_and_mem_freeLocus_basicOpen_of_isSmoothAt_of_mem_freeLocus
 import Theorems.Thm_NeronModelInfra_exists_opens_inter_closure_eq_setOf_isSmoothAt_and_mem_freeLocus
-import P2M.Util
 namespace P2MW.S_NeronModelInfra_exists_antitone_isClosed_forall_indexOne_chart_of_smooth_pullback_snd
 
 set_option autoImplicit false

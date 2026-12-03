@@ -1,9 +1,11 @@
 import Mathlib.NumberTheory.ModularForms.QExpansion
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_ModularForm_HeckeOperator
 import P2M.Sol.S_CuspForm_finiteDimensional_Gamma0
 import Theorems.Thm_CuspForm_exists_coe_eq_heckeT
+import Mathlib.Algebra.Category.MonCat.FilteredColimits
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.Probability.Kernel.Defs
 import Theorems.Thm_CuspForm_exists_coe_eq_heckeU
 import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
 import Theorems.Thm_ModularFormClass_qCoeff_heckeT
@@ -17,7 +19,6 @@ import Theorems.Thm_CuspForm_isNormalizedEigenform_iff_coeffHecke
 import P2M.Sol.S_Module_End_exists_forall_apply_eq_smul_of_pairwise_commute
 import Theorems.Thm_ModularForm_eq_zero_of_coeffHecke_eigen_of_apply_one_eq_zero
 import Theorems.Thm_ModularForm_coeffHecke_eigenvalue_eq_apply_of_apply_one_eq_one
-import P2M.Util
 namespace P2MW.S_CuspForm_exists_isNormalizedEigenform
 
 noncomputable section

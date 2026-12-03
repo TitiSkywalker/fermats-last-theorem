@@ -1,7 +1,11 @@
+import Mathlib.AlgebraicGeometry.Sites.Etale
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.GroupTheory.IsPerfect
 import Mathlib
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
 import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_formallyUnramified_schemeNsmul_of_isUnit_of_isLocalRing
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_isReduced_pullback_schemeKerStr_residueField_of_isUnit
 
 set_option autoImplicit false

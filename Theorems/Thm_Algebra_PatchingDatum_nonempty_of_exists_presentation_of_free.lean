@@ -1,8 +1,5 @@
 import Definitions.Def_Algebra_PatchingDatum
 import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.LinearAlgebra.FreeModule.Basic
-import Mathlib.RingTheory.Finiteness.Defs
 import P2M.Util
 import P2M.Sol.S_Algebra_PatchingDatum_nonempty_of_exists_presentation_of_free
 

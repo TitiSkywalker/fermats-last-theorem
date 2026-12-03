@@ -1,8 +1,4 @@
 import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_GaloisRep_ResidualEquiv
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import P2M.Util
 namespace P2MW.S_WeierstrassCurve_tateModuleRep_baseChangeAlong_residual_isEquiv
 

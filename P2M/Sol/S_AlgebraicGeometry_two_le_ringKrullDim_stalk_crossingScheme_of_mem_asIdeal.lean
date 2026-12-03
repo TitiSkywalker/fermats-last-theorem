@@ -1,7 +1,28 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.AffineMonoid.UniqueSums
+import Mathlib.Algebra.Group.UniqueProds.VectorSpace
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.Artinian.Instances
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.MvPolynomial.Ideal
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib
 import Theorems.Thm_MvPolynomial_CrossingQuotient_existsUnique_ringHom_comp_algebraMap_eq_and_apply_U_eq_and_apply_V_eq
 import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_two_le_ringKrullDim_stalk_crossingScheme_of_mem_asIdeal
 
 set_option autoImplicit false

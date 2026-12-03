@@ -1,3 +1,6 @@
+import Mathlib.RingTheory.Coalgebra.CoassocSimps
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import Definitions.Def_PDivisibleGroup_Points
 import P2M.Util

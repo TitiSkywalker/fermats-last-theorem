@@ -1,6 +1,9 @@
 import Mathlib
 import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2KernelCasimir
+import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_SlabL2_casimir_apply_eq_kernelCasimir_archChart
 
 set_option autoImplicit false

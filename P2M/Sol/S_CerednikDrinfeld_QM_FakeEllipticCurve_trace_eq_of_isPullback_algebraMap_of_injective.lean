@@ -1,3 +1,8 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_QMModuli
 import P2M.Util

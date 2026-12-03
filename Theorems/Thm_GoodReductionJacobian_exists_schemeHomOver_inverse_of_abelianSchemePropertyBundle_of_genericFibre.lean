@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 import P2M.Util
 import P2M.Sol.S_GoodReductionJacobian_exists_schemeHomOver_inverse_of_abelianSchemePropertyBundle_of_genericFibre
 attribute [-instance] instTopologicallyFGOfFiniteType

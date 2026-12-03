@@ -1,8 +1,9 @@
+import Mathlib.RingTheory.LittleWedderburn
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_GaloisRep_Adic
 import Definitions.Def_GaloisRep_LocalConditions
 import Theorems.Thm_ValuationSubring_apply_eq_self_of_pow_eq_one_of_mem_inertiaSubgroupIn
-import P2M.Util
 namespace P2MW.S_GaloisRepAdic_det_eq_one_of_detIsCyclotomic_of_mem_inertiaSubgroupIn
 
 set_option autoImplicit false

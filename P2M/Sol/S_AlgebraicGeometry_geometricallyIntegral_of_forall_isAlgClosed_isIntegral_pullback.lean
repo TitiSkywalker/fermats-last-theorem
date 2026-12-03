@@ -1,7 +1,6 @@
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed
 import P2M.Sol.S_AlgebraicGeometry_GeometricallyIntegral_of_isPullback_of_geometricallyIntegral
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_geometricallyIntegral_of_forall_isAlgClosed_isIntegral_pullback
 

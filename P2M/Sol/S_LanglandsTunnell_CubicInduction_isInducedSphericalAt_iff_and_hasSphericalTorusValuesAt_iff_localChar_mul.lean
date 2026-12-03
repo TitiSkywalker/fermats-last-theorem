@@ -1,5 +1,6 @@
 import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
 import P2M.Util
+import Lean
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_isInducedSphericalAt_iff_and_hasSphericalTorusValuesAt_iff_localChar_mul
 set_option Elab.async false

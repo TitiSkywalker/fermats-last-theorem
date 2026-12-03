@@ -1,6 +1,4 @@
 import Definitions.Def_TaylorWiles_Primes
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.FieldTheory.Normal.Defs
 import P2M.Util
 import P2M.Sol.S_NumberField_exists_isFrobenius_lift_arithFrobAt
 attribute [-instance] AlgebraicClosure.Rat.isGalois

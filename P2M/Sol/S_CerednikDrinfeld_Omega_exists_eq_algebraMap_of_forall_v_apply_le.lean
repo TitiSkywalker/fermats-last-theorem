@@ -1,7 +1,7 @@
+import Mathlib.Topology.Category.UniformSpace
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
 import Theorems.Thm_CerednikDrinfeld_Omega_RatPair_v_evalAt_sub_evalAt_le_mul_of_isPoleFreeOn_affinoid
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_eq_algebraMap_of_forall_v_apply_le
 
 set_option autoImplicit false

@@ -1,6 +1,5 @@
 import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 import Theorems.Thm_CerednikDrinfeld_FormalODModule_subst_injective_of_hasKernelOfDegree
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_Hom_eq_of_comp_act_pow_eq_of_hasKernelOfDegree
 
 set_option autoImplicit false

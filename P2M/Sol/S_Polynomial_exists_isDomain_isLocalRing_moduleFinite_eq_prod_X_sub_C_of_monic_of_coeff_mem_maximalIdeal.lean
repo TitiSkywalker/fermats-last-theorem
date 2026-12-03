@@ -1,10 +1,12 @@
 import P2M.Sol.S_IsLocalRing_of_isDomain_of_moduleFinite_of_isAdicComplete
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.GroupTheory.MonoidLocalization.Order
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.FormalGroup.Basic
 import P2M.Sol.S_IsLocalRing_isAdicComplete_of_module_finite
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_FormalGroup_PointTransport
-import P2M.Util
 
 namespace P2MW.S_Polynomial_exists_isDomain_isLocalRing_moduleFinite_eq_prod_X_sub_C_of_monic_of_coeff_mem_maximalIdeal
 

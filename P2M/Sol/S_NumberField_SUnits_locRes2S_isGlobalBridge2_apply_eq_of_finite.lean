@@ -1,3 +1,5 @@
+import Mathlib.RingTheory.WittVector.Isocrystal
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_GaloisRep_CompletionBridge
 import Definitions.Def_ExtEndgame_ProductionDatum
@@ -8,10 +10,8 @@ import Definitions.Def_GroupCohomology_GaloisUnitsInflation
 import Definitions.Def_GroupCohomology_ContinuousUnramified
 import Definitions.Def_GroupCohomology_LocalBridge
 import Definitions.Def_GroupCohomology_GlobalBridge
-import Definitions.Def_GroupCohomology_ContinuousH2Map
 import Theorems.Thm_IntermediateField_isUnramifiedOutside_normalClosure_1
 import Theorems.Thm_NumberField_SUnits_exists_ihom_extension_fixed_of_sLevel_of_injective
-import P2M.Util
 namespace P2MW.S_NumberField_SUnits_locRes2S_isGlobalBridge2_apply_eq_of_finite
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000

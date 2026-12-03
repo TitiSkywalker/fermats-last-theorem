@@ -1,8 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_FullLevelJacobian
 import Theorems.Thm_ModularCurve_FullLevel_levelAutInputs_of_not_dvd
-import Theorems.Thm_ModularCurve_FullLevel_exists_smul_slash_conjElem_eq_sum_exp_pow_smul_of_mem_Gamma0
-import P2M.Util
 namespace P2MW.S_ModularCurve_FullLevel_levelAutBar_pow_inv_eq_levelAutBar_of_diag_conj
 
 open scoped MatrixGroups

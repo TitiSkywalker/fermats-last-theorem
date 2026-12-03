@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
 import P2M.Util
 import P2M.Sol.S_GoodReductionJacobian_RelativeGroupLaw_finrank_cotangent_ker_counit_eq_of_torsion_points_equiv_of_charP

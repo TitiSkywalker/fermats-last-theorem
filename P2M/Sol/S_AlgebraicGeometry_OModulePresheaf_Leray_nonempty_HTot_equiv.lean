@@ -1,8 +1,7 @@
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Definitions.Def_AlgebraicGeometry_OModulePresheafLerayDoubleComplex
 import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_Leray_rows_exact
 import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_Leray_dV_comp_biAug
-import Mathlib.AlgebraicGeometry.Morphisms.Separated
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_Leray_nonempty_HTot_equiv
 
 set_option autoImplicit false

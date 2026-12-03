@@ -1,9 +1,5 @@
 import Definitions.Def_ModularCurve_FullLevelSemistableCovering
 import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import P2M.Util
 import P2M.Sol.S_ModularCurve_FullLevel_forall_tubeBounded_mem_of_fixed_of_typeII_exhaustion_charted_of_eq_two_of_dvd
 
 set_option autoImplicit false

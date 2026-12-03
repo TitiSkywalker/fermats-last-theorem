@@ -1,10 +1,28 @@
 import Definitions.Def_LanglandsTunnell_LiftTraceSeed
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.ModelTheory.Order
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Ideal.Int
+import Mathlib.RingTheory.Invariant.Galois
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Definitions.Def_LanglandsTunnell_DetDictionaryRow
 import Definitions.Def_ModularForm_EisensteinChiNegThree
 import Definitions.Def_LanglandsTunnell_Lift48
 import Theorems.Thm_LanglandsTunnell_exists_finset_forall_inertia_eq_bot
 import Theorems.Thm_FLT_OccurrenceStatement_three_dvd_natCast_sub_chiNegThree_cast
-import P2M.Util
 namespace P2MW.S_LanglandsTunnell_liftTraceSeed_b_eq_chiNegThree_of_detDictionaryRow
 
 set_option autoImplicit false

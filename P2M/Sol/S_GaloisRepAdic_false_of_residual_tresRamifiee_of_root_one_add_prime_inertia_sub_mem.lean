@@ -1,8 +1,10 @@
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import Mathlib
 import Definitions.Def_GaloisRep_Adic
 import Definitions.Def_GaloisRep_CompletionBridge
 import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_padicIntegers_localGaloisToGlobal_eq
-import P2M.Util
 namespace P2MW.S_GaloisRepAdic_false_of_residual_tresRamifiee_of_root_one_add_prime_inertia_sub_mem
 
 set_option autoImplicit false

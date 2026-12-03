@@ -1,4 +1,5 @@
 import Mathlib
+import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
 import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
 import P2M.Util
 import P2M.Sol.S_WeierstrassProjModel_isFinite_and_flat_schemeKerStr_of_isPointsEval_of_isElliptic

@@ -1,8 +1,5 @@
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.RingTheory.Ideal.Operations
 import Mathlib.NumberTheory.Padics.PadicIntegers
-import Mathlib.Tactic.LinearCombination
 
 set_option autoImplicit false
 

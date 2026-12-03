@@ -2,8 +2,6 @@ import Definitions.Def_IharaMennickeCarrier
 import Definitions.Def_SchurMultiplierTrivial
 import Theorems.Thm_Ihara_mennickeLemma21
 import Theorems.Thm_Ihara_normalClosure_mennickeA_eq_top
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import P2M.Util
 namespace P2MW.S_Ihara_mennickeCSP_of_coprime_of_stem
 
 set_option autoImplicit false

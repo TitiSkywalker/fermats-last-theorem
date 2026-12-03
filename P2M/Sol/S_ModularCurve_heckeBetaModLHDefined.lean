@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDifferentialsModL
+import Definitions.Def_ModularCurve_XH
 import Theorems.Thm_ModularCurve_qExpand_image_intFormRatiosC_subset
-import P2M.Util
 namespace P2MW.S_ModularCurve_heckeBetaModLHDefined
 
 set_option autoImplicit false

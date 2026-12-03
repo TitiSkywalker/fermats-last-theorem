@@ -1,10 +1,22 @@
+import Mathlib.Algebra.Category.CoalgCat.ComonEquivalence
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.AlgebraicGeometry.Morphisms.Proper
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.Monoidal.Cartesian.Normal
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.ModelTheory.Graph
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RepresentationTheory.Maschke
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_SplitTorusMu
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
 import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Theorems.Thm_AlgebraicGeometry_SplitTorus_forall_torusPt_mul_of_torusPtId_mul_of_isAlgClosed
 import P2M.Sol.S_AddMonoidAlgebra_exists_addMonoidHom_forall_bialgHom_single_eq_single
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_SplitTorus_exists_addEquiv_eq_specMap_mapDomain_comp_of_range_eq
 
 set_option autoImplicit false

@@ -1,5 +1,15 @@
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.CategoryTheory.Groupoid.Grpd.Basic
+import Mathlib.CategoryTheory.Groupoid.VertexGroup
+import Mathlib.CategoryTheory.Limits.SmallComplete
+import Mathlib.CategoryTheory.Monoidal.Cartesian.Normal
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.Order.Category.OmegaCompletePartialOrder
+import Mathlib.Order.CompletePartialOrder
 import Mathlib
-import Definitions.Def_JacJ1Iface
+import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawAction
 import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_finiteLocallyFree_mono_equivalence_actionGroupoid

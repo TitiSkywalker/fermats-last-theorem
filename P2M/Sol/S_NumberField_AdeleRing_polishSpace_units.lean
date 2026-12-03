@@ -1,7 +1,9 @@
 import P2M.Sol.S_NumberField_AdeleRing_secondCountableTopology
+import Mathlib.Analysis.Normed.Field.Instances
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.EMetricSpace.Paracompact
+import Mathlib.Topology.Filter
 import Definitions.Def_NumberField_AdelicHaar
-import Mathlib
-import P2M.Util
 
 namespace P2MW.S_NumberField_AdeleRing_polishSpace_units
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions

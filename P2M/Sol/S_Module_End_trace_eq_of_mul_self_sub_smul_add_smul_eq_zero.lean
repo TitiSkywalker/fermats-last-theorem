@@ -1,8 +1,5 @@
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.Tactic.LinearCombination
 import P2M.Util
 
 namespace P2MW.S_Module_End_trace_eq_of_mul_self_sub_smul_add_smul_eq_zero

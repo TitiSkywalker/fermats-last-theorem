@@ -1,5 +1,4 @@
 import Definitions.Def_EllipticCurve_RubinSilverbergFamily
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 import P2M.Util
 namespace P2MW.S_RubinSilverberg_IsKleinDatum_kleinH_ne_zero
 

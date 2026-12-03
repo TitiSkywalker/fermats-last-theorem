@@ -1,6 +1,8 @@
 import P2M.Sol.S_CerednikDrinfeld_FormalOmega_fixedPoints_frobenius_levels
-import P2M.Util
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Data.Finsupp.Pointwise
 
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_existsUnique_tmul_one_eq_of_map_frobenius_eq
 

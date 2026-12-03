@@ -1,3 +1,9 @@
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Lie.DirectSum
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.LinearAlgebra.FreeProduct.Basic
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_GradedOAlgebraSectionRing
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
@@ -5,7 +11,6 @@ import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_isFrame
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_tensorPowSection_monoidalV2
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_eq_of_forall_map_homOfLE_eq_and_exists_of_compatible
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_tensorPowAdd_hom_app_tensorSections_tensorPowSection
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_GradedOAlgebra_exists_isSectionRing
 
 set_option autoImplicit false

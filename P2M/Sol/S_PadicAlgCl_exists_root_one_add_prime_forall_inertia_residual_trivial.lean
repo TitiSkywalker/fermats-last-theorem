@@ -1,5 +1,15 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.NumberTheory.Padics.PadicIntegers
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_GaloisRep_CompletionBridge
+import Definitions.Def_FLTPrelim_Ramification
 import P2M.Util
 namespace P2MW.S_PadicAlgCl_exists_root_one_add_prime_forall_inertia_residual_trivial
 

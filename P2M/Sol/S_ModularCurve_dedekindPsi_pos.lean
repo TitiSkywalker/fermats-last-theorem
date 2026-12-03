@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_X0
 import Theorems.Thm_ModularCurve_le_dedekindPsi
-import P2M.Util
 namespace P2MW.S_ModularCurve_dedekindPsi_pos
 
 open ModularCurve

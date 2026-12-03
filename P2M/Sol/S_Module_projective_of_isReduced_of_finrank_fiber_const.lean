@@ -1,26 +1,14 @@
 import Mathlib.Algebra.Module.FinitePresentation
-import Mathlib.Algebra.Module.Projective
 import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.RingTheory.Nilpotent.Defs
 import Mathlib.RingTheory.Spectrum.Prime.Defs
 import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-import Mathlib.LinearAlgebra.TensorProduct.Pi
-import Mathlib.LinearAlgebra.TensorProduct.RightExactness
-import Mathlib.RingTheory.TensorProduct.Finite
-import Mathlib.RingTheory.TensorProduct.Free
 import Mathlib.RingTheory.Support
 import Mathlib.RingTheory.LocalRing.Module
 import Mathlib.RingTheory.LocalProperties.Projective
 import Mathlib.RingTheory.LocalProperties.Reduced
-import Mathlib.RingTheory.Localization.Integer
-import Mathlib.RingTheory.Localization.Ideal
-import Mathlib.RingTheory.Localization.BaseChange
-import Mathlib.RingTheory.Nilpotent.Lemmas
-import Mathlib.RingTheory.Noetherian.Basic
 import P2M.Util
 
 namespace P2MW.S_Module_projective_of_isReduced_of_finrank_fiber_const

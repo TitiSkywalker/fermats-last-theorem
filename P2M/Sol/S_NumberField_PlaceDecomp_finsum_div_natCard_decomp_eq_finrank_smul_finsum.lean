@@ -1,12 +1,16 @@
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.NumberTheory.RamificationInertia.Basic
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
 import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_NumberField_ArchimedeanIdeleModule
-import Definitions.Def_NumberField_SIdeleModule
+import Definitions.Def_NumberField_SUnitsModule
 import Definitions.Def_NumberField_PlaceAbove
-import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
+import Definitions.Def_ExtCitation_LocalLevelResidues
 import Theorems.Thm_NumberField_PlaceDecomp_natCard_decomp_eq_ramificationIdx_mul_inertiaDeg
-import P2M.Util
 namespace P2MW.S_NumberField_PlaceDecomp_finsum_div_natCard_decomp_eq_finrank_smul_finsum
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000

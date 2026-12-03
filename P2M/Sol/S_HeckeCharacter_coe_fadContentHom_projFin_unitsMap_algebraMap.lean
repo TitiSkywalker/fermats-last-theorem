@@ -1,6 +1,5 @@
 import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
 import Theorems.Thm_HeckeCharacter_count_coe_fadContentHom
-import P2M.Util
 namespace P2MW.S_HeckeCharacter_coe_fadContentHom_projFin_unitsMap_algebraMap
 
 set_option autoImplicit false

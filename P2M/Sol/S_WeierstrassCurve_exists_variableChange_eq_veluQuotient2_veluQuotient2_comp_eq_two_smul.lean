@@ -1,10 +1,14 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.RingTheory.PiTensorProduct
 import Mathlib
 import Definitions.Def_WeierstrassCurve_VeluPointMap2
 import Definitions.Def_WeierstrassCurve_VeluOrderTwoShortNF
 import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
 import Definitions.Def_WeierstrassCurve_VeluVariableChange
 import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_exists_variableChange_eq_veluQuotient2_veluQuotient2_comp_eq_two_smul
 
 set_option autoImplicit false

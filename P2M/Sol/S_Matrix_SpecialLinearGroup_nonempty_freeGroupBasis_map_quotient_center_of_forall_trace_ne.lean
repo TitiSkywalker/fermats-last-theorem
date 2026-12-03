@@ -1,8 +1,7 @@
+import Mathlib.RepresentationTheory.Continuous.TopRep
 import Mathlib
 import P2M.Sol.S_ModularGroup_exists_mulEquiv_freeProduct_quotient_center
 import P2M.Sol.S_Monoid_CoprodI_nonempty_freeGroupBasis_fin_kuroshRank
-import P2M.Sol.S_Subgroup_card_orbitRelQuotient_mul_card_eq_index
-import P2M.Util
 
 namespace P2MW.S_Matrix_SpecialLinearGroup_nonempty_freeGroupBasis_map_quotient_center_of_forall_trace_ne
 

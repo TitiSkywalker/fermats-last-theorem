@@ -1,7 +1,9 @@
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.ModelTheory.Graph
 import Mathlib
 import Definitions.Def_GaloisRep_Flat
 import P2M.Sol.S_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_rational_separating_dense_algHom_algebraicClosure_of_forall_ringEquiv_apply_eq
 
 open scoped TensorProduct

@@ -1,5 +1,4 @@
 import Definitions.Def_LanglandsTunnell_ArchParam
-import Mathlib.Analysis.MellinTransform
 import Mathlib.Analysis.MellinInversion
 import P2M.Util
 import P2M.Sol.S_LanglandsTunnell_eq_mul_cpow_mul_exp_of_mellin_eq_archFactor_discrete

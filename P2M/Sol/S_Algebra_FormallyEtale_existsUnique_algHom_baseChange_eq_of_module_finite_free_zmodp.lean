@@ -1,8 +1,11 @@
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.Smooth.Field
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import P2M.Sol.S_Algebra_FormallySmooth_exists_algHom_baseChange_eq_of_isAdicComplete
 import P2M.Sol.S_AlgHom_eq_of_forall_sub_mem_of_le_jacobson_of_formallyUnramified
 import P2M.Sol.S_IsAdicComplete_of_module_finite_free_span_natCast
-import P2M.Util
 
 namespace P2MW.S_Algebra_FormallyEtale_existsUnique_algHom_baseChange_eq_of_module_finite_free_zmodp
 

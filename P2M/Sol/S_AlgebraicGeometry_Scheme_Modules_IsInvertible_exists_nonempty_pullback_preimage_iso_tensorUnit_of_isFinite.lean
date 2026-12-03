@@ -1,5 +1,13 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Analysis.Normed.Field.UnitBall
+import Mathlib.GroupTheory.MonoidLocalization.Order
+import Mathlib.Order.Category.Semilat
+import Mathlib.RingTheory.DedekindDomain.Instances
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Algebra.Ring.Compact
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesLocallyFreeOfRank
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Definitions.Def_SheafOfModules_Monoidal
 import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
@@ -10,7 +18,6 @@ import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_isFrame
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_locallyTrivial
 import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_sectionsOf_isInvertible_projective_finite_finrank
 import P2M.Sol.S_Module_Invertible_of_projective_of_forall_finrank_eq_one
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_nonempty_pullback_preimage_iso_tensorUnit_of_isFinite
 
 set_option autoImplicit false

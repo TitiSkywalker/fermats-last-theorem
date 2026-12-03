@@ -1,7 +1,17 @@
+import Mathlib.Algebra.Group.Translate
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
+import Mathlib.CategoryTheory.DifferentialObject
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Category.Compactum
 import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 import P2M.Sol.S_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
-import P2M.Util
 namespace P2MW.S_NeronModelInfra_exists_isSeparated_isOpenImmersion_isPullback_glue_translate_of_isClosedImmersion_of_section
 
 set_option autoImplicit false

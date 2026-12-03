@@ -1,7 +1,6 @@
 import Definitions.Def_CerednikDrinfeld_EquivariantUniformization
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_Mumford_EquivariantUniformization_coeffMap_eq_of_actZ_eq_one_of_gal_eFull_eq
-import Definitions.Def_Compat_Mathlib430
 
 set_option autoImplicit false
 

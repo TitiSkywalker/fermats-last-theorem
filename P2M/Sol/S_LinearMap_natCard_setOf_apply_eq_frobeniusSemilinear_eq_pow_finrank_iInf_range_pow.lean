@@ -1,7 +1,9 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Order.Category.FinBddDistLat
 import Mathlib
 import P2M.Sol.S_AddMonoidHom_natCard_le_pow_finrank_of_apply_eq_self_of_map_pow_smul
 import P2M.Sol.S_Submodule_span_fixedPoints_eq_top_of_frobenius_semilinear_injective
-import P2M.Util
 
 namespace P2MW.S_LinearMap_natCard_setOf_apply_eq_frobeniusSemilinear_eq_pow_finrank_iInf_range_pow
 

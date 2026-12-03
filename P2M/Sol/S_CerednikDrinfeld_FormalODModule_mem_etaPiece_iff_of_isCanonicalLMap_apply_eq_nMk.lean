@@ -11,7 +11,6 @@ import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
 import Definitions.Def_CerednikDrinfeld_PeriodMap
 
 import Theorems.Thm_CerednikDrinfeld_FormalODModule_eq_zero_of_endAct_varpiEnd_eq_zero_of_isSpecial_of_hasHeight
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_mem_etaPiece_iff_of_isCanonicalLMap_apply_eq_nMk
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] MvPowerSeries.blockPermEmbed_apply

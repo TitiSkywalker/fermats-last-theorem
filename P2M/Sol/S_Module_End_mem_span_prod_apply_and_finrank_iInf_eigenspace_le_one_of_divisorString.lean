@@ -1,9 +1,16 @@
 import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.Span.Basic
 import Mathlib.NumberTheory.Divisors
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Algebra.Algebra.Subalgebra.Basic
+import Mathlib.Analysis.Complex.Order
+import Mathlib.Analysis.RCLike.Basic
+import Mathlib.Algebra.Algebra.IsSimpleRing
+import Mathlib.Algebra.BigOperators.Balance
+import Mathlib.Algebra.Order.BigOperators.Expect
+import Mathlib.Algebra.Order.Star.Basic
+import Mathlib.Analysis.CStarAlgebra.Basic
+import Mathlib.Analysis.Complex.Norm
+import Mathlib.Analysis.Normed.Operator.ContinuousLinearMap
+import Mathlib.Analysis.Normed.Ring.Finite
+import Mathlib.Tactic.LinearCombination
 import P2M.Util
 
 namespace P2MW.S_Module_End_mem_span_prod_apply_and_finrank_iInf_eigenspace_le_one_of_divisorString

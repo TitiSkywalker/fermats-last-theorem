@@ -1,9 +1,9 @@
+import Mathlib.Algebra.Order.Ring.Cone
 import Mathlib
 import Definitions.Def_MvFormalGroup_EndRingV2
 import Theorems.Thm_MvFormalGroup_subst_nthSeries_eq_of_map_eq_and_exists_hom_of_ker_pow_eq_bot
 import P2M.Sol.S_MvPowerSeries_finite_flat_exists_basis_substAlgHom_of_finite_quotient
 import Theorems.Thm_MvFormalGroup_finrank_quotient_span_nthSeries_pow_eq_pow
-import P2M.Util
 namespace P2MW.S_MvFormalGroup_Hom_eq_of_map_eq_of_ker_pow_eq_bot_of_finrank_eq_pow
 attribute [-instance] instTopologicallyFGOfFiniteType
 

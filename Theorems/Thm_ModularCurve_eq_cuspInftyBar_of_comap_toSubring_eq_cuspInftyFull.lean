@@ -4,8 +4,6 @@ import Definitions.Def_CuspForm_IntegralStructure
 import Definitions.Def_CuspForm_HeckeLocal
 import Definitions.Def_ModularCurve_HeckeProj
 import Definitions.Def_ModularCurve_HeckeDifferential
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_GaloisRep_Flat
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
 import Definitions.Def_AlgebraicCurve_CurveModel

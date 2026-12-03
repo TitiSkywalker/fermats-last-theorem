@@ -3,6 +3,7 @@ import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_CuspForm_PrimitiveFormGamma1
 import P2M.Util
 import P2M.Sol.S_CuspForm_isPrimitiveForm_inv_of_qCoeff_eq_conj
+import Definitions.Def_ModularForm_HeckeOperator
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
 set_option autoImplicit false

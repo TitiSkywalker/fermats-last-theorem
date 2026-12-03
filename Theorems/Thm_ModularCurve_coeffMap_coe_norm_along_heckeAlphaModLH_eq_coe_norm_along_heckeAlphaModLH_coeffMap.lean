@@ -3,8 +3,6 @@ import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularCurve_XH
 import Definitions.Def_ModularCurve_XHDifferentialsModL
 import Definitions.Def_ModularCurve_QExpCoeffSemilinearAut
-import Definitions.Def_AlgebraicCurve_Correspondence
-import P2M.Util
 import P2M.Sol.S_ModularCurve_coeffMap_coe_norm_along_heckeAlphaModLH_eq_coe_norm_along_heckeAlphaModLH_coeffMap
 
 set_option autoImplicit false

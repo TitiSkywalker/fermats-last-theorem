@@ -1,7 +1,6 @@
 import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.MeasureTheory.Measure.Haar.Basic
+import Mathlib.Topology.Sets.Closeds
 import Mathlib.Topology.LocallyConstant.Basic
-import Mathlib.Topology.Algebra.Support
 import Mathlib.Topology.Algebra.OpenSubgroup
 import Mathlib.Algebra.Module.BigOperators
 

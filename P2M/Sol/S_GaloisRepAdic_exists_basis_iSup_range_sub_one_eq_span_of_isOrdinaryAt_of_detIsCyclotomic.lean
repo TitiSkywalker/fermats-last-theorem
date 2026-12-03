@@ -1,6 +1,11 @@
-import Definitions.Def_GaloisRep_Flat
+import Definitions.Def_GaloisRep_LocalConditions
+import Mathlib.RingTheory.Bialgebra.Equiv
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Definitions.Def_GaloisRep_Adic
+import Mathlib.RingTheory.Bialgebra.Hom
+import Mathlib.RingTheory.Coalgebra.Convolution
+import Mathlib.RingTheory.Flat.Basic
 import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow_of_pow_prime_pow_eq_one
-import P2M.Util
 namespace P2MW.S_GaloisRepAdic_exists_basis_iSup_range_sub_one_eq_span_of_isOrdinaryAt_of_detIsCyclotomic
 
 set_option autoImplicit false

@@ -1,6 +1,15 @@
+import Mathlib.Analysis.Normed.Unbundled.AlgebraNorm
+import Mathlib.LinearAlgebra.Matrix.Permutation
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.MeasureTheory.Category.MeasCat
+import Mathlib.Order.Grade
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.WittVector.Isocrystal
+import Mathlib.Topology.Algebra.ProperAction.Basic
+import Mathlib.Topology.Category.Compactum
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import P2M.Sol.S_MeasureTheory_Measure_gram_smul_map_volume_eq_of_span_eq
-import P2M.Util
 
 namespace P2MW.S_MeasureTheory_Measure_gram_trace_matrix_smul_map_volume_eq_pow_smul_map_of_pi_pi
 

@@ -1,7 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_FLTPrelim_Modularity
-import P2M.Util
 import P2M.Sol.S_CuspForm_IsNormalizedEigenform_heckeULin_apply_eq_qCoeff_smul
 
 theorem CuspForm.IsNormalizedEigenform.heckeULin_apply_eq_qCoeff_smul (N : ℕ) [NeZero N]

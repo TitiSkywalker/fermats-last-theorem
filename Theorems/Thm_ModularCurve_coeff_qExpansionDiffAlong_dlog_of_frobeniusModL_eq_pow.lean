@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_FrobeniusModL
 import Definitions.Def_ModularCurve_QExpansionDiff
-import P2M.Util
 import P2M.Sol.S_ModularCurve_coeff_qExpansionDiffAlong_dlog_of_frobeniusModL_eq_pow
 set_option autoImplicit false
 open ModularCurve

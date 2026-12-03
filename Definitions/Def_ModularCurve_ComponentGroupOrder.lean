@@ -1,11 +1,16 @@
 import Definitions.Def_ModularCurve_ComponentGroup
 import Theorems.Thm_ModularCurve_gramMap_injective
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.Matrix.ToLin
+import Mathlib.LinearAlgebra.Basis.Submodule
+import Mathlib.LinearAlgebra.Dual.Basis
+import Mathlib.LinearAlgebra.Matrix.SemiringInverse
+import Mathlib.Order.PiLex
 import Mathlib.LinearAlgebra.Matrix.Basis
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
+import Mathlib.Data.Nat.Totient
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
+import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+import Mathlib.Data.Nat.Cast.Field
+import Mathlib.Data.Nat.Factorization.Induction
+import Mathlib.Data.Nat.Periodic
 
 set_option autoImplicit false
 

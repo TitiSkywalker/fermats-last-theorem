@@ -1,7 +1,5 @@
 import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Basis
-import Mathlib.LinearAlgebra.LinearIndependent.Basic
-import Mathlib.Algebra.Algebra.Defs
 import P2M.Util
 
 namespace P2MW.S_Module_Basis_tensorProduct_tensorProduct_linearIndependent_restrictScalars

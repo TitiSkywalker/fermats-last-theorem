@@ -1,4 +1,8 @@
 import Definitions.Def_AutomorphicForm_ConstantTerm
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.MeasureTheory.Category.MeasCat
+import Mathlib.Order.CompletePartialOrder
 import Definitions.Def_AutomorphicForm_AdelicLsXi
 import Definitions.Def_NumberField_AdelicHaar
 import Definitions.Def_NumberField_AdelicBox

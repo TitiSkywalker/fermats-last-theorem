@@ -1,11 +1,17 @@
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import P2M.Sol.S_IsAdicComplete_of_module_finite_free_span_natCast
 import Theorems.Thm_MvFormalGroup_counit_apply_eq_zero_of_comul_eq_adicEval
 import Theorems.Thm_MvFormalGroup_algHom_apply_eq_adicEval_of_forall_apply_X_mem_radical
 import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import P2M.Util
 namespace P2MW.S_MvFormalGroup_cartierDual_pow_apply_tmul_eq_algebraMap_constantCoeff_iterate
 
 set_option autoImplicit false

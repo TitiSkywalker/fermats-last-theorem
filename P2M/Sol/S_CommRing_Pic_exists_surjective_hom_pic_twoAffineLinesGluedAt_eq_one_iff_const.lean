@@ -1,6 +1,11 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.LinearAlgebra.Lagrange
+import Mathlib.ModelTheory.Graph
 import Mathlib
 import P2M.Sol.S_CommRing_Pic_exists_boundaryHom_conductorSquare_exact
-import P2M.Util
 namespace P2MW.S_CommRing_Pic_exists_surjective_hom_pic_twoAffineLinesGluedAt_eq_one_iff_const
 
 open Polynomial TensorProduct

@@ -1,9 +1,10 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Data.Nat.Cast.SetInterval
 import Mathlib
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_CohCarrier_Level
 import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_slash_of_mem_Gamma0
 import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_monoidHom_gamma0_algEquiv_qExpFunctionFieldC_gammaH_of_charZero
 
 set_option autoImplicit false

@@ -16,6 +16,7 @@ import Definitions.Def_NumberField_AdelicHeight
 import Definitions.Def_AutomorphicForm_CarrierPins
 import Mathlib.Analysis.Meromorphic.NormalForm
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_exists_isSlabProfile_paleyWiener_eLpNorm_sub_lt_of_forall_eLpNorm_le_of_dense
 
 set_option autoImplicit false

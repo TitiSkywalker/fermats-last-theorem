@@ -1,7 +1,5 @@
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Topology.Algebra.Order.Field
 import P2M.Util
 
 namespace P2MW.S_MeasureTheory_setIntegral_exp_mul_le_exp_neg_mul_setIntegral_of_gap

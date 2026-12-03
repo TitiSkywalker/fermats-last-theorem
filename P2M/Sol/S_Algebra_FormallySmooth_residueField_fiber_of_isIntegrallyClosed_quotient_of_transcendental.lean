@@ -1,7 +1,10 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.RingTheory.KrullDimension.Polynomial
+import Mathlib.Topology.Algebra.Localization
+import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib
 import P2M.Sol.S_IsNoetherianRing_of_ringKrullDim_le_one_of_finiteDimensional_subalgebra
 import P2M.Sol.S_Algebra_Smooth_of_isIntegrallyClosed_of_krullDimLE_one_of_perfectField
-import P2M.Util
 
 namespace P2MW.S_Algebra_FormallySmooth_residueField_fiber_of_isIntegrallyClosed_quotient_of_transcendental
 

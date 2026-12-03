@@ -1,7 +1,6 @@
 import Definitions.Def_ModularCurve_FullLevelJacobian
 import Definitions.Def_DrinfeldCurve_TateRep
 import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_FLTPrelim_Ramification
 import P2M.Util
 import P2M.Sol.S_FullLevelTate_comp_baseChange_mul_eq_tateProdRep_comp_of_det_eq_one_of_diagOneElem
 

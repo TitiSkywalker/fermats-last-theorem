@@ -1,8 +1,15 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.HopfAlgebra.TensorProduct
+import Mathlib.RingTheory.IntegralClosure.IntegralRestrict
 import Mathlib
 import P2M.Sol.S_Algebra_Etale_isDomain_and_isIntegrallyClosed_tensorProduct_of_isLocalRing
 import P2M.Sol.S_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
 import P2M.Sol.S_IsRegularLocalRing_of_etale_of_isLocalRing_of_maximalIdeal_eq_span_pair
-import P2M.Util
 
 namespace P2MW.S_IsRegularLocalRing_exists_algEquiv_tensorProduct_isGalois_isCyclic_of_etale_of_isUnramifiedAt_of_forall_sub_mem
 

@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodLattice
-import P2M.Util
 import P2M.Sol.S_ModularCurve_sum_meromorphicOrderAt_div_card_stabilizer_eq_zero_of_multiplier_eq_exp
 attribute [-simp] ModularCurve.Period.IsEquivariantPrimitive.periodHom_apply ModularCurve.Period.IsEquivariantPrimitive.period_one
 

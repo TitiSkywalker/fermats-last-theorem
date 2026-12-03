@@ -1,10 +1,11 @@
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.Analysis.SpecialFunctions.RegularizedHypergeometric
 import Mathlib
 import Definitions.Def_HeckeEis_BinaryFormRep
 import Definitions.Def_Gamma0CoeffCohomology
 import Definitions.Def_HeckeEis_EichlerIntegral
 import Theorems.Thm_HeckeEis_IsEichlerIntegral_hasDerivAt_eval_iterate_pderiv
 import P2M.Sol.S_MvPolynomial_IsHomogeneous_iterate_pderiv_eq_zero_of_lt
-import P2M.Util
 namespace P2MW.S_HeckeEis_IsEichlerIntegral_eq_zero_of_eval_eq_const
 
 set_option autoImplicit false

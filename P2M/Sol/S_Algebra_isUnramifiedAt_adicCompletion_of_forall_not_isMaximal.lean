@@ -1,9 +1,22 @@
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Kaehler.TensorProduct
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_AdicCompletionGaloisAction
 import Definitions.Def_AdicCompletionTensorRing
 import Definitions.Def_SemilocalAdicCompletion
 import P2M.Sol.S_AdicCompletion_isNoetherianRing_and_exists_isLocalRing_maximalIdeal_eq_map_of_isMaximal
-import P2M.Util
 namespace P2MW.S_Algebra_isUnramifiedAt_adicCompletion_of_forall_not_isMaximal
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
 

@@ -1,5 +1,7 @@
+import Std.Sat.CNF.Basic
 import Mathlib
 import Definitions.Def_ExtEndgame_ProductionDatum
+import Definitions.Def_DualSelmer_ExtConditions
 import Definitions.Def_GroupCohomology_ContinuousH2
 import Definitions.Def_GroupCohomology_GaloisUnitsInflation
 import Definitions.Def_GroupCohomology_CyclicCarry

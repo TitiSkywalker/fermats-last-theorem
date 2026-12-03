@@ -1,11 +1,18 @@
+import Mathlib.Algebra.Category.Ring.FilteredColimits
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
+import Mathlib.RingTheory.PowerSeries.Basic
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
-import Theorems.Thm_AlgebraicCurve_Place_mk_taylorCoeff_evalEval
-import Theorems.Thm_AlgebraicCurve_Place_mk_taylorCoeff_eq_C_add_X
-import Theorems.Thm_AlgebraicCurve_Place_taylorCoeff_mul
-import Theorems.Thm_AlgebraicCurve_Place_taylorCoeff_add
-import Theorems.Thm_AlgebraicCurve_Place_taylorCoeff_algebraMap
-import Theorems.Thm_AlgebraicCurve_Place_evalEval_C_add_X_mk_taylorCoeff_eq_zero
+import Lean
 import P2M.Util
 
 namespace P2MW.S_MvPolynomial_coeff_aeval_optionElim_C_add_X_sum_monomial_eq

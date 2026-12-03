@@ -1,7 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_StepThreeDoorPredicates
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_GaloisRep_Flat
 import P2M.Util
 import P2M.Sol.S_ModularCurve_raynaudFor_of_le_finiteFlat_model_eisensteinQuotient

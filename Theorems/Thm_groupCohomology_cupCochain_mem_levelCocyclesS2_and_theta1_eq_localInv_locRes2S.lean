@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_GroupCohomology_ContinuousUnramified
 import Definitions.Def_GroupCohomology_ContinuousDuality
-import Definitions.Def_DualSelmer_ExtConditions
 import Definitions.Def_GroupCohomology_LocalInvariant
 import P2M.Util
 import P2M.Sol.S_groupCohomology_cupCochain_mem_levelCocyclesS2_and_theta1_eq_localInv_locRes2S

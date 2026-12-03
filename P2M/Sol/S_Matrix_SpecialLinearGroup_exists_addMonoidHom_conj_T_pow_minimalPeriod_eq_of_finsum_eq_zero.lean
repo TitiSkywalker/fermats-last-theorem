@@ -1,7 +1,8 @@
+import Mathlib.GroupTheory.FiniteIndexNormalSubgroup
+import Mathlib.Topology.Algebra.Group.Matrix
 import Mathlib
 import P2M.Sol.S_ModularGroup_exists_mulEquiv_freeProduct_quotient_center
 import P2M.Sol.S_Monoid_CoprodI_exists_addMonoidHom_conj_pow_minimalPeriod_eq_of_finsum_eq_zero
-import P2M.Util
 
 namespace P2MW.S_Matrix_SpecialLinearGroup_exists_addMonoidHom_conj_T_pow_minimalPeriod_eq_of_finsum_eq_zero
 

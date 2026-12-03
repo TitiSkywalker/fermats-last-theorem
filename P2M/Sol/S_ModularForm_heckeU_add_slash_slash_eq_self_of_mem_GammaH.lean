@@ -1,8 +1,9 @@
 import Definitions.Def_CohCarrier_Level
 import Definitions.Def_ModularForm_HeckeOperator
-import Mathlib.GroupTheory.Transfer
-import Mathlib.FieldTheory.Finite.Basic
+import Mathlib.Algebra.Field.ZMod
 import P2M.Util
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.SimpUtil
 namespace P2MW.S_ModularForm_heckeU_add_slash_slash_eq_self_of_mem_GammaH
 
 set_option autoImplicit false

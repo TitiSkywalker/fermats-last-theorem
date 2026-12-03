@@ -5,12 +5,6 @@ import Theorems.Thm_TwoChartCech_Mumford_flat_K0
 import Theorems.Thm_TwoChartCech_Mumford_bijective_kerMapBaseChange
 import Theorems.Thm_TwoChartCech_Mumford_bijective_cokerMapBaseChange
 import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.Noetherian.Basic
-import Mathlib.Algebra.Module.FinitePresentation
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.RingTheory.TensorProduct.Finite
-import P2M.Util
 
 namespace P2MW.S_TwoChartCech_isLocallyConstant_fibreEulerChar
 

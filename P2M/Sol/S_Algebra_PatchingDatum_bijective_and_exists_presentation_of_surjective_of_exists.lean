@@ -1,5 +1,4 @@
 import Theorems.Thm_Algebra_PatchingDatum_bijective_and_free_of_surjective
-import P2M.Util
 namespace P2MW.S_Algebra_PatchingDatum_bijective_and_exists_presentation_of_surjective_of_exists
 
 theorem solution

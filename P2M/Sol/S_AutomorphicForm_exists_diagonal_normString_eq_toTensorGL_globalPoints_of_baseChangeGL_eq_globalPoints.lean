@@ -5,6 +5,7 @@ import Definitions.Def_NumberField_AdelicHaar
 import Definitions.Def_NumberField_TateGlobalZeta
 import Definitions.Def_M4aHerbrand_GenuineDescent
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_exists_diagonal_normString_eq_toTensorGL_globalPoints_of_baseChangeGL_eq_globalPoints
 
 set_option autoImplicit false

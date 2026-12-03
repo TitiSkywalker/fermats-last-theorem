@@ -1,7 +1,18 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Ring.Subring.Order
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.GroupTheory.FiniteAbelian.Basic
+import Mathlib.ModelTheory.Order
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import P2M.Sol.S_Algebra_FiniteType_exists_isMaximal_natCast_mem_of_ne_of_charZero
 import P2M.Sol.S_Matrix_GeneralLinearGroup_eq_one_of_isOfFinOrder_of_forall_sub_one_mem_of_ne
-import P2M.Util
 
 namespace P2MW.S_Matrix_GeneralLinearGroup_exists_normal_relIndex_ne_zero_forall_isOfFinOrder_imp_eq_one_of_fg
 

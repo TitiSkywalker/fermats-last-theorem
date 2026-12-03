@@ -1,8 +1,14 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
+import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_SchemeFrobenius
 import P2M.Sol.S_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
 import P2M.Sol.S_Module_Flat_of_isLocalHom_of_isRegularLocalRing_of_ringKrullDim_quotient_eq_zero
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Smooth_isFinite_and_flat_and_surjective_of_isPullback_frobenius
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply

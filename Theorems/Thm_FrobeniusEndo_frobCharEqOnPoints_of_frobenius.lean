@@ -1,6 +1,4 @@
 import Definitions.Def_EllipticCurve_FrobeniusEndo
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 import P2M.Util
 import P2M.Sol.S_FrobeniusEndo_frobCharEqOnPoints_of_frobenius
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly

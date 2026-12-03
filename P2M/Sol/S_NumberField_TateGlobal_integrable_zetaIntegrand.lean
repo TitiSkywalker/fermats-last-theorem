@@ -12,6 +12,7 @@ import Definitions.Def_Mathlib_LinearAlgebra_Countable
 import Definitions.Def_Mathlib_RingTheory_Ideal_Quotient_Basic
 import Definitions.Def_Mathlib_Topology_Algebra_Valued_WithZeroMulInt
 import P2M.Util
+import Lean
 namespace P2MW.S_NumberField_TateGlobal_integrable_zetaIntegrand
 
 set_option autoImplicit false

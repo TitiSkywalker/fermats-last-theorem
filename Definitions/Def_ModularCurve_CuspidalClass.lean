@@ -1,5 +1,6 @@
 import Definitions.Def_ModularCurve_AtkinLehner
 import Definitions.Def_ModularCurve_GeometricBaseChange
+import Definitions.Def_FieldTheory_RatAlgClosureGalois
 
 set_option autoImplicit false
 

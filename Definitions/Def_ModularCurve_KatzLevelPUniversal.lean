@@ -1,3 +1,8 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Quandle
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Data.FinEnum
+import Mathlib.GroupTheory.IsPerfect
 import Mathlib
 import Definitions.Def_ModularCurve_KatzLevelP
 

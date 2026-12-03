@@ -1,7 +1,6 @@
 import Mathlib.Analysis.MellinTransform
 import Definitions.Def_LanglandsTunnell_ArchBessel
 import Theorems.Thm_LanglandsTunnell_ArchBessel_mellin_besselKernel_eq_mul_Gamma_mul_Gamma
-import P2M.Util
 namespace P2MW.S_LanglandsTunnell_ArchBessel_exists_besselKernel_ne_zero
 
 set_option autoImplicit false

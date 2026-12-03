@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_M4aHerbrand_IdeleClassVocab
 import Definitions.Def_M4aHerbrand_GenuineDescent
 import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
-import P2M.Util
 namespace P2MW.S_M4aHerbrand_IdeleGaloisDescent_exists_ringEquiv_prod_forall_act_eq
 
 set_option autoImplicit false

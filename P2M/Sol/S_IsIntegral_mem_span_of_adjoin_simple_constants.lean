@@ -1,10 +1,8 @@
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import Mathlib.FieldTheory.AlgebraicClosure
-import Mathlib.FieldTheory.Perfect
 import Mathlib.LinearAlgebra.Lagrange
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import P2M.Util
-import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
 
 namespace P2MW.S_IsIntegral_mem_span_of_adjoin_simple_constants
 

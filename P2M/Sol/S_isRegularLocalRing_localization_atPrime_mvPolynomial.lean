@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_Mathlib_RingTheory_KmfloorsFiberPolynomialRegularAscent
-import P2M.Util
 
 namespace P2MW.S_isRegularLocalRing_localization_atPrime_mvPolynomial
 

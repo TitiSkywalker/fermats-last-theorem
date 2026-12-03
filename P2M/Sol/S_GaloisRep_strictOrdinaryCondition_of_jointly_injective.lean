@@ -1,9 +1,15 @@
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Quandle
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.ModelTheory.Order
 import Mathlib
 import Definitions.Def_GaloisRep_StrictOrdinary
 import Theorems.Thm_GaloisRep_ordinaryCondition_of_jointly_injective
 import Theorems.Thm_GaloisRepAdic_ordinaryLine_eq_of_exists_inertia_residual_ne_one
 import Theorems.Thm_GaloisRepAdic_exists_mem_inertiaSubgroupIn_residual_ne_one_of_detIsCyclotomic
-import P2M.Util
 namespace P2MW.S_GaloisRep_strictOrdinaryCondition_of_jointly_injective
 
 set_option autoImplicit false

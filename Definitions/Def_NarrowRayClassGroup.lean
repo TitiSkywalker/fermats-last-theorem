@@ -1,11 +1,7 @@
 import Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings
 import Mathlib.NumberTheory.NumberField.ClassNumber
 import Mathlib.RingTheory.DedekindDomain.Factorization
-import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
-import Mathlib.RingTheory.ClassGroup
 import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
-import Mathlib.GroupTheory.QuotientGroup.Finite
-import Mathlib.Data.Fintype.Units
 
 open NumberField nonZeroDivisors IsDedekindDomain
 

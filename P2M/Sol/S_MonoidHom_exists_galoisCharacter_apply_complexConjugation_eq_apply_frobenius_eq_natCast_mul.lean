@@ -1,9 +1,14 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.NumberTheory.Cyclotomic.CyclotomicCharacter
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_GaloisRep_ComplexConjugation
 import Definitions.Def_EllipticCurve_FrobeniusTrace
 import Theorems.Thm_ValuationSubring_cycloChar_eq_unitOfCoprime_of_isFrobeniusAt
 import P2M.Sol.S_MonoidHom_isOpen_ker_of_cycloCharSpec
-import P2M.Util
 namespace P2MW.S_MonoidHom_exists_galoisCharacter_apply_complexConjugation_eq_apply_frobenius_eq_natCast_mul
 
 set_option autoImplicit false

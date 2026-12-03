@@ -1,7 +1,17 @@
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.HopfAlgebra.Quotient
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import Mathlib
 import Definitions.Def_ModularCurve_UVCrossingModel
 import P2M.Sol.S_Algebra_norm_eq_finprod_norm_quotient_pow_length
-import P2M.Util
 namespace P2MW.S_ModularCurve_UVCrossingModel_norm_quotient_span_eq_finprod_norm_quotient_pow_length
 
 set_option autoImplicit false

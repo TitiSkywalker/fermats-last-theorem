@@ -1,5 +1,4 @@
 import Definitions.Def_LanglandsTunnell_ArchParam
-import Mathlib.Analysis.MellinTransform
 import P2M.Util
 import P2M.Sol.S_LanglandsTunnell_mellin_whittakerProfile_eq_archFactor_of_whittaker_ode_weightZero
 

@@ -1,12 +1,8 @@
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_PDivisibleGroup_Points
-import Definitions.Def_PDivisibleGroup_Dimension
-import Definitions.Def_PadicAlgCl_RingOfIntegers
 import P2M.Sol.S_Algebra_exists_dual_bijective_mul_and_trace_eq_jacobianDet_mul_of_square_presentation
 import P2M.Sol.S_Algebra_det_dual_mul_mul_eq_norm_mul_det
 import P2M.Sol.S_Algebra_isUnit_det_dual_mul_of_bijective
-import P2M.Util
 
 namespace P2MW.S_Algebra_associated_discr_norm_jacobianDet_of_square_presentation
 

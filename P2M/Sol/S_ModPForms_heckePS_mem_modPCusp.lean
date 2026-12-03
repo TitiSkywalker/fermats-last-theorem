@@ -1,10 +1,28 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.CategoryTheory.Preadditive.CommGrp_
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Data.Seq.Defs
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.ProperAction.Basic
 import Mathlib
 import Definitions.Def_CuspForm_ModPForms
 import Definitions.Def_ModularForm_HeckeOperatorForms
 import Theorems.Thm_ModularFormClass_qCoeff_heckeT
-import Theorems.Thm_ModPForms_modPMod_eq_bot_of_neg
+import Theorems.Thm_CuspForm_qCoeffLinear_apply
 import Theorems.Thm_ModPForms_modPCusp_eq_bot_of_neg
-import P2M.Util
 namespace P2MW.S_ModPForms_heckePS_mem_modPCusp
 
 set_option autoImplicit false

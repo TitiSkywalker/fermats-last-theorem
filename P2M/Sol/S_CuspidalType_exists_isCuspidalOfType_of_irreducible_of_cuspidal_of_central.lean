@@ -7,7 +7,6 @@ import Theorems.Thm_CuspidalType_character_unipotent
 import Theorems.Thm_CuspidalType_character_unipotent_mul_diagElem
 import Theorems.Thm_CuspidalType_sum_character_eq_zero
 import Theorems.Thm_CuspidalType_sum_character_mul_character_inv
-import P2M.Util
 namespace P2MW.S_CuspidalType_exists_isCuspidalOfType_of_irreducible_of_cuspidal_of_central
 
 set_option autoImplicit false

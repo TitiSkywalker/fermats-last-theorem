@@ -3,7 +3,6 @@ import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.RingTheory.FiniteStability
 import Mathlib.RingTheory.Flat.Basic
 import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_isAlgClosed_of_charZero
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_isReduced_of_finiteType_of_charZero
 
 set_option maxHeartbeats 3200000

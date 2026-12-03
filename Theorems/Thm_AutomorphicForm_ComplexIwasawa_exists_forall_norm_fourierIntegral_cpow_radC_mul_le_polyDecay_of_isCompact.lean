@@ -1,6 +1,5 @@
 import Definitions.Def_AutomorphicForm_ComplexIwasawa
 import Mathlib.Analysis.Fourier.FourierTransformDeriv
-import Mathlib.Topology.Compactness.Compact
 import P2M.Util
 import P2M.Sol.S_AutomorphicForm_ComplexIwasawa_exists_forall_norm_fourierIntegral_cpow_radC_mul_le_polyDecay_of_isCompact
 

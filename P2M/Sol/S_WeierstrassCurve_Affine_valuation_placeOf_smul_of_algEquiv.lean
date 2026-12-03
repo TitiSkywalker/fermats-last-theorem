@@ -1,5 +1,4 @@
 import Mathlib.RingTheory.DedekindDomain.AdicValuation
-import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 import Definitions.Def_EllipticCurve_FunctionFieldPullback
 import Definitions.Def_FLTPrelim_GaloisRep
 import P2M.Util

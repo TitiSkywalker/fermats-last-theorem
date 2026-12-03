@@ -1,11 +1,33 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.BrauerGroup.Defs
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Quandle
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.Seq.Defs
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.LinearAlgebra.SymmetricAlgebra.Basis
+import Mathlib.LinearAlgebra.TensorAlgebra.Basis
+import Mathlib.ModelTheory.Order
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.Polynomial.IsIntegral
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Algebra.Ring.Compact
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_AdelicIndex
+import Definitions.Def_AlgebraicCurve_Repartitions
 import Definitions.Def_AlgebraicCurve_ConstantFieldPullback
 import Definitions.Def_AlgebraicCurve_PlacesOverDVR
 import Definitions.Def_AlgebraicCurve_RatFuncPlaces
 import Theorems.Thm_AlgebraicCurve_Place_exists_forall_ord_eq
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_genusFF_eq_of_constantFieldExtension_of_finiteDimensional
 
 set_option autoImplicit false

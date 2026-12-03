@@ -4,6 +4,7 @@ import Definitions.Def_Representation_AbsolutelyIrreducible
 import Definitions.Def_Deformations_MatrixRepresentation
 import P2M.Util
 import P2M.Sol.S_ResidualGaloisRep_isAbsolutelyIrreducible_iff_matrixRepresentation
+import Definitions.Def_GaloisRep_ResidualEquiv
 attribute [-simp] ResidualGaloisRep.Equiv.mk.sizeOf_spec ResidualGaloisRep.Equiv.mk.injEq
 
 set_option autoImplicit false

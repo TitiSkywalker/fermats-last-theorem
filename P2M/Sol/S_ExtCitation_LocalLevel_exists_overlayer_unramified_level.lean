@@ -3,7 +3,6 @@ import Definitions.Def_ExtCitation_LocalLevelResidues
 import Definitions.Def_GroupCohomology_CyclicCarry
 import Theorems.Thm_ExtCitation_LocalLevel_exists_unramified_layer_frobenius_uniformiser
 import P2M.Sol.S_ExtCitation_LocalLevel_exists_common_overlayer
-import P2M.Util
 namespace P2MW.S_ExtCitation_LocalLevel_exists_overlayer_unramified_level
 
 set_option autoImplicit false

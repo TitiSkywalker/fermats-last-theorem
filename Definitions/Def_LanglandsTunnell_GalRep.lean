@@ -1,9 +1,6 @@
 import Mathlib.FieldTheory.Normal.Basic
 import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.Data.ZMod.Basic
 
 set_option autoImplicit false
 

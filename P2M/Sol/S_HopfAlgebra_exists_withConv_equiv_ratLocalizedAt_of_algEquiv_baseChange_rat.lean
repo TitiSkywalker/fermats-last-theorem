@@ -1,7 +1,10 @@
+import Mathlib.Algebra.DirectSum.Internal
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
 import Mathlib
 import Definitions.Def_GaloisRep_Flat
 import P2M.Sol.S_AlgHom_liftEquiv_symm_withConv_mul
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_exists_withConv_equiv_ratLocalizedAt_of_algEquiv_baseChange_rat
 
 set_option maxHeartbeats 8000000

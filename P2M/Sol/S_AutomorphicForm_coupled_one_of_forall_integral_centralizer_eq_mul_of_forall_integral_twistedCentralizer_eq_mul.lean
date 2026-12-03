@@ -3,6 +3,7 @@ import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
 import Definitions.Def_NumberField_AdelicHaar
 import Definitions.Def_AutomorphicForm_BaseChangePlaces
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_coupled_one_of_forall_integral_centralizer_eq_mul_of_forall_integral_twistedCentralizer_eq_mul
 
 set_option autoImplicit false

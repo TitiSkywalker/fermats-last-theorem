@@ -1,6 +1,10 @@
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.RingTheory.Extension.Cotangent.BaseChange
+import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
+import Mathlib.RingTheory.HopfAlgebra.TensorProduct
+import Mathlib.RingTheory.RingHom.LocallyStandardSmooth
 import Mathlib
 import Theorems.Thm_Algebra_H1Cotangent_liftBaseChange_map_injective_of_etale
-import P2M.Util
 namespace P2MW.S_Algebra_H1Cotangent_liftBaseChange_map_injective_of_smooth
 
 set_option autoImplicit false

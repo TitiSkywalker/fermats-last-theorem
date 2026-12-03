@@ -1,7 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
+import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+import Mathlib.Analysis.Complex.OpenMapping
+import Mathlib.Analysis.Complex.UnitDisc.Basic
+import Mathlib.CategoryTheory.Functor.Functorial
+import Mathlib.NumberTheory.Pell
+import Mathlib.Topology.Order.UpperLowerSetTopology
+import Mathlib.Topology.Separation.AlexandrovDiscrete
+import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_SmoothOfRelativeDimension_exists_isAffineOpen_smooth_rank_one_etaleCoordinate_of_point
 import P2M.Sol.S_Algebra_exists_bijOn_eval_differentiableOn_of_smooth_of_kaehlerDifferential
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_exists_tendsto_forall_eq_of_injOn_of_differentiableOn_appLE_of_tendsto_appLE
 
 set_option autoImplicit false

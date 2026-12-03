@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_FLTPrelim_Ramification
 import P2M.Util
 import P2M.Sol.S_GaloisRep_exists_stableLine_of_conj_map
 attribute [-instance] AlgebraicClosure.Rat.isGalois

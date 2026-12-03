@@ -1,4 +1,12 @@
-import Definitions.Def_JacJ1Iface
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Bialgebra.Equiv
+import Mathlib.Topology.Category.Compactum
+import Mathlib.Topology.Category.TopCat.GrothendieckTopology
+import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_exists_forall_affineOpens_closedSubscheme_ker_comap_eq_of_forall_spec_point

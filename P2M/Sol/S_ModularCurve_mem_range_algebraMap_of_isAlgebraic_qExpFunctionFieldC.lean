@@ -1,8 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_LaurentCoeff
 import P2M.Sol.S_LaurentSeries_exists_eq_C_of_isAlgebraic
-import P2M.Util
 namespace P2MW.S_ModularCurve_mem_range_algebraMap_of_isAlgebraic_qExpFunctionFieldC
 
 set_option autoImplicit false

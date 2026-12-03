@@ -1,9 +1,6 @@
 import Definitions.Def_IharaGamma0Fin
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 import Mathlib.Data.ZMod.Units
-import Mathlib.Data.Nat.Factorization.Basic
 import Mathlib.RingTheory.Nilpotent.Basic
-import Mathlib.Data.Nat.Factorization.Induction
 import Mathlib.Tactic.LinearCombination
 import P2M.Util
 namespace P2MW.S_Ihara_gamma0Fin_hom_factor

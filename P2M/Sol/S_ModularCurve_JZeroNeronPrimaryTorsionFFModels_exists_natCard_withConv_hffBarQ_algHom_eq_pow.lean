@@ -1,8 +1,24 @@
 import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionSheaf
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Data.FinEnum
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.HopfAlgebra.Convolution
+import Mathlib.RingTheory.Nullstellensatz
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Definitions.Def_GaloisRep_RatLocalizedAtResidue
-import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
 import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
-import P2M.Util
 namespace P2MW.S_ModularCurve_JZeroNeronPrimaryTorsionFFModels_exists_natCard_withConv_hffBarQ_algHom_eq_pow
 
 p2m_open "ModularCurve P2MW.S_ModularCurve_JZeroNeronPrimaryTorsionFFModels_exists_natCard_withConv_hffBarQ_algHom_eq_pow.ModularCurve"

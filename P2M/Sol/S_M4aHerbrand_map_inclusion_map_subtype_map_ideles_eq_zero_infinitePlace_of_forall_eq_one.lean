@@ -1,8 +1,10 @@
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.ModelTheory.Graph
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
 import Mathlib
 import Definitions.Def_M4aHerbrand_SIdeleClassGroup
 import Definitions.Def_NumberField_PlaceDecompositionAction
 import Definitions.Def_NumberField_ArchimedeanIdeleModule
-import Definitions.Def_NumberField_PlaceAbove
 import Definitions.Def_M4aHerbrand_GenuineDescent
 import P2M.Util
 namespace P2MW.S_M4aHerbrand_map_inclusion_map_subtype_map_ideles_eq_zero_infinitePlace_of_forall_eq_one

@@ -35,6 +35,7 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Algebra.Lie.UniversalEnveloping
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_finiteDimensional_invariants_gKSpan_of_isCentreFinite
 
 set_option autoImplicit false

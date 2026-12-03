@@ -1,6 +1,7 @@
 import Definitions.Def_ModularForm_HeckeOperator
 import Definitions.Def_FLTPrelim_Modularity
 import Theorems.Thm_UpperHalfPlane_qCoeff_heckeT
+import Mathlib.Order.Category.PartOrdEmb
 import Theorems.Thm_UpperHalfPlane_qCoeff_heckeU
 import Theorems.Thm_ModularForm_mdifferentiable_heckeT
 import Theorems.Thm_ModularForm_mdifferentiable_heckeU
@@ -10,7 +11,6 @@ import Theorems.Thm_ModularForm_periodic_heckeT_comp_ofComplex
 import Theorems.Thm_ModularForm_periodic_heckeU_comp_ofComplex
 import Theorems.Thm_UpperHalfPlane_eq_of_forall_qCoeff_eq
 import Theorems.Thm_ModularForm_coeffHeckeT_coeffHeckeU_comm
-import P2M.Util
 namespace P2MW.S_ModularFormClass_heckeT_heckeU_comm
 
 set_option autoImplicit false

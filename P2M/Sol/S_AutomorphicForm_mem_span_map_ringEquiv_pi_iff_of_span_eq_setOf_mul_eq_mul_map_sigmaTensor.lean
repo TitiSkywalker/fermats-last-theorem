@@ -1,5 +1,6 @@
 import Definitions.Def_AutomorphicForm_TwistedOrbital
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_mem_span_map_ringEquiv_pi_iff_of_span_eq_setOf_mul_eq_mul_map_sigmaTensor
 
 set_option autoImplicit false

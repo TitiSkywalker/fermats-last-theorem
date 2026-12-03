@@ -2,13 +2,27 @@ import Definitions.Def_ModularCurve_EisensteinTwoCoeff
 import Definitions.Def_FLTPrelim_Modularity
 import Mathlib.NumberTheory.ModularForms.Discriminant
 import Definitions.Def_CuspForm_AtkinLehnerOperator
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Data.FinEnum
+import Mathlib.Data.Seq.Defs
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.HahnSeries.Multiplication
+import Mathlib.RingTheory.SimpleRing.Principal
 import Theorems.Thm_CuspForm_exists_modularForm_qCoeff_eq_of_qCoeff_congr_sigmaPrimeTo
 import Theorems.Thm_ModularForm_exists_levelOne_coe_eq_zpow_smul_add_heckeU_slash_fricke
 import Theorems.Thm_ModularCurve_exists_modularForm_coe_eq_discriminant_slash_heckeDiagMatrix
 import Theorems.Thm_ModularForm_levelOne_weight_fourteen_qCoeff_eq_zero
 import Theorems.Thm_ModularFormClass_qCoeff_heckeU
 import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import P2M.Util
 namespace P2MW.S_CuspForm_dvd_mul_qCoeff_discriminant_prime_of_qCoeff_congr_sigmaPrimeTo
 set_option autoImplicit false
 set_option Elab.async false

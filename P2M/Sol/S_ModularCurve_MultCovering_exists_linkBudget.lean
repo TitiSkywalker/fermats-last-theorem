@@ -1,7 +1,7 @@
+import Mathlib.Order.Category.Semilat
 import Mathlib
 import Definitions.Def_ModularCurve_MultCoveringLink
 import Theorems.Thm_ValuationSubring_exists_uniform_pow_mul_mem_of_liesOverPrime
-import P2M.Util
 namespace P2MW.S_ModularCurve_MultCovering_exists_linkBudget
 set_option autoImplicit false
 

@@ -1,5 +1,7 @@
 import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import P2M.Util
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.Monad.Comonadicity
+import Mathlib.CategoryTheory.Triangulated.HomologicalFunctor
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_range_moduleIota_app_and_injective
 
 set_option autoImplicit false

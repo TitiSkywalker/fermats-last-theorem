@@ -1,3 +1,8 @@
+import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
+import Mathlib.RingTheory.LittleWedderburn
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_PeriodPair_Uniformization
 import P2M.Util

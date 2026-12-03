@@ -1,7 +1,39 @@
 import Mathlib.LinearAlgebra.Dual.Defs
-import Mathlib.Data.ZMod.QuotientRing
-import Mathlib.Algebra.Exact
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Lean.Elab.Tactic.Omega.Frontend
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.EuclideanDomain.Basic
+import Mathlib.Algebra.EuclideanDomain.Field
+import Mathlib.Algebra.Field.IsField
+import Mathlib.Algebra.Order.Kleene
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.LinearAlgebra.Pi
+import Mathlib.Order.Interval.Set.Infinite
+import Mathlib.RingTheory.Ideal.Quotient.Defs
+import Mathlib.RingTheory.SimpleRing.Basic
+import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
+import Mathlib.Tactic.Ring.RingNF
+import Lean.Elab.Tactic.FalseOrByContra
+import Lean.Elab.Tactic.Omega.Core
+import Mathlib.Algebra.BigOperators.Group.Finset.Pi
+import Mathlib.Algebra.BigOperators.GroupWithZero.Action
+import Mathlib.Algebra.BigOperators.Ring.Multiset
+import Mathlib.Algebra.EuclideanDomain.Defs
+import Mathlib.Algebra.Group.Fin.Tuple
+import Mathlib.Algebra.Order.Field.Rat
+import Mathlib.Data.Fintype.Option
+import Mathlib.Data.Fintype.Powerset
+import Mathlib.Data.Rat.Cast.Lemmas
+import Mathlib.LinearAlgebra.Prod
+import Mathlib.LinearAlgebra.Quotient.Defs
+import Mathlib.Logic.Equiv.Fin.Basic
+import Mathlib.RingTheory.Ideal.Defs
+import Mathlib.RingTheory.SimpleRing.Defs
+import Mathlib.RingTheory.TwoSidedIdeal.Kernel
+import Mathlib.Tactic.NormNum.Ineq
+import Mathlib.Tactic.Ring.Basic
 
 set_option autoImplicit false
 

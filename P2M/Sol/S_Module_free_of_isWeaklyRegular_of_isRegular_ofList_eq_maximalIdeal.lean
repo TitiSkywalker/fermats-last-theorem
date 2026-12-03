@@ -1,9 +1,6 @@
 import Mathlib.RingTheory.Regular.ProjectiveDimension
-import Mathlib.RingTheory.LocalRing.Module
 import Mathlib.RingTheory.FiniteLength
-import Mathlib.LinearAlgebra.FreeModule.Basic
 import P2M.Util
-import Mathlib.RingTheory.Regular.RegularSequence
 
 namespace P2MW.S_Module_free_of_isWeaklyRegular_of_isRegular_ofList_eq_maximalIdeal
 

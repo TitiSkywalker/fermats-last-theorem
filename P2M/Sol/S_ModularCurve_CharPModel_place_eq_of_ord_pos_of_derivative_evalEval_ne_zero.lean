@@ -2,8 +2,10 @@ import P2M.Sol.S_ModularCurve_CharPModel_isDiscreteValuationRing_localizationAtP
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Definitions.Def_ModularCurve_JqCoeff
 import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
-import Mathlib.Algebra.Polynomial.Bivariate
-import P2M.Util
+import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.GroupTheory.MonoidLocalization.Order
+import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Subsemiring
 namespace P2MW.S_ModularCurve_CharPModel_place_eq_of_ord_pos_of_derivative_evalEval_ne_zero
 
 set_option autoImplicit false

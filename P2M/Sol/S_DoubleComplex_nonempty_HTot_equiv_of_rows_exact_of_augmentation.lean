@@ -1,8 +1,8 @@
+import Mathlib.AlgebraicGeometry.Properties
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_DoubleComplex
 import Theorems.Thm_DoubleComplex_nonempty_HTot_equiv_E2II_zero_of_forall_subsingleton_colH_transpose
 import P2M.Sol.S_LinearMap_nonempty_kerModRange_equiv_of_equiv_comm
-import P2M.Util
 namespace P2MW.S_DoubleComplex_nonempty_HTot_equiv_of_rows_exact_of_augmentation
 
 set_option autoImplicit false

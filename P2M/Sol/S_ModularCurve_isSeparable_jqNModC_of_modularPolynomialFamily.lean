@@ -3,12 +3,11 @@ import Definitions.Def_ModularCurve_PhiGen
 import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
 import Theorems.Thm_ModularCurve_coeffMap_qExpand
 import Theorems.Thm_ModularCurve_dedekindPsi_prime
-import Theorems.Thm_ModularCurve_modularFunctionFieldC_mul_eq_of_isSeparable
+import P2M.Sol.S_ModularCurve_frobenius_identity_geom_unconditional
+import Theorems.Thm_ModularCurve_map_intCast_pow_char_eq_qExpand
 import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import Mathlib.Algebra.Polynomial.Bivariate
-import Mathlib.FieldTheory.Separable
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
-import P2M.Util
 namespace P2MW.S_ModularCurve_isSeparable_jqNModC_of_modularPolynomialFamily
 
 noncomputable section

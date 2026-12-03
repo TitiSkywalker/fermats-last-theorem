@@ -1,7 +1,7 @@
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 import Mathlib
 import P2M.Sol.S_IntermediateField_mem_adjoin_sum_mul_of_isSeparable_of_algebraicIndependent
 import P2M.Sol.S_Ideal_exists_ne_zero_and_forall_isMaximal_radical_map_isPrime
-import P2M.Util
 
 namespace P2MW.S_Ideal_exists_mem_and_mem_and_radical_span_singleton_isPrime
 

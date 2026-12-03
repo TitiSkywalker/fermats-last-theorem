@@ -1,16 +1,15 @@
 import Mathlib.Algebra.MonoidAlgebra.Basic
 import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
-import Mathlib.RingTheory.Ideal.Span
-import Mathlib.Algebra.Group.Subgroup.Lattice
 import P2M.Util
-import Mathlib.RingTheory.MvPowerSeries.Basic
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.RingTheory.Noetherian.Basic
-import Mathlib.GroupTheory.PGroup
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Algebra.Polynomial.Basic
-import Mathlib.RingTheory.Ideal.Quotient.Operations
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Data.Nat.Totient
+import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
+import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+import Mathlib.Data.Nat.Cast.Field
+import Mathlib.Data.Nat.Factorization.Basic
+import Mathlib.Data.Nat.Factorization.Induction
+import Mathlib.Data.Nat.Periodic
 
 namespace P2MW.S_MonoidAlgebra_ker_counitAlgHom_eq_span_of_closure_eq_top
 

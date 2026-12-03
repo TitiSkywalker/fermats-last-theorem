@@ -1,7 +1,13 @@
+import Mathlib.Algebra.Azumaya.Defs
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Morphisms.Proper
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import P2M.Sol.S_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType
 import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_isReduced_subscheme_vanishingIdeal_and_le_ker
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_exists_isIrreducible_topologicalKrullDim_le_add_of_apply_eq_of_isClosed_singleton
 

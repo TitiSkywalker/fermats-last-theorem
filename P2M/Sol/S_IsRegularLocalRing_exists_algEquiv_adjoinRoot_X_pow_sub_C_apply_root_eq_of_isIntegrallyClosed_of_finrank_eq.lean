@@ -1,7 +1,13 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
 import Mathlib
 import P2M.Sol.S_IsRegularLocalRing_adjoinRoot_X_pow_sub_C_of_notMem_sq
 import P2M.Sol.S_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
-import P2M.Util
 
 namespace P2MW.S_IsRegularLocalRing_exists_algEquiv_adjoinRoot_X_pow_sub_C_apply_root_eq_of_isIntegrallyClosed_of_finrank_eq
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply

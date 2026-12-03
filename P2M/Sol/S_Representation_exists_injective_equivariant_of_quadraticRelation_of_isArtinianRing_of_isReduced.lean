@@ -1,8 +1,12 @@
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.Algebra.Quandle
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import P2M.Sol.S_Representation_exists_blrDecomposition_of_spanTop_of_quadraticAnnihilation
 import P2M.Sol.S_Representation_det_eq_of_sq_sub_trace_smul_add_smul_one_eq_zero
 import P2M.Sol.S_LinearMap_baseChange_free_finrank_two_and_span_eq_top_and_trace_eq
-import P2M.Util
 
 namespace P2MW.S_Representation_exists_injective_equivariant_of_quadraticRelation_of_isArtinianRing_of_isReduced
 

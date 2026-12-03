@@ -1,8 +1,24 @@
+import Mathlib.Algebra.Ring.BooleanRing
+import Mathlib.AlgebraicGeometry.Morphisms.Immersion
+import Mathlib.CategoryTheory.Abelian.Basic
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
+import Mathlib.CategoryTheory.GradedObject
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.CategoryTheory.Groupoid.Grpd.Basic
+import Mathlib.CategoryTheory.Groupoid.VertexGroup
+import Mathlib.CategoryTheory.Limits.SmallComplete
+import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Cartesian.Normal
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.CategoryTheory.Preadditive.CommGrp_
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Topology.Category.TopCat.GrothendieckTopology
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_AdicThickening
 import Definitions.Def_AlgebraicGeometry_ProjSpace
 import Theorems.Thm_AlgebraicGeometry_isPullback_adicThickening_pullback
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_isClosedImmersion_and_comap_ker_eq_ker_of_adicThickening_graph
 
 set_option autoImplicit false

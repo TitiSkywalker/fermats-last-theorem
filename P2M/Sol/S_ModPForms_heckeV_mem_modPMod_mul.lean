@@ -1,3 +1,8 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Data.Seq.Defs
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 import Mathlib
 import Definitions.Def_CuspForm_ModPForms
 import Definitions.Def_PowerSeries_FormalHeckeOperators
@@ -6,7 +11,6 @@ import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
 import Theorems.Thm_ModularForm_rescaleSlash_slash_eq_self_of_mem_Gamma0
 import Theorems.Thm_ModularForm_mdifferentiable_slash_heckeDiagMatrix
 import P2M.Sol.S_ModularFormClass_isBoundedAt_slash_ratCast
-import P2M.Util
 namespace P2MW.S_ModPForms_heckeV_mem_modPMod_mul
 attribute [-simp] FreyPackage.ModMCarrier.coe_rescaleLin_apply ModularForm.AtkinLehnerDatum.mk.injEq ModularForm.AtkinLehnerDatum.alGL_coe ModularForm.AtkinLehnerDatum.mk.sizeOf_spec ModularForm.AtkinLehnerDatum.sqUnitSL_coe ModularForm.AtkinLehnerDatum.det_sqUnit ModularForm.AtkinLehnerDatum.det_mat
 

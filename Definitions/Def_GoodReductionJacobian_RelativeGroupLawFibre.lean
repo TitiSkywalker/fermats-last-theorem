@@ -1,6 +1,6 @@
 import Mathlib.AlgebraicGeometry.ResidueField
-import Mathlib.AlgebraicGeometry.Pullbacks
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 
 set_option autoImplicit false
 

@@ -1,3 +1,7 @@
+import Mathlib.Algebra.Category.ModuleCat.Differentials.Presheaf
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_PresheafOfModules_ExteriorPower
 import Definitions.Def_AlgebraicGeometry_ModulesDet

@@ -1,6 +1,11 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.AlgebraicGeometry.ValuativeCriterion
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.GradedAlgebra.Noetherian
 import Mathlib
 import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualMap
 import Definitions.Def_HopfAlgebra_CartierDualInstances
 import P2M.Sol.S_AlgHom_exists_residue_comp_eq_of_moduleFinite_of_flat_of_isAlgClosed_fractionRing
 import P2M.Sol.S_Algebra_natCard_algHom_eq_finrank_residueField_tensorProduct_of_flat_of_isReduced
@@ -10,7 +15,6 @@ import P2M.Sol.S_HopfAlgebra_isUnit_withConv_algHom
 import P2M.Sol.S_HopfAlgebra_natCard_algHom_dvd_natCard_algHom_of_surjective
 import P2M.Sol.S_ValuationSubring_isAlgClosed_residueField
 import Theorems.Thm_HopfAlgebra_isLocalRing_of_isReduced_cartierDual_of_finrank_eq_prime_pow
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_exists_eq_comp_of_forall_sub_counit_mem_maximalIdeal_of_bijective_tensorProduct_isReduced_valuationSubring
 
 set_option autoImplicit false

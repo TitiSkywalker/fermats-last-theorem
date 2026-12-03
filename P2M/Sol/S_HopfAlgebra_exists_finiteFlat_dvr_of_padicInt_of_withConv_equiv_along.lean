@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_GaloisRep_Flat
 import Theorems.Thm_HopfAlgebra_exists_finiteFlat_ratLocalizedAt_of_padicInt_of_withConv_equiv
 import Theorems.Thm_HopfAlgebra_exists_finiteFlat_dvr_of_ratLocalizedAt_of_irreducible
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_exists_finiteFlat_dvr_of_padicInt_of_withConv_equiv_along
 

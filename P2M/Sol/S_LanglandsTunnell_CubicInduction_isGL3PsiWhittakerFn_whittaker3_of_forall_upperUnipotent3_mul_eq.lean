@@ -1,5 +1,6 @@
 import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_isGL3PsiWhittakerFn_whittaker3_of_forall_upperUnipotent3_mul_eq
 
 set_option autoImplicit false

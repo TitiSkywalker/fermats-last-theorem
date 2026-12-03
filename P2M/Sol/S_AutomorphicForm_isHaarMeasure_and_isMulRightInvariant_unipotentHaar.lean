@@ -1,7 +1,10 @@
 import Definitions.Def_AutomorphicForm_UnipotentQuotient
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.Grp.FilteredColimits
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_isHaarMeasure_and_isMulRightInvariant_unipotentHaar
 

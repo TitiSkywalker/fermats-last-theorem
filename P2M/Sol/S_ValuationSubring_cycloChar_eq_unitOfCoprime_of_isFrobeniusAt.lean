@@ -1,7 +1,7 @@
 import Definitions.Def_EllipticCurve_FrobeniusTrace
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import Theorems.Thm_ValuationSubring_IsFrobeniusAt_apply_eq_pow_of_pow_eq_one
-import P2M.Util
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
 namespace P2MW.S_ValuationSubring_cycloChar_eq_unitOfCoprime_of_isFrobeniusAt
 
 set_option autoImplicit false

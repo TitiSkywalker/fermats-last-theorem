@@ -1,7 +1,6 @@
 import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
 import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 import Definitions.Def_CerednikDrinfeld_WalkOverlap
-import Mathlib.Combinatorics.SimpleGraph.Paths
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_Omega_v_crossRatio_pmoebius_eq_zpow_walkOverlap
 attribute [-simp] LT.LatticeTree.IntegralHom.mk.sizeOf_spec LT.LatticeTree.Vertex.baseChange_mk LT.LatticeTree.vecMap_apply LT.LatticeTree.vecMap_refl LT.LatticeTree.IntegralHom.mk.injEq LocalGL2.swapUnit_val

@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_AutomorphicForm_ConstantTerm
 import Theorems.Thm_AutomorphicForm_constantTerm_smul
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_IsCuspidalFn_smul
 open AutomorphicForm MeasureTheory
 

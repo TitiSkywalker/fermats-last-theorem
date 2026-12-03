@@ -1,12 +1,12 @@
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.RingTheory.DedekindDomain.SelmerGroup
 import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
+import Definitions.Def_ExtEndgame_ProductionDatum
 import Definitions.Def_NumberField_LevelArithmeticModP
-import Definitions.Def_NumberField_SelmerRepModP
-import Definitions.Def_NumberField_KummerCharacter
 import P2M.Util
 namespace P2MW.S_NumberField_LevelArith_inertia_apply_eq_of_dvd_valuation
 

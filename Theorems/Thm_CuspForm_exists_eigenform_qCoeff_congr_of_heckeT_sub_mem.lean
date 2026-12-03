@@ -1,6 +1,5 @@
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_ModularForm_HeckeOperatorForms
-import P2M.Util
 import P2M.Sol.S_CuspForm_exists_eigenform_qCoeff_congr_of_heckeT_sub_mem
 set_option autoImplicit false
 open CuspForm ModularFormClass

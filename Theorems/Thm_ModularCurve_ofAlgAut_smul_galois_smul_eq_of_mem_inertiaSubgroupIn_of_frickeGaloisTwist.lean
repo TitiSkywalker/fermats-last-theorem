@@ -1,7 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_FLTPrelim_Ramification
 import P2M.Util
 import P2M.Sol.S_ModularCurve_ofAlgAut_smul_galois_smul_eq_of_mem_inertiaSubgroupIn_of_frickeGaloisTwist
 attribute [-simp] ModularCurve.qExpandAlgHomC_apply ModularCurve.jqNModC_one

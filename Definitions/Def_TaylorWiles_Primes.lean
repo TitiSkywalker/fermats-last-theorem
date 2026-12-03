@@ -1,8 +1,18 @@
 import Mathlib.RingTheory.Frobenius
-import Mathlib.NumberTheory.RamificationInertia.Galois
+import Mathlib.Algebra.Category.ModuleCat.Basic
+import Mathlib.FieldTheory.Galois.IsGaloisGroup
+import Mathlib.Algebra.Category.ModuleCat.Semi
+import Mathlib.CategoryTheory.Linear.Basic
+import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
+import Mathlib.FieldTheory.Galois.Infinite
+import Mathlib.NumberTheory.NumberField.Basic
+import Mathlib.RingTheory.Ideal.Norm.AbsNorm
+import Mathlib.RingTheory.IsGaloisGroup.Basic
 import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 
 set_option autoImplicit false
 

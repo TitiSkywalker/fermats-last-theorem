@@ -1,3 +1,6 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Data.Int.Star
 import Mathlib
 import Definitions.Def_DrinfeldCurve_LocalChart
 import Definitions.Def_FormalGroup_NSeries
@@ -8,7 +11,6 @@ import Theorems.Thm_FormalGroup_linCombAdic_mem_and_sub_natCast_mul_add_mem_sq_a
 import P2M.Sol.S_Multiset_esymm_map_sub_esymm_map_mem_pow_succ
 import Theorems.Thm_DrinfeldCurve_LocalChart_exists_prod_prod_X_sub_C_eq_moore_add_C_C_mul
 import P2M.Sol.S_DrinfeldCurve_LocalChart_isUnit_sum_pow_mul_pow_of_pow_mul_sub_mul_pow_mem_maximalIdeal
-import P2M.Util
 namespace P2MW.S_FormalGroup_IsDrinfeldBasisAdic_exists_mem_pow_isUnit_homogeneous_of_coeff_nthSeries_of_ringEquiv_drinfeldChart
 
 set_option autoImplicit false

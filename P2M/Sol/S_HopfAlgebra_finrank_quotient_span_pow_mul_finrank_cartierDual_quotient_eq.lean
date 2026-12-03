@@ -1,3 +1,6 @@
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.HopfAlgebra.Quotient
 import Mathlib
 import Definitions.Def_HopfAlgebra_CartierDual
 import Definitions.Def_HopfAlgebra_CartierDualInstances
@@ -5,7 +8,6 @@ import Definitions.Def_HopfAlgebra_CartierDualMap
 import Definitions.Def_HopfAlgebra_HopfKer
 import Theorems.Thm_HopfAlgebra_exists_retraction_hopfKer_and_rankAtStalk_mul_finrank_of_surjective
 import Theorems.Thm_CartierDual_forall_hopfKer_apply_eq_zero_iff_mem_map_ker_counit
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_finrank_quotient_span_pow_mul_finrank_cartierDual_quotient_eq
 attribute [-instance] HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra
 attribute [-simp] HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul

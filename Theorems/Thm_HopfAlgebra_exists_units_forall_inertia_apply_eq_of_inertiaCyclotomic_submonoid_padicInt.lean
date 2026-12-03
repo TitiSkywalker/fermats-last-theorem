@@ -1,10 +1,9 @@
+import Mathlib.Algebra.TrivSqZeroExt.Basic
 import Mathlib
 import Definitions.Def_GaloisRep_AdZero
 import Definitions.Def_GroupCohomology_TangentSpace
 import Definitions.Def_ExtEndgame_ProductionDatum
 import Definitions.Def_GaloisRep_LocalFlatClasses
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_HopfAlgebra_CartierDual
 import Definitions.Def_GaloisRep_OrdinaryUnitClasses
 import P2M.Util

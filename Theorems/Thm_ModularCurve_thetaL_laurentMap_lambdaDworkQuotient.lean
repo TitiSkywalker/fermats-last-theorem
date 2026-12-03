@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_LambdaSeries
-import Definitions.Def_ModularCurve_KroneckerTransport
 import Definitions.Def_ModularCurve_QExpansionDiff
 import P2M.Util
 import P2M.Sol.S_ModularCurve_thetaL_laurentMap_lambdaDworkQuotient

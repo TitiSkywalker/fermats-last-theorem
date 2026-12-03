@@ -1,3 +1,12 @@
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
+import Mathlib.AlgebraicGeometry.Sites.Fpqc
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Kernels
+import Mathlib.CategoryTheory.ExtremalEpi
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ProjSpace
 import P2M.Sol.S_Module_Grassmannian_exists_pluckerCoordinate_eq_det_and_bijective_iff_isUnit
@@ -5,7 +14,6 @@ import Theorems.Thm_AlgebraicGeometry_ProjSpace_specMap_comp_awayInclusion_eq_of
 import P2M.Sol.S_Module_Grassmannian_adjoin_eq_top_of_isOpenImmersion_of_opensRange_eq
 import P2M.Sol.S_Module_Grassmannian_exists_injective_and_bijective_of_span_eq_top
 import Theorems.Thm_AlgebraicGeometry_ProjSpace_exists_algHom_away_apply_ratio_eq
-import P2M.Util
 namespace P2MW.S_Module_Grassmannian_exists_isClosedImmersion_toProjSpace_of_represents
 
 open scoped TensorProduct

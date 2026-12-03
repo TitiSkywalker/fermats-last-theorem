@@ -1,9 +1,14 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RepresentationTheory.Invariants
 import Mathlib
 import P2M.Sol.S_exists_commute_mul_eq_orderOf_coprime_pow_prime_pow_eq_one
 import P2M.Sol.S_Representation_trace_mul_eq_trace_of_commute_of_pow_prime_pow_eq_one
 import P2M.Sol.S_Rep_forall_eq_zero_of_sum_mul_trace_eq_zero_of_isIrreducible
 import P2M.Sol.S_Rep_exists_isIrreducible_trace_eq_sum_of_card_coprime
-import P2M.Util
 
 namespace P2MW.S_Rep_eq_zero_of_forall_sum_mul_finrank_hom_res_eq_zero
 

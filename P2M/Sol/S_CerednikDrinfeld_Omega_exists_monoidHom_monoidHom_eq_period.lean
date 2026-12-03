@@ -1,8 +1,8 @@
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_DrinfeldUpperHalfPlane
 import Theorems.Thm_CerednikDrinfeld_Omega_exists_monoidHom_isAutomorphicWithMultiplier_theta
 import Theorems.Thm_CerednikDrinfeld_Omega_period_symm
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_monoidHom_monoidHom_eq_period
 
 set_option autoImplicit false

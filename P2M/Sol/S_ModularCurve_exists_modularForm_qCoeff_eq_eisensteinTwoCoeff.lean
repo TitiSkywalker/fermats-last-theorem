@@ -4,11 +4,7 @@ import Definitions.Def_ModularForm_HeckeOperator
 import Theorems.Thm_ModularCurve_eisensteinTwoSlash_slash_eq_self
 import Theorems.Thm_ModularCurve_isBoundedAtImInfty_eisensteinTwoSlash_slash
 import Theorems.Thm_ModularCurve_hasSum_eisensteinTwoCoeff_mul_cexp_pow
-import Mathlib.NumberTheory.ModularForms.Basic
-import Mathlib.NumberTheory.ModularForms.BoundedAtCusp
-import Mathlib.NumberTheory.ModularForms.Cusps
 import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.MDifferentiable
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_modularForm_qCoeff_eq_eisensteinTwoCoeff
 
 set_option autoImplicit false

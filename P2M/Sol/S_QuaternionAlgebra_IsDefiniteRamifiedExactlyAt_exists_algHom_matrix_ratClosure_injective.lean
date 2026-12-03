@@ -1,3 +1,6 @@
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Data.Rat.Star
+import Mathlib.RingTheory.PiTensorProduct
 import Mathlib
 import Definitions.Def_QuaternionAlgebra_EichlerOrder
 import Definitions.Def_QuaternionAlgebra_ReducedNorm
@@ -6,7 +9,6 @@ import Definitions.Def_ValuationSubring_CompletionRatClosure
 import Definitions.Def_FLTPrelim_Ramification
 import P2M.Sol.S_QuaternionAlgebra_nonempty_algEquiv_matrix_of_normForm_eq_zero
 import Theorems.Thm_ValuationSubring_exists_ringEquiv_adicCompletion_ratClosure_of_liesOverPrime
-import P2M.Util
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_QuaternionAlgebra_IsDefiniteRamifiedExactlyAt_exists_algHom_matrix_ratClosure_injective
 

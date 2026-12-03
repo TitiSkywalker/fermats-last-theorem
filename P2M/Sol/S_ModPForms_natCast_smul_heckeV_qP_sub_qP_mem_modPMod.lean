@@ -1,10 +1,17 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.Ring.FilteredColimits
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Num.Lemmas
 import Mathlib
 import Definitions.Def_CuspForm_ModPForms
 import Definitions.Def_PowerSeries_FormalHeckeOperators
 import Definitions.Def_SwdAlgebra
 import Definitions.Def_ModularCurve_EisensteinTwoCoeff
 import Theorems.Thm_ModularCurve_exists_modularForm_qCoeff_eq_eisensteinTwoCoeff
-import P2M.Util
 namespace P2MW.S_ModPForms_natCast_smul_heckeV_qP_sub_qP_mem_modPMod
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 

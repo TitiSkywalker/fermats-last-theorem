@@ -1,6 +1,5 @@
 import Definitions.Def_ModularForm_AtkinLehnerDatum
 import Definitions.Def_ModularForm_HeckeOperatorForms
-import P2M.Util
 import P2M.Sol.S_ModularForm_heckeT_trace_alSlash_of_eigen
 set_option autoImplicit false
 

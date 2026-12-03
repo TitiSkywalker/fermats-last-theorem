@@ -1,8 +1,32 @@
 import Mathlib.Analysis.Fourier.AddCircle
 import Definitions.Def_AutomorphicForm_ArchKFinite
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Analysis.Normed.Field.Instances
+import Mathlib.Analysis.Quaternion
+import Mathlib.CategoryTheory.Countable
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.Data.Seq.Defs
+import Mathlib.Order.Grade
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
+import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.ContinuousMap.CompactlySupported
+import Mathlib.Topology.ExtremallyDisconnected
+import Mathlib.Topology.Hom.Open
+import Mathlib.Topology.Homotopy.Basic
+import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
+import Mathlib.Topology.Order.Completion
+import Mathlib.Topology.Order.Hom.Esakia
+import Mathlib.Topology.Order.Priestley
+import Mathlib.Topology.Order.ScottTopology
+import Mathlib.Topology.Separation.AlexandrovDiscrete
+import Mathlib.Topology.Separation.Lemmas
+import Mathlib.Topology.UniformSpace.Uniformizable
 import Definitions.Def_AutomorphicForm_BorelSubgroup
 import Theorems.Thm_AutomorphicForm_exists_continuousMulEquiv_rowIsometrySubgroup_orthogonalGroup_of_isReal
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_exists_mvPolynomial_apply_eq_mul_eval_bottomRow_of_rightTranslatesSpanFinite_of_isReal
 
 set_option autoImplicit false

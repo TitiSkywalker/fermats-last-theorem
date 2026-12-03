@@ -1,7 +1,10 @@
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.RingTheory.DedekindDomain.SelmerGroup
+import Mathlib.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
 import Mathlib
 import Definitions.Def_ExtCitation_LocalLevelResidues
 import Theorems.Thm_ExtCitation_LocalLevel_isDiscreteValuationRing_Rw
-import P2M.Util
 namespace P2MW.S_ExtCitation_LocalLevel_exists_valuation_units_Kw
 
 set_option autoImplicit false

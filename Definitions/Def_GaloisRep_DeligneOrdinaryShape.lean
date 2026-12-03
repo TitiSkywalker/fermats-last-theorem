@@ -1,5 +1,4 @@
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.Algebra.Group.Subgroup.Basic
 
 set_option autoImplicit false
 

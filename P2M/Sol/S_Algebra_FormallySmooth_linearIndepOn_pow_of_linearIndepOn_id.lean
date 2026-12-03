@@ -1,6 +1,16 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.ModelTheory.Basic
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import P2M.Sol.S_KaehlerDifferential_D_ne_zero_of_forall_pow_ne
-import P2M.Util
 namespace P2MW.S_Algebra_FormallySmooth_linearIndepOn_pow_of_linearIndepOn_id
 
 set_option autoImplicit false

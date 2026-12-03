@@ -1,10 +1,36 @@
-import Mathlib.Algebra.Module.LinearMap.Defs
+import Mathlib.Algebra.Module.Defs
+import Mathlib.Algebra.Ring.Action.Basic
+import Mathlib.Algebra.Group.Action.Basic
+import Mathlib.Algebra.Group.Units.Hom
+import Mathlib.Algebra.GroupWithZero.Action.End
+import Mathlib.Algebra.Ring.CompTypeclasses
+import Mathlib.Algebra.Ring.InjSurj
+import Mathlib.Algebra.Ring.Int.Defs
+import Mathlib.Data.Bracket
+import Mathlib.Data.Nat.Cast.Basic
 import Mathlib.Algebra.Ring.Action.Submonoid
-import Mathlib.Algebra.BigOperators.Finprod
-import Mathlib.Algebra.Group.Subgroup.Actions
+import Mathlib.Algebra.Ring.Pi
+import Mathlib.Algebra.BigOperators.Group.List.Basic
+import Mathlib.Algebra.Group.Pi.Lemmas
+import Mathlib.Algebra.Group.Prod
+import Mathlib.Algebra.GroupWithZero.Pi
+import Mathlib.Algebra.GroupWithZero.Regular
+import Mathlib.Algebra.Order.Group.Defs
+import Mathlib.Algebra.Order.Group.Multiset
+import Mathlib.Algebra.Order.GroupWithZero.Basic
+import Mathlib.Data.Fintype.Card
+import Mathlib.Data.Set.Lattice.Image
+import Mathlib.GroupTheory.Subgroup.Center
 import Mathlib.GroupTheory.Coset.Defs
-import Mathlib.Algebra.BigOperators.GroupWithZero.Action
-import Mathlib.GroupTheory.GroupAction.Quotient
+import Mathlib.Data.Sym.Basic
+import Mathlib.GroupTheory.GroupAction.ConjAct
+import Mathlib.Algebra.Order.Monoid.Canonical.Defs
+import Mathlib.Data.Setoid.Basic
+import Mathlib.Data.Vector.Basic
+import Mathlib.GroupTheory.Subgroup.Centralizer
+import Mathlib.Algebra.Field.Defs
+import Mathlib.Algebra.Order.GroupWithZero.Canonical
+import Mathlib.Data.NNRat.Defs
 
 section
 

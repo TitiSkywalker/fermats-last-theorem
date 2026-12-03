@@ -1,7 +1,5 @@
 import Definitions.Def_AlgebraicGeometry_FppfCohomologyLES
-import Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughInjectives
-import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExtClass
-import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.EnoughInjectives
+import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_fppf_extClass_surjective
 

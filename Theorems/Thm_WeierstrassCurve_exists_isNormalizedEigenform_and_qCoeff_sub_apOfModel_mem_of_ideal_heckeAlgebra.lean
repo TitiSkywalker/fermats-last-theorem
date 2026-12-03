@@ -1,6 +1,5 @@
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_CuspForm_HeckeAlgebra
-import P2M.Util
 import P2M.Sol.S_WeierstrassCurve_exists_isNormalizedEigenform_and_qCoeff_sub_apOfModel_mem_of_ideal_heckeAlgebra
 attribute [-simp] PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU
 

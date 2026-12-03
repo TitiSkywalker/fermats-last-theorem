@@ -1,5 +1,17 @@
-import Definitions.Def_NumberField_AdelicFourier
+import Mathlib.Analysis.BoxIntegral.Box.Basic
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.RingTheory.DedekindDomain.AdicValuation
+import Mathlib.RingTheory.Extension.Basic
+import Mathlib.Algebra.Order.Ring.IsNonarchimedean
+import Mathlib.Data.Int.WithZero
+import Mathlib.MeasureTheory.Integral.Bochner.L1
+import Mathlib.RingTheory.DedekindDomain.Dvr
+import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+import Mathlib.RingTheory.Valuation.Discrete.Basic
+import Mathlib.RingTheory.Valuation.ExtendToLocalization
+import Mathlib.Topology.Algebra.Valued.WithVal
 import P2M.Util
+import Mathlib.Analysis.CStarAlgebra.Classes
 
 namespace P2MW.S_NumberField_AdelicFourier_setOf_forall_mem_adicCompletionIntegers_apply_mul_eq_one_eq_of_level_zero
 

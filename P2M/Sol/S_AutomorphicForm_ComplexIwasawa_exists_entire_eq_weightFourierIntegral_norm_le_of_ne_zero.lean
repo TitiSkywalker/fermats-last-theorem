@@ -1,13 +1,7 @@
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.RingTheory.PiTensorProduct
 import Mathlib
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import P2M.Sol.S_AutomorphicForm_ComplexIwasawa_continuousOn_differentiableOn_norm_le_polyDecay_weightFourierIntegral
-import P2M.Util
 
 namespace P2MW.S_AutomorphicForm_ComplexIwasawa_exists_entire_eq_weightFourierIntegral_norm_le_of_ne_zero
 

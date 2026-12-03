@@ -1,9 +1,29 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.ConjSqrt
+import Mathlib.Data.Set.FiniteExhaustion
+import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+import Mathlib.Geometry.Convex.Hull
+import Mathlib.Order.Category.OmegaCompletePartialOrder
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.CountableSupClosed
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.GradedAlgebra.Noetherian
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.Ideal.Norm.RelNorm
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.Trace.Quotient
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Ring.Compact
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import Definitions.Def_AlgebraicCurve_RegularProlongation
 import P2M.Sol.S_ValuationSubring_sum_finrank_residueField_le_finrank_of_forall_mem_iff
 import Theorems.Thm_AlgebraicCurve_RegularProlongation_mem_adjoin_iff_mem_integers_iff_of_transcendental_residue
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_coeff_mem_of_aeval_mem_integers
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_exists_eq_integers_of_forall_mem_adjoin_iff_of_sum_finrank_eq
 
 set_option autoImplicit false

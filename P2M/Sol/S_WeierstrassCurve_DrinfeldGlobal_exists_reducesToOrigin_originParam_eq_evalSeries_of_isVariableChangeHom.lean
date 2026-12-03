@@ -1,3 +1,7 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Functor
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.ModelTheory.Basic
 import Mathlib
 import Definitions.Def_WeierstrassCurve_ProjModel
 import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
@@ -5,10 +9,7 @@ import Definitions.Def_WeierstrassCurve_SectionAtOrigin
 import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
 import Definitions.Def_WeierstrassCurve_VariableChangeSeries
 import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_PointTransport
 import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_originW_eq_evalSeries_formalW_originParam_of_isOriginChartSection
-import Theorems.Thm_FormalGroup_exists_ringHom_evalSeries_eq
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_exists_reducesToOrigin_originParam_eq_evalSeries_of_isVariableChangeHom
 
 set_option autoImplicit false

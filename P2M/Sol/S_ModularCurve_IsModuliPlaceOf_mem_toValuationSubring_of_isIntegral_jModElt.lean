@@ -1,6 +1,9 @@
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RepresentationTheory.Continuous.TopRep
 import Mathlib
 import Definitions.Def_ModularCurve_ModuliPlace
-import P2M.Util
 namespace P2MW.S_ModularCurve_IsModuliPlaceOf_mem_toValuationSubring_of_isIntegral_jModElt
 
 set_option autoImplicit false

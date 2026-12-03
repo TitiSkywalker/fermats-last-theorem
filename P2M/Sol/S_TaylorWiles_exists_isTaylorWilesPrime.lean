@@ -1,7 +1,6 @@
 import Definitions.Def_TaylorWiles_Primes
 import Theorems.Thm_FrobeniusDensity_statement
 import Theorems.Thm_TaylorWiles_exists_isTaylorWilesPrime_of_statement
-import P2M.Util
 namespace P2MW.S_TaylorWiles_exists_isTaylorWilesPrime
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow
 

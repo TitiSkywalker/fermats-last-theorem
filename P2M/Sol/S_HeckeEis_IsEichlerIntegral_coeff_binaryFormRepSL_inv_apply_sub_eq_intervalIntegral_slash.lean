@@ -1,9 +1,13 @@
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.Analysis.Quaternion
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.NumberTheory.ModularForms.Basic
+import Mathlib.Topology.Algebra.ProperAction.Basic
 import Mathlib
 import Definitions.Def_HeckeEis_BinaryFormRep
 import Definitions.Def_HeckeEis_EichlerIntegral
 import Theorems.Thm_HeckeEis_IsEichlerIntegral_slash
 import Theorems.Thm_HeckeEis_coeff_single_one_eq_eval_of_mem_binaryForm
-import P2M.Util
 namespace P2MW.S_HeckeEis_IsEichlerIntegral_coeff_binaryFormRepSL_inv_apply_sub_eq_intervalIntegral_slash
 
 set_option autoImplicit false

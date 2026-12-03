@@ -1,8 +1,10 @@
 import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
 import Definitions.Def_LocalLanglands_HeckeCosetSystem
 import Definitions.Def_LocalLanglands_HeckeCosetLocal
+import Definitions.Def_LocalLanglands_CartanDecomposition
 import Definitions.Def_AdelicDock_LocalEmbedding
 import P2M.Util
+import Lean
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_exists_heckeCosetSystem_productionPinsGeneral_of_not_dvd
 

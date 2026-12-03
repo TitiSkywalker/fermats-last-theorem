@@ -1,15 +1,6 @@
 import Theorems.Thm_NumberField_exists_isFrobenius_lift_arithFrobAt
 import P2M.Sol.S_NumberField_exists_valuationSubring_eq_localization
 import Theorems.Thm_ValuationSubring_isFrobeniusAt_of_forall_smul_sub_pow_mem
-import Definitions.Def_TaylorWiles_Primes
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_FieldTheory_RatAlgClosureGalois
-import Mathlib.FieldTheory.Normal.Closure
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.Data.Int.GCD
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
-import P2M.Util
 namespace P2MW.S_FrobeniusDensity_exists_frobenius_conj_pow_of_statement
 
 open scoped NumberField Pointwise

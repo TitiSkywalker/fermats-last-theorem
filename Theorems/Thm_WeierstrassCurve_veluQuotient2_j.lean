@@ -1,8 +1,6 @@
 import Mathlib
 import Definitions.Def_WeierstrassCurve_VeluOrderTwo
 import Theorems.Thm_WeierstrassCurve_isElliptic_veluQuotient2_of_isElliptic
-import Theorems.Thm_WeierstrassCurve_veluQuotient2_Delta_eq
-import P2M.Util
 import P2M.Sol.S_WeierstrassCurve_veluQuotient2_j
 attribute [-instance] WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4
 attribute [-simp] WeierstrassCurve.veluX_empty

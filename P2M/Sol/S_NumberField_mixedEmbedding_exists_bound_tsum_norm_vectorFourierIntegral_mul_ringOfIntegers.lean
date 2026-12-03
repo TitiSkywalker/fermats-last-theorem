@@ -1,8 +1,8 @@
+import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.PolarCoord
 import Mathlib
 import P2M.Sol.S_SchwartzMap_exists_seminorm_vectorFourierIntegral_le
 import P2M.Sol.S_NumberField_mixedEmbedding_exists_bound_tsum_norm_schwartzMap_mul_ringOfIntegers
 import P2M.Sol.S_NumberField_mixedEmbedding_traceForm_mixedSpace_nondegenerate
-import P2M.Util
 
 namespace P2MW.S_NumberField_mixedEmbedding_exists_bound_tsum_norm_vectorFourierIntegral_mul_ringOfIntegers
 

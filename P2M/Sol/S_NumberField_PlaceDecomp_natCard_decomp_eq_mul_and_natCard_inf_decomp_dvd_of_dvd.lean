@@ -1,7 +1,5 @@
 import Mathlib
 import Theorems.Thm_NumberField_PlaceDecomp_exists_restrict_decomp_surjective_of_tower
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import P2M.Util
 namespace P2MW.S_NumberField_PlaceDecomp_natCard_decomp_eq_mul_and_natCard_inf_decomp_dvd_of_dvd
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000

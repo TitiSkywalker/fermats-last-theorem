@@ -1,8 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Mathlib.AlgebraicGeometry.AffineScheme
-import Mathlib.RingTheory.Finiteness.Defs
-import Mathlib.LinearAlgebra.Quotient.Defs
-import Mathlib.LinearAlgebra.Pi
 
 set_option autoImplicit false
 

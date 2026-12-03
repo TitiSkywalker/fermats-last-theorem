@@ -1,7 +1,11 @@
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
+import Mathlib.AlgebraicGeometry.Morphisms.Proper
+import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_exists_algEquiv_globalSections_pullback_spec_tensorProduct
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_finrank_sections_eq_finrank_tensorProduct_of_isPullback_residue_of_isFinite
 
 set_option autoImplicit false

@@ -1,6 +1,8 @@
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Data.Int.Star
 import Mathlib
 import Theorems.Thm_AddCommGroup_nonempty_basis_zmod_pow_of_card_torsionBy
-import P2M.Util
 
 namespace P2MW.S_AddCommGroup_nonempty_pi_zmod_addEquiv_torsionBy_of_card_torsionBy_eq_pow
 

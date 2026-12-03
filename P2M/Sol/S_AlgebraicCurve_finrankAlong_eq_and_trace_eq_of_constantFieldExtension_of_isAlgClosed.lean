@@ -1,8 +1,11 @@
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.FieldTheory.LinearDisjoint
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import P2M.Sol.S_AlgebraicCurve_linearIndependent_of_constantFieldExtension_of_isAlgClosed
 import Definitions.Def_AlgebraicCurve_Correspondence
 import Definitions.Def_AlgebraicCurve_IsCurveOver
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_finrankAlong_eq_and_trace_eq_of_constantFieldExtension_of_isAlgClosed
 
 set_option autoImplicit false

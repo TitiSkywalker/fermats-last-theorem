@@ -1,3 +1,8 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.Data.NNRat.BigOperators
+import Mathlib.Order.Category.Semilat
 import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
 import Definitions.Def_DedekindDomain_Completion_BaseChange
 import Theorems.Thm_NumberField_StandardAddChar_psiLocal_eq_psiLocal_trace
@@ -5,7 +10,6 @@ import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_o
 import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
 import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
 import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import P2M.Util
 namespace P2MW.S_LanglandsTunnell_TateLocal_exists_forall_finsum_inertiaDeg_mul_conductorExponent_add_addCharLevel_eq
 
 set_option autoImplicit false

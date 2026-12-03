@@ -1,3 +1,5 @@
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_Dieudonne_DatumAndHonda
 import Definitions.Def_Dieudonne_WittVectorHom

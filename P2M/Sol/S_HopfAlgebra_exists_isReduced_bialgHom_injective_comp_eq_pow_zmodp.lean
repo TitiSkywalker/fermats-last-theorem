@@ -1,6 +1,8 @@
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import P2M.Sol.S_HopfAlgebra_exists_hopfAlgebra_surjective_injective_comp_eq_and_comul_mem_and_antipode_mem
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_exists_isReduced_bialgHom_injective_comp_eq_pow_zmodp
 

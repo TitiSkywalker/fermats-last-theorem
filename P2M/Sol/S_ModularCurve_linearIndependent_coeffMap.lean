@@ -1,7 +1,8 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.FieldTheory.IsRealClosed.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_LaurentCoeff
 import P2M.Sol.S_LinearIndependent_exists_det_submatrix_ne_zero
-import P2M.Util
 namespace P2MW.S_ModularCurve_linearIndependent_coeffMap
 
 set_option autoImplicit false

@@ -1,7 +1,5 @@
 import Mathlib.NumberTheory.ModularForms.QExpansion
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 import P2M.Sol.S_ModularForm_finiteDimensional_of_isArithmetic
-import P2M.Util
 
 namespace P2MW.S_ModularForm_finiteDimensional_Gamma0
 

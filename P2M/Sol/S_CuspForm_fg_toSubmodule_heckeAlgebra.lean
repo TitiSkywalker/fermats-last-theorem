@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_CuspForm_HeckeAlgebra
 import Theorems.Thm_CuspForm_moduleFinite_heckeAlgebra_two
-import P2M.Util
 namespace P2MW.S_CuspForm_fg_toSubmodule_heckeAlgebra
 attribute [-simp] PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU
 

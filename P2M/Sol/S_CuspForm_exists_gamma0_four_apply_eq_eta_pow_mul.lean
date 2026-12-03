@@ -1,6 +1,12 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Data.FinEnum
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.Topology.Order.UpperLowerSetTopology
+import Mathlib.Topology.Separation.AlexandrovDiscrete
 import Mathlib
 import P2M.Sol.S_CuspForm_exists_gamma0_apply_eq_eta_mul_pow_twentyfour
-import P2M.Util
 
 namespace P2MW.S_CuspForm_exists_gamma0_four_apply_eq_eta_pow_mul
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL

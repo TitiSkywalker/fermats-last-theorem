@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_X0
 import Mathlib.RingTheory.PowerSeries.Expand
-import Mathlib.FieldTheory.Finite.Basic
 import P2M.Util
 namespace P2MW.S_ModularCurve_pow_char_eq_map_frobenius_qExpand
 

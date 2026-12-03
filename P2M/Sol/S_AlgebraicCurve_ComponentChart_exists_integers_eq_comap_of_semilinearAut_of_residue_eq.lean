@@ -1,7 +1,7 @@
 import Definitions.Def_AlgebraicCurve_SemistableCharts
 import Definitions.Def_AlgebraicCurve_BaseChangeGalois
+import Mathlib.Tactic.ENatToNat
 import Theorems.Thm_AlgebraicCurve_Place_evalAt_smul_smul_eq_baseAut_evalAt
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_ComponentChart_exists_integers_eq_comap_of_semilinearAut_of_residue_eq
 
 set_option autoImplicit false

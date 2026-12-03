@@ -1,3 +1,9 @@
+import Mathlib.CategoryTheory.Functor.Functorial
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.RepresentationTheory.Coinduced
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
 import Mathlib
 import Definitions.Def_GaloisRep_Residual
 import Definitions.Def_ExtEndgame_ProductionDatum
@@ -8,7 +14,6 @@ import Theorems.Thm_GlobalGaloisRep_IsUnramifiedAt_exists_apply_eq_apply_conj_of
 import Theorems.Thm_ValuationSubring_IsFrobeniusAt_apply_eq_pow_of_pow_eq_one
 import Theorems.Thm_ExtCitation_exists_isFrobeniusAt_apply_primeLocalToGlobal
 import Theorems.Thm_ExtCitation_liesOverPrime_primeLocalPlace
-import P2M.Util
 namespace P2MW.S_ResidualGaloisRep_exists_taylorWilesPrime_map_H1_ne_zero_of_notMem_range
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal FrobeniusDensity.liesOver_ratBelow instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec

@@ -15,6 +15,7 @@ import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
 import Definitions.Def_AutomorphicForm_LocalOrbitalBase
 import Definitions.Def_LanglandsTunnell_RSCarrier
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_isArchZeta31ConvergentAbove_dualWhittakerFn3_whittakerArch_of_isCubicInductionDataOn
 
 set_option autoImplicit false

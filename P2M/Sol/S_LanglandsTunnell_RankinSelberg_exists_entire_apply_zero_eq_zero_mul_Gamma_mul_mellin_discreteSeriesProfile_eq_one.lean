@@ -1,8 +1,6 @@
 import Mathlib.Analysis.MellinTransform
 import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import P2M.Sol.S_Complex_mellinConvergent_cpow_mul_exp_neg_mul_and_mellin_eq
-import P2M.Util
 
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_entire_apply_zero_eq_zero_mul_Gamma_mul_mellin_discreteSeriesProfile_eq_one
 

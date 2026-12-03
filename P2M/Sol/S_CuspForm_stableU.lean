@@ -1,8 +1,17 @@
 import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
 import Theorems.Thm_ModularForm_heckeU_slash_eq_self_of_mem_GammaH
 import Theorems.Thm_ModularForm_mdifferentiable_heckeU
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.CategoryTheory.Abelian.Basic
+import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.Basic
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.CategoryTheory.Preadditive.CommGrp_
+import Mathlib.Data.Num.Lemmas
+import Mathlib.RingTheory.LittleWedderburn
 import Theorems.Thm_CuspFormClass_isZeroAt_heckeU
-import P2M.Util
 namespace P2MW.S_CuspForm_stableU
 
 set_option autoImplicit false

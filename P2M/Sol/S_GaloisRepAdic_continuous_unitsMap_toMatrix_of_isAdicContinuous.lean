@@ -1,8 +1,8 @@
+import Mathlib.Computability.TuringMachine.Computable
 import Mathlib
 import Definitions.Def_GaloisRep_Adic
 import Definitions.Def_Deformations_ProartinianCat
 import P2M.Sol.S_Module_Basis_repr_apply_mem_of_mem_ideal_smul_top
-import P2M.Util
 namespace P2MW.S_GaloisRepAdic_continuous_unitsMap_toMatrix_of_isAdicContinuous
 
 set_option autoImplicit false

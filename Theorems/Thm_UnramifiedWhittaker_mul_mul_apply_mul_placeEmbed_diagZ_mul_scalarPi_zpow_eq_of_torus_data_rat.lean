@@ -1,6 +1,4 @@
 import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_AdelicLevel
 import Definitions.Def_AutomorphicForm_LocalOrbitalBase
 import P2M.Util
 import P2M.Sol.S_UnramifiedWhittaker_mul_mul_apply_mul_placeEmbed_diagZ_mul_scalarPi_zpow_eq_of_torus_data_rat

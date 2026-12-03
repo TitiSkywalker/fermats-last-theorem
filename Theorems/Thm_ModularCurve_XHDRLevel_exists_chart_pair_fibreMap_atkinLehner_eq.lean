@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
-import P2M.Util
 import P2M.Sol.S_ModularCurve_XHDRLevel_exists_chart_pair_fibreMap_atkinLehner_eq
 
 set_option autoImplicit false

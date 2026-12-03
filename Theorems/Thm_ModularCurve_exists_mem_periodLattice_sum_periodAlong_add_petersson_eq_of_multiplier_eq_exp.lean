@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodLattice
 import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
-import P2M.Util
 import P2M.Sol.S_ModularCurve_exists_mem_periodLattice_sum_periodAlong_add_petersson_eq_of_multiplier_eq_exp
 attribute [-instance] FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2
 attribute [-simp] ModularCurve.Period.IsEquivariantPrimitive.periodHom_apply ModularCurve.Period.IsEquivariantPrimitive.period_one FLT.TruncatedDomainPartition.unipotentDiagonalSum_zero

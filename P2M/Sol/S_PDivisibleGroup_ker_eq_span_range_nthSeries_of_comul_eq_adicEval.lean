@@ -1,3 +1,6 @@
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_PDivisibleGroup_Basic
 import Definitions.Def_MvFormalGroup_BasicV2
@@ -10,7 +13,6 @@ import P2M.Sol.S_MvPowerSeries_isNoetherianRing_of_finite
 import P2M.Sol.S_MvPowerSeries_isAdicComplete_maximalIdeal
 import P2M.Sol.S_IsAdicComplete_exists_isDomain_isDiscreteValuationRing_of_ker_algebraMap_zmod_eq_span
 import P2M.Sol.S_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
-import P2M.Util
 namespace P2MW.S_PDivisibleGroup_ker_eq_span_range_nthSeries_of_comul_eq_adicEval
 
 set_option autoImplicit false

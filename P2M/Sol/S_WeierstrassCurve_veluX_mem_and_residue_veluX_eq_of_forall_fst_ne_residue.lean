@@ -1,3 +1,17 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Data.FinEnum
+import Mathlib.Data.Pi.Interval
+import Mathlib.NumberTheory.Padics.Complex
 import Mathlib
 import Definitions.Def_WeierstrassCurve_ReduceHom
 import Definitions.Def_WeierstrassCurve_VeluQuotientMap

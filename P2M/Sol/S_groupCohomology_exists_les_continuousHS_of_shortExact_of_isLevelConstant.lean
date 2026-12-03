@@ -1,10 +1,19 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.CategoryTheory.Functor.Functorial
+import Mathlib.CategoryTheory.Triangulated.HomologicalFunctor
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
 import Theorems.Thm_groupCohomology_exists_isUnramifiedOutside_forall_apply_eq_one_of_smooth
 import Theorems.Thm_IntermediateField_IsUnramifiedOutside_normalClosure
-import P2M.Util
 namespace P2MW.S_groupCohomology_exists_les_continuousHS_of_shortExact_of_isLevelConstant
 
 set_option autoImplicit false

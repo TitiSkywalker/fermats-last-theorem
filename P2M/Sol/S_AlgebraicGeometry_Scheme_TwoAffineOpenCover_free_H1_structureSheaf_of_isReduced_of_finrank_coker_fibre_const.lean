@@ -1,17 +1,5 @@
 import P2M.Sol.S_Module_projective_of_isReduced_of_finrank_fiber_const
 import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_baseChangeIsos_structureSheaf
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Mathlib.RingTheory.Noetherian.Defs
-import Mathlib.RingTheory.LocalRing.Basic
-import Mathlib.RingTheory.LocalRing.Module
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.RingTheory.Nilpotent.Defs
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.Algebra.Module.FinitePresentation
-import Mathlib.LinearAlgebra.TensorProduct.RightExactness
-import Mathlib.LinearAlgebra.Isomorphisms
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_free_H1_structureSheaf_of_isReduced_of_finrank_coker_fibre_const
 
 set_option autoImplicit false

@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_X0ModL
 import Definitions.Def_AlgebraicCurve_Repartitions
 import Definitions.Def_ModularCurve_ModPFormFn
-import P2M.Util
 import P2M.Sol.S_ModularCurve_isModPFormFn_of_mem_riemannRochSpace
 
 set_option autoImplicit false

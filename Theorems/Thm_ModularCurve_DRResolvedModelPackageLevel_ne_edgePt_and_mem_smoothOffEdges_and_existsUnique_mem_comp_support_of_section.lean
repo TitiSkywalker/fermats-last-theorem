@@ -1,7 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_DRResolvedModelPackageLevel
-import Definitions.Def_AlgebraicCurve_RelCartier
-import P2M.Util
 import P2M.Sol.S_ModularCurve_DRResolvedModelPackageLevel_ne_edgePt_and_mem_smoothOffEdges_and_existsUnique_mem_comp_support_of_section
 
 set_option autoImplicit false

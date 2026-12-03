@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_KatzLevelP
 import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
 import P2M.Sol.S_WeierstrassCurve_mem_range_algebraMap_of_equation_of_eval_prePsi_eq_zero
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_map_eq_and_isGamma1Point_of_isGamma1Point_map
 
 set_option autoImplicit false

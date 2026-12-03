@@ -1,7 +1,12 @@
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.ModelTheory.Graph
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_eq_one_of_forall_smul_eq
 
 set_option autoImplicit false

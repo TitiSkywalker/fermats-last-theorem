@@ -1,6 +1,9 @@
-import Definitions.Def_FLTPrelim_ModularRep
+import Definitions.Def_FLTPrelim_Modularity
+import Mathlib.Algebra.Field.ZMod
+import Definitions.Def_FLTPrelim_GaloisRep
+import Mathlib.Data.Finite.Card
+import Mathlib.NumberTheory.ModularForms.QExpansion
 import Theorems.Thm_WeierstrassCurve_exists_linearEquiv_torsionBy_of_variableChange_eq
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_IsIntegralModelOf_exists_linearEquiv_torsionBy
 
 set_option autoImplicit false

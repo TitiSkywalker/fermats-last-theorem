@@ -1,5 +1,4 @@
 import Definitions.Def_GaloisRep_ResidualEquiv
-import Mathlib.LinearAlgebra.Charpoly.Basic
 import P2M.Util
 import P2M.Sol.S_ResidualGaloisRep_exists_baseChangeAlong_subtype_isEquiv_of_forall_charpoly_coeff_mem
 

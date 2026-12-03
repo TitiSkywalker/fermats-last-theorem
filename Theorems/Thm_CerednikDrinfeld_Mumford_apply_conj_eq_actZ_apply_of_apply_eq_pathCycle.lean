@@ -1,7 +1,6 @@
 import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 import Definitions.Def_CerednikDrinfeld_MumfordVertexType
 import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Mathlib.GroupTheory.Abelianization.Defs
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_Mumford_apply_conj_eq_actZ_apply_of_apply_eq_pathCycle
 

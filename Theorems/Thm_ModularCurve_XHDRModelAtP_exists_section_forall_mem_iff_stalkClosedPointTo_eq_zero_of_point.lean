@@ -3,7 +3,6 @@ import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
 import Definitions.Def_AlgebraicCurve_PlaceEvaluation
 import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
 import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import P2M.Util
 import P2M.Sol.S_ModularCurve_XHDRModelAtP_exists_section_forall_mem_iff_stalkClosedPointTo_eq_zero_of_point
 
 set_option autoImplicit false

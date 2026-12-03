@@ -1,9 +1,9 @@
+import Mathlib.RingTheory.HopfAlgebra.Quotient
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
 import Definitions.Def_PDivisibleGroup_CompletedPoints
 import Theorems.Thm_PDivisibleGroup_exists_algEquiv_range_nsmulAlgHom_and_finite_projective_rankAtStalk
 import P2M.Sol.S_PadicAlgCl_exists_forall_ringHom_apply_algebraMap_eq_of_free_of_ker_eq_span_pow
-import P2M.Sol.S_PadicAlgCl_isIntegral_padicInt_iff_norm_le_one
-import P2M.Util
 namespace P2MW.S_PDivisibleGroup_exists_nsmul_eq_of_forall_isNilpotent_cpointsProj_one_of_isIntegral_iff
 attribute [-simp] HopfAlgebra.canAlgHom_tmul HopfAlgebra.canMap_tmul
 

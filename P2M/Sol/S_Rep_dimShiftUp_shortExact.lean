@@ -1,8 +1,8 @@
+import Mathlib.CategoryTheory.Triangulated.HomologicalFunctor
 import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
 import Definitions.Def_GroupCohomology_TateDimensionShift
 import Theorems.Thm_Rep_indBotr_indBotIota
-import P2M.Util
 namespace P2MW.S_Rep_dimShiftUp_shortExact
 
 set_option autoImplicit false

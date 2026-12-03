@@ -1,5 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroSchemeV2
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq_monoidalV2
 
 set_option autoImplicit false

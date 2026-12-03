@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_LambdaSeries
 import Definitions.Def_ModularCurve_LambdaModularPolynomialData
-import Definitions.Def_ModularCurve_KroneckerTransport
 import P2M.Util
 import P2M.Sol.S_ModularCurve_existsUnique_lambdaKroneckerRemainder
 set_option synthInstance.maxHeartbeats 400000

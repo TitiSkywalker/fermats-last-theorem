@@ -1,9 +1,6 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
 import Mathlib
 import P2M.Sol.S_Matrix_GeneralLinearGroup_modularCharacter_fin_two_eq_one
-import P2M.Util
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.Topology.Instances.Matrix
 
 namespace P2MW.S_Matrix_GeneralLinearGroup_isMulRightInvariant_of_isHaarMeasure_fin_two
 

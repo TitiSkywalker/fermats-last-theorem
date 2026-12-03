@@ -1,5 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
-import Mathlib.AlgebraicGeometry.Modules.Sheaf
 import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_sectionsOf_unit_equiv_structureSheafSections
 

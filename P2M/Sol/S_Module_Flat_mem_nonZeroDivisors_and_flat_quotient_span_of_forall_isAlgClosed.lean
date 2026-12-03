@@ -1,25 +1,9 @@
 import Mathlib.RingTheory.LocalRing.Module
-import Mathlib.RingTheory.LocalRing.RingHom.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import Mathlib.RingTheory.LocalRing.ResidueField.Fiber
 import Mathlib.RingTheory.Filtration
-import Mathlib.RingTheory.Flat.Basic
 import Mathlib.RingTheory.Flat.Localization
-import Mathlib.RingTheory.Ideal.Maps
-import Mathlib.RingTheory.Localization.AtPrime.Basic
-import Mathlib.RingTheory.Localization.BaseChange
-import Mathlib.RingTheory.Localization.Ideal
-import Mathlib.RingTheory.LocalProperties.Basic
-import Mathlib.RingTheory.TensorProduct.Quotient
-import Mathlib.LinearAlgebra.TensorProduct.Quotient
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.Algebra.Algebra.Bilinear
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import P2M.Util
-import Mathlib.RingTheory.Noetherian.Basic
-import Mathlib.RingTheory.TensorProduct.Basic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 
 namespace P2MW.S_Module_Flat_mem_nonZeroDivisors_and_flat_quotient_span_of_forall_isAlgClosed
 

@@ -4,7 +4,6 @@ import Definitions.Def_CerednikDrinfeld_QMModuli
 import Definitions.Def_CerednikDrinfeld_QMFormalCompletionAlong
 import Definitions.Def_MvFormalGroup_PointsV2
 import Theorems.Thm_MvFormalGroup_nilEval_eq_adicEval_of_pow_succ_eq_bot
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_IsFormalCompletionAlong_id_and_comp
 
 set_option autoImplicit false

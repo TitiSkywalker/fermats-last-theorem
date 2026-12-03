@@ -1,7 +1,24 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.StructureSheaf
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Data.Seq.Defs
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.NumberTheory.Padics.MahlerBasis
+import Mathlib.NumberTheory.SumTwoSquares
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import Mathlib
 import Definitions.Def_EllipticCurve_TateModule
 import Theorems.Thm_TateModule_natCard_primaryComponent_ker_eq_pow_valuation_det
-import P2M.Util
 namespace P2MW.S_TateModule_charpoly_toMatrix_rep_eq_map_of_natCard_primaryComponent_ker_aeval
 
 set_option autoImplicit false

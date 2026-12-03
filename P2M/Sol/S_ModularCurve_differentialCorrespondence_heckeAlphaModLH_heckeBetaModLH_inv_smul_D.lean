@@ -1,9 +1,8 @@
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
 import Mathlib
 import Definitions.Def_ModularCurve_XHDifferentialsModL
 import Definitions.Def_ModularCurve_QExpansionDiff
 import Theorems.Thm_AlgebraicCurve_traceDiff_inv_smul_D_eq_inv_norm_smul_D_norm
-import Theorems.Thm_AlgebraicCurve_traceDiff_apply
-import P2M.Util
 namespace P2MW.S_ModularCurve_differentialCorrespondence_heckeAlphaModLH_heckeBetaModLH_inv_smul_D
 
 set_option autoImplicit false

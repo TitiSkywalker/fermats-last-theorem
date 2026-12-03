@@ -1,6 +1,7 @@
 import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
 import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_localHaar_setOf_unipotentGL2_mul_eq_relIndex_and_setIntegral_weight_eq_of_norm_eq_inv
 
 set_option autoImplicit false

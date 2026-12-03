@@ -1,4 +1,10 @@
 import Definitions.Def_ClassGroup_ModP
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.RepresentationTheory.Rep.Basic
+import Mathlib.RingTheory.Perfection
 import Definitions.Def_Stickelberger_Basic
 
 set_option autoImplicit false

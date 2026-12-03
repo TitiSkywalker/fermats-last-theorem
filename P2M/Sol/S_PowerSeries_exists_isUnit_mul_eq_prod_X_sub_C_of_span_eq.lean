@@ -1,3 +1,7 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.ModelTheory.Basic
+import Mathlib.RingTheory.PowerSeries.Basic
+import Mathlib.RingTheory.Spectrum.Prime.IsOpenComapC
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSum
 import Definitions.Def_WeierstrassCurve_ProjModel

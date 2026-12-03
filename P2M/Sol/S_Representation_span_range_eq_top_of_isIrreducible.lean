@@ -1,13 +1,8 @@
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.RingTheory.SimpleModule.Basic
 import Mathlib.RepresentationTheory.Irreducible
-import Mathlib.Algebra.Module.Projective
-import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
-import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.Algebra.Algebra.Rat
 import P2M.Util
 namespace P2MW.S_Representation_span_range_eq_top_of_isIrreducible

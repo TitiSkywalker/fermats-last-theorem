@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDifferentialsModL
-import P2M.Util
 import P2M.Sol.S_CuspForm_mem_twoCuspIntegralSet_of_mem_twoCuspLattice
 
 set_option autoImplicit false

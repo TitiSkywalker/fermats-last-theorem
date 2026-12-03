@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDifferentialsModL
 import Definitions.Def_GaloisRep_Flat
-import P2M.Util
 import P2M.Sol.S_CuspForm_mem_twoCuspLattice_bot_of_mem_twoCuspIntegralSet_ratLocalizedAt_of_pow_smul_mem
 
 set_option autoImplicit false

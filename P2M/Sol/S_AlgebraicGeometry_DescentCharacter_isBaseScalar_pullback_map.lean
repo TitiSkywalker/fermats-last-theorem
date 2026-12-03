@@ -1,3 +1,7 @@
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.Data.FinEnum
+import Mathlib.RepresentationTheory.Continuous.TopRep
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_DescentCharacter
 import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection

@@ -1,3 +1,6 @@
+import Mathlib.Algebra.Field.Action.ConjAct
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
 import Mathlib
 import Definitions.Def_ModularCurve_HeckeModule
 import Definitions.Def_GaloisRep_Flat
@@ -5,7 +8,6 @@ import Definitions.Def_GaloisRep_Flat
 import P2M.Sol.S_HopfAlgebra_exists_finiteFlat_pointClosure_of_isGaloisInvariant_rat_algebraicClosure
 import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
 import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_bialgHom_surjective_model_submodule_heckeTorsion_jZero
 
 set_option autoImplicit false

@@ -1,7 +1,10 @@
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.CategoryTheory.EffectiveEpi.Comp
+import Mathlib.CategoryTheory.ExtremalEpi
+import Mathlib.RingTheory.WittVector.IsPoly
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
 import Theorems.Thm_AlgebraicGeometry_IsPullback_exists_iso_Spec_quotient_comp_morphismRestrict_eq
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_IsPullback_surjective_app_and_ker_app_eq_map_ker_of_isAffineOpen
 
 set_option autoImplicit false

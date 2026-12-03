@@ -1,5 +1,4 @@
 import Definitions.Def_CohCarrier_LevelPairing
-import Mathlib.RingTheory.Noetherian.Defs
 import P2M.Util
 import P2M.Sol.S_IharaTower_jDegL_heckeT_eq_unitRoot_smul_of_ordinary_refinement
 

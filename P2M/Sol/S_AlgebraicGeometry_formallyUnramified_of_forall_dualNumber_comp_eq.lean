@@ -1,7 +1,6 @@
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_etale_pullback_snd_of_forall_dualNumber_comp_eq
 import P2M.Sol.S_AlgebraicGeometry_formallyUnramified_of_forall_etale_pullback_snd
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_formallyUnramified_of_forall_dualNumber_comp_eq
 

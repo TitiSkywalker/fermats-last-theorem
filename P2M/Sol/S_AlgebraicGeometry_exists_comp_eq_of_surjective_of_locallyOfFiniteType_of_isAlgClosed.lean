@@ -1,6 +1,6 @@
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_dense_setOf_exists_section_of_isAlgClosed
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_exists_comp_eq_of_surjective_of_locallyOfFiniteType_of_isAlgClosed
 

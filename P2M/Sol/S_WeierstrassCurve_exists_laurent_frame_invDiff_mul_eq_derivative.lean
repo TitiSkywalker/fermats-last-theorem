@@ -7,7 +7,6 @@ import Definitions.Def_WeierstrassCurve_HasseInvariant
 import Definitions.Def_FormalGroup_PointTransport
 import Theorems.Thm_WeierstrassCurve_laurentFrame_wUnitFactor
 import Theorems.Thm_WeierstrassCurve_ofPowerSeries_invDiff_mul_eq_derivative_laurentFrame
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_exists_laurent_frame_invDiff_mul_eq_derivative
 
 set_option autoImplicit false

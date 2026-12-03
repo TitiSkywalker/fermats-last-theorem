@@ -1,11 +1,5 @@
 import Definitions.Def_AlgebraicGeometry_TwoChartCech
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.LinearAlgebra.TensorProduct.Tower
+import Lean.Elab.Declaration
 import P2M.Util
 
 namespace P2MW.S_TwoChartCech_nonempty_kerBaseChangeTowerEquiv

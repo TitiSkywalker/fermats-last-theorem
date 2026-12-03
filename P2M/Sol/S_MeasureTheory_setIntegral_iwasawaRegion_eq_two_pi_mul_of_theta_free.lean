@@ -1,6 +1,4 @@
 import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import P2M.Util
 
 namespace P2MW.S_MeasureTheory_setIntegral_iwasawaRegion_eq_two_pi_mul_of_theta_free

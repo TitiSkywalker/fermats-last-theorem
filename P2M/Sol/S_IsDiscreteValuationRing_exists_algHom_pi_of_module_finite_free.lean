@@ -1,12 +1,21 @@
 import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.AdicCompletion.Basic
 import Mathlib.RingTheory.LocalRing.ResidueField.Defs
-import Mathlib.Algebra.Algebra.Pi
-import Mathlib.RingTheory.Finiteness.Defs
-import Mathlib.LinearAlgebra.FreeModule.Basic
 import P2M.Sol.S_IsLocalRing_isAdicComplete_of_module_finite
 import P2M.Sol.S_IsLocalRing_of_isDomain_of_moduleFinite_of_isAdicComplete
-import P2M.Util
+import Mathlib.Algebra.Algebra.Subalgebra.Unitization
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.HopfAlgebra.Quotient
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.TotallySplit
 
 namespace P2MW.S_IsDiscreteValuationRing_exists_algHom_pi_of_module_finite_free
 

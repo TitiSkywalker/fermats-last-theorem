@@ -1,8 +1,5 @@
 import Mathlib
 import Theorems.Thm_CartierDual_dualBaseChangeLin_bijective_integral
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CharacterClosure
-import P2M.Util
 namespace P2MW.S_CartierDual_exists_ringHom_apply_eq_dualBaseChangeLin_tmul_of_isLocalRing
 
 set_option autoImplicit false

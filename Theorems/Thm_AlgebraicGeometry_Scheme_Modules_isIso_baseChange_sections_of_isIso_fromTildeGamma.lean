@@ -1,5 +1,4 @@
 import Mathlib.AlgebraicGeometry.Modules.Tilde
-import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 import Definitions.Def_AlgebraicGeometry_ModulesTildePullback
 import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_isIso_baseChange_sections_of_isIso_fromTildeGamma

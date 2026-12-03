@@ -1,6 +1,23 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Homology.HomotopyCategory.HomComplex
+import Mathlib.Algebra.Lie.Submodule
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.ModelTheory.Graph
+import Mathlib.Order.Category.Semilat
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.MetricSpace.Ultra.Pi
 import Mathlib
 import P2M.Sol.S_Matrix_isUnit_det_padicInt_of_norm_sub_one_lt_one
-import P2M.Util
 namespace P2MW.S_Matrix_exists_rat_mul_eq_map_padicInt_of_isUnit_det
 
 set_option maxHeartbeats 12000000

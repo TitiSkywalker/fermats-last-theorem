@@ -1,12 +1,6 @@
 import Definitions.Def_SchurMultiplierTrivial
 import Mathlib.GroupTheory.NoncommCoprod
 import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.Data.ZMod.Basic
-import Mathlib.NumberTheory.Basic
-import Mathlib.GroupTheory.Perm.Cycle.Type
-import Mathlib.Data.Nat.Factorization.Induction
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Tactic.LinearCombination
 import P2M.Util
 namespace P2MW.S_Ihara_commutator_eq_top_and_hasTrivialSchurMultiplier_SL2_ZMod
 

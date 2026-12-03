@@ -2,6 +2,7 @@ import Definitions.Def_GaloisRep_TameCharacter
 import Definitions.Def_FLTPrelim_Ramification
 import P2M.Util
 import P2M.Sol.S_ValuationSubring_tameCharacter_eq_of_div_mem_of_div_mem
+import Definitions.Def_EllipticCurve_FrobeniusTrace
 attribute [-instance] WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
 attribute [-simp] WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply
 

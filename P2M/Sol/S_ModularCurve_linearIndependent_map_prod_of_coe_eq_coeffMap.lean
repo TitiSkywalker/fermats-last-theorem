@@ -1,7 +1,16 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Data.FinEnum
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_LaurentCoeff
 import P2M.Sol.S_LinearIndependent_exists_det_submatrix_ne_zero
-import P2M.Util
 namespace P2MW.S_ModularCurve_linearIndependent_map_prod_of_coe_eq_coeffMap
 
 set_option synthInstance.maxHeartbeats 1600000

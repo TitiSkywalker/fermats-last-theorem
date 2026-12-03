@@ -1,6 +1,4 @@
 import Definitions.Def_ModularCurve_JqCoeff
-import Mathlib.Algebra.Polynomial.Degree.Lemmas
-import Mathlib.Algebra.CharP.Lemmas
 import P2M.Util
 namespace P2MW.S_ModularCurve_StarBank_starK
 

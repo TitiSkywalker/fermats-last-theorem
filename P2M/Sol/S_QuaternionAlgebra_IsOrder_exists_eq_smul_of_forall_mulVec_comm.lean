@@ -1,8 +1,14 @@
-import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib
 import Definitions.Def_QuaternionAlgebra_Order
 import Definitions.Def_CerednikDrinfeld_ShimuraCurve
 import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
-import P2M.Util
 namespace P2MW.S_QuaternionAlgebra_IsOrder_exists_eq_smul_of_forall_mulVec_comm
 
 set_option autoImplicit false

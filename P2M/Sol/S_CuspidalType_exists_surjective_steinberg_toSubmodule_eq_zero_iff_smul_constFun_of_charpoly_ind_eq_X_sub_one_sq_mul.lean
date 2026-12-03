@@ -1,10 +1,29 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.Order.Category.CompleteLat
+import Mathlib.Order.Category.FinBddDistLat
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Coalgebra.CoassocSimps
+import Mathlib.RingTheory.HahnSeries.Multiplication
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_CuspidalType_IsCuspidalOfType
 import P2M.Sol.S_BrauerNesbitt_exists_linearEquiv_of_span_range_eq_top_of_trace_eq
 import Theorems.Thm_Representation_span_range_eq_top_of_isIrreducible
 import P2M.Sol.S_Representation_span_range_eq_top_of_span_range_eq_top_of_trace_eq
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
 namespace P2MW.S_CuspidalType_exists_surjective_steinberg_toSubmodule_eq_zero_iff_smul_constFun_of_charpoly_ind_eq_X_sub_one_sq_mul
 
 set_option autoImplicit false

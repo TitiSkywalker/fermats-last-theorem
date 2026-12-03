@@ -1,4 +1,6 @@
 import Definitions.Def_AutomorphicForm_HeckeEigensystem
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.CategoryTheory.MarkovCategory.Positive
 import Definitions.Def_Mathlib_RingTheory_Localization_BaseChange
 
 set_option autoImplicit false

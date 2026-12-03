@@ -1,8 +1,6 @@
 import Mathlib.GroupTheory.GroupAction.Quotient
 import Mathlib.GroupTheory.Index
-import Mathlib.Data.Set.Card
 import Mathlib.Tactic.Group
-import Mathlib.Tactic.Ring
 import P2M.Util
 
 namespace P2MW.S_MulAction_ncard_orbit_inter_orbit_mul_card

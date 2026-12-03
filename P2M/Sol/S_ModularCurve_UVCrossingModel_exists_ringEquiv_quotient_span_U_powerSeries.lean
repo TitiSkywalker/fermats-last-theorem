@@ -1,4 +1,14 @@
 import Definitions.Def_ModularCurve_UVCrossingModel
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.CategoryTheory.Limits.Shapes.ConcreteCategory
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.Category.Semilat
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.PowerSeries.Basic
+import Mathlib.Topology.Sheaves.Presheaf
 import P2M.Util
 namespace P2MW.S_ModularCurve_UVCrossingModel_exists_ringEquiv_quotient_span_U_powerSeries
 

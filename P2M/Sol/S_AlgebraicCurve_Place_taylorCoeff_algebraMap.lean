@@ -1,9 +1,8 @@
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
 import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Definitions.Def_AlgebraicCurve_Repartitions
 import Theorems.Thm_AlgebraicCurve_Place_taylorCoeff_succ_eq_taylorCoeff_taylorRem_one
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_Place_taylorCoeff_algebraMap
 
 set_option autoImplicit false

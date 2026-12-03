@@ -2,18 +2,27 @@ import Mathlib.RingTheory.Ideal.GoingUp
 import Mathlib.RingTheory.Ideal.MinimalPrime.Localization
 import Mathlib.RingTheory.Ideal.AssociatedPrime.Localization
 import Mathlib.RingTheory.Artinian.Module
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Algebra.Algebra.Tower
+import Mathlib.Algebra.Algebra.Subalgebra.Directed
+import Mathlib.Algebra.Group.Pointwise.Set.Card
+import Mathlib.Data.Fintype.Order
+import Mathlib.LinearAlgebra.Determinant
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.RingTheory.Ideal.BigOperators
+import Mathlib.RingTheory.Polynomial.Quotient
+import Mathlib.SetTheory.Cardinal.Subfield
+import Mathlib.Analysis.BoxIntegral.Box.Basic
+import Mathlib.Combinatorics.Matroid.Init
+import Mathlib.LinearAlgebra.Dual.Lemmas
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.LinearAlgebra.Dimension.ErdosKaplansky
+import Mathlib.LinearAlgebra.Matrix.InvariantBasisNumber
+import Mathlib.LinearAlgebra.SesquilinearForm.Basic
+import Mathlib.MeasureTheory.Integral.Bochner.L1
+import Mathlib.RingTheory.Finiteness.Projective
+import Mathlib.Topology.Sets.Compacts
 import Mathlib.RingTheory.HopkinsLevitzki
-import Mathlib.RingTheory.Ideal.NatInt
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.RingTheory.TensorProduct.Maps
 import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.RingTheory.Noetherian.Basic
 import P2M.Util
-import Mathlib.RingTheory.Finiteness.Defs
-import Mathlib.Algebra.Algebra.Hom
 
 namespace P2MW.S_Module_exists_ne_zero_forall_smul_eq_smul_of_algHom
 

@@ -1,7 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import P2M.Util
 import P2M.Sol.S_ModularCurve_JHNeronObjectAtP_exists_abqFibre_descent_zmodp
 
 set_option autoImplicit false

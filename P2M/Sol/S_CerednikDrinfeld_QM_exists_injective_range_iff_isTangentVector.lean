@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_CerednikDrinfeld_QMModuli
 import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
 import Theorems.Thm_AlgebraicGeometry_Scheme_exists_tangentPoints_equiv_linearMap_cotangentSpace
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_exists_injective_range_iff_isTangentVector
 
 set_option autoImplicit false

@@ -1,7 +1,10 @@
+import Mathlib.Algebra.Order.Sub.Prod
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.RingTheory.FormalGroup.Basic
+import Mathlib.RingTheory.MvPowerSeries.Inverse
 import Mathlib
 import Definitions.Def_ModularCurve_UVCrossingModel
 import P2M.Sol.S_MvPowerSeries_exists_algEquiv_apply_X_eq
-import P2M.Util
 namespace P2MW.S_ModularCurve_UVCrossingModel_exists_algEquiv_apply_U_eq_mul
 
 set_option autoImplicit false

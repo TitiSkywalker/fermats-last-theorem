@@ -1,5 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_FppfKummerProp17
-import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExtClass
 import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_fppf_extClass_Gm_eq_zero
 attribute [-simp] Algebra.DescentCofaces.i₁_apply Algebra.DescentCofaces.i₂_apply Algebra.DescentCofaces.c₁₂_tmul Algebra.DescentCofaces.c₂₃_tmul Algebra.DescentCofaces.c₁₃_tmul

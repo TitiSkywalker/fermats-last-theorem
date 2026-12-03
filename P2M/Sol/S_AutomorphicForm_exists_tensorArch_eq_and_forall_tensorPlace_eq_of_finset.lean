@@ -1,5 +1,6 @@
 import Definitions.Def_AutomorphicForm_BaseChangePlaces
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_exists_tensorArch_eq_and_forall_tensorPlace_eq_of_finset
 
 set_option autoImplicit false

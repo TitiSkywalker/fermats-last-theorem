@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Ring.CentroidHom
 import Mathlib
 import Definitions.Def_ModularCurve_JqCoeff
 import Definitions.Def_ModularCurve_PhiGen
@@ -5,7 +6,6 @@ import Theorems.Thm_ModularCurve_transcendental_jqModC
 import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
 import Theorems.Thm_ModularCurve_finiteDimensional_and_isSeparable_adjoin_jGeomGen_of_isSeparable_jqNModC
 import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_natCast_ne_zero
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_algebra_ratFunc_modularFunctionFieldC_finite_isSeparable
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 

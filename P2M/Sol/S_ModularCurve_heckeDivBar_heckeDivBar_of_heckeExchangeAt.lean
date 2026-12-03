@@ -1,7 +1,6 @@
 import Definitions.Def_ModularCurve_DegeneracyTower
 import Theorems.Thm_AlgebraicCurve_Divisor_correspondence_congr
 import Theorems.Thm_AlgebraicCurve_Divisor_correspondence_correspondence
-import P2M.Util
 namespace P2MW.S_ModularCurve_heckeDivBar_heckeDivBar_of_heckeExchangeAt
 
 set_option autoImplicit false

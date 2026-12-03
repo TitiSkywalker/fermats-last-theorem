@@ -1,16 +1,7 @@
+import Mathlib.Algebra.CharP.Subring
 import Mathlib
 import Definitions.Def_ModularCurve_DRModelPackageLevel
-import Definitions.Def_ValuationSubring_ReduceAt
-import Definitions.Def_ModularCurve_JZeroSemistableSpecialization
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Definitions.Def_ModularCurve_PlaceSpecialization
-import Definitions.Def_ModularCurve_GlueData
-import Definitions.Def_ModularCurve_ProlongationTuple
 
-import Definitions.Def_GaloisRep_Flat
-import P2M.Util
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_mem_smoothLocus_of_mem_range_fst_geomGeneric
 
 set_option autoImplicit false

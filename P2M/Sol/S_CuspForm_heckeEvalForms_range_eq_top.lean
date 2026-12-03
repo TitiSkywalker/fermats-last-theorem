@@ -1,5 +1,4 @@
 import Definitions.Def_CuspForm_HeckeEvalForms
-import P2M.Util
 namespace P2MW.S_CuspForm_heckeEvalForms_range_eq_top
 set_option Elab.async false
 

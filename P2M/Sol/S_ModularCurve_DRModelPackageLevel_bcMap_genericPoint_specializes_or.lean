@@ -1,6 +1,6 @@
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_ModularCurve_DRModelPackageLevelCrossingFrame
-import P2M.Util
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_bcMap_genericPoint_specializes_or
 
 set_option autoImplicit false

@@ -1,7 +1,6 @@
 import Definitions.Def_ModularCurve_JqCoeff
 import Definitions.Def_ModularCurve_LaurentCoeff
 import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Mathlib.FieldTheory.Perfect
 
 set_option autoImplicit false
 

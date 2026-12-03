@@ -1,9 +1,8 @@
-import Definitions.Def_ModularCurve_QAdicPlace
+import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+import Definitions.Def_ModularCurve_X0
 import Definitions.Def_ModularCurve_ArithmeticGalois
 import Definitions.Def_ModularCurve_QExpansionDiff
 import P2M.Sol.S_ModularCurve_theta_coeff
-import Theorems.Thm_ModularCurve_coeffMap_injective
-import Mathlib.NumberTheory.ModularForms.QExpansion
 
 set_option autoImplicit false
 

@@ -1,3 +1,5 @@
+import Mathlib.Algebra.AffineMonoid.UniqueSums
+import Mathlib.Algebra.Group.UniqueProds.VectorSpace
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_KwCartierOperatorTCoordEngine
 import Definitions.Def_ModularCurve_KwNo6HspecCartierDlogCampaignFrame

@@ -1,8 +1,9 @@
+import Mathlib.NumberTheory.Padics.PadicIntegers
+import Mathlib.RingTheory.DualNumber
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 import Theorems.Thm_CerednikDrinfeld_FormalODModule_isSpecial_and_hasHeight_four_of_isIso_of_isArtinianRing
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_SpecialFormalODModule_exists_injective_ringHom_dualNumber_of_exists_injective_deformations_dualNumber
 attribute [-instance] instTopologicallyFGOfFiniteType
 

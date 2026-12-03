@@ -1,5 +1,6 @@
 import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
 import P2M.Sol.S_LanglandsTunnell_eq_of_forall_finsum_cpow_neg_mul_eq
+import Lean
 import P2M.Util
 namespace P2MW.S_LanglandsTunnell_CubicInduction_isGL3PsiWhittakerFn_of_forall_isGL3PsiWhittakerFn_finsum_cpow_mul
 

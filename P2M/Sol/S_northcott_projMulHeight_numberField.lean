@@ -1,12 +1,6 @@
 import Mathlib.NumberTheory.Height.NumberField
-import Mathlib.NumberTheory.Height.Northcott
 import Mathlib.NumberTheory.Height.Projectivization
-import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
-import Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings
-import Mathlib.RingTheory.DedekindDomain.Factorization
-import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 import P2M.Util
-import Mathlib.Order.Northcott
 
 namespace P2MW.S_northcott_projMulHeight_numberField
 

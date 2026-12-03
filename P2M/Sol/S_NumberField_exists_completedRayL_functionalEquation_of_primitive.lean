@@ -1,3 +1,5 @@
+import Mathlib.Algebra.Field.Shrink
+import Mathlib.NumberTheory.LSeries.Injectivity
 import Mathlib
 import Definitions.Def_NumberField_CompletedRayL
 import Definitions.Def_NumberField_RayCharacterData
@@ -5,7 +7,6 @@ import Theorems.Thm_M4aTorus_completedRayL_fe
 import P2M.Sol.S_NumberField_exists_completedDedekindZeta_package
 import Theorems.Thm_NumberField_exists_isGaussDatum
 import Theorems.Thm_NumberField_exists_completedRayL_functionalEquation_of_modulus_top
-import P2M.Util
 namespace P2MW.S_NumberField_exists_completedRayL_functionalEquation_of_primitive
 
 set_option autoImplicit false

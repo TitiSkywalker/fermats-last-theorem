@@ -1,6 +1,5 @@
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_topologicalKrullDim_eq_ringKrullDim_of_isAffineOpen_of_isIntegral
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_topologicalKrullDim_eq_of_iso_opens
 

@@ -1,3 +1,8 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_QMFineModuli
 import P2M.Util

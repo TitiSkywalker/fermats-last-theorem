@@ -1,8 +1,17 @@
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.Bialgebra.Equiv
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import Definitions.Def_AlgebraicCurve_DifferentialPushPull
 import Definitions.Def_ModularCurve_QExpansionDiff
 import Theorems.Thm_AlgebraicCurve_traceDiff_apply
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_Differential_traceAlong_eq_traceDiff
 
 set_option autoImplicit false

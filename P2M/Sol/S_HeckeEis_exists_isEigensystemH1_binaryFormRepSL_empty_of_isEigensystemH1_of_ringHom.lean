@@ -1,3 +1,19 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.GroupTheory.Schreier
+import Mathlib.LinearAlgebra.Matrix.Nonsingular
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
 import Definitions.Def_Gamma0HeckeOperatorHom
 import Definitions.Def_Gamma0CoeffCohomology
@@ -8,7 +24,6 @@ import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
 import Theorems.Thm_HeckeEis_binaryFormAlphaAdj_comp_binaryFormRepSL_heckeConj
 import Theorems.Thm_HeckeEis_coeffHeckeFun_coeffHeckeFun_sub_coeffHeckeFun_mul_mem_coeffCoboundaries
 import Theorems.Thm_HeckeEis_exists_coeffH1_map_ringHom_binaryFormRepSL
-import P2M.Util
 namespace P2MW.S_HeckeEis_exists_isEigensystemH1_binaryFormRepSL_empty_of_isEigensystemH1_of_ringHom
 
 set_option autoImplicit false

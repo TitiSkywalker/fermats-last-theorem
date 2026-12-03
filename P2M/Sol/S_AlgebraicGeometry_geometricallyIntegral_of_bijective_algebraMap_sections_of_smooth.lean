@@ -1,7 +1,10 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicGeometry.Geometrically.Integral
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
 import P2M.Sol.S_AlgebraicGeometry_isIntegral_of_smooth_of_preconnectedSpace
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_geometricallyIntegral_of_bijective_algebraMap_sections_of_smooth
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 

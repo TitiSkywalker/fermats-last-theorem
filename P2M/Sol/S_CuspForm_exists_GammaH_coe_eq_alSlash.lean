@@ -1,14 +1,16 @@
+import Mathlib.Algebra.CharP.Pi
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_CohCarrier_Level
 import Definitions.Def_ModularForm_HeckeOperator
 import Definitions.Def_ModularForm_AtkinLehnerDatum
-import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
-import Theorems.Thm_CuspForm_alSlash_alSlash_eq_pow_smul_diamondLinH
-import Theorems.Thm_CuspForm_stableD
-import P2M.Sol.S_CuspFormClass_isZeroAt_slash_ratCast
-import Theorems.Thm_CuspFormClass_isZeroAt_heckeU
-import Theorems.Thm_ModularForm_mdifferentiable_heckeU
 import P2M.Util
+import P2M.Sol.S_CuspFormClass_isZeroAt_slash_ratCast
 namespace P2MW.S_CuspForm_exists_GammaH_coe_eq_alSlash
 
 set_option autoImplicit false

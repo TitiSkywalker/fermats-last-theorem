@@ -1,8 +1,17 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.RingTheory.GradedAlgebra.Noetherian
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Topology.Algebra.Ring.Compact
+import Mathlib.Topology.Category.TopCat.Monoidal
 import Mathlib
 import Definitions.Def_AlgebraicCurve_SemistableModel
 import Definitions.Def_AlgebraicCurve_IsCurveOver
 import Theorems.Thm_Algebra_FormallySmooth_exists_formallyUnramified_aeval_and_maximalIdeal_eq_of_finrank_kaehlerDifferential_eq_one
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_SemistableModel_exists_etaleCoordinate_localRing_of_mem_smoothLocus
 
 set_option autoImplicit false

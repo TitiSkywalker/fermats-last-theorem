@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_GaloisRep_TameCharacter
 import P2M.Util
 import P2M.Sol.S_GaloisRep_forall_stableLine_false_of_inertia_eigenvector_tameCharacter_pow

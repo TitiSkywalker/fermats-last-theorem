@@ -1,3 +1,8 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Ring.IsFormallyReal
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
@@ -7,7 +12,6 @@ import P2M.Sol.S_Matrix_finrank_ker_eq_one_and_iff_det_eq_zero_and_of_mul_eq_zer
 import P2M.Sol.S_Submodule_finrank_baseChange_eq_finrank_of_isCompl_of_eq_span_image
 import P2M.Sol.S_WittVector_exists_ringHom_padicInt_and_root_of_forall_sq_sub_mul_add_ne_zero
 import Theorems.Thm_CerednikDrinfeld_FormalODModule_isCompl_lieZero_lieOne_and_eq_ker_of_isNilpotent
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_exists_idempotent_isSpecial_map_iff
 
 set_option autoImplicit false

@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_Dieudonne_FontaineHodge
 import Definitions.Def_HopfAlgebra_CartierDual
 import Theorems.Thm_HopfAlgebra_algHom_eq_of_forall_sub_mem_span_of_isLocalRing_cartierDual
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_exists_bialgHom_eq_of_baseChange_eq_of_isLocalRing_cartierDual
 
 universe u v w w'

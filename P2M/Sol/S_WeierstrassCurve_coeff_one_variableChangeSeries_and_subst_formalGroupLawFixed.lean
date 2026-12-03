@@ -1,3 +1,21 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Quandle
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.FinEnum
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.GroupTheory.MonoidLocalization.Order
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_WeierstrassCurve_VariableChangeSeries
 import Definitions.Def_WeierstrassCurve_FormalGroup
@@ -6,7 +24,6 @@ import Theorems.Thm_WeierstrassCurve_coeff_one_variableChangeSeries
 import Theorems.Thm_WeierstrassCurve_formalW_map_and_formalGroupLawFixed_map
 import Theorems.Thm_WeierstrassCurve_variableChangeDenom_map_and_variableChangeSeries_map
 import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_coeff_one_variableChangeSeries_and_subst_formalGroupLawFixed
 
 set_option autoImplicit false

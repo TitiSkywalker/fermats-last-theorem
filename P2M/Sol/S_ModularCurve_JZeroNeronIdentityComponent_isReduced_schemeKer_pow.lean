@@ -1,9 +1,18 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
+import Mathlib.AlgebraicGeometry.Sites.Etale
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronIdentityComponent
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
 import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_formallyUnramified_schemeNsmul_of_isUnit_of_isLocalRing
 import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_baseChange_schemeNsmul_comp_fst_and_eq_pullback_map
-import P2M.Util
 namespace P2MW.S_ModularCurve_JZeroNeronIdentityComponent_isReduced_schemeKer_pow
 
 set_option autoImplicit false

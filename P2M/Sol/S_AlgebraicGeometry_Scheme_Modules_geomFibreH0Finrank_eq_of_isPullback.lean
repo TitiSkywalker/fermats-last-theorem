@@ -1,3 +1,6 @@
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.NumberTheory.Padics.Complex
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
 import P2M.Util

@@ -1,6 +1,4 @@
 import Mathlib.AlgebraicGeometry.Morphisms.Separated
-import Mathlib.RingTheory.LocalProperties.Submodule
-import Mathlib.RingTheory.Localization.Away.Basic
 import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverOf
 import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_OrderedAffineCoverOf_ker_d_succ_le_range_d_of_isAffineOpen

@@ -1,8 +1,20 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.Category.Semilat
+import Mathlib.RingTheory.Bialgebra.Equiv
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import P2M.Sol.S_IsRegularLocalRing_quotient_span_singleton_of_notMem_sq_of_forall_minimalPrimes_notMem
 import P2M.Sol.S_IsRegularLocalRing_isDomain
 import Definitions.Def_AlgebraicGeometry_RegularLocalRingQuotientNonZeroDivisorAscent
-import P2M.Util
 
 namespace P2MW.S_IsRegularLocalRing_adjoinRoot_X_pow_sub_C_of_notMem_sq
 

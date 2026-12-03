@@ -1,9 +1,12 @@
+import Mathlib.Algebra.CharP.Pi
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Probability.Kernel.Defs
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_CohCarrier_Level
 import Definitions.Def_ModularForm_AtkinLehnerDatum
 import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
 import Theorems.Thm_ModularForm_AtkinLehnerDatum_exists_mem_Gamma0_alGL_mul_eq
-import P2M.Util
 namespace P2MW.S_CuspForm_exists_alSlash_diamondLinH_eq_diamondLinH_alSlash_atkinLehnerDatum
 
 set_option autoImplicit false

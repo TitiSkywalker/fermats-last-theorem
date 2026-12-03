@@ -1,6 +1,7 @@
+import Definitions.Def_QuaternionAlgebra_EichlerOrder
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
 import Definitions.Def_CerednikDrinfeld_QMFineModuli
 import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_FullLevel_exists_P_eq_pushPt_act_and_isTwist
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_IsFineModuli_mem_of_ptF_comp_eq_of_rigid
 
 set_option autoImplicit false

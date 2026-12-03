@@ -1,6 +1,7 @@
+import Mathlib.Analysis.Meromorphic.Order
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
 import Mathlib
 import P2M.Sol.S_Complex_integral_mul_dbar_eq_neg_pi_mul_finsum_residue
-import P2M.Util
 
 namespace P2MW.S_Complex_integral_mul_logDeriv_mul_dbar_eq_neg_pi_mul_finsum
 

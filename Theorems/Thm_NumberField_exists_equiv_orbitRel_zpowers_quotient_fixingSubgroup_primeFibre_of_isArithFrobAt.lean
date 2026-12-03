@@ -1,7 +1,5 @@
 import Mathlib.NumberTheory.RamificationInertia.HilbertTheory
 import Mathlib.RingTheory.Frobenius
-import Mathlib.FieldTheory.Normal.Closure
-import Mathlib.GroupTheory.Perm.Sign
 import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
 import P2M.Util
 import P2M.Sol.S_NumberField_exists_equiv_orbitRel_zpowers_quotient_fixingSubgroup_primeFibre_of_isArithFrobAt

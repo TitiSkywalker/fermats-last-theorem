@@ -1,6 +1,8 @@
 import Definitions.Def_ModularCurve_X0
 import P2M.Sol.S_LaurentSeries_exists_eq_C_of_isAlgebraic
-import P2M.Util
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.ModelTheory.Graph
+import Mathlib.RingTheory.LittleWedderburn
 namespace P2MW.S_ModularCurve_exists_eq_algebraMap_of_isAlgebraic_modularFunctionFieldFull
 
 set_option autoImplicit false

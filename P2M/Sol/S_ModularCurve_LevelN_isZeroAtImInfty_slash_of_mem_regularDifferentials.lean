@@ -1,11 +1,28 @@
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.Seq.Defs
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.ModelTheory.Bundled
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Topology.Algebra.ProperAction.Basic
+import Mathlib.Topology.Category.Compactum
+import Mathlib.Topology.Order.UpperLowerSetTopology
+import Mathlib.Topology.Separation.AlexandrovDiscrete
 import Mathlib
 import Definitions.Def_ModularCurve_LevelNFunctionField
 import Definitions.Def_AlgebraicCurve_RegularDifferentials
 import P2M.Sol.S_WLight_levelN_structure_package
-import P2M.Sol.S_WLight_frickeFunction_modularity_package
-import P2M.Sol.S_WLight_frickeFunction_orbit_package
 import Theorems.Thm_AlgebraicCurve_Place_exists_of_orderMap
-import P2M.Util
 namespace P2MW.S_ModularCurve_LevelN_isZeroAtImInfty_slash_of_mem_regularDifferentials
 
 set_option autoImplicit false

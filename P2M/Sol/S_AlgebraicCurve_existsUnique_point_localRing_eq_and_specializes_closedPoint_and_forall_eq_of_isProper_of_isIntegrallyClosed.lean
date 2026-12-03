@@ -1,3 +1,14 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Quandle
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.GroupTheory.MonoidLocalization.Order
+import Mathlib.LinearAlgebra.Matrix.Nonsingular
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
 import Mathlib
 import Definitions.Def_AlgebraicCurve_SemistableModel
 import Definitions.Def_AlgebraicCurve_IsCurveOver
@@ -6,7 +17,6 @@ import P2M.Sol.S_AlgebraicGeometry_Scheme_eq_of_forall_mem_valuationSubring_of_i
 import Theorems.Thm_AlgebraicCurve_exists_place_toSubring_eq_of_isIntegrallyClosedIn_of_isNoetherianRing
 import P2M.Sol.S_AlgebraicGeometry_Scheme_exists_specializes_isLocalization_atPrime_stalk
 import P2M.Sol.S_AlgebraicGeometry_Scheme_exists_fromSpecStalk_specializes_and_mem_iff_residue_eq_zero_and_eq_genericPoint_iff
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_existsUnique_point_localRing_eq_and_specializes_closedPoint_and_forall_eq_of_isProper_of_isIntegrallyClosed
 
 set_option autoImplicit false

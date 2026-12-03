@@ -1,10 +1,8 @@
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.GroupTheory.Schreier
 import Mathlib
 import P2M.Sol.S_ModularForm_etaProductEleven_smul_of_apply_one_zero_eq
-import P2M.Sol.S_ModularForm_etaProductEleven_pow_twelve_smul
 import P2M.Sol.S_ModularForm_etaProductEleven_add_one
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_CuspForm_exists_degeneracy_Gamma0
-import P2M.Util
 
 namespace P2MW.S_ModularForm_etaProductEleven_transform
 

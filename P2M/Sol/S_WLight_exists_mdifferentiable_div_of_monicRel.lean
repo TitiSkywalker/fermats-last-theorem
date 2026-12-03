@@ -1,10 +1,9 @@
 import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
+import Mathlib.Analysis.Complex.UpperHalfPlane.Manifold
+import Mathlib.NumberTheory.Padics.PadicNumbers
 import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 import Mathlib.Analysis.Meromorphic.NormalForm
-import Mathlib.Geometry.Manifold.Notation
 import P2M.Sol.S_WLight_exists_analyticOnNhd_div_of_monicRel
-import P2M.Util
 namespace P2MW.S_WLight_exists_mdifferentiable_div_of_monicRel
 
 set_option autoImplicit false

@@ -1,6 +1,7 @@
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import P2M.Sol.S_NumberField_multipliable_differentiableOn_tprod_ne_zero_eulerProduct_of_norm_le_one
-import P2M.Util
 
 namespace P2MW.S_NumberField_tprod_inv_eulerFactor_mul_tprod_eulerFactor_eq_prod_sdiff_of_norm_le_one
 

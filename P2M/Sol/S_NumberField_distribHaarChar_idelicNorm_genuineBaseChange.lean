@@ -1,3 +1,6 @@
+import Mathlib.Algebra.Field.Action.ConjAct
+import Mathlib.MeasureTheory.Measure.Haar.DistribChar
+import Mathlib.Topology.Category.TopCat.Monoidal
 import Mathlib
 import Definitions.Def_M4aHerbrand_GenuineDescent
 import Definitions.Def_HaarMeasure_HaarChar_Ring

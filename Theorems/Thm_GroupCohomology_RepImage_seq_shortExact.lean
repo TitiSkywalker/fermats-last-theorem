@@ -1,8 +1,6 @@
 import Mathlib
-import Definitions.Def_GroupCohomology_RelationModule
 import Definitions.Def_GroupCohomology_RepCokernel
 import Definitions.Def_GroupCohomology_RepImage
-import Definitions.Def_GroupCohomology_RelationHomDefect
 import P2M.Util
 import P2M.Sol.S_GroupCohomology_RepImage_seq_shortExact
 

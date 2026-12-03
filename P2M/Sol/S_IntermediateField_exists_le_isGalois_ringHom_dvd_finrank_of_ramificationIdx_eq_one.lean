@@ -1,3 +1,5 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.RingTheory.GradedAlgebra.Noetherian
 import Mathlib
 import Definitions.Def_ExtEndgame_ProductionDatum
 import Definitions.Def_GroupCohomology_ContinuousUnramified
@@ -6,7 +8,6 @@ import Definitions.Def_M4aHerbrand_SIdeleClassGroup
 import Theorems.Thm_IntermediateField_isUnramifiedOutside_of_forall_ramificationIdx_eq_one
 import Theorems.Thm_IntermediateField_exists_le_isUnramifiedOutside_dvd_finrank
 import Theorems.Thm_IntermediateField_isUnramifiedOutside_normalClosure_1
-import P2M.Util
 namespace P2MW.S_IntermediateField_exists_le_isGalois_ringHom_dvd_finrank_of_ramificationIdx_eq_one
 attribute [-instance] WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
 attribute [-simp] WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply

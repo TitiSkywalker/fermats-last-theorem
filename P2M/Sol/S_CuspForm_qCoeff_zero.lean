@@ -1,8 +1,8 @@
 import Definitions.Def_FLTPrelim_Modularity
 import P2M.Sol.S_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
-import P2M.Util
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.Order.Category.PartOrdEmb
 namespace P2MW.S_CuspForm_qCoeff_zero
 
 set_option autoImplicit false

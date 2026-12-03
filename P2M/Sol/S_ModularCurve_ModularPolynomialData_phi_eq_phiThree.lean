@@ -1,3 +1,11 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Data.FinEnum
+import Mathlib.Data.Int.Star
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import Definitions.Def_ModularCurve_X0
 import Definitions.Def_ModularCurve_PhiGen
@@ -8,7 +16,6 @@ import Theorems.Thm_ModularCurve_coeff_jNum_le_twelve
 import Theorems.Thm_ModularCurve_eq_zero_of_natDegree_le_of_coeff_evalAtJ_eq_zero
 import Theorems.Thm_ModularCurve_ModularPolynomialData_natDegree_coeff_le
 import Theorems.Thm_ModularCurve_PhiGen_splits_prime_of_isPrimitiveRoot
-import P2M.Util
 namespace P2MW.S_ModularCurve_ModularPolynomialData_phi_eq_phiThree
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 

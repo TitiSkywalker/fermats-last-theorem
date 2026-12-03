@@ -1,7 +1,9 @@
+import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
+import Mathlib.ModelTheory.Graph
+import Mathlib.RingTheory.HopfAlgebra.Quotient
+import Mathlib.RingTheory.LocalRing.Subring
 import Mathlib
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Definitions.Def_AlgebraicCurve_IsCurveOver
 import Definitions.Def_ModularCurve_CanonicalDivisor
 import Definitions.Def_ModularCurve_CanonicalDivisorUniformizer
 import Definitions.Def_AlgebraicCurve_Repartitions
@@ -12,7 +14,6 @@ import Definitions.Def_AlgebraicCurve_DivisorPushPull
 import Definitions.Def_DedekindDomain_AdicValuation_InlineSpecific
 import Definitions.Def_AlgebraicCurve_PlaceCompletion
 import Definitions.Def_AlgebraicCurve_TateResidueCurrency
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
 import P2M.Util
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AlgebraicCurve_tateCommFinite

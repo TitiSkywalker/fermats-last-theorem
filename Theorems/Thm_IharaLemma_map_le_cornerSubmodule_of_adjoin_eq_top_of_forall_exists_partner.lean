@@ -1,5 +1,4 @@
 import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-import Mathlib.RingTheory.Finiteness.Defs
 import Definitions.Def_IharaLemma_IdempotentSplitting
 import P2M.Util
 import P2M.Sol.S_IharaLemma_map_le_cornerSubmodule_of_adjoin_eq_top_of_forall_exists_partner

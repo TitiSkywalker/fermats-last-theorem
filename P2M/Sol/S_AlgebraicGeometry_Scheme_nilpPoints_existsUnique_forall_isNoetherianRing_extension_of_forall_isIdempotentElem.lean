@@ -1,8 +1,10 @@
+import Mathlib.AlgebraicGeometry.Limits
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.ModelTheory.Basic
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
 
 import Theorems.Thm_AlgebraicGeometry_Scheme_nilpPoints_forall_isNoetherianRing_eq_of_forall_eq_of_forall_isIdempotentElem
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_nilpPoints_existsUnique_forall_isNoetherianRing_extension_of_forall_isIdempotentElem
 
 set_option autoImplicit false

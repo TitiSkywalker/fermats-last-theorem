@@ -1,3 +1,4 @@
+import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 import Mathlib
 import Definitions.Def_ModularCurve_X0
 import P2M.Util

@@ -1,6 +1,9 @@
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import P2M.Sol.S_Algebra_Smooth_isReduced_of_isReduced_of_isNoetherianRing
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_isReduced_of_etale
 set_option autoImplicit false

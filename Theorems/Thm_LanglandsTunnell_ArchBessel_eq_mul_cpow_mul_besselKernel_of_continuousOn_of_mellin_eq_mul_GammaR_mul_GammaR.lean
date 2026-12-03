@@ -1,7 +1,5 @@
 import Definitions.Def_LanglandsTunnell_ArchBessel
-import Mathlib.Analysis.MellinTransform
 import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import P2M.Util
 import P2M.Sol.S_LanglandsTunnell_ArchBessel_eq_mul_cpow_mul_besselKernel_of_continuousOn_of_mellin_eq_mul_GammaR_mul_GammaR
 

@@ -1,10 +1,9 @@
+import Mathlib.NumberTheory.Cyclotomic.CyclotomicCharacter
+import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
 import Mathlib
 import Definitions.Def_ModularCurve_XHDifferentialsModL
 import Definitions.Def_ModularCurve_XHOperators
 import Definitions.Def_IharaLemma_IdempotentSplitting
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_EllipticCurve_TateModule
-import P2M.Util
 namespace P2MW.S_ModularCurve_span_image_corner_le_range_of_addMonoidHom_torsion_ssPolarDifferentials
 
 set_option autoImplicit false

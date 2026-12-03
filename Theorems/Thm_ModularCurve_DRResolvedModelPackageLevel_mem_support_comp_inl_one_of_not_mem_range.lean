@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_DRResolvedModelPackageLevel
-import P2M.Util
 import P2M.Sol.S_ModularCurve_DRResolvedModelPackageLevel_mem_support_comp_inl_one_of_not_mem_range
 
 set_option autoImplicit false

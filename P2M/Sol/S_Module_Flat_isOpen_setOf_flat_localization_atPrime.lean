@@ -1,7 +1,12 @@
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.HopfAlgebra.Quotient
+import Mathlib.RingTheory.Polynomial.UniversalFactorizationRing
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import P2M.Sol.S_Module_Flat_exists_ne_zero_flat_localization_tensorProduct
 import P2M.Sol.S_Module_flat_of_comap_maximalIdeal_rTensor_injective
-import P2M.Util
 
 namespace P2MW.S_Module_Flat_isOpen_setOf_flat_localization_atPrime
 

@@ -1,10 +1,7 @@
 import Mathlib.RingTheory.DedekindDomain.Different
 import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
 import Mathlib.NumberTheory.RamificationInertia.Basic
-import Mathlib.LinearAlgebra.Projection
 import Mathlib.NumberTheory.NumberField.Discriminant.Different
-import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
-import Mathlib.RingTheory.KrullDimension.Basic
 import P2M.Util
 
 namespace P2MW.S_Ideal_ramificationIdx_pow_not_dvd_differentIdeal

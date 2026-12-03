@@ -1,8 +1,5 @@
 import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
 import Theorems.Thm_WeierstrassProjModel_isDomain_chartTensor_of_isElliptic
-import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
-import Mathlib.AlgebraicGeometry.AffineScheme
-import P2M.Util
 namespace P2MW.S_WeierstrassProjModel_kw_lrSixU_locMap_isSchemeTheoreticallyDominant
 
 set_option autoImplicit false

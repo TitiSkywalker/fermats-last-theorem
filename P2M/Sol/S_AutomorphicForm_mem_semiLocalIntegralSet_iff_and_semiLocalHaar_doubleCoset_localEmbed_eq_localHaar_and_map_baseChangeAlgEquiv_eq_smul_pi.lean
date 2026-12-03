@@ -1,6 +1,7 @@
 import Definitions.Def_AutomorphicForm_TwistedOrbital
 import Definitions.Def_AdelicDock_LocalEmbedding
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_mem_semiLocalIntegralSet_iff_and_semiLocalHaar_doubleCoset_localEmbed_eq_localHaar_and_map_baseChangeAlgEquiv_eq_smul_pi
 
 set_option autoImplicit false

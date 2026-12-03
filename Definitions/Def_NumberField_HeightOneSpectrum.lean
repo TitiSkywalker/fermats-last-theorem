@@ -1,3 +1,5 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.NumberTheory.Padics.HeightOneSpectrum
 import Mathlib
 import Definitions.Def_Mathlib_RingTheory_Localization_BaseChange
 

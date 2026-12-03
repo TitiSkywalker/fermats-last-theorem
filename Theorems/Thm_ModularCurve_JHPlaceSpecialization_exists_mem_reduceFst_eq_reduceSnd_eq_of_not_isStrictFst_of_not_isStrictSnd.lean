@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JHNeronObjectAtP
 import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import P2M.Util
 import P2M.Sol.S_ModularCurve_JHPlaceSpecialization_exists_mem_reduceFst_eq_reduceSnd_eq_of_not_isStrictFst_of_not_isStrictSnd
 
 set_option autoImplicit false

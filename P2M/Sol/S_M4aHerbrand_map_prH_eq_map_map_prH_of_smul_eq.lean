@@ -5,7 +5,6 @@ import Definitions.Def_NumberField_PlaceTransport
 import P2M.Sol.S_groupCohomology_map_conj_eq_id
 import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_snd_apply
 import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
-import P2M.Util
 namespace P2MW.S_M4aHerbrand_map_prH_eq_map_map_prH_of_smul_eq
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000

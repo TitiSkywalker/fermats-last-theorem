@@ -1,8 +1,13 @@
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.RingTheory.KrullDimension.Polynomial
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_ModularCurve_DRModelPackage
 import P2M.Sol.S_AlgebraicGeometry_IsOpenImmersion_ringKrullDim_stalk_eq
 import P2M.Sol.S_AlgebraicGeometry_IsAffineOpen_ringKrullDim_stalk_le
-import P2M.Util
 namespace P2MW.S_ModularCurve_DRModelPackage_ringKrullDim_stalk_pullback_toBase_le_two
 
 set_option autoImplicit false

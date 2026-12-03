@@ -1,6 +1,5 @@
 import Definitions.Def_HeckeModule_IharaDataAt
 import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
 import P2M.Util
 import P2M.Sol.S_IharaTower_iharaClauseAt_and_isIharaDataAt_cornerRung
 

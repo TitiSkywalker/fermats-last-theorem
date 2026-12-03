@@ -2,6 +2,7 @@ import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
 import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
 import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_archDeriv_comp_transposeInv3_of_isArchSmooth3
 
 set_option autoImplicit false

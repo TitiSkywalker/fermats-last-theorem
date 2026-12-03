@@ -1,3 +1,4 @@
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
@@ -11,7 +12,6 @@ import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_isInvertible_ker_of_comp_eq_id
 import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_pow
 import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
 import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isIso_pullbackModuleComparison
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_RelPicard_nonempty_pullback_sectionIdeal_pow_module_iso
 
 set_option autoImplicit false

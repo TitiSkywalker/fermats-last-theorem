@@ -1,10 +1,10 @@
+import Mathlib.CategoryTheory.Action.Continuous
 import Mathlib
 import Definitions.Def_FormalGroup_NSeries
 import Definitions.Def_FormalGroup_DrinfeldBasis
 import Definitions.Def_FormalGroup_PointTransport
 import Definitions.Def_MvFormalGroup_PointsV2
 import Theorems.Thm_MvFormalGroup_algHom_apply_eq_adicEval_of_forall_apply_X_mem_radical
-import P2M.Util
 namespace P2MW.S_FormalGroup_IsBaseChange_apply_linCombAdic_eq_of_apply_mem
 
 set_option autoImplicit false

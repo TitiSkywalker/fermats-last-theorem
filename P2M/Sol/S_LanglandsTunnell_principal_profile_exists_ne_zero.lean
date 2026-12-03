@@ -1,7 +1,5 @@
 import Definitions.Def_LanglandsTunnell_ArchParam
-import Mathlib.Analysis.MellinTransform
 import Theorems.Thm_LanglandsTunnell_mellin_mulConvGaussian_eq_archFactor_principal
-import P2M.Util
 namespace P2MW.S_LanglandsTunnell_principal_profile_exists_ne_zero
 
 set_option autoImplicit false

@@ -1,6 +1,5 @@
 import Definitions.Def_FLTPrelim_ModularRep
 import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Mathlib.LinearAlgebra.Determinant
 import P2M.Util
 import P2M.Sol.S_WeierstrassCurve_galoisTrace_frobenius_eq_apOfModel_of_card_torsionBy
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly

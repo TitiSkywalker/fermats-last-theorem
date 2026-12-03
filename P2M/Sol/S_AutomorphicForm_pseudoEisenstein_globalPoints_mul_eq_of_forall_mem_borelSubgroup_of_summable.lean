@@ -1,6 +1,7 @@
 import Definitions.Def_AutomorphicForm_SlabProfile
 import Mathlib.Topology.Compactification.OnePoint.ProjectiveLine
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_pseudoEisenstein_globalPoints_mul_eq_of_forall_mem_borelSubgroup_of_summable
 
 set_option autoImplicit false

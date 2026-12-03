@@ -1,5 +1,4 @@
 import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckePair
 import P2M.Util
 import P2M.Sol.S_LocalGL2_exists_basis_heckeIndicator_zpow
 

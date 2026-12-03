@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_GaloisRep_ModThreeCyclotomic
 import Definitions.Def_LanglandsTunnell_ExplicitLift
 import Definitions.Def_ModularForm_EisensteinChiNegThree
-import Definitions.Def_EllipticCurve_FrobeniusTrace
 import P2M.Util
 import P2M.Sol.S_LanglandsTunnell_det_lift_eq_chiNegThree_of_isFrobeniusAt
 

@@ -1,4 +1,7 @@
 import Definitions.Def_AutomorphicForm_RowIsometryInvariance
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.ModelTheory.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 
 open AutomorphicForm AutomorphicForm.WindowedSiegel NumberField AdelicLevel IsDedekindDomain Matrix
 

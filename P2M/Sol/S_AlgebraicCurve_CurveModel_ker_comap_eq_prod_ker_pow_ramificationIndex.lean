@@ -1,9 +1,21 @@
+import Mathlib.Algebra.BrauerGroup.Defs
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.AlgebraicTopology.SimplicialComplex.Basic
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.Data.Int.Star
+import Mathlib.ModelTheory.Graph
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import Definitions.Def_AlgebraicCurve_CurveModel
 import Definitions.Def_AlgebraicCurve_IsCurveOver
 import Definitions.Def_AlgebraicCurve_DivisorPushPull
 import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_stalkMap_eq_algebraMap
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_CurveModel_ker_comap_eq_prod_ker_pow_ramificationIndex
 
 set_option autoImplicit false

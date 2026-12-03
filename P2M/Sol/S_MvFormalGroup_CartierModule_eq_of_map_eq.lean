@@ -3,7 +3,6 @@ import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_CartierModule
 import Theorems.Thm_MvFormalGroup_coeff_eq_zero_of_linearPart_eq_zero_of_subst_eq_charP
 import Theorems.Thm_MvFormalGroup_CartierModule_tangent_surjective
-import P2M.Util
 namespace P2MW.S_MvFormalGroup_CartierModule_eq_of_map_eq
 attribute [-simp] MvPowerSeries.blockPermEmbed_apply
 

@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_PeriodMap
 import Definitions.Def_ModularCurve_PeriodMapBundled
-import Mathlib.LinearAlgebra.Prod
 
 set_option autoImplicit false
 

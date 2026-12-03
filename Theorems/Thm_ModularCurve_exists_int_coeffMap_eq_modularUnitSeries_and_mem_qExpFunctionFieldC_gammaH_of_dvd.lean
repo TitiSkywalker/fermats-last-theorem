@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_ModularUnit
 import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_LaurentCoeff
 import Definitions.Def_CohCarrier_Level
 import P2M.Util
 import P2M.Sol.S_ModularCurve_exists_int_coeffMap_eq_modularUnitSeries_and_mem_qExpFunctionFieldC_gammaH_of_dvd

@@ -1,9 +1,5 @@
 import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
 import Theorems.Thm_WeierstrassProjModel_perChart_addMorphism_pin_outerCompat
-import Theorems.Thm_WeierstrassProjModel_perChart_addMorphism_pin_over
-import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import Mathlib.AlgebraicGeometry.Geometrically.Integral
-import P2M.Util
 namespace P2MW.S_WeierstrassProjModel_exists_addMorphism_of_perChart_addMorphism_pin
 
 set_option autoImplicit false

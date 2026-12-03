@@ -5,7 +5,6 @@ import Definitions.Def_ModularCurve_JqCoeff
 import Theorems.Thm_ModularCurve_coeffEmb_jqN
 import Theorems.Thm_ModularCurve_laurentBaseChange_modularFunctionFieldFull
 import Theorems.Thm_ModularCurve_isIntegral_jqNModC_mul
-import P2M.Util
 namespace P2MW.S_ModularCurve_finiteAlong_heckeAlphaBar_of_modularPolynomialData
 
 open ModularCurve AlgebraicCurve IntermediateField Polynomial

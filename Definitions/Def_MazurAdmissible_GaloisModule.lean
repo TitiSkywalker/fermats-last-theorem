@@ -1,12 +1,14 @@
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.FieldTheory.KrullTopology
 import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.LinearAlgebra.TensorProduct.Finiteness
+import Mathlib.Tactic.SuppressCompilation
 import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.Finiteness.Defs
-import Mathlib.RingTheory.TensorProduct.Maps
-import Mathlib.SetTheory.Cardinal.Finite
 import Definitions.Def_Compat_Mathlib430
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 
 set_option autoImplicit false
 

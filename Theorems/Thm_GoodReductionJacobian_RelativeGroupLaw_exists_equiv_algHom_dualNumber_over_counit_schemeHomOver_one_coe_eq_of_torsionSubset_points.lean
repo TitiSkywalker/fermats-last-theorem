@@ -1,10 +1,8 @@
 import Mathlib
 import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
 import Definitions.Def_GaloisRep_Flat
 import Definitions.Def_GaloisRep_RatLocalizedAtResidue
-import P2M.Util
 import P2M.Sol.S_GoodReductionJacobian_RelativeGroupLaw_exists_equiv_algHom_dualNumber_over_counit_schemeHomOver_one_coe_eq_of_torsionSubset_points
 
 set_option autoImplicit false

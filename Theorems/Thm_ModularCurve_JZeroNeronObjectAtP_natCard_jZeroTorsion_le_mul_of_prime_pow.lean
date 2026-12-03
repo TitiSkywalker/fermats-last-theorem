@@ -2,8 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
 import Definitions.Def_ModularCurve_JZeroNeronAtPData
 import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_ModularCurve_ToricMonodromyPart
-import P2M.Util
 import P2M.Sol.S_ModularCurve_JZeroNeronObjectAtP_natCard_jZeroTorsion_le_mul_of_prime_pow
 attribute [-instance] GaloisRep.DeformationRingData.instIsLocalHom GaloisRep.DeformationRingData.instCommRing GaloisRep.DeformationRingData.instIsLocalRing GaloisRep.DeformationRingData.instIsNoetherianRing GaloisRep.DeformationRingData.instIsAdicComplete GaloisRep.DeformationRingData.instAlgebra
 attribute [-simp] GaloisRep.DeformationRingData.mk.injEq GaloisRep.DeformationRingData.mk.sizeOf_spec

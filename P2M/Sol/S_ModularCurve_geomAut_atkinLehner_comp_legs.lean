@@ -2,7 +2,6 @@ import Definitions.Def_ModularCurve_AtkinLehnerPartial
 import Definitions.Def_ModularCurve_HeckeOperator
 import Definitions.Def_ModularCurve_GeometricBaseChange
 import Theorems.Thm_ModularCurve_coeffMap_qExpand
-import P2M.Util
 namespace P2MW.S_ModularCurve_geomAut_atkinLehner_comp_legs
 
 set_option autoImplicit false

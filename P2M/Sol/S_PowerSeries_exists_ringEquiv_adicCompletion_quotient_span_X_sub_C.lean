@@ -1,6 +1,15 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Data.Seq.Defs
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.PiTensorProduct
 import Mathlib
 import P2M.Sol.S_PowerSeries_isAdicComplete_quotient_span_X_sub_C_of_irreducible
-import P2M.Util
 
 namespace P2MW.S_PowerSeries_exists_ringEquiv_adicCompletion_quotient_span_X_sub_C
 set_option autoImplicit false

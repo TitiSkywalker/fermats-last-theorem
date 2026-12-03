@@ -1,6 +1,17 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.MvPolynomial.Division
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.GroupTheory.MonoidLocalization.UniqueFactorization
+import Mathlib.ModelTheory.Basic
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Theorems.Thm_Algebra_TensorProduct_nilradical_isPrime_of_isAlgebraic_of_forall_isSeparable_mem_range
-import P2M.Util
 namespace P2MW.S_Polynomial_irreducible_map_map_algebraicClosure_of_separable_of_forall_isSeparable_mem_range
 
 set_option autoImplicit false

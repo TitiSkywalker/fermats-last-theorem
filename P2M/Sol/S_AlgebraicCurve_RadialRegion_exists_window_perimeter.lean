@@ -1,8 +1,10 @@
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Data.Pi.Interval
+import Mathlib.Order.SuccPred.Tree
 import Mathlib
 import Definitions.Def_AlgebraicCurve_CellDissection
 import Theorems.Thm_AlgebraicCurve_RadialRegion_exists_rect_sixArcs
 import Theorems.Thm_AlgebraicCurve_RadialRegion_exists_refine_exact
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_RadialRegion_exists_window_perimeter
 
 set_option autoImplicit false

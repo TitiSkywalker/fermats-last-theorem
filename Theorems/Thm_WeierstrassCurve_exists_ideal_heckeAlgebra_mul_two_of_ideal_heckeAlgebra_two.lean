@@ -1,6 +1,5 @@
 import Definitions.Def_FLTPrelim_ModularRep
 import Definitions.Def_CuspForm_HeckeAlgebra
-import P2M.Util
 import P2M.Sol.S_WeierstrassCurve_exists_ideal_heckeAlgebra_mul_two_of_ideal_heckeAlgebra_two
 
 set_option autoImplicit false

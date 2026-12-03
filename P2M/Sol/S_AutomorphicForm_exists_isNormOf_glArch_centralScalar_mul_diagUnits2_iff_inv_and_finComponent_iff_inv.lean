@@ -9,6 +9,7 @@ import Definitions.Def_NumberField_AdelicHeight
 import Definitions.Def_AutomorphicForm_WeylIntertwining
 import Definitions.Def_AutomorphicForm_AdelicLsXi
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_exists_isNormOf_glArch_centralScalar_mul_diagUnits2_iff_inv_and_finComponent_iff_inv
 
 set_option autoImplicit false

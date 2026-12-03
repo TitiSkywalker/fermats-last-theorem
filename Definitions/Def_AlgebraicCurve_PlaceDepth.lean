@@ -1,7 +1,9 @@
+import Mathlib.Algebra.Category.Ring.FilteredColimits
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.Order.CompletePartialOrder
 import Mathlib
 import Definitions.Def_AlgebraicCurve_GluedPic0
 import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_GluedPic0Functoriality
 
 set_option autoImplicit false
 

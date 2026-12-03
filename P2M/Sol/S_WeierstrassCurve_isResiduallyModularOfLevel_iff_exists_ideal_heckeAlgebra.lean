@@ -1,3 +1,4 @@
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
 import Definitions.Def_CuspForm_HeckeAlgebra
 import Definitions.Def_CuspForm_IntegralStructure
 import Definitions.Def_FLTPrelim_ModularRep
@@ -6,7 +7,6 @@ import Theorems.Thm_CuspForm_isNormalizedEigenform_iff_heckeTLin
 import Theorems.Thm_CuspForm_HasIntegralStructure_moduleFinite_heckeAlgebra
 import Theorems.Thm_CuspForm_IsNormalizedEigenform_exists_ringHom_heckeAlgebra_integralClosure
 import Theorems.Thm_CuspForm_HasIntegralStructure_exists_isNormalizedEigenform_qCoeff_eq
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_isResiduallyModularOfLevel_iff_exists_ideal_heckeAlgebra
 
 noncomputable section

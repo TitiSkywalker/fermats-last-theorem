@@ -1,5 +1,5 @@
 import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
+import Mathlib.Combinatorics.SimpleGraph.Maps
 import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_BruhatTits_adj_stdVertex_iff_eq_smul_of_uniformizer
 

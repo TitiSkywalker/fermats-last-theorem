@@ -2,11 +2,16 @@ import Definitions.Def_GaloisRep_TameCharacter
 import Definitions.Def_FLTPrelim_Ramification
 import Theorems.Thm_ValuationSubring_tameCharacter_eq_one_iff_apply_eq_and_conj_mem_and_exists_apply_eq_of_pow_sq_sub_one_eq
 import Theorems.Thm_ValuationSubring_exists_units_mul_eq_and_residue_eq_tameCharacter_of_mem_inertiaSubgroupIn
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Int.Star
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.RepresentationTheory.Continuous.TopRep
 import Theorems.Thm_ValuationSubring_tameCharacter_sub_one_eq_natCast
 import Theorems.Thm_ValuationSubring_residue_eq_one_of_pow_prime_pow_eq_one
-import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
-import Mathlib.RingTheory.Polynomial.Cyclotomic.Eval
-import P2M.Util
 namespace P2MW.S_ValuationSubring_apply_eq_self_of_pow_eq_one_of_tameCharacter_eq_one
 attribute [-instance] WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
 attribute [-simp] WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply

@@ -1,3 +1,6 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
+import Mathlib.GroupTheory.IsPerfect
 import Mathlib
 import Definitions.Def_ModularCurve_KatzLevelP
 

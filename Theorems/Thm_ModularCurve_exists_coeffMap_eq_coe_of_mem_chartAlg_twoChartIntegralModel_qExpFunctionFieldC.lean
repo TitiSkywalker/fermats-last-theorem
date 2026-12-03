@@ -3,7 +3,6 @@ import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularCurve_JqCoeff
 import Definitions.Def_GaloisRep_Flat
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_ArithmeticGalois
 import P2M.Util
 import P2M.Sol.S_ModularCurve_exists_coeffMap_eq_coe_of_mem_chartAlg_twoChartIntegralModel_qExpFunctionFieldC
 

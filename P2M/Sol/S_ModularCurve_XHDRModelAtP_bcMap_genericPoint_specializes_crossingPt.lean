@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
-import P2M.Util
 namespace P2MW.S_ModularCurve_XHDRModelAtP_bcMap_genericPoint_specializes_crossingPt
 
 set_option autoImplicit false

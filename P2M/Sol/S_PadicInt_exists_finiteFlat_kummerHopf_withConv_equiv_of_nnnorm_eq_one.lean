@@ -1,8 +1,6 @@
 import Mathlib
 import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FLTPrelim_GaloisRep
 import P2M.Sol.S_PadicInt_exists_finiteFlat_kummerHopf_withConv_aeval
-import P2M.Util
 namespace P2MW.S_PadicInt_exists_finiteFlat_kummerHopf_withConv_equiv_of_nnnorm_eq_one
 attribute [-instance] PadicInt.KummerCarrier.instFreeA PadicInt.KummerCarrier.instFiniteA
 

@@ -1,7 +1,27 @@
-import Mathlib.Analysis.Polynomial.MahlerMeasure
-import Mathlib.MeasureTheory.Integral.TorusIntegral
+import Mathlib.Algebra.CharZero.Infinite
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Analysis.SpecialFunctions.Bernstein
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Combinatorics.Matroid.Init
+import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+import Mathlib.MeasureTheory.Covering.Besicovitch
+import Mathlib.MeasureTheory.Integral.CircleIntegral
+import Mathlib.Analysis.Analytic.IsolatedZeros
+import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
+import Mathlib.Analysis.SpecialFunctions.NonIntegrable
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
+import Mathlib.Data.Multiset.Fintype
+import Mathlib.FieldTheory.IsAlgClosed.Basic
+import Mathlib.FieldTheory.SplittingField.Construction
+import Mathlib.MeasureTheory.Covering.Differentiation
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+import Mathlib.RingTheory.Polynomial.Bernstein
+import Mathlib.Topology.Algebra.NonUnitalStarAlgebra
+import Mathlib.Topology.Algebra.StarSubalgebra
+import Mathlib.Topology.ContinuousMap.Polynomial
+import Mathlib.Topology.Homotopy.Contractible
 import Mathlib.Topology.Algebra.MvPolynomial
-import Mathlib.Algebra.MvPolynomial.Equiv
+import Mathlib.Analysis.CStarAlgebra.Classes
 
 set_option autoImplicit false
 

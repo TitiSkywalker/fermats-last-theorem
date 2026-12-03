@@ -1,8 +1,10 @@
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.CategoryTheory.MarkovCategory.Positive
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_QMModuli
 import P2M.Sol.S_AlgebraicGeometry_ext_of_forall_comp_eq_of_isAlgClosed
 import P2M.Sol.S_AlgebraicGeometry_isReduced_of_smooth_over_field
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_AbelianSchemePropertyBundle_mapPt_mul_eq_mul_mapPt_of_forall_point
 
 set_option autoImplicit false

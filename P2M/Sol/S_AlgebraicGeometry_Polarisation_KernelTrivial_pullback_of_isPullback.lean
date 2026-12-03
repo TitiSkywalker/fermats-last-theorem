@@ -1,7 +1,6 @@
 import Definitions.Def_AlgebraicGeometry_PolarisationRosati
 import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullback_dual_monoidalV2
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Polarisation_KernelTrivial_pullback_of_isPullback
 
 set_option autoImplicit false

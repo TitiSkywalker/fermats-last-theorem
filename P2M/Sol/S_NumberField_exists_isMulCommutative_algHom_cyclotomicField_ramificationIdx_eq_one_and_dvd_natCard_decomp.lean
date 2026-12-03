@@ -1,9 +1,22 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Data.Int.Star
+import Mathlib.FieldTheory.PerfectClosure
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.NumberTheory.Cyclotomic.Gal
+import Mathlib.NumberTheory.Multiplicity
+import Mathlib.NumberTheory.NumberField.Ideal.Basic
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Frobenius
+import Mathlib.RingTheory.Polynomial.UniversalFactorizationRing
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_NumberField_ArchimedeanIdeleModule
 import Definitions.Def_NumberField_PlaceTransport
 import Theorems.Thm_NumberField_PlaceTransport_stabilizer_eq_decomp
-import P2M.Util
 namespace P2MW.S_NumberField_exists_isMulCommutative_algHom_cyclotomicField_ramificationIdx_eq_one_and_dvd_natCard_decomp
 set_option autoImplicit false
 set_option maxHeartbeats 800000

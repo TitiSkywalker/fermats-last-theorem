@@ -7,7 +7,6 @@ import Definitions.Def_AlgebraicGeometry_BiCech
 import Definitions.Def_AlgebraicGeometry_BoundedCochainTensor
 import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
 import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_d_comp_d
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_OModulePresheaf_unitPullback_prodCover_cup_sub_cup_unitPullback_mem
 attribute [-instance] AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableOSub
 

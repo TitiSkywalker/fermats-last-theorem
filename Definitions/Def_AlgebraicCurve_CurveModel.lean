@@ -1,8 +1,6 @@
 import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 import Mathlib.AlgebraicGeometry.Morphisms.Proper
-import Mathlib.AlgebraicGeometry.FunctionField
 import Mathlib.AlgebraicGeometry.AlgClosed.Basic
-import Mathlib.FieldTheory.RatFunc.Basic
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 
 set_option autoImplicit false

@@ -1,3 +1,9 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.Analysis.Normed.Unbundled.AlgebraNorm
+import Mathlib.Data.Int.Star
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_FormalGroup_NSeries
 import Definitions.Def_FormalGroup_DrinfeldBasis
@@ -5,7 +11,6 @@ import Definitions.Def_FormalGroup_PointTransport
 import Theorems.Thm_FormalGroup_isDrinfeldBasisAdic_zero_zero_iff
 import Theorems.Thm_FormalGroup_IsBaseChange_nthSeries_eq_map
 import Theorems.Thm_FormalGroup_LawHom_subst_nthSeries_series_eq
-import P2M.Util
 namespace P2MW.S_FormalGroup_coeff_nthSeries_eq_of_lawIso_of_sq_maximalIdeal_eq_bot
 
 set_option autoImplicit false

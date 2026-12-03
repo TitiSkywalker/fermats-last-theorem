@@ -1,12 +1,10 @@
 import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
 import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 import Mathlib.RingTheory.Ideal.Norm.RelNorm
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
 import Mathlib.RingTheory.DedekindDomain.SInteger
 import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
 import Mathlib.GroupTheory.FiniteAbelian.Basic
 import Mathlib.LinearAlgebra.Dimension.Torsion.Finite
-import Mathlib.RingTheory.Flat.TorsionFree
 import P2M.Util
 namespace P2MW.S_LanglandsTunnell_P2_Artin_normRaySubgroup_index_eq_of_anchors
 

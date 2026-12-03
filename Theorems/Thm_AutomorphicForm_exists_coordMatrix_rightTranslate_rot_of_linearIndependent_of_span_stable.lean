@@ -1,5 +1,4 @@
 import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import P2M.Util
 import P2M.Sol.S_AutomorphicForm_exists_coordMatrix_rightTranslate_rot_of_linearIndependent_of_span_stable
 

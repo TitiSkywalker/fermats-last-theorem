@@ -2,6 +2,7 @@ import Definitions.Def_AutomorphicForm_TwistedOrbital
 import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
 import Definitions.Def_AutomorphicForm_LocalOrbitalBase
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_isOrbitalIntegral_scalar_mul_and_isWeightedOrbitalIntegral_scalar_mul_of_comp_scalar_mul
 
 set_option autoImplicit false

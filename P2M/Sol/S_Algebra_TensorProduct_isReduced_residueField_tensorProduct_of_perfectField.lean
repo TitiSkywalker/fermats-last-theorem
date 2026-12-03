@@ -1,6 +1,5 @@
 import Mathlib
 import P2M.Sol.S_Algebra_isReduced_tensorProduct_of_perfectField
-import P2M.Util
 
 namespace P2MW.S_Algebra_TensorProduct_isReduced_residueField_tensorProduct_of_perfectField
 

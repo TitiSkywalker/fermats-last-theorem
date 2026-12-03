@@ -1,8 +1,28 @@
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_FLTPrelim_FreyPackage
+import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
 import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
 import Theorems.Thm_FreyPackage_freyCurveInt_map
-import P2M.Util
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.Algebra.Ring.BooleanRing
+import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.CategoryTheory.Abelian.Basic
+import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.Basic
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.CategoryTheory.Preadditive.CommGrp_
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RingTheory.LittleWedderburn
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.ReduceModChar
 namespace P2MW.S_FreyCurve_eight_mul_Psi2Sq_eval_reductionMod
 
 open Polynomial WeierstrassCurve

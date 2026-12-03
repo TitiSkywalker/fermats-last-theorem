@@ -1,3 +1,11 @@
+import Mathlib.Algebra.Azumaya.Defs
+import Mathlib.RingTheory.Coalgebra.CoassocSimps
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
@@ -7,7 +15,6 @@ import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
 import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_sectionsOf_baseChange_equiv_of_locallyTrivial
 import P2M.Sol.S_TwoChartCech_finrank_ker_baseChange_eq_of_field_extension
 import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_linearEquiv_sectionsOf_of_iso
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_RelPicard_exists_twoAffineOpenCover_fibre_finrank_H0_eq_and_finrank_H1_eq
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app
 

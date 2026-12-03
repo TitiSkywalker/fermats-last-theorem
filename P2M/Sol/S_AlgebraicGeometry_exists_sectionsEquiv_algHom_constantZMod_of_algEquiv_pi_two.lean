@@ -2,6 +2,7 @@ import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib.RingTheory.Bialgebra.Convolution
 import Definitions.Def_AlgebraicGeometry_FppfKummerProp17
 import P2M.Util
+import Mathlib.RingTheory.Coalgebra.CoassocSimps
 namespace P2MW.S_AlgebraicGeometry_exists_sectionsEquiv_algHom_constantZMod_of_algEquiv_pi_two
 
 set_option autoImplicit false

@@ -1,9 +1,12 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.BrauerGroup.Defs
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.CharP.Pi
+import Mathlib.ModelTheory.Graph
 import Mathlib
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularCurve_FullLevelJacobian
 import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_CohCarrier_Level
 import P2M.Util
 namespace P2MW.S_ModularCurve_FullLevel_Diamond_mem_and_apply_eq_of_isLevelAutAt_of_mem_Gamma_of_eq_levelH_inf_ker
 

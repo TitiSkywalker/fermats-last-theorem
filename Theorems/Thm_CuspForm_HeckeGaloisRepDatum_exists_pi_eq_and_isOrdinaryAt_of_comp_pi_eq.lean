@@ -1,6 +1,5 @@
 import Definitions.Def_CuspForm_HeckeGaloisRepDatum
 import Definitions.Def_GaloisRep_LocalConditions
-import P2M.Util
 import P2M.Sol.S_CuspForm_HeckeGaloisRepDatum_exists_pi_eq_and_isOrdinaryAt_of_comp_pi_eq
 
 theorem CuspForm.HeckeGaloisRepDatum.exists_pi_eq_and_isOrdinaryAt_of_comp_pi_eq

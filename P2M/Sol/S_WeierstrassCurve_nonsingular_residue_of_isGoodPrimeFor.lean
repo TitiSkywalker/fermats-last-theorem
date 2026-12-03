@@ -1,10 +1,11 @@
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_FLTPrelim_Ramification
 import Theorems.Thm_WeierstrassCurve_map_residueField_discr_ne_zero_of_isGoodPrimeFor
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
-import P2M.Util
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.NumberTheory.Padics.Complex
 namespace P2MW.S_WeierstrassCurve_nonsingular_residue_of_isGoodPrimeFor
 
 set_option autoImplicit false

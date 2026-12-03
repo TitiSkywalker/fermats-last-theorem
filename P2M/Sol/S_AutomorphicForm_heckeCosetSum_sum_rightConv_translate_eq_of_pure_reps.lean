@@ -1,9 +1,7 @@
 import Definitions.Def_AutomorphicForm_SmoothCuspRealization
 import Definitions.Def_AutomorphicForm_RightConvolution
 import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_NumberField_AdelicHaar
 import Theorems.Thm_HeckeIntegralSeam_heckeCosetSum_eq_of_isHeckeCosetSystem
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_heckeCosetSum_sum_rightConv_translate_eq_of_pure_reps
 
 set_option autoImplicit false

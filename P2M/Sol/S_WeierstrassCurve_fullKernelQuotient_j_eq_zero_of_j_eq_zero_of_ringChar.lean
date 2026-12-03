@@ -1,7 +1,7 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_FibrePoly
-import Definitions.Def_ModularCurve_JWidth
 import Definitions.Def_WeierstrassCurve_FullKernelQuotient
 import P2M.Util
 namespace P2MW.S_WeierstrassCurve_fullKernelQuotient_j_eq_zero_of_j_eq_zero_of_ringChar

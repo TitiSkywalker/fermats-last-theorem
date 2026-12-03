@@ -10,9 +10,6 @@ import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
 import Definitions.Def_PDivisibleGroup_Basic
 import Definitions.Def_PDivisibleGroup_Points
 import Definitions.Def_PDivisibleGroup_BaseChange
-import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
 import P2M.Sol.S_ModularCurve_exists_bialgEquiv_baseChange_decompositionRing_finitePart_jHNeronObjectAtP
 
 set_option autoImplicit false

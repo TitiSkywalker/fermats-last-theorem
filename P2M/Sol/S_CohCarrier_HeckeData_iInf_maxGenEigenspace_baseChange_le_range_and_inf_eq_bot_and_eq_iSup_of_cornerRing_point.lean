@@ -1,7 +1,6 @@
 import Definitions.Def_CohCarrier_HeckeData
 import Definitions.Def_IharaLemma_IdempotentSplitting
 import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Mathlib.LinearAlgebra.TensorProduct.Tower
 import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.RingTheory.DiscreteValuationRing.Basic
 import Mathlib.RingTheory.LocalRing.ResidueField.Basic
@@ -12,10 +11,7 @@ import Mathlib.LinearAlgebra.Eigenspace.Zero
 import Mathlib.LinearAlgebra.Eigenspace.Pi
 import Mathlib.RingTheory.LocalRing.Module
 import Mathlib.RingTheory.Artinian.Ring
-import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
 import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.RingTheory.MvPolynomial.Tower
-import Mathlib.RingTheory.Nilpotent.Lemmas
 import Mathlib.RingTheory.Finiteness.Nilpotent
 import P2M.Util
 namespace P2MW.S_CohCarrier_HeckeData_iInf_maxGenEigenspace_baseChange_le_range_and_inf_eq_bot_and_eq_iSup_of_cornerRing_point

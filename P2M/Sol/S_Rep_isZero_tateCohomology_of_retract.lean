@@ -1,10 +1,11 @@
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
 import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
 import Definitions.Def_GroupCohomology_TateSeam
 import Definitions.Def_GroupCohomology_TateShiftMaps
 import Theorems.Thm_Rep_tateMap_id
 import Theorems.Thm_Rep_tateMap_comp
-import P2M.Util
 namespace P2MW.S_Rep_isZero_tateCohomology_of_retract
 
 set_option autoImplicit false

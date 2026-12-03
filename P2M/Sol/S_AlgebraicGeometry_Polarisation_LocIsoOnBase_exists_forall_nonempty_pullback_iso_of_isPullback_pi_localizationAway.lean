@@ -1,8 +1,13 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicGeometry.QuasiAffine
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.Topology.Category.TopCat.GrothendieckTopology
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_PolarisationRosati
 import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_nonempty_iso_of_forall_nonempty_pullback_iso_of_isPullback_pi
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Polarisation_LocIsoOnBase_exists_forall_nonempty_pullback_iso_of_isPullback_pi_localizationAway
 
 set_option autoImplicit false

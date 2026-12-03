@@ -1,5 +1,17 @@
 import Definitions.Def_ModularCurve_ComponentGroupHecke
-import Definitions.Def_HeckeGalois_EichlerShimura
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Rat.Floor
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Tactic.Continuity.Init
+import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Tactic.Positivity.Finset
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
+import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+import Mathlib.Algebra.Order.Round
+import Mathlib.Data.Finset.Density
+import Mathlib.Data.Nat.Cast.Field
+import Mathlib.Data.Nat.Factorization.Induction
+import Mathlib.Data.Nat.Periodic
 import Definitions.Def_CerednikDrinfeld_Ribbon
 
 set_option autoImplicit false

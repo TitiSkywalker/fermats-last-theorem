@@ -2,16 +2,11 @@ import Mathlib.RingTheory.Ideal.Cotangent
 import Mathlib.RingTheory.Length
 import Mathlib.RingTheory.DiscreteValuationRing.Basic
 import Mathlib.RingTheory.MvPowerSeries.Basic
-import Mathlib.RingTheory.AdicCompletion.Basic
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Defs
 import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
 import P2M.Sol.S_AlgHom_length_cotangent_eq_of_exists_presentation
 import P2M.Sol.S_Module_length_quotient_torsionBySet_sup_eq_iff
-import P2M.Util
 
 namespace P2MW.S_AlgHom_length_cotangent_mul_eq_length_quotient_of_free
 

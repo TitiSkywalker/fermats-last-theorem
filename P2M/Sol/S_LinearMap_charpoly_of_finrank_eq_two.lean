@@ -1,9 +1,6 @@
 import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.Determinant
 import P2M.Util
-import Mathlib.LinearAlgebra.Charpoly.Basic
 
 namespace P2MW.S_LinearMap_charpoly_of_finrank_eq_two
 

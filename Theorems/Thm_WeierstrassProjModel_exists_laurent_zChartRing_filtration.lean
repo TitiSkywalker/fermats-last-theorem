@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_WeierstrassCurve_ProjModel
 import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
 import Definitions.Def_WeierstrassCurve_PointChart
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
 import Definitions.Def_WeierstrassCurve_FormalGroupLaw
 import P2M.Util
 import P2M.Sol.S_WeierstrassProjModel_exists_laurent_zChartRing_filtration

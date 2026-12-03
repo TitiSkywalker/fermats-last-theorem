@@ -4,7 +4,6 @@ import Definitions.Def_ModularCurve_KatzLevelP
 import Definitions.Def_ModularCurve_KatzLevelPCusps
 import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivX
 import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivY
-import P2M.Util
 namespace P2MW.S_ModularCurve_cuspData_map_qTwist
 
 set_option autoImplicit false

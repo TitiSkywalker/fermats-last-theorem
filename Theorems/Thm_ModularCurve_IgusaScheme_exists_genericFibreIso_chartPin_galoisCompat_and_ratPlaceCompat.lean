@@ -6,6 +6,7 @@ import Definitions.Def_ModularCurve_GeometricBaseChange
 import Definitions.Def_AlgebraicCurve_CurveModelConstruction
 import P2M.Util
 import P2M.Sol.S_ModularCurve_IgusaScheme_exists_genericFibreIso_chartPin_galoisCompat_and_ratPlaceCompat
+import Definitions.Def_ModularCurve_ReductionModL
 attribute [-simp] ModularCurve.qExpandAlgHomC_apply ModularCurve.reductionDivAlong_apply ModularCurve.coe_reductionDegZeroAlong
 set_option autoImplicit false
 

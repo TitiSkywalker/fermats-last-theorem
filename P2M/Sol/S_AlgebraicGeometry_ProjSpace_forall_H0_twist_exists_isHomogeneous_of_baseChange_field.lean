@@ -1,3 +1,9 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ProjSpace
 import Definitions.Def_AlgebraicGeometry_ProjSpaceCover
@@ -6,7 +12,6 @@ import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
 import Theorems.Thm_AlgebraicGeometry_ProjSpace_map_preimage_basicOpen_X
 import Theorems.Thm_AlgebraicGeometry_ProjSpace_exists_linearEquiv_baseChange_cochain_twist_of_isPullback
 import Theorems.Thm_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_ProjSpace_forall_H0_twist_exists_isHomogeneous_of_baseChange_field
 
 set_option autoImplicit false

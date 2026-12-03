@@ -1,5 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_ThetaAdaptedFrame
-import Definitions.Def_AlgebraicGeometry_ProjSpace
 import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_iso_symm
 

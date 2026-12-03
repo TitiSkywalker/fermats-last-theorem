@@ -1,10 +1,21 @@
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import Definitions.Def_ModularCurve_JWidth
 import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
 import Theorems.Thm_WeierstrassCurve_card_stabilizer_variableChange_eq_two_mul_jWidth
 import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
 import P2M.Sol.S_WeierstrassCurve_variableChange_mk_neg_one_smul_eq_self
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_natCard_fibre_dvd_jWidth_of_variableChange_orbitMap
 
 set_option autoImplicit false

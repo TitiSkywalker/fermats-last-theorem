@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_JqCoeff
 import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
 import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
 import Definitions.Def_WeierstrassCurve_CyclicQuotientJ

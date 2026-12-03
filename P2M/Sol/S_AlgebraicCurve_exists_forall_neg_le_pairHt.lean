@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_JZeroHeightForm
 import Theorems.Thm_ModularCurve_JZero_exists_absLogHeight_minors_le
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_exists_forall_neg_le_pairHt
 
 set_option autoImplicit false

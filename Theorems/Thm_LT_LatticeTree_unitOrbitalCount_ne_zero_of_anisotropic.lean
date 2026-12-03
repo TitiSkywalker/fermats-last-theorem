@@ -1,6 +1,7 @@
 import Definitions.Def_LatticeTreeOrbital
 import P2M.Util
 import P2M.Sol.S_LT_LatticeTree_unitOrbitalCount_ne_zero_of_anisotropic
+import Definitions.Def_TwistedNormClasses
 attribute [-simp] LT.LatticeTree.IntegralHom.mk.sizeOf_spec LT.LatticeTree.Vertex.baseChange_mk LT.LatticeTree.vecMap_apply LT.LatticeTree.vecMap_refl LT.LatticeTree.IntegralHom.mk.injEq LT.TwistedNorm.sigmaPartialNorm_zero LT.TwistedNorm.GL2.traceDetCompanion_apply_10 LT.TwistedNorm.GL2.traceDetCompanion_apply_00 LT.TwistedNorm.GL2.traceDetCompanion_apply_01 LT.TwistedNorm.GL2.traceDetCompanion_apply_11
 
 set_option autoImplicit false

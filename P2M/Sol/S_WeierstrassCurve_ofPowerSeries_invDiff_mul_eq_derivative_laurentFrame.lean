@@ -1,3 +1,5 @@
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Data.Int.Star
 import Mathlib
 import Definitions.Def_FormalGroup_NSeries
 import Definitions.Def_FormalGroup_DrinfeldBasis
@@ -7,7 +9,6 @@ import Definitions.Def_WeierstrassCurve_HasseInvariant
 import Definitions.Def_FormalGroup_PointTransport
 import Theorems.Thm_WeierstrassCurve_formalW_mul_eq_sub_mul_subst_pderiv_formalGroupLawFixed
 import P2M.Sol.S_LaurentSeries_derivative_mul
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_ofPowerSeries_invDiff_mul_eq_derivative_laurentFrame
 
 set_option autoImplicit false

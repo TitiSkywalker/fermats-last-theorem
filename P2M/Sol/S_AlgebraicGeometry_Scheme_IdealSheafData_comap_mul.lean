@@ -1,7 +1,4 @@
 import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
-import Mathlib.Algebra.Category.Ring.Constructions
-import Mathlib.LinearAlgebra.TensorProduct.RightExactness
-import Mathlib.RingTheory.IsTensorProduct
 import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul

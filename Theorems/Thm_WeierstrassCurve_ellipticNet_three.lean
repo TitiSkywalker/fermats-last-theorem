@@ -2,5 +2,6 @@ import Mathlib
 import P2M.Util
 import P2M.Sol.S_WeierstrassCurve_ellipticNet_three
 import Definitions.Def_WeierstrassCurve_DivPolyMulFormula
+import Theorems.Thm_TateCurve_defectCoeff_one
 
 open Polynomial

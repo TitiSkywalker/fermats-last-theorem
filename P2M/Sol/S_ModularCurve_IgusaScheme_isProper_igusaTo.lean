@@ -1,12 +1,8 @@
 import Definitions.Def_ModularCurve_IgusaScheme
 import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
-import Mathlib.AlgebraicGeometry.Morphisms.Proper
 import Mathlib.AlgebraicGeometry.ValuativeCriterion
 import Mathlib.AlgebraicGeometry.Noetherian
-import Mathlib.RingTheory.Valuation.ValuationRing
-import Mathlib.RingTheory.PrincipalIdealDomain
 import Mathlib.Algebra.GCDMonoid.IntegrallyClosed
-import P2M.Util
 namespace P2MW.S_ModularCurve_IgusaScheme_isProper_igusaTo
 
 set_option autoImplicit false

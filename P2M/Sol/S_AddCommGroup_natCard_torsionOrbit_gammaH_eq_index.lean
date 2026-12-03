@@ -1,7 +1,16 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
+import Mathlib.Topology.ContinuousMap.CompactlySupported
+import Mathlib.Topology.Hom.Open
+import Mathlib.Topology.Instances.ZMod
+import Mathlib.Topology.Order.Hom.Esakia
 import Mathlib
 import Definitions.Def_CohCarrier_Level
 import Theorems.Thm_CohCarrier_exists_bottomRow_eq_and_torsionOrbit_bottomRow_eq_iff
-import P2M.Util
 namespace P2MW.S_AddCommGroup_natCard_torsionOrbit_gammaH_eq_index
 
 set_option autoImplicit false

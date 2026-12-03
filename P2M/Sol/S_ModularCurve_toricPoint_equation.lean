@@ -12,17 +12,21 @@ import Theorems.Thm_ModularCurve_slotSubst_gen_injective
 import P2M.Sol.S_ModularCurve_single_div_one_sub_sq
 import P2M.Sol.S_ModularCurve_single_sq_div_one_sub_cube
 import Theorems.Thm_ModularCurve_tsum_lambertTerm_eq
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Algebra.Ring.WithZero
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.FieldTheory.RatFunc.Valuation
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.Interval.Finset.Box
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Topology.Category.LightProfinite.Basic
+import Mathlib.Topology.MetricSpace.Ultra.Pi
 import Definitions.Def_TateCurve_QSeries
 import Definitions.Def_TateCurve_PointSeries
 import Definitions.Def_TateCurve_Tails
 import Theorems.Thm_TateCurve_equation_pointX_pointY
-import Theorems.Thm_TateCurve_pointX_qExpansion
-import Theorems.Thm_TateCurve_pointY_qExpansion
-import Mathlib.Topology.Algebra.Valued.NormedValued
-import Mathlib.RingTheory.Valuation.Discrete.RankOne
-import Definitions.Def_ModularCurve_TateSlots
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
-import P2M.Util
 namespace P2MW.S_ModularCurve_toricPoint_equation
 attribute [-simp] TateCurve.cauchyMulInt_zero TateCurve.cauchyMulInt3_zero TateCurve.tent_one TateCurve.Gz_zero TateCurve.cauchyMulInt_one TateCurve.tent_zero TateCurve.Fz_zero FLT.DivisorConvolution.sigma_zero_right FLT.DivisorConvolution.sigma_one_right FLT.DivisorConvolution.sigmaConv_one FLT.DivisorConvolution.sigmaConv_zero
 

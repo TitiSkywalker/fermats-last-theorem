@@ -8,11 +8,6 @@ import Theorems.Thm_WeierstrassProjModel_addMorphism_mul_zeroSect
 import Theorems.Thm_WeierstrassProjModel_addMorphism_negMor_mul
 import Theorems.Thm_WeierstrassProjModel_addMorphism_assoc
 import Theorems.Thm_WeierstrassProjModel_addMorphism_comm
-import Mathlib.AlgebraicGeometry.FunctionField
-import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
-import Mathlib.AlgebraicGeometry.Geometrically.Integral
-import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import P2M.Util
 namespace P2MW.S_WeierstrassProjModel_relativeGroupLaw_exists_of_gluing
 
 set_option Elab.async false

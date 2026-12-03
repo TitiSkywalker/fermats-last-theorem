@@ -1,3 +1,5 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.ModelTheory.Basic
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
 import Definitions.Def_AlgebraicGeometry_ProjTwistDatum

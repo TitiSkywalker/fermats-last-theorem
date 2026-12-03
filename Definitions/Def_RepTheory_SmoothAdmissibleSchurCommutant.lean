@@ -1,8 +1,6 @@
 import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
-import Mathlib.LinearAlgebra.Prod
 import Mathlib.Topology.Algebra.OpenSubgroup
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+import Mathlib.RingTheory.TwoSidedIdeal.Operations
 
 set_option autoImplicit false
 

@@ -1,8 +1,6 @@
 import Mathlib.Analysis.MellinTransform
 import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
 import Mathlib.Analysis.MellinInversion
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import P2M.Util
 
 namespace P2MW.S_LanglandsTunnell_eq_mul_cpow_mul_exp_of_continuousOn_of_mellin_div_eq_mul_GammaC

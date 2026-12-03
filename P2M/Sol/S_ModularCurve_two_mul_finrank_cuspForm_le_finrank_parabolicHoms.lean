@@ -1,9 +1,18 @@
+import Mathlib.Algebra.Azumaya.Defs
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodHomPair
 import Theorems.Thm_ModularCurve_periodHomPair_injective
 import Theorems.Thm_ModularCurve_range_periodHomPair_le_parabolicHoms
 import P2M.Sol.S_ModularCurve_Period_moduleFinite_addMonoidHom_gamma0_complex
-import P2M.Util
 namespace P2MW.S_ModularCurve_two_mul_finrank_cuspForm_le_finrank_parabolicHoms
 
 set_option autoImplicit false

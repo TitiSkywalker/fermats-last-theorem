@@ -1,9 +1,5 @@
 import Definitions.Def_EllipticCurve_TateModule
 import Definitions.Def_GaloisRep_LocalConditions
-import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
 import P2M.Util
 namespace P2MW.S_WeierstrassCurve_tateModuleRep_isUnipotentOnInertiaAt
 

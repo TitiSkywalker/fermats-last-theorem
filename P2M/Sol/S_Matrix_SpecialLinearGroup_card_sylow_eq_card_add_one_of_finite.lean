@@ -1,8 +1,15 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Data.Int.Star
+import Mathlib.LinearAlgebra.Matrix.CharP
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.HahnSeries.Multiplication
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_ModularCurve_SL2Elementary
 import P2M.Sol.S_Matrix_SpecialLinearGroup_centralizer_semisimple_structure_of_finite
 import Theorems.Thm_Matrix_SpecialLinearGroup_borel_orbit_structure_of_sylow_eq_upper
-import P2M.Util
 
 namespace P2MW.S_Matrix_SpecialLinearGroup_card_sylow_eq_card_add_one_of_finite
 

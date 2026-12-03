@@ -2,7 +2,6 @@ import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_GaloisRep_Flat
 import Theorems.Thm_GaloisRep_ratLocalizedAt_isUnit_iff
 import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Basic
-import P2M.Util
 namespace P2MW.S_WeierstrassProjModel_toProjective_isElliptic_map_of_isGoodPrimeFor
 
 set_option autoImplicit false

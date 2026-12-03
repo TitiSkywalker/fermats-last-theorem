@@ -4,6 +4,7 @@ import Definitions.Def_NumberField_AdelicHaar
 import Definitions.Def_NumberField_AdelicHeight
 import Definitions.Def_AutomorphicForm_WeylIntertwining
 import P2M.Util
+import Lean
 namespace P2MW.S_NumberField_AdelicHeight_neg_log_adelicHeight_sub_log_adelicHeight_adelicWeyl_mul_eq_archWeight_glArch_add_finsum_weight_finComponent
 
 set_option autoImplicit false

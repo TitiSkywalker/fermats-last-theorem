@@ -1,9 +1,19 @@
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.ModelTheory.Basic
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.Order.Category.Semilat
+import Mathlib.RingTheory.HopfAlgebra.Quotient
+import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.Smooth.Local
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import P2M.Sol.S_MvPolynomial_formallySmooth_and_free_and_finite_kaehlerDifferential_of_isLocalization
 import P2M.Sol.S_Localization_localRingHom_surjective_and_ker_eq_map_of_surjective
 import P2M.Sol.S_Ideal_exists_eq_smul_one_tmul_and_one_tmul_eq_zero_of_isLocalization
 import P2M.Sol.S_MvPolynomial_exists_tensor_kaehlerDifferential_linearEquiv_pi_of_isLocalization
-import P2M.Util
 
 namespace P2MW.S_MvPolynomial_formallySmooth_localization_atPrime_quotient_of_forall_pderiv_mem
 

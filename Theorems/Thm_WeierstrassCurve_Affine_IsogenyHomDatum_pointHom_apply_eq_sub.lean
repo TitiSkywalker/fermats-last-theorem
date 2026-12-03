@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_Isogeny_ConditionalCurrency
-import Definitions.Def_WeierstrassCurve_GenusOnePlaceGateCentred
 import P2M.Util
 import P2M.Sol.S_WeierstrassCurve_Affine_IsogenyHomDatum_pointHom_apply_eq_sub
 

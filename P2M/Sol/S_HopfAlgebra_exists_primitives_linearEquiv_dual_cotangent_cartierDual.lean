@@ -1,10 +1,14 @@
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.Algebra.Lie.Derivation.Basic
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.HahnSeries.Multiplication
 import Mathlib
 import Definitions.Def_HopfAlgebra_CartierDual
 import Definitions.Def_HopfAlgebra_CartierDualInstances
 import Definitions.Def_Dieudonne_ModpRealization
 import Theorems.Thm_HopfAlgebra_finrank_primitives_cartierDual_eq_finrank_cotangentSpace
 import Theorems.Thm_CartierDual_exists_bialgEquiv_bidual
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_exists_primitives_linearEquiv_dual_cotangent_cartierDual
 
 set_option autoImplicit false

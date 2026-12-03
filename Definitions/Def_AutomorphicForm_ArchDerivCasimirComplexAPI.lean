@@ -1,4 +1,8 @@
 import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Analysis.Quaternion
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Topology.Algebra.ProperAction.Basic
 
 set_option autoImplicit false
 

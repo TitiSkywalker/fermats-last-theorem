@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_PeriodMap
-import Mathlib.LinearAlgebra.Basis.Defs
 import P2M.Util
 import P2M.Sol.S_ModularCurve_Period_exists_basis_parabolicHoms_castAddHom_comp
 

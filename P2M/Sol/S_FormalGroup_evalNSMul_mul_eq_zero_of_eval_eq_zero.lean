@@ -3,7 +3,6 @@ import Definitions.Def_FormalGroup_NSeries
 import Definitions.Def_MvFormalGroup_PointsV2
 import Definitions.Def_MvFormalGroup_OfFormalGroupV2
 import Theorems.Thm_FormalGroup_exists_ringHom_evalSeries_eq
-import P2M.Util
 namespace P2MW.S_FormalGroup_evalNSMul_mul_eq_zero_of_eval_eq_zero
 
 set_option autoImplicit false

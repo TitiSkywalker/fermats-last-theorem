@@ -1,6 +1,7 @@
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Topology.Order.ScottTopology
 import Mathlib
 import P2M.Sol.S_MeasureTheory_differentiableOn_integral_of_forall_differentiableOn_of_locally_norm_le
-import P2M.Util
 
 namespace P2MW.S_MeasureTheory_analyticOnNhd_integral_and_im_eq_zero_and_re_pos_of_locally_norm_le_of_re_pos_at
 

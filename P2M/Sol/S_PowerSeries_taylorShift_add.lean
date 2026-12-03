@@ -1,6 +1,16 @@
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.CategoryTheory.Countable
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
+import Mathlib.Topology.Separation.Lemmas
 import Mathlib
 import P2M.Sol.S_PowerSeries_norm_coeff_taylorShift_mul_pow_le
-import P2M.Util
 
 namespace P2MW.S_PowerSeries_taylorShift_add
 

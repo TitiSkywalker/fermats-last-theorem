@@ -1,8 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RigKerDualNumberBaseTransport
 import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_RelPicard_RigKerDualNumber_kerPointsToRigKer_baseTransport
 
 set_option autoImplicit false

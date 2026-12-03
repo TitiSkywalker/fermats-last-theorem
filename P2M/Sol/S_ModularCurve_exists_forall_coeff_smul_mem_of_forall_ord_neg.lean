@@ -1,11 +1,21 @@
+import Mathlib.Analysis.Normed.Field.Instances
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.Analysis.Quaternion
+import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
+import Mathlib.RingTheory.AdicCompletion.Noetherian
+import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
+import Mathlib.Topology.Category.UniformSpace
+import Mathlib.Topology.MetricSpace.Ultra.Pi
+import Mathlib.Topology.Order.ScottTopology
 import Mathlib
-import Definitions.Def_ModularCurve_PlaceSpecialization
+import Definitions.Def_ModularCurve_HeckeOperator
+import Definitions.Def_ModularCurve_ArithmeticGalois
+import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
 import Theorems.Thm_AlgebraicCurve_Place_exists_of_valuationSubring
 import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
 import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
 import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_coeffEmb_jq_of_neZero
 import P2M.Sol.S_PowerSeries_dvd_of_forall_taylorShift_order_le
-import P2M.Util
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_ModularCurve_exists_forall_coeff_smul_mem_of_forall_ord_neg

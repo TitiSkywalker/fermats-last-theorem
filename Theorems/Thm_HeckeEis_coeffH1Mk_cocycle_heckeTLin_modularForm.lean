@@ -5,7 +5,6 @@ import Definitions.Def_Gamma0CoeffCohomology
 import Definitions.Def_Gamma0CoeffCohomologyEigen
 import Definitions.Def_HeckeEis_EichlerIntegral
 import Definitions.Def_ModularForm_HeckeOperatorForms
-import P2M.Util
 import P2M.Sol.S_HeckeEis_coeffH1Mk_cocycle_heckeTLin_modularForm
 
 set_option autoImplicit false

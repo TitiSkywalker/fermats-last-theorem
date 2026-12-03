@@ -1,8 +1,17 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
+import Definitions.Def_MvFormalGroup_EndRingV2
+import Definitions.Def_MvFormalGroup_BasicV2
 import Definitions.Def_FormalGroup_NSeries
 import Theorems.Thm_MvPowerSeries_subst_add_sum_smul_eq_add_sum_smul_mul_subst_pderiv
-import P2M.Util
 namespace P2MW.S_MvFormalGroup_exists_hom_toPowerSeries_eq_add_sum_smul_of_mul_eq_zero
 
 set_option autoImplicit false

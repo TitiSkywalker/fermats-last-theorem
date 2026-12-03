@@ -1,8 +1,6 @@
 import Mathlib
 import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_FLTPrelim_Ramification
 import Theorems.Thm_GaloisRep_det_eq_cycloChar_pow_of_det_frobenius_eq_pow
-import P2M.Util
 namespace P2MW.S_GaloisRep_det_eq_pow_of_forall_rootsOfUnity_of_det_frobenius_eq_pow
 attribute [-instance] AlgebraicClosure.Rat.isGalois FrobeniusDensity.isMaximal_ratPrimeIdeal FrobeniusDensity.liesOver_ratBelow
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec

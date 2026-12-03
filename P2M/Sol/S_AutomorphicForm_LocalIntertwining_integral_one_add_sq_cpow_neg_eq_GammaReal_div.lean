@@ -1,5 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import P2M.Util
 
 namespace P2MW.S_AutomorphicForm_LocalIntertwining_integral_one_add_sq_cpow_neg_eq_GammaReal_div

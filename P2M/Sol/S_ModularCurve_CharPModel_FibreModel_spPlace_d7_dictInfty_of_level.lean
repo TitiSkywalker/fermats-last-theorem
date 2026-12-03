@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_SpecializationMap
 import Definitions.Def_ModularCurve_FibreModelCuspChart
-import P2M.Util
 namespace P2MW.S_ModularCurve_CharPModel_FibreModel_spPlace_d7_dictInfty_of_level
 
 p2m_open "AlgebraicCurve P2MW.S_ModularCurve_CharPModel_FibreModel_spPlace_d7_dictInfty_of_level.AlgebraicCurve ModularCurve ModularCurve.CharPModel"

@@ -1,6 +1,8 @@
 import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 import Mathlib.Algebra.Field.ZMod
-import Mathlib.Topology.Compactification.OnePoint.ProjectiveLine
+import Mathlib.Topology.Compactification.OnePoint.Basic
+import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Projective
+import Mathlib.Topology.Sets.Opens
 import Definitions.Def_ModularForm_HeckeOperator
 import P2M.Util
 namespace P2MW.S_ModularForm_heckeU_slash_eq_self_of_mem_Gamma0

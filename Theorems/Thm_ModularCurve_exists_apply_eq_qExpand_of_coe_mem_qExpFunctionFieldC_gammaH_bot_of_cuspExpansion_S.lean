@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_X0
 import Definitions.Def_ModularCurve_JqCoeff
 import P2M.Util
 import P2M.Sol.S_ModularCurve_exists_apply_eq_qExpand_of_coe_mem_qExpFunctionFieldC_gammaH_bot_of_cuspExpansion_S

@@ -1,4 +1,12 @@
-import Mathlib.RingTheory.MvPowerSeries.Inverse
+import Mathlib.Algebra.MvPolynomial.Basic
+import Mathlib.Algebra.Order.Antidiag.Finsupp
+import Mathlib.Data.ENat.Basic
+import Mathlib.Data.Finsupp.Lex
+import Mathlib.Data.Finsupp.Weight
+import Mathlib.LinearAlgebra.Pi
+import Mathlib.RingTheory.LocalRing.Basic
+import Mathlib.SetTheory.Cardinal.Order
+import Mathlib.Tactic.NormNum
 import Mathlib.RingTheory.AdicCompletion.Noetherian
 import P2M.Util
 

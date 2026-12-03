@@ -1,10 +1,12 @@
+import Mathlib.Algebra.GroupWithZero.Action.ConjAct
+import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas
+import Mathlib.NumberTheory.SumTwoSquares
 import Mathlib
 import Definitions.Def_ModularForm_HeckeOperator
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularCurve_KatzLevelPCusps
 import Definitions.Def_ModularCurve_FullLevelLevelAutAt
 import P2M.Sol.S_PeriodPair_exists_gamma1_two_eq_weierstrassP_and_slash_and_qExpansion_coeff
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_modularForm_gamma1_inf_gamma0_mul_qExpansion_eq_tateToricPoint_fst_and_slash_conjElemN_eq
 
 set_option autoImplicit false

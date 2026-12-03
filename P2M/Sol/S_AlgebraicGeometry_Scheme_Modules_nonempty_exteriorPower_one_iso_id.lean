@@ -1,3 +1,5 @@
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.Widesubcategory
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ModulesDet
 import P2M.Util

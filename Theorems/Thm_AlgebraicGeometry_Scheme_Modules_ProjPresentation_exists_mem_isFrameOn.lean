@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_AlgebraicGeometry_FramedPolarisedAbelianScheme
 import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
 import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_mem_isFrameOn
 
 set_option autoImplicit false

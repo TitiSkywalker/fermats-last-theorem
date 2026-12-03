@@ -1,8 +1,11 @@
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
+import Mathlib.Analysis.AperiodicOrder.Delone.Basic
+import Mathlib.Geometry.Euclidean.Sphere.Basic
+import Mathlib.Order.SuccPred.Tree
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
 import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
 import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_isOpen_setOf_edgeNondegAt
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_Omega_exists_opens_forall_edgeNondegAt_iff_mem_of_natural
 
 set_option autoImplicit false

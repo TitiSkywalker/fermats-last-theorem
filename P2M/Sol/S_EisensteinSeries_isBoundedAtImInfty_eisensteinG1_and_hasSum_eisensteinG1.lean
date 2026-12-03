@@ -1,8 +1,9 @@
+import Mathlib.Topology.Instances.PNat
+import Mathlib.Topology.UniformSpace.Uniformizable
 import Mathlib
 import Definitions.Def_EisensteinSeries_WeierstrassZeta
 import Theorems.Thm_EisensteinSeries_hasSum_weierstrassZeta_sub_mul_G2
 import Theorems.Thm_EisensteinSeries_eisensteinG1_apply_smul_and_eisensteinG1_add
-import P2M.Util
 namespace P2MW.S_EisensteinSeries_isBoundedAtImInfty_eisensteinG1_and_hasSum_eisensteinG1
 
 set_option autoImplicit false

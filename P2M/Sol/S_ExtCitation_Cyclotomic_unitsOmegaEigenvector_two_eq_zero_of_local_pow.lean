@@ -1,6 +1,9 @@
+import Mathlib.Algebra.Ring.WithZero
+import Mathlib.Data.Pi.Interval
+import Mathlib.RingTheory.LaurentSeries
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Definitions.Def_ExtCitation_CyclotomicUnits
 import Theorems.Thm_ExtCitation_Cyclotomic_finrank_unitsOmegaEigenspace_two
-import P2M.Util
 namespace P2MW.S_ExtCitation_Cyclotomic_unitsOmegaEigenvector_two_eq_zero_of_local_pow
 
 set_option autoImplicit false

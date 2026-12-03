@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_CuspidalClass
 import Theorems.Thm_ModularCurve_frickeInvolutionFull_symm
-import P2M.Util
 namespace P2MW.S_ModularCurve_frickeInvolutionBar_frickeInvolutionBar
 open ModularCurve
 

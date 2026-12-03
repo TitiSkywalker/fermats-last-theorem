@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_AlgebraicCurve_Repartitions
 import Definitions.Def_AlgebraicCurve_IsCurveOver
 
 set_option autoImplicit false

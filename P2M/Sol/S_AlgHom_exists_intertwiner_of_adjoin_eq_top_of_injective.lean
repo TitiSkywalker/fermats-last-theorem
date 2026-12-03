@@ -1,6 +1,9 @@
-import Mathlib.RingTheory.Adjoin.Basic
-import Mathlib.Algebra.Algebra.Tower
+import Mathlib.Algebra.Algebra.Subalgebra.Lattice
+import Mathlib.Algebra.Algebra.Operations
+import Mathlib.Algebra.Algebra.Subalgebra.Basic
+import Mathlib.Algebra.Order.Group.Nat
 import P2M.Util
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
 
 namespace P2MW.S_AlgHom_exists_intertwiner_of_adjoin_eq_top_of_injective
 

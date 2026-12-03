@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_ModulesTensorPow
-import P2M.Util
+import Definitions.Def_AlgebraicGeometry_ModulesTensorPowV2
+import Definitions.Def_SheafOfModules_MonoidalV2
 namespace P2MW.S_AlgebraicGeometry_RelPicard_IsAlgEquivZero_tensorPow
 
 set_option autoImplicit false

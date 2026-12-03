@@ -1,3 +1,7 @@
+import Mathlib.Algebra.Module.ZLattice.Basic
+import Mathlib.LinearAlgebra.Matrix.Nonsingular
+import Mathlib.RingTheory.HahnSeries.Multiplication
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
 import Definitions.Def_Gamma0HeckeOperatorHom
 import Definitions.Def_Gamma0CoeffCohomology
@@ -18,7 +22,6 @@ import Theorems.Thm_HeckeEis_coeffH1Mk_cocycle_heckeTLin_modularForm
 import Theorems.Thm_HeckeEis_exists_isEichlerIntegral
 import Theorems.Thm_HeckeEis_isEquivariantPrimitiveWith_of_isEichlerIntegral
 import P2M.Sol.S_Module_exists_ne_zero_forall_baseChange_eq_smul_of_algHom
-import P2M.Util
 namespace P2MW.S_HeckeEis_isEigensystemH1_binaryFormRepSL_of_heckeTLin_eq_smul
 
 set_option autoImplicit false

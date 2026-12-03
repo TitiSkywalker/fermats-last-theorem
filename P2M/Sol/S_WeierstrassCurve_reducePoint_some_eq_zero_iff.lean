@@ -1,7 +1,5 @@
 import P2M.Sol.S_WeierstrassCurve_valuation_le_one_of_equation
 import Theorems.Thm_WeierstrassCurve_reducePoint_some
-import Definitions.Def_EllipticCurve_PointReduction
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_reducePoint_some_eq_zero_iff
 
 set_option autoImplicit false

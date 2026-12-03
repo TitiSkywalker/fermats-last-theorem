@@ -1,3 +1,8 @@
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.NumberTheory.DirichletCharacter.Bounds
 import Mathlib
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_ModularForm_HeckeOperator

@@ -5,9 +5,6 @@ import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.ODE.Gronwall
 import Mathlib.Analysis.ODE.ExistUnique
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Topology.Order.MonotoneConvergence
 import P2M.Util
 
 namespace P2MW.S_LanglandsTunnell_linearDependent_of_whittaker_ode_of_moderateGrowth_complexParam

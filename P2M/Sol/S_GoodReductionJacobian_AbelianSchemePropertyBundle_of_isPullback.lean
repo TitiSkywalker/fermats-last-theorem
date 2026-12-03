@@ -1,8 +1,8 @@
+import Mathlib.Topology.Category.TopCat.GrothendieckTopology
 import Mathlib
 import Definitions.Def_JacJ1Iface
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
 import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_baseChange_of_field
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_AbelianSchemePropertyBundle_of_isPullback
 attribute [-simp] AlgebraicGeometry.schemeFibreEndo_snd AlgebraicGeometry.schemeFibreEndo_fst RegularLocalRingQuotientAscent.dualNumberFst_apply
 

@@ -1,8 +1,17 @@
 import P2M.Sol.S_ModularCurve_surjective_specialLinearGroup_map_zmod
 import Definitions.Def_ModularCurve_SL2Elementary
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.NumberTheory.Modular
-import P2M.Util
+import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
+import Mathlib.Algebra.Order.Algebra
+import Mathlib.Algebra.Order.Field.Power
+import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+import Mathlib.Data.EReal.Inv
+import Mathlib.LinearAlgebra.AffineSpace.Basis
+import Mathlib.Algebra.Order.Ring.Pow
+import Mathlib.Analysis.Complex.Basic
+import Mathlib.Data.Nat.Cast.Order.Field
+import Mathlib.LinearAlgebra.AffineSpace.Centroid
+import Mathlib.LinearAlgebra.AffineSpace.Independent
+import Mathlib.LinearAlgebra.AffineSpace.Pointwise
 namespace P2MW.S_ModularCurve_closure_elemSet_eq_top
 
 set_option autoImplicit false

@@ -1,4 +1,7 @@
 import Definitions.Def_AlgebraicGeometry_OModulePresheafLerayDoubleComplex
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.NumberTheory.Padics.Complex
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_Leray_nonempty_relHPresheaf_obj_equiv_of_isAffineOpen
 

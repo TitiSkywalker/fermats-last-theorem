@@ -1,6 +1,5 @@
 import Definitions.Def_AlgebraicGeometry_TwoChartCech
 import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.Noetherian.Basic
 import P2M.Util
 import P2M.Sol.S_TwoChartCech_exists_twoTermComplex_kerMapBaseChange_bijective
 

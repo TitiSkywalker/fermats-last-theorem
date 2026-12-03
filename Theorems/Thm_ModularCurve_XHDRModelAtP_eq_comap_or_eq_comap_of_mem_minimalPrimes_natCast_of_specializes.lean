@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
-import P2M.Util
 import P2M.Sol.S_ModularCurve_XHDRModelAtP_eq_comap_or_eq_comap_of_mem_minimalPrimes_natCast_of_specializes
 
 set_option autoImplicit false

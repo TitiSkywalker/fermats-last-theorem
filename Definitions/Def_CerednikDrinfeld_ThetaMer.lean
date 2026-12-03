@@ -1,4 +1,5 @@
 import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+import Std.Sat.CNF.Basic
 
 set_option autoImplicit false
 

@@ -2,6 +2,8 @@ import Definitions.Def_WeierstrassCurve_ProjModel
 import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
 import P2M.Util
 import P2M.Sol.S_WeierstrassProjModel_negMor_chartFactor
+import Lean
+import Mathlib
 
 open CategoryTheory AlgebraicGeometry NeronModelInfra WeierstrassProjModel
 attribute [local instance] MvPolynomial.gradedAlgebra

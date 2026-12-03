@@ -1,7 +1,6 @@
 import Mathlib
 import P2M.Sol.S_HopfAlgebra_exists_hopfAlgebra_weilRestriction_points_equiv
 import P2M.Sol.S_Algebra_finite_and_flat_of_weilRestriction_points_equiv
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_exists_weilRestriction_of_etale
 

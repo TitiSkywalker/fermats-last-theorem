@@ -1,5 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_FramedPolarisedAbelianScheme
-import Definitions.Def_AlgebraicGeometry_ProjSpace
 import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_IsFineModuli_exists_pt_of_isClosedImmersion_of_iff_exists_comp_eq
 

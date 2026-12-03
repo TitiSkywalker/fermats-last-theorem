@@ -1,9 +1,7 @@
+import Mathlib.NumberTheory.ModularForms.Basic
 import Mathlib
 import Definitions.Def_FLTPrelim_FreyPackage
 import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_FLTPrelim_ModularRep
-import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_FLTPrelim_CofixedLine
 import P2M.Util
 import P2M.Sol.S_FreyPackage_frey_no_cofixed_eleven

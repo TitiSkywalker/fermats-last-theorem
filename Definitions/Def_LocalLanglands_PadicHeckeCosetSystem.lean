@@ -1,3 +1,6 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.NumberTheory.Padics.RingHoms
 import Mathlib
 import Definitions.Def_LocalLanglands_HeckeCosetLocal
 import Definitions.Def_LocalLanglands_HeckeCosetSystem

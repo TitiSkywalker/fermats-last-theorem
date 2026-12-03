@@ -1,6 +1,8 @@
 import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
 import Definitions.Def_LocalLanglands_HeckeCosetLocal
+import Definitions.Def_LocalLanglands_CartanDecomposition
 import P2M.Util
+import Lean
 namespace P2MW.S_TwistedUnipotentTerm_wordIndicator_mul_eq_of_mem_semiLocalIntegralSet_of_isHeckeCosetSystem
 
 set_option autoImplicit false

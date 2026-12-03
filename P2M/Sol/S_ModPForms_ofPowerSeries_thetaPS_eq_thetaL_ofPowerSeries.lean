@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_CuspForm_ModPForms
 import Definitions.Def_ModularCurve_QExpansionDiff
 import P2M.Util
+import Lean
 namespace P2MW.S_ModPForms_ofPowerSeries_thetaPS_eq_thetaL_ofPowerSeries
 
 set_option autoImplicit false

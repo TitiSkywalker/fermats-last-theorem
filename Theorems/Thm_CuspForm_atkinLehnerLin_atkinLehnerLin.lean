@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_CuspForm_AtkinLehnerOperator
-import P2M.Util
 import P2M.Sol.S_CuspForm_atkinLehnerLin_atkinLehnerLin
 
 theorem CuspForm.atkinLehnerLin_atkinLehnerLin {M q : ℕ} [NeZero M]

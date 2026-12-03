@@ -1,6 +1,15 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Analysis.Quaternion
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Category.UniformSpace
 import Mathlib
 import P2M.Sol.S_AbsoluteValue_exists_forall_sub_lt_of_pairwise_not_isEquiv
-import P2M.Util
 namespace P2MW.S_NumberField_denseRange_algebraMap_adicCompletion_pi_prod_infinitePlace_pi
 
 set_option autoImplicit false

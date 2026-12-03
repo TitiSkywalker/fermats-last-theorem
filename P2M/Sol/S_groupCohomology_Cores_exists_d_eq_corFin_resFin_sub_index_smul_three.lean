@@ -1,3 +1,11 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_GroupCohomology_CorestrictionFin
 import P2M.Util

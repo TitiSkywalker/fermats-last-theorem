@@ -1,7 +1,7 @@
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
 import Mathlib
 import Definitions.Def_Mathlib_RingTheory_RegularLocalRingQuotientRegular
 import P2M.Sol.S_Algebra_FormallySmooth_of_isRegularLocalRing_of_surjective_algebraMap_residueField
-import P2M.Util
 
 namespace P2MW.S_Algebra_FormallySmooth_of_isRegularLocalRing_of_algHom_of_maximalIdeal_eq_span
 

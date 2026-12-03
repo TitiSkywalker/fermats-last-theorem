@@ -1,8 +1,10 @@
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.FiniteCyclic
+import Mathlib.RepresentationTheory.Homological.GroupHomology.FiniteCyclic
 import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
 import Theorems.Thm_Rep_nonempty_tateH0_linearEquiv_homology_normHomCompSub
 import Theorems.Thm_Rep_nonempty_tateHneg1_linearEquiv_homology_subCompNormHom
-import P2M.Util
 namespace P2MW.S_Rep_nonempty_tateCohomology_iso_add_two
 
 set_option autoImplicit false

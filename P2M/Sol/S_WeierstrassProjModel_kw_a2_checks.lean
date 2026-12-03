@@ -3,6 +3,7 @@ import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
 import Theorems.Thm_WeierstrassProjModel_kw_a2_checks_addXYZ_crossXZ
 import Theorems.Thm_WeierstrassProjModel_kw_a2_checks_crossYZ
 import P2M.Util
+import Mathlib
 namespace P2MW.S_WeierstrassProjModel_kw_a2_checks
 
 set_option autoImplicit false

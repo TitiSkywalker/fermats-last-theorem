@@ -1,3 +1,16 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Data.Seq.Defs
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Probability.Kernel.Defs
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.PiTensorProduct
 import Mathlib
 import Definitions.Def_CohCarrier_Level
 import Definitions.Def_ModularForm_AtkinLehnerDatum
@@ -5,7 +18,6 @@ import Definitions.Def_ModularForm_HeckeOperator
 import Definitions.Def_PowerSeries_FormalHeckeOperators
 import Theorems.Thm_SlashInvariantForm_coe_trace_gammaH_eq_add_heckeU_slash_alGL_inv
 import Theorems.Thm_ModularFormClass_qExpansion_heckeU_eq_heckeU
-import P2M.Util
 namespace P2MW.S_ModularForm_exists_map_eq_qExpansion_smul_trace_mul_pow_and_map_eq_of_slash_alGL_inv
 
 set_option autoImplicit false

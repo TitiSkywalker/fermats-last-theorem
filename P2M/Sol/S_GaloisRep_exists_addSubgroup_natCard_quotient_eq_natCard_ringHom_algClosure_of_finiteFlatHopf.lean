@@ -1,11 +1,16 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FLTPrelim_Ramification
 import Theorems.Thm_GaloisRep_natCard_withConv_algHom_eq_finrank_of_finiteFlatHopf
 import P2M.Sol.S_Subalgebra_exists_algHom_comp_val_eq_of_isAlgClosed
 import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
 import Theorems.Thm_ValuationSubring_nonempty_residueField_ringEquiv_algebraicClosure_zmod_of_liesOverPrime
-import P2M.Util
 namespace P2MW.S_GaloisRep_exists_addSubgroup_natCard_quotient_eq_natCard_ringHom_algClosure_of_finiteFlatHopf
 
 set_option autoImplicit false

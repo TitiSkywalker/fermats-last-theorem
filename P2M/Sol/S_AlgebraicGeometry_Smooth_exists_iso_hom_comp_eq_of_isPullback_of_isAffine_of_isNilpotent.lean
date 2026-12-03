@@ -1,7 +1,11 @@
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.Combinatorics.Quiver.ReflQuiver
 import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
 import P2M.Sol.S_Algebra_FormallySmooth_exists_algEquiv_comp_eq_of_isNilpotent_of_ker_eq_map
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Smooth_exists_iso_hom_comp_eq_of_isPullback_of_isAffine_of_isNilpotent
 
 set_option autoImplicit false

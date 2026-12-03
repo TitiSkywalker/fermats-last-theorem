@@ -1,6 +1,17 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
+import Mathlib.AlgebraicGeometry.QuasiAffine
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import P2M.Sol.S_Module_Flat_exists_ne_zero_flat_localization_tensorProduct
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_exists_nonempty_flat_preimage_iota_comp_of_isReduced_of_locallyOfFiniteType
 

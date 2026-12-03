@@ -1,8 +1,6 @@
 import Definitions.Def_CohCarrier_HeckeData
 import Definitions.Def_IharaLemma_IdempotentSplitting
 import Theorems.Thm_IharaLemma_nonempty_idempotentSplitting_of_finite
-import Mathlib.RingTheory.Noetherian.Basic
-import P2M.Util
 namespace P2MW.S_CohCarrier_HeckeData_nonempty_idempotentSplitting_opSubalgebra
 
 set_option autoImplicit false

@@ -1,3 +1,9 @@
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Definitions.Def_AlgebraicCurve_Repartitions
@@ -8,7 +14,6 @@ import Definitions.Def_AlgebraicCurve_PlaceEvaluation
 import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
 import Theorems.Thm_AlgebraicCurve_ell_eq_zero_of_degree_neg
 import Theorems.Thm_AlgebraicCurve_RROpens_exists_mem_riemannRochSpace_sub_hasValue_mul_zpow_neg_forall_hasValue
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_RROpens_finrank_le_of_forall_mem_riemannRochSpace_sub_and_hasValue_nodes_and_hasValue_leading
 
 set_option autoImplicit false

@@ -1,4 +1,6 @@
 import Definitions.Def_AutomorphicForm_BorelSubgroup
+import Mathlib.Algebra.Category.Ring.FilteredColimits
+import Mathlib.Algebra.Category.Semigrp.Basic
 
 noncomputable section
 

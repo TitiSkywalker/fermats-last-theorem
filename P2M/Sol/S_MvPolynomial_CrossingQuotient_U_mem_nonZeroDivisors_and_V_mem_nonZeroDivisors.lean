@@ -1,7 +1,7 @@
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
 import Mathlib
 import Definitions.Def_MvPolynomial_CrossingResolution
 import Theorems.Thm_MvPolynomial_CrossingQuotient_linearIndependent_monomial_and_span_eq_top
-import P2M.Util
 namespace P2MW.S_MvPolynomial_CrossingQuotient_U_mem_nonZeroDivisors_and_V_mem_nonZeroDivisors
 
 set_option autoImplicit false

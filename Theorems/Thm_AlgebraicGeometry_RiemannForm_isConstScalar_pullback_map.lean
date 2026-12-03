@@ -1,7 +1,5 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RiemannForm
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_RiemannForm_isConstScalar_pullback_map
 

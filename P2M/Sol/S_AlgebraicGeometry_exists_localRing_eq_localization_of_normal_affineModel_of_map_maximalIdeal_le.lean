@@ -1,3 +1,8 @@
+import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.GroupTheory.MonoidLocalization.Order
+import Mathlib.LinearAlgebra.Matrix.Nonsingular
+import Mathlib.ModelTheory.Order
 import Mathlib
 import Definitions.Def_AlgebraicCurve_SemistableModel
 import P2M.Sol.S_AlgebraicGeometry_Scheme_exists_eq_closedPoint_and_forall_mem_of_valuationSubring
@@ -6,7 +11,6 @@ import P2M.Sol.S_Algebra_QuasiFiniteAt_exists_algebraMap_mul_eq_of_isIntegrallyC
 import P2M.Sol.S_Algebra_QuasiFiniteAt_of_minimal_of_maximal
 import P2M.Sol.S_Subring_isMaximal_of_liesOver_adjoin_of_forall_not_isMaximal_valuationSubring
 import P2M.Sol.S_IsIntegrallyClosed_isDomain_and_isIntegrallyClosed_of_flat_of_isLocalHom
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_exists_localRing_eq_localization_of_normal_affineModel_of_map_maximalIdeal_le
 
 set_option autoImplicit false

@@ -1,11 +1,15 @@
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.ModelTheory.Graph
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.RingTheory.IntegralClosure.GoingDown
 import Mathlib
 import Definitions.Def_AdicCompletionGaloisAction
-import Definitions.Def_AdicCompletionRingFunctoriality
 import Definitions.Def_AdicCompletionLocalRing
 import P2M.Sol.S_IsIntegrallyClosed_exists_isRegular_pair_of_two_le_ringKrullDim
 import P2M.Sol.S_IsRegularLocalRing_isDomain
 import P2M.Sol.S_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
-import P2M.Util
 
 namespace P2MW.S_AdicCompletion_exists_isRegular_pair_of_isIntegrallyClosed_of_ringKrullDim_eq_two
 

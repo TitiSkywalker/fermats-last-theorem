@@ -1,9 +1,5 @@
 import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
 import Mathlib.RingTheory.Spectrum.Prime.Noetherian
-import Mathlib.RingTheory.IsTensorProduct
-import Mathlib.RingTheory.Localization.BaseChange
-import Mathlib.LinearAlgebra.TensorProduct.Pi
-import Mathlib.RingTheory.Artinian.Module
 import P2M.Util
 
 namespace P2MW.S_Module_rankAtStalk_eq_of_forall_localizedModule_equiv

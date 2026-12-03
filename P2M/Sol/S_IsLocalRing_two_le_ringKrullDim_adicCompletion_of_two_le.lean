@@ -1,6 +1,11 @@
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.RingTheory.Bialgebra.Equiv
+import Mathlib.RingTheory.IntegralClosure.GoingDown
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import P2M.Sol.S_IsLocalRing_faithfullyFlat_adicCompletion_maximalIdeal
-import P2M.Util
 
 namespace P2MW.S_IsLocalRing_two_le_ringKrullDim_adicCompletion_of_two_le
 set_option autoImplicit false

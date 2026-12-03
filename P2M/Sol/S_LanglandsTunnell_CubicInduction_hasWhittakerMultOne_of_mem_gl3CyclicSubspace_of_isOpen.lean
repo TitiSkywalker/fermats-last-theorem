@@ -4,6 +4,7 @@ import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.Isomorphisms
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_hasWhittakerMultOne_of_mem_gl3CyclicSubspace_of_isOpen
 
 set_option autoImplicit false

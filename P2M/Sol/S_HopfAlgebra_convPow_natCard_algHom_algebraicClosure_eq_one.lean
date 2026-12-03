@@ -1,6 +1,8 @@
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.ModelTheory.Graph
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 import Mathlib
 import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_convPow_natCard_algHom_algebraicClosure_eq_one
 

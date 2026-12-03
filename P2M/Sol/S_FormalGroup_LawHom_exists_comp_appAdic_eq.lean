@@ -1,13 +1,28 @@
+import Mathlib.Analysis.Normed.Field.Instances
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.AdicCompletion.Topology
+import Mathlib.RingTheory.Spectrum.Prime.IsOpenComapC
+import Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
+import Mathlib.Topology.Category.Compactum
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.EMetricSpace.Paracompact
+import Mathlib.Topology.ExtremallyDisconnected
+import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
+import Mathlib.Topology.Order.Priestley
+import Mathlib.Topology.Order.ScottTopology
+import Mathlib.Topology.Separation.AlexandrovDiscrete
+import Mathlib.Topology.Separation.Lemmas
+import Mathlib.Topology.Separation.LinearUpperLowerSetTopology
+import Mathlib.Topology.UniformSpace.Uniformizable
 import Mathlib
 import Definitions.Def_WeierstrassCurve_ProjModel
 import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
 import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
-import Definitions.Def_WeierstrassCurve_VariableChangeSeries
 import Definitions.Def_FormalGroup_NSeries
 import Definitions.Def_FormalGroup_PointTransport
 import Theorems.Thm_FormalGroup_LawHom_exists_comp_series_eq_subst
-import P2M.Util
 namespace P2MW.S_FormalGroup_LawHom_exists_comp_appAdic_eq
 
 set_option autoImplicit false

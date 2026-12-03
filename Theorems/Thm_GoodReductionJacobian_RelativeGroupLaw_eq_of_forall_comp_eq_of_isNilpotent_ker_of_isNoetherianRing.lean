@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import P2M.Util
 import P2M.Sol.S_GoodReductionJacobian_RelativeGroupLaw_eq_of_forall_comp_eq_of_isNilpotent_ker_of_isNoetherianRing
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal

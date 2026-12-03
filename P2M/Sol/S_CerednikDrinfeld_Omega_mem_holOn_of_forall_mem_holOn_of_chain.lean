@@ -1,7 +1,5 @@
 import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Theorems.Thm_CerednikDrinfeld_Omega_mem_holOn_union_of_mem_holOn_of_forall_le_of_forall_mem_or_lt
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Omega_mem_holOn_of_forall_mem_holOn_of_chain
 
 set_option autoImplicit false

@@ -1,8 +1,8 @@
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
 import Mathlib
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Definitions.Def_AlgebraicCurve_Repartitions
 import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Definitions.Def_AlgebraicCurve_IsCurveOver
 import Definitions.Def_ModularCurve_CanonicalDivisor
 import Definitions.Def_AlgebraicCurve_CanonicalDivisor
 import Definitions.Def_AlgebraicCurve_LocalResidue

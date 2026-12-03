@@ -1,13 +1,8 @@
 import Definitions.Def_M4aLocalCFT_VocabDefs
 import P2M.Sol.S_M4aLocalCFT_decompositionSubgroup_exists_integralNormalBasis
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.FieldTheory.Fixed
 import Mathlib.RingTheory.Ideal.Quotient.Index
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.LinearAlgebra.SModEq.Basic
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
-import P2M.Util
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.SimpUtil
 namespace P2MW.S_M4aLocalCFT_unitsDecomp_exists_cohTrivial_finiteIndex
 
 set_option autoImplicit false

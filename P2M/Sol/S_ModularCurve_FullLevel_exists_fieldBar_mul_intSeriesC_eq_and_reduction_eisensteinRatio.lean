@@ -1,7 +1,9 @@
 import Definitions.Def_ModularCurve_FullLevelJacobian
+import Mathlib.Algebra.BrauerGroup.Defs
+import Mathlib.Algebra.CharP.Pi
+import Mathlib.Algebra.Order.Ring.StandardPart
 import Theorems.Thm_ModularForm_exists_isIntegralQExp_gamma1_weight_add_one_map_zmod_eq
 import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
-import P2M.Util
 namespace P2MW.S_ModularCurve_FullLevel_exists_fieldBar_mul_intSeriesC_eq_and_reduction_eisensteinRatio
 
 set_option autoImplicit false

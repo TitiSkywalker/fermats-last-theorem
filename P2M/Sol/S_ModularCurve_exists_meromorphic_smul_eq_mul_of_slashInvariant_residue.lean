@@ -1,6 +1,25 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Analysis.Complex.UnitDisc.Basic
+import Mathlib.Analysis.Complex.UpperHalfPlane.FunctionsBoundedAtInfty
+import Mathlib.Analysis.Complex.UpperHalfPlane.Manifold
+import Mathlib.Analysis.Complex.UpperHalfPlane.ProperAction
+import Mathlib.Analysis.LocallyConvex.WeakOperatorTopology
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Data.Int.Star
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.LinearAlgebra.SpecialLinearGroup
+import Mathlib.NumberTheory.ModularForms.SlashActions
+import Mathlib.NumberTheory.Pell
+import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Category.UniformSpace
+import Mathlib.Topology.Order.WithTop
 import Mathlib
 import P2M.Sol.S_ModularCurve_exists_meromorphic_logDeriv_eq_of_int_residue
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_meromorphic_smul_eq_mul_of_slashInvariant_residue
 
 open scoped MatrixGroups Topology ModularForm

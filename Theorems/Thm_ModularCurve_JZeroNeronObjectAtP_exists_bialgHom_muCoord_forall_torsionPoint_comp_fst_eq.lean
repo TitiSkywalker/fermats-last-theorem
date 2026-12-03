@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
 import Definitions.Def_HopfAlgebra_CartierDual
 import Definitions.Def_HopfAlgebra_CartierDualInstances
-import P2M.Util
 import P2M.Sol.S_ModularCurve_JZeroNeronObjectAtP_exists_bialgHom_muCoord_forall_torsionPoint_comp_fst_eq
 
 set_option autoImplicit false

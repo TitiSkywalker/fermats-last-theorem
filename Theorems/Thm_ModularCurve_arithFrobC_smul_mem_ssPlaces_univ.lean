@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_SupersingularNodePlaces
 import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import P2M.Util
 import P2M.Sol.S_ModularCurve_arithFrobC_smul_mem_ssPlaces_univ
 
 theorem ModularCurve.arithFrobC_smul_mem_ssPlaces_univ (q N : ℕ) [NeZero N] (K : Type*) [Field K]

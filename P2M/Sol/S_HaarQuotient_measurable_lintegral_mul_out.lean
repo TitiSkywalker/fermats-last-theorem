@@ -1,7 +1,6 @@
 import Definitions.Def_HaarQuotient
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Mathlib.Topology.Algebra.Group.ClosedSubgroup
 import P2M.Util
 
 namespace P2MW.S_HaarQuotient_measurable_lintegral_mul_out

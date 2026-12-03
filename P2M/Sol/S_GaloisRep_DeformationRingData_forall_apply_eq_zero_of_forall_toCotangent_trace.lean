@@ -1,32 +1,12 @@
 import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_GaloisRep_DeformationRingData
 import Definitions.Def_GaloisRep_LocalConditions
-import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Algebra.TrivSqZeroExt.Basic
-import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.RingTheory.AdicCompletion.Noetherian
-import Mathlib.RingTheory.Artinian.Module
-import Mathlib.RingTheory.Coprime.Lemmas
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.Filtration
-import Mathlib.RingTheory.Finiteness.Prod
-import Mathlib.RingTheory.HopkinsLevitzki
 import Mathlib.RingTheory.Ideal.Cotangent
-import Mathlib.RingTheory.Ideal.Quotient.Noetherian
-import Mathlib.RingTheory.Length
-import Mathlib.RingTheory.LocalRing.Quotient
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.Tactic.Group
 import Theorems.Thm_GaloisRepAdic_det_eq_one_of_mem_inertiaSubgroupIn
 import Theorems.Thm_ValuationSubring_mem_inertiaSubgroupIn_pointwise_smul_iff
 import Theorems.Thm_GaloisRep_DeformationRingData_exists_algHom_comp_eq_of_isOfType
-import P2M.Util
 namespace P2MW.S_GaloisRep_DeformationRingData_forall_apply_eq_zero_of_forall_toCotangent_trace
 
 set_option autoImplicit false

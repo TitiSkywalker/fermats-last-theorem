@@ -1,5 +1,15 @@
-import Mathlib.Algebra.Module.Submodule.Basic
-import Mathlib.Algebra.Group.Subgroup.Basic
+import Lean.Elab.Tactic.Ext
+import Lean.Elab.Tactic.SolveByElim
+import Mathlib.Algebra.Field.Defs
+import Mathlib.Algebra.Group.Subgroup.Defs
+import Mathlib.Algebra.Module.Defs
+import Mathlib.Data.Finset.Attr
+import Mathlib.Algebra.Group.Submonoid.Defs
+import Mathlib.Algebra.GroupWithZero.Action.Defs
+import Mathlib.Algebra.Ring.Defs
+import Mathlib.Data.Rat.Init
+import Mathlib.Data.Set.Inclusion
+import Mathlib.Tactic.Common
 
 namespace ModularCurve
 

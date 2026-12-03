@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_XHOperators
 import Definitions.Def_ModularCurve_HeckeOperatorTotal
-import Definitions.Def_ModularCurve_ArithmeticGalois
 import Definitions.Def_AlgebraicCurve_Pic0Congr
 import P2M.Util
 import P2M.Sol.S_ModularCurve_pic0Congr_jH_top_jZero_galois_hecke_diamond_compat

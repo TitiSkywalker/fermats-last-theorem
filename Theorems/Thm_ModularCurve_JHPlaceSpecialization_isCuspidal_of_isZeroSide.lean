@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JHNeronObjectAtP
 import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import P2M.Util
 import P2M.Sol.S_ModularCurve_JHPlaceSpecialization_isCuspidal_of_isZeroSide
 
 set_option autoImplicit false

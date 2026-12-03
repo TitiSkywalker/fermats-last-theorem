@@ -2,20 +2,20 @@ import P2M.Sol.S_AddChar_exists_continuousLinearMap_fourierChar_eq
 import P2M.Sol.S_NumberField_mixedEmbedding_traceForm_mixedSpace_nondegenerate
 import P2M.Sol.S_NumberField_mixedEmbedding_coe_dualSubmodule_flip_traceForm_idealLattice
 import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.AlgebraicGeometry.AffineScheme
+import Mathlib.Analysis.Normed.Unbundled.AlgebraNorm
+import Mathlib.Data.FinEnum
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.PiTensorProduct
 import Theorems.Thm_NumberField_AdelicBox_exists_ne_zero_forall_addChar_mul_eq_one
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Mathlib.NumberTheory.NumberField.AdeleRing
-import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
-import Mathlib.RingTheory.DedekindDomain.Different
-import Mathlib.LinearAlgebra.BilinearForm.DualLattice
-import Mathlib.LinearAlgebra.BilinearForm.Properties
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Analysis.Complex.Circle
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.Analysis.Fourier.FourierTransform
-import P2M.Util
 namespace P2MW.S_NumberField_AdelicFourier_exists_ne_zero_apply_eq_fourierChar_trace_of_isGlobalAddChar
 
 set_option autoImplicit false

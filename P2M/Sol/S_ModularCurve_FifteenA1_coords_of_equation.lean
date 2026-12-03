@@ -1,25 +1,15 @@
 import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.NormNum.Prime
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.Algebra.Algebra.Rat
 import Definitions.Def_EllipticCurve_FifteenA1
 import P2M.Sol.S_WeierstrassCurve_card_dvd_card_reduction_of_nsmul_eq_zero
+import Mathlib.Order.Category.Semilat
+import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
 import Theorems.Thm_ModularCurve_FifteenA1_selmerBound
-import Theorems.Thm_ModularCurve_FifteenA1_deltaPairHom
 import Theorems.Thm_ModularCurve_FifteenA1_secondDescentInput
 import P2M.Sol.S_WeierstrassCurve_Affine_Point_addGroup_fg_of_finiteIndex
 import Mathlib.GroupTheory.FiniteAbelian.Basic
-import Mathlib.GroupTheory.Index
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.GroupTheory.Torsion
-import P2M.Util
-import Mathlib
 
 namespace P2MW.S_ModularCurve_FifteenA1_coords_of_equation
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly

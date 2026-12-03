@@ -1,6 +1,5 @@
 import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_ideal_comap_of_le
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_comap_ofIdealTop
 

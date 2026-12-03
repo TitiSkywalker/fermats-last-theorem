@@ -1,9 +1,8 @@
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
 import Theorems.Thm_IntermediateField_exists_normal_isUnramifiedOutside_of_le
-import P2M.Util
 namespace P2MW.S_groupCohomology_exists_isLevelConstant_three_eq_comp_add_d_of_shortExact
 
 set_option autoImplicit false

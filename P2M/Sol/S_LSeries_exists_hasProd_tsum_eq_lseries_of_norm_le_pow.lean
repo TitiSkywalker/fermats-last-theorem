@@ -1,7 +1,5 @@
 import Mathlib.NumberTheory.LSeries.Convergence
 import Mathlib.NumberTheory.EulerProduct.Basic
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Data.Nat.Factorization.Induction
 import P2M.Util
 
 namespace P2MW.S_LSeries_exists_hasProd_tsum_eq_lseries_of_norm_le_pow

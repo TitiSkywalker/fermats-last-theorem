@@ -1,17 +1,27 @@
 import Mathlib.RingTheory.Nakayama
 import Mathlib.RingTheory.LocalRing.RingHom.Basic
 import Mathlib.Algebra.Module.Projective
-import Mathlib.RingTheory.Noetherian.Basic
+import Mathlib.RingTheory.Noetherian.Defs
+import Mathlib.Algebra.Algebra.Pi
+import Mathlib.Order.Filter.AtTopBot.Basic
 import P2M.Util
-import Mathlib.RingTheory.Ideal.Cotangent
-import Mathlib.RingTheory.Length
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.MvPowerSeries.Basic
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Defs
-import Mathlib.RingTheory.TensorProduct.Basic
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Rat.Floor
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
+import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+import Mathlib.Algebra.Order.Round
+import Mathlib.Data.Nat.Cast.Field
+import Mathlib.Data.Nat.Factorization.Basic
+import Mathlib.Data.Nat.Factorization.Induction
+import Mathlib.Data.Nat.Periodic
+import Mathlib.Algebra.Star.StarAlgHom
+import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Mathlib.Algebra.Star.StarRingHom
+import Mathlib.RingTheory.Valuation.Basic
+import Mathlib.Algebra.Order.GroupWithZero.Range
+import Mathlib.Algebra.Ring.Torsion
 
 namespace P2MW.S_AlgHom_injective_of_surjective_of_ker_le_map_maximalIdeal
 

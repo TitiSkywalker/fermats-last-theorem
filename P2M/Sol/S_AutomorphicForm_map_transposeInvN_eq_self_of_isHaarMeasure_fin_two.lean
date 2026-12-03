@@ -1,5 +1,16 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Normed.Field.Instances
+import Mathlib.MeasureTheory.Category.MeasCat
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.Topology.Category.LightProfinite.Basic
+import Mathlib.Topology.Category.TopCat.Monoidal
+import Mathlib.Topology.Connected.Separation
 import Mathlib
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+import Definitions.Def_LanglandsTunnell_TateLocalZeta
+import Definitions.Def_AutomorphicForm_AdelicLsXi
+import Definitions.Def_AutomorphicForm_ConstantTerm
+import Definitions.Def_NumberField_AdelicLevel
 import Definitions.Def_AutomorphicForm_SmoothingKernel
 import Definitions.Def_AutomorphicForm_LocalOrbitalBase
 import P2M.Util

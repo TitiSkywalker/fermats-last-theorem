@@ -1,7 +1,9 @@
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.RingTheory.WittVector.Isocrystal
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
 import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_basicOpen_sections_free_of_isIntegral
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_forall_pushforward_of_isIntegral
 
 set_option autoImplicit false

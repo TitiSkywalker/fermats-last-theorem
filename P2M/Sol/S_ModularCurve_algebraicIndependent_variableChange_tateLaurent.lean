@@ -1,10 +1,29 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.EllipticCurve.IsomOfJ
+import Mathlib.AlgebraicGeometry.EllipticCurve.ModelsWithJ
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.Normed.Unbundled.AlgebraNorm
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.GroupTheory.MonoidLocalization.Order
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_TateFormal
-import Definitions.Def_ModularCurve_JqCoeff
 import Definitions.Def_WeierstrassCurve_Generic
 import Theorems.Thm_ModularCurve_j_tateLaurent
 import Theorems.Thm_ModularCurve_transcendental_jqModC
-import P2M.Util
 namespace P2MW.S_ModularCurve_algebraicIndependent_variableChange_tateLaurent
 
 set_option autoImplicit false

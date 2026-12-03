@@ -1,10 +1,14 @@
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.Order.Category.Semilat
+import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import Mathlib
 import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_GaloisRep_Residual
 import Theorems.Thm_ValuationSubring_smul_eq_pow_of_isFrobeniusAt_of_pow_eq_one
 import Theorems.Thm_ValuationSubring_smul_eq_self_of_mem_inertiaSubgroupIn_of_pow_eq_one
-import P2M.Util
 namespace P2MW.S_GaloisRep_exists_galoisRep_trace_eq_add_mul_of_unitsHom
 
 set_option autoImplicit false

@@ -1,8 +1,8 @@
 import Mathlib.RingTheory.Etale.Field
-import Mathlib.FieldTheory.Perfect
 import Mathlib.RingTheory.HopfAlgebra.Basic
 import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
-import P2M.Util
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 
 namespace P2MW.S_HopfAlgebra_algebra_etale_of_module_finite_of_charZero
 

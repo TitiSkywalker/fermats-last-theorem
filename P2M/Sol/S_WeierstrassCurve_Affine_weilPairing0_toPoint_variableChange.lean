@@ -1,3 +1,10 @@
+import Mathlib.Algebra.BrauerGroup.Defs
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.GroupTheory.MonoidLocalization.Order
+import Mathlib.ModelTheory.Graph
+import Mathlib.Topology.Algebra.Localization
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_ModularCurve_KatzLevelP
 import Definitions.Def_ModularCurve_LevelRelabelling
@@ -5,7 +12,6 @@ import Definitions.Def_EllipticCurve_WeilPairingFun
 import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
 import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
 import P2M.Sol.S_WeierstrassCurve_Affine_CoordinateRing_isUnit_iff_eq_algebraMap
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_Affine_weilPairing0_toPoint_variableChange
 
 set_option autoImplicit false

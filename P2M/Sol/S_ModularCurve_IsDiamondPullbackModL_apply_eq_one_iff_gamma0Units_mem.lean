@@ -1,8 +1,12 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Order.Category.Semilat
 import Mathlib
 import Definitions.Def_ModularCurve_XH
 import Definitions.Def_ModularCurve_XHDiamondModL
 import Theorems.Thm_ModularForm_exists_gamma1_weight_four_isIntegralQExp_partialDivisorSum_slash_eq
-import P2M.Util
 namespace P2MW.S_ModularCurve_IsDiamondPullbackModL_apply_eq_one_iff_gamma0Units_mem
 
 set_option autoImplicit false

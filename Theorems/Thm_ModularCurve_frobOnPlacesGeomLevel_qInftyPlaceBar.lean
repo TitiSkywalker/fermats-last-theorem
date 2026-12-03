@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
 import Definitions.Def_ModularCurve_QAdicPlace
-import P2M.Util
 import P2M.Sol.S_ModularCurve_frobOnPlacesGeomLevel_qInftyPlaceBar
 
 open ModularCurve AlgebraicCurve

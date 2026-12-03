@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Divisibility.Finite
 import Mathlib
 import Definitions.Def_M4aHerbrand_SIdeleClassGroup
 import Definitions.Def_M4aHerbrand_GenuineDescent
@@ -5,7 +6,6 @@ import Definitions.Def_NumberField_PlaceDecompositionAction
 import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
 import Definitions.Def_NormIndex_AdmissibleExpOfDegree
 import Theorems.Thm_HeckeCharacter_archSign_unitsMap_algebraMap_mul_iff
-import P2M.Util
 namespace P2MW.S_M4aHerbrand_finprod_idelicArtinMap_idelesTrivialOn_eq_one_of_totallyPositive
 set_option autoImplicit false
 open NumberField IsDedekindDomain M4aHerbrand M4aHerbrand.GenuineDescent HeckeCharacter LanglandsTunnell.P2.Artin

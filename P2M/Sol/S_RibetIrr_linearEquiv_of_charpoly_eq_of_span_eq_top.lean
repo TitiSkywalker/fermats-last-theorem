@@ -1,11 +1,6 @@
 import P2M.Sol.S_Representation_exists_linearEquiv_of_span_range_eq_top_of_trace_eq_of_isLocalRing
 import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import P2M.Util
-import Mathlib.LinearAlgebra.Charpoly.Basic
-import Mathlib.LinearAlgebra.Span.Basic
 
 namespace P2MW.S_RibetIrr_linearEquiv_of_charpoly_eq_of_span_eq_top
 

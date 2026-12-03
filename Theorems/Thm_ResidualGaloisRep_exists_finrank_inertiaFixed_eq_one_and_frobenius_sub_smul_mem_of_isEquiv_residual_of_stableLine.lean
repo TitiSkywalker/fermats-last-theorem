@@ -2,7 +2,6 @@ import Definitions.Def_GaloisRep_Residual
 import Definitions.Def_GaloisRep_ResidualEquiv
 import Definitions.Def_GaloisRep_Adic
 import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
 import P2M.Util
 import P2M.Sol.S_ResidualGaloisRep_exists_finrank_inertiaFixed_eq_one_and_frobenius_sub_smul_mem_of_isEquiv_residual_of_stableLine
 

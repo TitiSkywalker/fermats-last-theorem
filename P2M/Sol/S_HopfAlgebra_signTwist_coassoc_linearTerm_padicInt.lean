@@ -1,7 +1,17 @@
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.ModelTheory.Order
+import Mathlib.NumberTheory.Padics.PadicIntegers
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.Coalgebra.CoassocSimps
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
-import P2M.Sol.S_HopfAlgebra_antipode_antipode
-import Theorems.Thm_HopfAlgebra_map_antipode_comul_of_isCocomm
 import P2M.Util
+import Theorems.Thm_HopfAlgebra_map_antipode_comul_of_isCocomm
 
 namespace P2MW.S_HopfAlgebra_signTwist_coassoc_linearTerm_padicInt
 

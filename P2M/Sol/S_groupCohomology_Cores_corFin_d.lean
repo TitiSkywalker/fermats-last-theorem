@@ -1,3 +1,4 @@
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
 import Mathlib
 import Definitions.Def_GroupCohomology_CorestrictionFin
 import P2M.Util

@@ -4,7 +4,6 @@ import Definitions.Def_MvFormalGroup_PointsV2
 import Definitions.Def_Dieudonne_FontaineFunctor
 import Theorems.Thm_MvFormalGroup_adicEval_add_sub_adicEval_sub_sum_mul_mem_span_sq
 import P2M.Sol.S_add_two_mul_pow_two_pow_eq
-import P2M.Util
 namespace P2MW.S_Deformation_PLoc_wPartialSum_adicEval_add_sub_sub_algebraMap_mul_add_mem_powSub_two
 
 set_option autoImplicit false

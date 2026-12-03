@@ -1,3 +1,5 @@
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
 import Mathlib
 import Definitions.Def_HopfAlgebra_CartierDual
 import Definitions.Def_PDivisibleGroup_Basic

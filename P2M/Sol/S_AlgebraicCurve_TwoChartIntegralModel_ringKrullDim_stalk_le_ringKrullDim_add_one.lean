@@ -1,9 +1,9 @@
+import Mathlib.RingTheory.KrullDimension.Polynomial
 import Mathlib
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 import P2M.Sol.S_ringKrullDim_le_of_ringHom_isIntegral
 import P2M.Sol.S_AlgebraicGeometry_IsAffineOpen_ringKrullDim_stalk_le
 import P2M.Sol.S_AlgebraicGeometry_IsOpenImmersion_ringKrullDim_stalk_eq
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_ringKrullDim_stalk_le_ringKrullDim_add_one
 
 set_option autoImplicit false

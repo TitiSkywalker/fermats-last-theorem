@@ -1,3 +1,5 @@
+import Mathlib.Algebra.Field.Shrink
+import Mathlib.CategoryTheory.SmallObject.Construction
 import Mathlib
 import Definitions.Def_M4aHerbrand_IdeleClassVocab
 import Definitions.Def_M4aHerbrand_GenuineDescent
@@ -10,7 +12,6 @@ import Theorems.Thm_NumberField_ArchIdele_card_tateH0_obj_eq_prod_and_subsinglet
 import Theorems.Thm_NumberField_InfPlaceDecomp_card_over_mul_card_decomp_above
 import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_fst_apply
 import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
-import P2M.Util
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_M4aHerbrand_infiniteIdeleFibre_tateCard_eq_localDegreeProd

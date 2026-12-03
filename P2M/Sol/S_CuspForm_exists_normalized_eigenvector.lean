@@ -1,4 +1,11 @@
 import Definitions.Def_FLTPrelim_Modularity
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Analysis.Complex.UnitDisc.Basic
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
+import Mathlib.NumberTheory.Pell
+import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+import Mathlib.Tactic.ENatToNat
 import Definitions.Def_ModularForm_HeckeOperatorForms
 import P2M.Sol.S_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
 import P2M.Sol.S_CuspForm_finiteDimensional_cuspForm
@@ -8,7 +15,6 @@ import Theorems.Thm_CuspForm_heckeULin_comm
 import Theorems.Thm_ModularFormClass_qCoeff_heckeT
 import Theorems.Thm_ModularFormClass_qCoeff_heckeU
 import Theorems.Thm_CuspForm_qCoeff_zero
-import P2M.Util
 namespace P2MW.S_CuspForm_exists_normalized_eigenvector
 
 set_option autoImplicit false

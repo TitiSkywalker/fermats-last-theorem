@@ -1,14 +1,6 @@
 import Definitions.Def_CuspForm_ModPForms
 import Definitions.Def_SwdAlgebra
 import P2M.Sol.S_ModularForm_exists_gamma0_coe_eq_serreDerivative
-import Mathlib.NumberTheory.ModularForms.Derivative
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Transform
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.MDifferentiable
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import Mathlib.Analysis.Complex.UpperHalfPlane.Exp
-import Mathlib.Analysis.Complex.TaylorSeries
-import Mathlib.Analysis.Calculus.Deriv.Shift
-import P2M.Util
 namespace P2MW.S_ModPForms_smul_thetaPS_sub_smul_mem_modPMod_add_two
 
 set_option autoImplicit false

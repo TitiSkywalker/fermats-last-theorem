@@ -1,4 +1,14 @@
-import Definitions.Def_ModularCurve_FullLevelJacobian
+import Definitions.Def_CohCarrier_Level
+import Definitions.Def_ModularCurve_X1
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Definitions.Def_ModularCurve_ArithmeticGalois
+import Mathlib
 
 set_option autoImplicit false
 

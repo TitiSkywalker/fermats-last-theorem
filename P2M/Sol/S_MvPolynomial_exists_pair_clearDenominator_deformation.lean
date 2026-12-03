@@ -1,11 +1,21 @@
-import Mathlib.RingTheory.MvPolynomial.Basic
+import Mathlib.SetTheory.Ordinal.Basic
+import Mathlib.Algebra.CharP.Defs
+import Mathlib.Algebra.MonoidAlgebra.Degree
+import Mathlib.Algebra.MvPolynomial.Basic
+import Mathlib.Algebra.Order.Monoid.Basic
+import Mathlib.Algebra.Order.Nonneg.Module
+import Mathlib.Data.Nat.Log
+import Mathlib.Data.Set.Finite.Lemmas
+import Mathlib.LinearAlgebra.Isomorphisms
+import Mathlib.LinearAlgebra.Matrix.StdBasis
+import Mathlib.Order.IsNormal
+import Mathlib.RingTheory.Ideal.Span
 import Mathlib.Algebra.MvPolynomial.Eval
 import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Algebra.Polynomial.AlgebraMap
 import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Data.Complex.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.RingTheory.Polynomial.Basic
 import P2M.Util
 
 namespace P2MW.S_MvPolynomial_exists_pair_clearDenominator_deformation

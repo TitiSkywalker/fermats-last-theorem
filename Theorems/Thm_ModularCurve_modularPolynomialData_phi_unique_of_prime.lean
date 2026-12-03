@@ -1,5 +1,5 @@
 import Mathlib
-import Definitions.Def_ModularCurve_KroneckerTransport
+import Definitions.Def_ModularCurve_X0
 import P2M.Util
 import P2M.Sol.S_ModularCurve_modularPolynomialData_phi_unique_of_prime
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA

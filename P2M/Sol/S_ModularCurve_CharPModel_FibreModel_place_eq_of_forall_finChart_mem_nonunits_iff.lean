@@ -1,9 +1,22 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.Data.Num.Lemmas
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.Valuation.LocalSubring
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
-import Definitions.Def_ModularCurve_SpecializationMap
+import Definitions.Def_ModularCurve_FibreModel
+import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+import Definitions.Def_ModularCurve_JqCoeff
+import Definitions.Def_ModularCurve_PhiGen
+import P2M.Util
 import Theorems.Thm_ModularCurve_transcendental_jqModC
 import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_separable_phi_map
 import Theorems.Thm_ModularCurve_finiteDimensional_and_isSeparable_adjoin_jGeomGen_of_isSeparable_jqNModC
-import P2M.Util
 namespace P2MW.S_ModularCurve_CharPModel_FibreModel_place_eq_of_forall_finChart_mem_nonunits_iff
 
 set_option autoImplicit false

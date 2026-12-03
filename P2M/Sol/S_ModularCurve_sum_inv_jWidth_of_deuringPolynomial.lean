@@ -1,3 +1,5 @@
+import Mathlib.Data.Int.Star
+import Mathlib.Data.Rat.Star
 import Mathlib
 import Definitions.Def_Polynomial_DeuringPolynomial
 import Definitions.Def_ModularCurve_LegendreJ
@@ -9,7 +11,6 @@ import Theorems.Thm_Polynomial_eval_one_sub_deuringPolynomial_map
 import Theorems.Thm_Polynomial_pow_mul_eval_inv_deuringPolynomial_map
 import Theorems.Thm_ModularCurve_legendreJ_eq_legendreJ_iff
 import Theorems.Thm_ModularCurve_card_orbit_mul_jWidth
-import P2M.Util
 namespace P2MW.S_ModularCurve_sum_inv_jWidth_of_deuringPolynomial
 
 set_option autoImplicit false

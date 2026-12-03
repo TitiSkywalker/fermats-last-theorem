@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodOf
-import P2M.Util
 import P2M.Sol.S_ModularCurve_periodAlongOf_smul_sub_periodAlongOf_eq_periodOf
 
 set_option autoImplicit false

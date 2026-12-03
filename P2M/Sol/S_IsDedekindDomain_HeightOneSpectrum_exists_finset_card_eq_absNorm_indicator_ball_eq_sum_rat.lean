@@ -1,6 +1,7 @@
+import Mathlib.Data.Int.Star
 import Mathlib
 import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_natCard_adicCompletionIntegers_quot_span_eq_absNorm
-import P2M.Util
+import Definitions.Def_NumberField_AdelicLevel
 namespace P2MW.S_IsDedekindDomain_HeightOneSpectrum_exists_finset_card_eq_absNorm_indicator_ball_eq_sum_rat
 
 set_option autoImplicit false

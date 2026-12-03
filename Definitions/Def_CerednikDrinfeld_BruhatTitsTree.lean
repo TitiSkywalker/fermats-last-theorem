@@ -1,6 +1,5 @@
 import Definitions.Def_LatticeTreeOrbital
 import Definitions.Def_CerednikDrinfeld_MumfordPeriod
-import Mathlib.Combinatorics.SimpleGraph.Basic
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Projective
 
 set_option autoImplicit false

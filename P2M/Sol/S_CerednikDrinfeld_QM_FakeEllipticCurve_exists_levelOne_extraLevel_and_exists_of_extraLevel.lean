@@ -1,4 +1,5 @@
 import Definitions.Def_CerednikDrinfeld_QMModuliProps
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
 import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_levelOne_extraLevel_and_exists_of_extraLevel
 

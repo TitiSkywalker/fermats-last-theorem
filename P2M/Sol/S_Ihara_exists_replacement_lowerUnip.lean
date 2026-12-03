@@ -1,6 +1,4 @@
 import Definitions.Def_IharaMennickeCarrier
-import Mathlib.Data.ZMod.Basic
-import Mathlib.GroupTheory.Archimedean
 import P2M.Util
 namespace P2MW.S_Ihara_exists_replacement_lowerUnip
 

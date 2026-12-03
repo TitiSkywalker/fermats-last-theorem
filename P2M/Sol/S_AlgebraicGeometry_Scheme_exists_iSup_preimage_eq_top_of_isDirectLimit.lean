@@ -1,9 +1,13 @@
+import Mathlib.AlgebraicGeometry.Artinian
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Order.Category.CompleteLat
+import Mathlib.Topology.Category.Compactum
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_Mathlib_Algebra_IsDirectLimit
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
 import Theorems.Thm_AlgebraicGeometry_exists_algEquiv_sections_pullback_fst_preimage_tensor_of_isAffineOpen
 import Theorems.Thm_Algebra_TensorProduct_isDirectLimit_map_of_isDirectLimit
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_iSup_preimage_eq_top_of_isDirectLimit
 
 set_option autoImplicit false

@@ -1,6 +1,8 @@
 import Definitions.Def_ModularCurve_ResidualRealization
 import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_FLTPrelim_ModularRep
+import Definitions.Def_FLTPrelim_Modularity
+import Mathlib.Data.Finite.Card
+import Mathlib.NumberTheory.ModularForms.QExpansion
 
 set_option autoImplicit false
 

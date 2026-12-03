@@ -1,4 +1,5 @@
 import Definitions.Def_AlgebraicCurve_SemistableCharts
+import Mathlib.Algebra.Order.Quantale
 import P2M.Util
 namespace P2MW.S_AlgebraicCurve_Annulus_abv_evalAt_lt_one_of_isAttached_of_ord_residue_pos
 

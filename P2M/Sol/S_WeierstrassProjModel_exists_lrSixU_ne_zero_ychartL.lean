@@ -1,6 +1,5 @@
 import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
 import Theorems.Thm_WeierstrassProjModel_kw_lrSixU_addZ_ne_zero_ychartL
-import P2M.Util
 namespace P2MW.S_WeierstrassProjModel_exists_lrSixU_ne_zero_ychartL
 
 set_option autoImplicit false

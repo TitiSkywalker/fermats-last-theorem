@@ -1,7 +1,6 @@
 import Definitions.Def_ExtEndgame_ProductionDatum
 import Definitions.Def_GroupCohomology_ContinuousH2
 import Theorems.Thm_exists_finiteDimensional_comap_localGaloisToGlobal_iff
-import P2M.Util
 namespace P2MW.S_groupCohomology_isLevelConstant1_primeLocalToGlobal_iff
 
 set_option autoImplicit false

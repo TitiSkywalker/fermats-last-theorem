@@ -1,12 +1,13 @@
 import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
-import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
-import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
-import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
-import Mathlib.AlgebraicGeometry.Noetherian
-import Mathlib.AlgebraicGeometry.RationalMap
-import Mathlib.AlgebraicGeometry.Morphisms.Proper
-import Mathlib.RingTheory.TensorProduct.Basic
+import Mathlib.Data.NNReal.Defs
+import Mathlib.NumberTheory.NumberField.Basic
+import Mathlib.RingTheory.Extension.Generators
+import Mathlib.Topology.Algebra.OpenSubgroup
+import Mathlib.Algebra.Algebra.Rat
+import Mathlib.Algebra.CharZero.AddMonoidHom
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Mathlib.RingTheory.DedekindDomain.IntegralClosure
+import Mathlib.RingTheory.Extension.Basic
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_ChowDatumProj_nonempty_of
 

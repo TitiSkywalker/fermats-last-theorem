@@ -1,13 +1,8 @@
 import Mathlib.FieldTheory.RatFunc.AsPolynomial
 import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.Algebra.Polynomial.Degree.Lemmas
 import Definitions.Def_EllipticCurve_RubinSilverbergFamily
 import Theorems.Thm_RubinSilverberg_rsMember_Psi3_eval_ne_zero
-import Theorems.Thm_RubinSilverberg_IsKleinDatum_kleinH_ne_zero
-import Theorems.Thm_RubinSilverberg_IsKleinDatum_kleinT_ne_zero
-import P2M.Util
 namespace P2MW.S_RubinSilverberg_Psi3_eval_ne_zero_of_rsFamily
 
 open Polynomial RubinSilverberg

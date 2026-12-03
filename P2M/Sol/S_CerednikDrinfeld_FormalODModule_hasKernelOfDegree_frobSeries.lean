@@ -1,9 +1,9 @@
+import Mathlib.Algebra.Ring.IsFormallyReal
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
 import Theorems.Thm_CerednikDrinfeld_FormalODModule_finite_and_projective_kerAlgebra_of_X_pow_mem
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_frobSeries
 attribute [-instance] instTopologicallyFGOfFiniteType
 

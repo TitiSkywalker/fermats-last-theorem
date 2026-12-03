@@ -1,12 +1,6 @@
 import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
-import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.Algebra.Polynomial.FieldDivision
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Algebra.Polynomial.Splits
 import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Tactic.LinearCombination
 import P2M.Util
 
 namespace P2MW.S_WeierstrassCurve_Affine_Point_card_ker_eq_max_natDegree

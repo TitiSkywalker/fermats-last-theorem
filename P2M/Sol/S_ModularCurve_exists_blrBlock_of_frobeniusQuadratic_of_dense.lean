@@ -3,7 +3,6 @@ import Definitions.Def_HeckeGalois_EichlerShimura
 import Definitions.Def_GaloisRep_FrobeniusPowerDense
 import P2M.Sol.S_BostonLenstraRibet_exists_embedding_of_irreducible_of_odd
 import Theorems.Thm_ModularCurve_cayleyHamilton_forall_of_frobeniusQuadratic_of_dense
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_blrBlock_of_frobeniusQuadratic_of_dense
 
 set_option autoImplicit false

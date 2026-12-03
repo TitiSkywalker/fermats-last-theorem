@@ -1,5 +1,11 @@
+import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.RingTheory.FilteredAlgebra.Basic
+import Mathlib.Tactic.ENatToNat
 import Mathlib
-import Definitions.Def_AlgebraicGeometry_GradedOAlgebraSectionRing
+import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+import Definitions.Def_AlgebraicGeometry_ModulesTensorPow
 
 set_option autoImplicit false
 

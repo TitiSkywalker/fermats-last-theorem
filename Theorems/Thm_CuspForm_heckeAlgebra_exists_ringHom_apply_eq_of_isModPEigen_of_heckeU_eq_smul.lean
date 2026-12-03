@@ -1,7 +1,6 @@
 import Definitions.Def_CuspForm_ModPForms
 import Definitions.Def_CuspForm_HeckeAlgebra
 import Definitions.Def_PowerSeries_FormalHeckeOperators
-import P2M.Util
 import P2M.Sol.S_CuspForm_heckeAlgebra_exists_ringHom_apply_eq_of_isModPEigen_of_heckeU_eq_smul
 set_option autoImplicit false
 open CuspForm ModPForms

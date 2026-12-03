@@ -1,6 +1,7 @@
 import Definitions.Def_AlgebraicCurve_CellDissection
 import P2M.Util
 import P2M.Sol.S_AlgebraicCurve_CellDissection_exists_tree_cotree
+import Definitions.Def_AlgebraicCurve_IsCurveOver
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue
 
 open AlgebraicCurve

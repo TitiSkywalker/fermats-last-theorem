@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Definitions.Def_AlgebraicGeometry_OModulePresheafEulerChar
 import P2M.Util
 import P2M.Sol.S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_le_cechFinrank_and_subsingleton_HSucc_of_isPullback_residueField

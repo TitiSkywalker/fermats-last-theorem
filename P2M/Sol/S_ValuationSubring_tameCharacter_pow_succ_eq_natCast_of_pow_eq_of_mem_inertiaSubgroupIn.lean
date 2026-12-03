@@ -1,12 +1,17 @@
 import Definitions.Def_GaloisRep_TameCharacter
 import Definitions.Def_FLTPrelim_Ramification
 import Theorems.Thm_ValuationSubring_tameCharacter_eq_of_div_mem_of_div_mem
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 import Theorems.Thm_ValuationSubring_tameCharacter_sub_one_eq_natCast
 import Theorems.Thm_ValuationSubring_tameCharacter_pow_left
 import Mathlib.RingTheory.RootsOfUnity.Lemmas
 import Mathlib.RingTheory.RootsOfUnity.CyclotomicUnits
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import P2M.Util
 namespace P2MW.S_ValuationSubring_tameCharacter_pow_succ_eq_natCast_of_pow_eq_of_mem_inertiaSubgroupIn
 attribute [-instance] WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
 attribute [-simp] WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply

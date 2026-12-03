@@ -1,6 +1,14 @@
+import Mathlib.AlgebraicGeometry.AlgClosed.Basic
+import Mathlib.CategoryTheory.GradedObject
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.ModelTheory.Graph
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_isReduced_of_smooth_of_field
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_isIso_of_smooth_of_subsingleton_of_isAlgClosed
 

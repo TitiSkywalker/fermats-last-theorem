@@ -12,9 +12,6 @@ import Definitions.Def_HopfAlgebra_CartierDualMap
 import Definitions.Def_HopfAlgebra_CartierDualInstances
 import Definitions.Def_PDivisibleGroup_Basic
 import Definitions.Def_PDivisibleGroup_Points
-import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
 import P2M.Sol.S_ModularCurve_exists_descent_raynaudQuotient_finPts_jHNeronObjectAtP_of_finPtsWitness
 
 set_option autoImplicit false

@@ -2,8 +2,6 @@ import Definitions.Def_CerednikDrinfeld_MumfordPeriod
 import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 import Definitions.Def_LatticeTreeBaseChange
 import Theorems.Thm_CerednikDrinfeld_BruhatTits_finite_setOf_dist_le
-import Mathlib.Combinatorics.SimpleGraph.Metric
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_BruhatTits_finite_quotEdge_of_finite_quotVert
 
 set_option autoImplicit false

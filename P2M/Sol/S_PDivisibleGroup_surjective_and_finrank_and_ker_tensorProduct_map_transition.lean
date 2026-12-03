@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_PDivisibleGroup_Basic
 import Theorems.Thm_PDivisibleGroup_Hopf_map_id_nsmulAlgHom_eq_nsmulAlgHom_baseChange
-import P2M.Util
 namespace P2MW.S_PDivisibleGroup_surjective_and_finrank_and_ker_tensorProduct_map_transition
 
 set_option autoImplicit false

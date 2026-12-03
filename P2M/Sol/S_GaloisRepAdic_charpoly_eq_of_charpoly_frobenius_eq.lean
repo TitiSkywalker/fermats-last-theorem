@@ -2,11 +2,6 @@ import Definitions.Def_GaloisRep_Adic
 import Theorems.Thm_FrobeniusDensity_statement
 import Theorems.Thm_FrobeniusDensity_exists_frobenius_conj_pow_of_statement
 import P2M.Sol.S_Matrix_trace_pow_eq_of_trace_eq_of_det_eq
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import Mathlib.RingTheory.Filtration
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import P2M.Util
 namespace P2MW.S_GaloisRepAdic_charpoly_eq_of_charpoly_frobenius_eq
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow AlgebraicClosure.Rat.isGalois
 

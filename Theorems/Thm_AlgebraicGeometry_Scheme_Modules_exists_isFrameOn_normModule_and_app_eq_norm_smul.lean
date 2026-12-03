@@ -5,7 +5,6 @@ import Definitions.Def_AlgebraicGeometry_ModulesIhomSections
 import Definitions.Def_AlgebraicGeometry_ModulesDet
 import Definitions.Def_AlgebraicGeometry_ModulesNormModule
 import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_exists_isFrameOn_normModule_and_app_eq_norm_smul
 
 set_option autoImplicit false

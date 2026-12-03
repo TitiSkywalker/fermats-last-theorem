@@ -1,4 +1,5 @@
 import Definitions.Def_CompletionInvariants
+import Mathlib.RingTheory.Invariant.Basic
 import Definitions.Def_SemilocalAdicCompletion
 
 universe u₁ u₂ u₃

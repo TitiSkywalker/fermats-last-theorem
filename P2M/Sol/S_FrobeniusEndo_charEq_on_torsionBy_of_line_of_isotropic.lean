@@ -1,9 +1,5 @@
 import Definitions.Def_EllipticCurve_FrobeniusEndo
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.FieldTheory.Finiteness
 import Theorems.Thm_FrobeniusEndo_trace_det_frob_of_line_of_isotropic
-import P2M.Util
 namespace P2MW.S_FrobeniusEndo_charEq_on_torsionBy_of_line_of_isotropic
 
 p2m_open "WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point FrobeniusEndo P2MW.S_FrobeniusEndo_charEq_on_torsionBy_of_line_of_isotropic.FrobeniusEndo"

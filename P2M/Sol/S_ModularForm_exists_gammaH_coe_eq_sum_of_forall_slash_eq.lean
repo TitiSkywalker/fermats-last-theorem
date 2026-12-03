@@ -1,7 +1,16 @@
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.DirectSum.Internal
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.Data.FinEnum
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.ModelTheory.Basic
+import Mathlib.Probability.Kernel.Defs
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 import Mathlib
 import Definitions.Def_CohCarrier_Level
 import Theorems.Thm_ModularForm_exists_gammaH_coe_eq_of_forall_slash_eq
-import P2M.Util
 namespace P2MW.S_ModularForm_exists_gammaH_coe_eq_sum_of_forall_slash_eq
 
 set_option autoImplicit false

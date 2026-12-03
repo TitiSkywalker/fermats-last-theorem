@@ -1,8 +1,5 @@
 import Definitions.Def_CohCarrier_Inst
 import Definitions.Def_ModularCurve_PeriodMap
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.RingTheory.TensorProduct.Basic
-import Mathlib.RingTheory.PrincipalIdealDomain
 import P2M.Util
 import P2M.Sol.S_CohCarrier_exists_linearEquiv_tensorProduct_H1_tmul_eq_and_heckeTL_baseChange_and_map_parabolicHoms
 

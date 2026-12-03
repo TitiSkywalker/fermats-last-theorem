@@ -1,10 +1,16 @@
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.ModelTheory.Basic
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_Submodule_FiniteAdeleBox
 import Definitions.Def_Submodule_LocalBox
 
 import Theorems.Thm_Submodule_eventually_finiteAdeleEvalAt_mem_localBox
-import P2M.Util
 namespace P2MW.S_Submodule_exists_finset_forall_not_mem_localBox_eq
 
 set_option autoImplicit false

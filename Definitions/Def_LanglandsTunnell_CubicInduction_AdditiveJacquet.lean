@@ -1,6 +1,5 @@
 import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 import Mathlib.RepresentationTheory.Basic
-import Mathlib.Topology.LocallyConstant.Basic
 import Mathlib.Topology.Algebra.Valued.LocallyCompact
 
 set_option autoImplicit false

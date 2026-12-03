@@ -1,4 +1,5 @@
 import Definitions.Def_AutomorphicForm_RationalCentreUnipotentQuotient
+import Mathlib.Algebra.Category.CommBialgCat
 import Definitions.Def_NumberField_AdelicLevel
 
 set_option autoImplicit false

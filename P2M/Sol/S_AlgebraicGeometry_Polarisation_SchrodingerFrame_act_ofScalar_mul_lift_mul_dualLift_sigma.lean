@@ -1,8 +1,8 @@
+import Mathlib.Algebra.Group.Translate
 import Definitions.Def_AlgebraicGeometry_ThetaGroupLaw
 import Definitions.Def_AlgebraicGeometry_ThetaLevelGroup
 import Theorems.Thm_AlgebraicGeometry_Polarisation_ThetaPt_mul_act
 import Theorems.Thm_AlgebraicGeometry_Polarisation_ThetaPt_ofScalar_act
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Polarisation_SchrodingerFrame_act_ofScalar_mul_lift_mul_dualLift_sigma
 
 set_option autoImplicit false

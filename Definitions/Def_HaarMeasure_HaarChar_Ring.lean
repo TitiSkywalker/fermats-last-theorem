@@ -1,3 +1,6 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
 import Mathlib
 import Definitions.Def_Mathlib_IsModuleTopology
 import Definitions.Def_Mathlib_MeasureTheory_Constructions_BorelSpace_RestrictedProduct

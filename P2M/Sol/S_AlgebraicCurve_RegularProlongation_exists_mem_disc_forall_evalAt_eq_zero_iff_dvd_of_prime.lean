@@ -1,11 +1,15 @@
+import Mathlib.Algebra.Divisibility.Finite
+import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
+import Mathlib.Data.Int.Star
+import Mathlib.RingTheory.PiTensorProduct
 import Mathlib
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
+import Definitions.Def_AlgebraicCurve_RegularProlongation
+import Definitions.Def_AlgebraicCurve_SemistableCharts
 import Definitions.Def_AlgebraicCurve_IsCurveOver
 
 import Definitions.Def_AlgebraicCurve_StandardAnnulus
 import Theorems.Thm_AlgebraicCurve_Place_exists_forall_mem_iff_adjoin_sup_of_linearDisjoint
 import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_exists_mem_disc_forall_evalAt_eq_zero_iff_dvd_of_prime
 
 set_option autoImplicit false

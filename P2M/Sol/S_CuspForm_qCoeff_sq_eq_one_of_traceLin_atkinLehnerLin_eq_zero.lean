@@ -1,13 +1,12 @@
 import Mathlib
 import Definitions.Def_CuspForm_AtkinLehnerOperator
 import Definitions.Def_CuspForm_LevelLoweringTrace
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_FLTPrelim_Modularity
+import Theorems.Thm_ModularForm_mdifferentiable_heckeT
+import Theorems.Thm_ModularForm_mdifferentiable_heckeU
 import Definitions.Def_FLTPrelim_ModularRep
 import Theorems.Thm_CuspForm_isNormalizedEigenform_iff_heckeT
 import Theorems.Thm_ModularForm_alSlash_add_heckeU_alSlash_alSlash
 import Theorems.Thm_CuspForm_sq_eq_one_of_atkinLehnerLin_eq_smul
-import P2M.Util
 namespace P2MW.S_CuspForm_qCoeff_sq_eq_one_of_traceLin_atkinLehnerLin_eq_zero
 
 theorem solution {N q : ℕ} [NeZero N]

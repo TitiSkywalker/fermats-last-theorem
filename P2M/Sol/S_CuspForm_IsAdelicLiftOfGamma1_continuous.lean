@@ -2,8 +2,10 @@ import Definitions.Def_CuspForm_PrimitiveFormGamma1
 import Definitions.Def_CuspForm_AdelicLiftGamma1
 import Definitions.Def_CuspForm_AdelicLift
 import Definitions.Def_CuspForm_Newforms
+import Definitions.Def_FreyPackage_LevelRaising
 import Definitions.Def_AutomorphicForm_CuspidalConstituent
 import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
+import Lean
 import P2M.Util
 namespace P2MW.S_CuspForm_IsAdelicLiftOfGamma1_continuous
 

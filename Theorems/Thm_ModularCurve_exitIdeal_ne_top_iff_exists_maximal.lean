@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_SupportTransfer
-import P2M.Util
 import P2M.Sol.S_ModularCurve_exitIdeal_ne_top_iff_exists_maximal
 
 theorem ModularCurve.exitIdeal_ne_top_iff_exists_maximal (N : ℕ) [NeZero N] (W : WeierstrassCurve ℤ) (p : ℕ) :

@@ -1,8 +1,17 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.ModelTheory.Bundled
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.Valuation.LocalSubring
 import Mathlib
 import Definitions.Def_AlgebraicCurve_IsCurveOver
 import Definitions.Def_AlgebraicCurve_AdelicIndex
 import P2M.Sol.S_Algebra_TensorProduct_isField_of_isSeparable_of_forall_isAlgebraic_mem_range
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_exists_algHom_apply_algebraMap_eq_pow_card_of_constantsAreBase
 
 set_option autoImplicit false

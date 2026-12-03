@@ -1,12 +1,13 @@
 import Definitions.Def_FullLevelTate_IsoHom
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import Definitions.Def_GaloisRep_Adic
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_FrobeniusTrace
 import Theorems.Thm_FrobeniusDensity_exists_isFrobeniusAt_conj_mem_of_le_ker
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.Algebra.Lie.Derivation.Basic
+import Mathlib.AlgebraicGeometry.Morphisms.FormallyUnramified
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.RingTheory.AdicCompletion.Noetherian
 import P2M.Sol.S_BostonLenstraRibet_exists_embedding_of_irreducible_of_odd
-import P2M.Util
 namespace P2MW.S_FullLevelTate_Datum_exists_injective_equivariant_of_eigenIsoHom_ne_bot
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal Deep.NTSupply.instNormalRayClassSubgroup NumberField.NormResidueChar.fintype_G NumberField.NormResidueChar.finite_G
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec

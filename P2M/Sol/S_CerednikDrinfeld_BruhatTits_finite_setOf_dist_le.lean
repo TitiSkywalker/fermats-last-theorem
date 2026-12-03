@@ -2,7 +2,6 @@ import Definitions.Def_LatticeTreeBaseChange
 import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 import Theorems.Thm_LT_LatticeTree_Vertex_isWithin_iff_dist_le
 import Theorems.Thm_LT_LatticeTree_finite_setOf_isWithin_and_card_eq
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_BruhatTits_finite_setOf_dist_le
 
 set_option autoImplicit false

@@ -1,8 +1,17 @@
+import Mathlib.Algebra.Azumaya.Defs
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.AlgebraicGeometry.Morphisms.Proper
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.Data.FinEnum
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+import Definitions.Def_AlgebraicGeometry_TwoChartCech
 import P2M.Sol.S_AlgebraicGeometry_finrank_cotangentSpace_eq_of_smoothOfRelativeDimension
 import P2M.Sol.S_Ideal_mapCotangent_bijective_of_isLocalization_atPrime_of_isMaximal
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_exists_finrank_cotangent_chart_eq_of_smoothOfRelativeDimension
 
 set_option autoImplicit false

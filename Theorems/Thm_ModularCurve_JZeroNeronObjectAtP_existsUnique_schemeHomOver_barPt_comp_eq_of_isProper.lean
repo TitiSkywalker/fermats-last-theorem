@@ -1,7 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import P2M.Util
 import P2M.Sol.S_ModularCurve_JZeroNeronObjectAtP_existsUnique_schemeHomOver_barPt_comp_eq_of_isProper
 
 set_option autoImplicit false

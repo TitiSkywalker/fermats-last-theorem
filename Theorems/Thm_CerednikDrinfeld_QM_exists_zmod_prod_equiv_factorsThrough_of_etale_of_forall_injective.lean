@@ -1,5 +1,4 @@
 import Definitions.Def_CerednikDrinfeld_QMModuli
-import Mathlib.AlgebraicGeometry.Morphisms.Etale
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_QM_exists_zmod_prod_equiv_factorsThrough_of_etale_of_forall_injective
 

@@ -1,8 +1,9 @@
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
 import Mathlib
 import Definitions.Def_ModularCurve_CuspSpace
 import Definitions.Def_ModularCurve_GenusNumerics
 import Theorems.Thm_ModularCurve_CuspSpace_card_cuspSpace_eq_cuspCount
-import P2M.Util
 namespace P2MW.S_ModularCurve_natCard_orbitRelQuotient_zpowers_T_gamma0_eq_cuspCount
 
 set_option autoImplicit false

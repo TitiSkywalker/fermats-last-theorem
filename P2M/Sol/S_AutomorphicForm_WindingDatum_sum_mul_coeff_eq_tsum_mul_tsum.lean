@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_AutomorphicForm_WindingDatum
 import Theorems.Thm_AutomorphicForm_WindingDatum_exists_forall_summable_norm_fibreTerm_and_norm_fibreCoeff_le
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_WindingDatum_sum_mul_coeff_eq_tsum_mul_tsum
 
 set_option autoImplicit false

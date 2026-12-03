@@ -1,11 +1,16 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.Algebra.Quandle
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.Category.Semilat
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_Dieudonne_ModpRealization
-import Definitions.Def_MvFormalGroup_TwoCocycle
+import Definitions.Def_MvFormalGroup_BasicV2
 import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
 import Theorems.Thm_MvFormalGroup_nilEval_subst_of_mem
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_apply_apply_mk_eq_apply_mk_subst_of_forall_apply_eq_nilEval
 
 set_option autoImplicit false

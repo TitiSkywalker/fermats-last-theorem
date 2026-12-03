@@ -1,3 +1,10 @@
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.Seq.Defs
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_ComponentGroup
 import Definitions.Def_ModularCurve_CharacterLatticePairings

@@ -2,5 +2,7 @@ import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import P2M.Util
 import P2M.Sol.S_AlgebraicCurve_Place_ord_eq_zero_iff_adicValuation_eq_one
 import Definitions.Def_AlgebraicCurve_RatFuncPlaces
+import Lean
+import Mathlib
 
 open AlgebraicCurve

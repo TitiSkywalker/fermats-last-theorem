@@ -1,6 +1,6 @@
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import P2M.Sol.S_exists_completeOrthogonalIdempotents_mul_eq_pow_mul_of_pow_eq_one_of_forall_isUnit_one_sub_pow
-import P2M.Util
 
 namespace P2MW.S_AddChar_exists_completeOrthogonalIdempotents_forall_mul_eq_pow_mul_of_forall_isUnit_one_sub_pow
 

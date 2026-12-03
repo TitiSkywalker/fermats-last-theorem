@@ -27,6 +27,7 @@ import Definitions.Def_AutomorphicForm_RightConvolution
 import Definitions.Def_AutomorphicForm_TwistedOrbital
 import Definitions.Def_NumberField_AdelicHaar
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_archDerivAt_E_sub_Fm_eq_and_splitTorus_lowering_raising_relations_of_hasArchCharacterAt
 
 set_option autoImplicit false

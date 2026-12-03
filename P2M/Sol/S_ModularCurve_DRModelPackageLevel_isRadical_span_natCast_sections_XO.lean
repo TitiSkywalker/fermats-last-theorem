@@ -1,8 +1,15 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.Topology.Algebra.Ring.Compact
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_ModularCurve_DRModelPackageLevelCrossingFrame
 import Theorems.Thm_ModularCurve_DRModelPackageLevel_isReduced_pullback_toBase_of_isAlgClosed
 import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_comap_ofIdealTop
-import P2M.Util
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_isRadical_span_natCast_sections_XO
 
 set_option autoImplicit false

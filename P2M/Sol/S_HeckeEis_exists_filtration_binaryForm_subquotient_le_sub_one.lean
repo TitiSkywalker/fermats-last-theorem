@@ -1,10 +1,15 @@
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Ring.Subring.Order
+import Mathlib.Data.Nat.Prime.Factorial
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import Definitions.Def_HeckeEis_BinaryFormRep
 import Definitions.Def_Gamma0CoeffCohomology
 import Definitions.Def_Gamma0CoeffCohomologyEigen
 import Theorems.Thm_HeckeEis_exists_binaryForm_eq_mul_of_forall_eval_eq_zero
 import Theorems.Thm_HeckeEis_exists_dividedDeriv_binaryFormRep_eq_det_pow_smul
-import P2M.Util
 namespace P2MW.S_HeckeEis_exists_filtration_binaryForm_subquotient_le_sub_one
 
 set_option autoImplicit false

@@ -1,3 +1,4 @@
+import Mathlib.NumberTheory.ModularForms.NormTrace
 import Mathlib
 import Definitions.Def_HeckeEis_BinaryFormRep
 import Definitions.Def_Gamma0CoeffCohomology
@@ -5,12 +6,9 @@ import Definitions.Def_HeckeEis_EichlerIntegral
 import Theorems.Thm_HeckeEis_IsEichlerIntegral_hasDerivAt_eval_iterate_pderiv
 import Theorems.Thm_HeckeEis_IsEichlerIntegral_isBoundedAtImInfty_eval
 import Theorems.Thm_HeckeEis_IsEichlerIntegral_eq_zero_of_eval_eq_const
-import Theorems.Thm_HeckeEis_jFactor_pow_mul_eval_binaryFormRepSL
 import Theorems.Thm_HeckeEis_exists_isEichlerIntegral_isParabolicCocycle
 import Theorems.Thm_HeckeEis_eichlerShimuraMap_eq_coeffH1parMk
-import Theorems.Thm_HeckeEis_IsEichlerIntegral_slash
 import Theorems.Thm_HeckeEis_existsEichlerShimuraMapLinear
-import P2M.Util
 namespace P2MW.S_HeckeEis_eichlerShimuraMap_injective
 
 set_option autoImplicit false

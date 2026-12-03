@@ -1,3 +1,5 @@
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.RingTheory.MvPowerSeries.Evaluation
 import Mathlib
 import Definitions.Def_HopfAlgebra_HopfKer
 import Definitions.Def_HopfAlgebra_HopfKerHopf
@@ -5,7 +7,6 @@ import Definitions.Def_HopfAlgebra_HopfTower
 import P2M.Sol.S_HopfAlgebra_finrank_quotient_span_pow_prime_eq_pow_finrank_cotangent
 import P2M.Sol.S_HopfAlgebra_finrank_eq_finrank_subalgebra_mul_finrank_quotient_of_isNilpotent
 import P2M.Sol.S_MvPolynomial_finrank_quotient_span_range_X_pow_eq_prod
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_exists_algEquiv_mvPolynomial_quotient_X_pow_of_isNilpotent
 

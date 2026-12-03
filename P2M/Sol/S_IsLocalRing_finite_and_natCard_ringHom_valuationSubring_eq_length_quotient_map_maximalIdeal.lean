@@ -1,7 +1,6 @@
 import Mathlib
 import P2M.Sol.S_ValuationSubring_natCard_algHom_comap_eq_ramificationIdx_mul_inertiaDeg
 import P2M.Sol.S_IsLocalRing_length_quotient_map_maximalIdeal_eq_finsum_ramificationIdx_mul_inertiaDeg
-import P2M.Util
 
 namespace P2MW.S_IsLocalRing_finite_and_natCard_ringHom_valuationSubring_eq_length_quotient_map_maximalIdeal
 

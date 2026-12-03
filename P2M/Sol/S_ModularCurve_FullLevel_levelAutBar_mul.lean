@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_FullLevelJacobian
 import Theorems.Thm_ModularCurve_FullLevel_levelAutInputs_of_not_dvd
-import P2M.Util
 namespace P2MW.S_ModularCurve_FullLevel_levelAutBar_mul
 
 open scoped MatrixGroups

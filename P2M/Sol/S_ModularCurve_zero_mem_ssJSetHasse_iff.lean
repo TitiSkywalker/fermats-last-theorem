@@ -1,7 +1,19 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.EllipticCurve.IsomOfJ
+import Mathlib.AlgebraicGeometry.EllipticCurve.ModelsWithJ
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Data.Num.Lemmas
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_WeierstrassCurve_HasseInvariant
 import Theorems.Thm_WeierstrassCurve_hasseInvariant_variableChange
-import P2M.Util
 namespace P2MW.S_ModularCurve_zero_mem_ssJSetHasse_iff
 
 set_option autoImplicit false

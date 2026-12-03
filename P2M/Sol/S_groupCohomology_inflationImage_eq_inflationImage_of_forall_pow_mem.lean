@@ -1,9 +1,17 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_GroupCohomology_LocallyConstantClasses
 import Theorems.Thm_groupCohomology_mem_inflationImage_iff_exists_cocycles1_apply_eq_zero
 import Theorems.Thm_groupCohomology_inflationImage_antitone
 import P2M.Sol.S_groupCohomology_subsingleton_H1_of_isUnit_card
-import P2M.Util
 namespace P2MW.S_groupCohomology_inflationImage_eq_inflationImage_of_forall_pow_mem
 
 set_option autoImplicit false

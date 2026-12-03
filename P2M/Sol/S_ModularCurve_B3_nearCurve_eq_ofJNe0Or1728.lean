@@ -1,3 +1,5 @@
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Computability.TuringMachine.Computable
 import Mathlib
 import Definitions.Def_ModularCurve_TatePoint
 import Definitions.Def_ModularCurve_SpecialisationVocab

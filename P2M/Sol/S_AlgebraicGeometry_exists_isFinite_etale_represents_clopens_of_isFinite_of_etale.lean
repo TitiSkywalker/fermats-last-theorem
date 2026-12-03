@@ -1,7 +1,15 @@
+import Mathlib.Algebra.Algebra.Subalgebra.Centralizer
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import P2M.Sol.S_Algebra_exists_etale_algHom_equiv_isIdempotentElem_tensorProduct_of_projective
 import P2M.Sol.S_Module_Finite_of_algHom_equiv_isIdempotentElem_tensorProduct_of_etale_of_rankAtStalk_eq
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_exists_isFinite_etale_represents_clopens_of_isFinite_of_etale
 

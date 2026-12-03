@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_GaloisRep_Flat
 import P2M.Sol.S_HopfAlgebra_exists_cocomm_adjoin_nTorsion_quotient_of_normOneTorus_generators
 import P2M.Sol.S_HopfAlgebra_finite_of_normOneTorus_nTorsion_generators_and_points
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_exists_finite_nTorsion_quotient_of_normOneTorus_generators
 

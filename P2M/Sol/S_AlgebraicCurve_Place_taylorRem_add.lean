@@ -1,7 +1,9 @@
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.NumberTheory.Padics.Complex
 import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
 import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
 import Theorems.Thm_AlgebraicCurve_Place_taylorRem_mem_toValuationSubring
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_Place_taylorRem_add
 
 set_option autoImplicit false

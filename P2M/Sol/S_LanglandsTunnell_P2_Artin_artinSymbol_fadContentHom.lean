@@ -1,6 +1,5 @@
 import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
 import Theorems.Thm_HeckeCharacter_raySymbolUnitsHom_fadContentHom
-import P2M.Util
 namespace P2MW.S_LanglandsTunnell_P2_Artin_artinSymbol_fadContentHom
 
 set_option autoImplicit false

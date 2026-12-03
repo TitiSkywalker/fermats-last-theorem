@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_LocalRing_PrincipalUnits
 import Theorems.Thm_IsDiscreteValuationRing_relIndex_principalUnits_succ
-import P2M.Util
 namespace P2MW.S_IsDiscreteValuationRing_relIndex_principalUnits_add
 
 set_option autoImplicit false

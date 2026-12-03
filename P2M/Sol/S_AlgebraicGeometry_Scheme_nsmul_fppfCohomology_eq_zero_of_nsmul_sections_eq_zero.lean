@@ -1,7 +1,6 @@
 import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
-import Mathlib.CategoryTheory.Preadditive.FunctorCategory
-import Mathlib.Algebra.Category.Grp.Preadditive
 import P2M.Util
+import Mathlib.LinearAlgebra.Dual.Lemmas
 namespace P2MW.S_AlgebraicGeometry_Scheme_nsmul_fppfCohomology_eq_zero_of_nsmul_sections_eq_zero
 
 set_option autoImplicit false

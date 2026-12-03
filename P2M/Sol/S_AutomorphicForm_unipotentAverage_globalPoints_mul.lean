@@ -3,6 +3,7 @@ import Definitions.Def_NumberField_AdelicFourier
 import Definitions.Def_NumberField_TateGlobalZeta
 import Definitions.Def_NumberField_AdelicBox
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_unipotentAverage_globalPoints_mul
 
 set_option autoImplicit false

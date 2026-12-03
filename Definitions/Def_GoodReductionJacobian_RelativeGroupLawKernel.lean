@@ -1,5 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Mathlib.AlgebraicGeometry.Pullbacks
 
 set_option autoImplicit false
 noncomputable section

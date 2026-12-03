@@ -1,10 +1,4 @@
 import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import Definitions.Def_GroupCohomology_TateSeam
-import Definitions.Def_GroupCohomology_TateShiftMaps
-import Definitions.Def_GroupCohomology_CochainCup
-import Definitions.Def_GroupCohomology_IsGradedCupProduct
-import Definitions.Def_GroupCohomology_IsTateCupProduct
 import Definitions.Def_GroupCohomology_RelationModule
 import P2M.Util
 import P2M.Sol.S_Rep_relationSeqInt_shortExact

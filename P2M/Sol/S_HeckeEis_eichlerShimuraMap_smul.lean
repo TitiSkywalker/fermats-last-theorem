@@ -5,7 +5,6 @@ import Definitions.Def_HeckeEis_EichlerIntegral
 import Theorems.Thm_HeckeEis_exists_isEichlerIntegral_isParabolicCocycle
 import Theorems.Thm_HeckeEis_eichlerShimuraMap_eq_coeffH1parMk
 import Theorems.Thm_HeckeEis_IsEichlerIntegral_smul
-import P2M.Util
 namespace P2MW.S_HeckeEis_eichlerShimuraMap_smul
 
 set_option autoImplicit false

@@ -5,7 +5,6 @@ import P2M.Sol.S_PresheafOfModules_isMonoidal_inverseImage_W_toPresheaf
 import Definitions.Def_SheafOfModules_MonoidalV2
 import Definitions.Def_AlgebraicGeometry_ModulesTensorPowV2
 import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_isFrameOn_monoidalV2
 
 universe u

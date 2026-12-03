@@ -1,8 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
 import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_XHOperators
-import P2M.Util
 import P2M.Sol.S_ModularCurve_exists_iterate_diamond_eq_self_pic0_fbar
 
 set_option autoImplicit false

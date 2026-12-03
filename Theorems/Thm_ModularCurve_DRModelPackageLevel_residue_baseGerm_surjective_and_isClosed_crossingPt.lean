@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_DRModelPackageLevelCrossingFrame
-import P2M.Util
 import P2M.Sol.S_ModularCurve_DRModelPackageLevel_residue_baseGerm_surjective_and_isClosed_crossingPt
 
 set_option autoImplicit false

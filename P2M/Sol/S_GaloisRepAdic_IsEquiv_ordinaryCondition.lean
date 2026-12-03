@@ -13,6 +13,8 @@ import Mathlib.RingTheory.Ideal.Cotangent
 import Mathlib.RingTheory.Length
 import Theorems.Thm_GaloisRepAdic_ordinaryCondition_of_isEquiv
 import P2M.Util
+import Lean
+import Mathlib
 namespace P2MW.S_GaloisRepAdic_IsEquiv_ordinaryCondition
 
 set_option autoImplicit false

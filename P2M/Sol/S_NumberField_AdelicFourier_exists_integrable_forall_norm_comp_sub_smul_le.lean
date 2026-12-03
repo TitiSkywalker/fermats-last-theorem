@@ -7,6 +7,7 @@ import Definitions.Def_NumberField_AdelicBox
 import Mathlib.Algebra.Module.ZLattice.Summable
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import P2M.Util
+import Lean
 namespace P2MW.S_NumberField_AdelicFourier_exists_integrable_forall_norm_comp_sub_smul_le
 
 set_option autoImplicit false

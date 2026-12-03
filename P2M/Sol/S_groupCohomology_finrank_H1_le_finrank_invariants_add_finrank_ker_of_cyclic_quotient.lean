@@ -1,8 +1,12 @@
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_GroupCohomology_TateTwist
-import P2M.Sol.S_groupCohomology_finrank_H1_eq_finrank_invariants_of_norm_eq_zero
-import P2M.Sol.S_groupCohomology_finrank_H1_add_finrank_range_norm
 import P2M.Util
+import P2M.Sol.S_groupCohomology_finrank_H1_add_finrank_range_norm
 namespace P2MW.S_groupCohomology_finrank_H1_le_finrank_invariants_add_finrank_ker_of_cyclic_quotient
 
 open CategoryTheory Module groupCohomology

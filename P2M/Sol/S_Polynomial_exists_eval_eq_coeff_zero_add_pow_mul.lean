@@ -1,9 +1,9 @@
 import Mathlib.Algebra.Polynomial.Eval.Degree
-import Mathlib.Algebra.Ring.Rat
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Nat.Factorization.Basic
 import P2M.Util
+import Mathlib.Algebra.GroupWithZero.Action.Pointwise.Set
+import Mathlib.Order.BourbakiWitt
+import Mathlib.Order.Closure
 
 namespace P2MW.S_Polynomial_exists_eval_eq_coeff_zero_add_pow_mul
 

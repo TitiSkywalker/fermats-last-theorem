@@ -6,6 +6,7 @@ import Definitions.Def_AutomorphicForm_ConstantTerm
 import Definitions.Def_AutomorphicForm_FactorizableTestFn
 import Definitions.Def_AutomorphicForm_BorelSubgroup
 import P2M.Util
+import Lean
 namespace P2MW.S_NumberField_InfiniteAdeleRing_exists_lintegral_borelSubgroup_eq_mul_lintegral_scalar_diagUnits2_unipotentGL2
 
 set_option autoImplicit false

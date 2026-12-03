@@ -2,8 +2,6 @@ import Mathlib
 import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
 import Definitions.Def_CerednikDrinfeld_QMIsogeny
 import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_hom_comp_eq_apply_nilEval_of_isFormalCoordinates
-import Theorems.Thm_MvFormalGroup_nilEval_subst_of_mem
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_end_forall_nilEval_eq_mapPt_and_mul_eq_natCast_of_isIsogenyPair
 attribute [-instance] MvFormalGroup.Points.instNeg MvFormalGroup.Points.instZero MvFormalGroup.Points.instAdd MvFormalGroup.Points.instAddCommGroup MvFormalGroup.Points.instAddGroup
 attribute [-simp] MvFormalGroup.Points.mk.injEq MvFormalGroup.Points.mk.sizeOf_spec

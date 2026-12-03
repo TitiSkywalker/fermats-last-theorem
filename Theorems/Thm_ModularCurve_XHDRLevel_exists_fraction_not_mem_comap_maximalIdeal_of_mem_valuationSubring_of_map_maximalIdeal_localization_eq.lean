@@ -1,9 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_XH
 import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import P2M.Util
 import P2M.Sol.S_ModularCurve_XHDRLevel_exists_fraction_not_mem_comap_maximalIdeal_of_mem_valuationSubring_of_map_maximalIdeal_localization_eq
 
 set_option autoImplicit false

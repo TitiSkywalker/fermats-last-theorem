@@ -3,7 +3,6 @@ import Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
 import Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule
 import Theorems.Thm_ProjSpaceCech_GradedModule_nonempty_HEquiv_pi
 import Theorems.Thm_ProjSpaceCech_GradedModule_finite_cohomology_FD
-import P2M.Util
 namespace P2MW.S_ProjSpaceCech_GradedModule_finite_cohomology_pi_FD
 
 set_option autoImplicit false

@@ -1,7 +1,19 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.LinearAlgebra.ExteriorPower.Basis
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.Bialgebra.Equiv
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import Theorems.Thm_exteriorPower_map_mulLeft_apply_eq_norm_smul
 import P2M.Sol.S_exteriorPower_range_map_subtype_eq_maximalIdeal_smul_top
-import P2M.Util
 
 namespace P2MW.S_Ideal_span_algebraNorm_eq_of_ker_eq_span_of_isDiscreteValuationRing
 

@@ -1,3 +1,8 @@
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.RingTheory.Trace.Quotient
+import Mathlib.Topology.Category.TopCat.GrothendieckTopology
 import Mathlib
 import Definitions.Def_JacJ1Iface
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
@@ -9,7 +14,6 @@ import Theorems.Thm_IsLocalRing_flat_of_isScalarTower_of_flat_of_flat_quotient_m
 import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_fibre_schemeNsmul_eq_schemeFibreEndo
 import Theorems.Thm_GoodReductionJacobian_abelianSchemePropertyBundle_fibreStr
 import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_flat_schemeNsmul_of_isFinite_of_field
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_flat_schemeNsmul_of_isFinite_of_abelianSchemePropertyBundle
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply

@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
 import P2M.Util
 import P2M.Sol.S_ModularCurve_exists_coe_eq_correspondence_and_mk_eq_heckeOperatorHAlong_mk_and_smul_norm_ne_zero_and_forall_mul_smul_eq_ord
 

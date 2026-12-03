@@ -1,7 +1,11 @@
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.Data.FinEnum
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib
 import P2M.Sol.S_Algebra_IsIntegral_ringKrullDim_le_of_injective
 import P2M.Sol.S_IsLocalRing_maximalIdeal_eq_of_le_sup_sq
-import P2M.Util
 
 namespace P2MW.S_IsLocalRing_isRegularLocalRing_and_ringKrullDim_eq_two_of_finite_of_maximalIdeal_le_span_pair_sup_sq
 

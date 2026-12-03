@@ -1,3 +1,10 @@
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.StructureSheaf
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Combinatorics.SimpleGraph.Extremal.Turan
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.AdicCompletion.Algebra
 import Mathlib
 import Definitions.Def_CohCarrier_Level
 import Definitions.Def_ModularCurve_PeriodMap
@@ -7,7 +14,6 @@ import Theorems.Thm_ModularCurve_CuspSpace_normalFormCriterion
 import Theorems.Thm_ModularCurve_CuspSpace_exists_normalForm
 import Theorems.Thm_CohCarrier_index_GammaHUpper_of_prime
 import P2M.Sol.S_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
-import P2M.Util
 namespace P2MW.S_CohCarrier_heckeT_sub_smul_mem_parabolicHoms_of_forall_modEq_one
 
 set_option autoImplicit false

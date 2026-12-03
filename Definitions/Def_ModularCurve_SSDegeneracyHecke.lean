@@ -1,5 +1,6 @@
 import Definitions.Def_ModularCurve_CharLDegeneracyHecke
 import Definitions.Def_ModularCurve_PlaceWidth
+import Definitions.Def_ModularCurve_SupersingularNodePlaces
 import Definitions.Def_CerednikDrinfeld_Ribbon
 
 set_option autoImplicit false

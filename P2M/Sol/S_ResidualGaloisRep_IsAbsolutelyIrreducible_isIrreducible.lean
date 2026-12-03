@@ -1,8 +1,9 @@
 import Definitions.Def_GaloisRep_Residual
 import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_iff_span_eq_top
 import P2M.Sol.S_Representation_isIrreducible_of_span_range_eq_top
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.RingTheory.Henselian
 import Theorems.Thm_ResidualGaloisRep_isIrreducible_iff_representationIsIrreducible
-import P2M.Util
 namespace P2MW.S_ResidualGaloisRep_IsAbsolutelyIrreducible_isIrreducible
 
 set_option autoImplicit false

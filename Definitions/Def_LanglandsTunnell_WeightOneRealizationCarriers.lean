@@ -1,6 +1,8 @@
 import Mathlib
-import Definitions.Def_LanglandsTunnell_RealizationDictionary
-import Definitions.Def_LanglandsTunnell_TunnellExistenceCarriers
+import Definitions.Def_AutomorphicForm_HeckeEigensystem
+import Definitions.Def_FLTPrelim_Modularity
+import Definitions.Def_LanglandsTunnell_ExplicitLift
+import Definitions.Def_ModularForm_EisensteinChiNegThree
 
 set_option autoImplicit false
 

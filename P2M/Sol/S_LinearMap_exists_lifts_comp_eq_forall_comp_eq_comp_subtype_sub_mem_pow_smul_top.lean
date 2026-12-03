@@ -1,7 +1,12 @@
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Coalgebra.CoassocSimps
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import P2M.Sol.S_LinearMap_exists_forall_exists_mkQ_comp_eq_factor_comp
-import P2M.Sol.S_LinearMap_exists_forall_mem_pow_smul_top_of_range_le_pow_smul
-import P2M.Util
 
 namespace P2MW.S_LinearMap_exists_lifts_comp_eq_forall_comp_eq_comp_subtype_sub_mem_pow_smul_top
 

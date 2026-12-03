@@ -6,7 +6,6 @@ import P2M.Sol.S_ModularCurve_PDPairing_isFreeGroup_Gamma_four
 import Theorems.Thm_ModularCurve_PDPairing_pairZFun_heckeT0_comm
 import Theorems.Thm_ModularCurve_PDPairing_pairZFun_jDeg0_iDeg0
 import Theorems.Thm_HeckeEis_coresHom_eq_transfer
-import P2M.Util
 namespace P2MW.S_LevelRaising_exists_parabolicPairings_perfect_mod_three
 set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 400000

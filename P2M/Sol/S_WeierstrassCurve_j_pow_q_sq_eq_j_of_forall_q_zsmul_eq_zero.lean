@@ -1,10 +1,28 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Quaternion
+import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.FinEnum
+import Mathlib.Data.Int.Star
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.ModelTheory.Order
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.Polynomial.Resultant.Basic
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import P2M.Sol.S_WeierstrassCurve_Affine_Point_zsmul_some_eq_some_div
 import P2M.Sol.S_WeierstrassCurve_Affine_evalEval_psi_sq
 import P2M.Sol.S_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
 import P2M.Sol.S_WeierstrassCurve_Affine_Point_two_smul_some_eq_zero_iff
 import P2M.Sol.S_WeierstrassCurve_Psi2Sq_ne_zero_of_isElliptic
-import P2M.Util
 
 namespace P2MW.S_WeierstrassCurve_j_pow_q_sq_eq_j_of_forall_q_zsmul_eq_zero
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly

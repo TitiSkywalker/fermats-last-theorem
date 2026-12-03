@@ -1,6 +1,5 @@
 import Definitions.Def_AlgebraicCurve_SemistableCharts
 import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_Repartitions
 import Definitions.Def_AlgebraicCurve_RatFuncPlaces
 import P2M.Util
 import P2M.Sol.S_AlgebraicCurve_SemistableCovering_exists_circleCharts_and_bands_width_one_of_discFibres_of_rankOne

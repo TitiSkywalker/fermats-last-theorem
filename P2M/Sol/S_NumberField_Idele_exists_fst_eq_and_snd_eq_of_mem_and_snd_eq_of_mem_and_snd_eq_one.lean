@@ -1,6 +1,7 @@
 import Definitions.Def_NumberField_IdeleProductMeasure
 import Definitions.Def_NumberField_AdelicLevel
 import P2M.Util
+import Lean
 
 namespace P2MW.S_NumberField_Idele_exists_fst_eq_and_snd_eq_of_mem_and_snd_eq_of_mem_and_snd_eq_one
 

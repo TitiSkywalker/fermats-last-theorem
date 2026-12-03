@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import P2M.Util
 import P2M.Sol.S_ModularCurve_exists_mem_zmod_coeffMap_eq_of_coeff_pow_char_eq
 set_option autoImplicit false
 

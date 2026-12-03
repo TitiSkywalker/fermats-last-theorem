@@ -1,4 +1,5 @@
 import Definitions.Def_PolynomialCompletion
+import Mathlib.Topology.Algebra.Algebra
 
 set_option autoImplicit false
 

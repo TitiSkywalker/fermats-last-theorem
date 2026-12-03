@@ -6,6 +6,7 @@ import Definitions.Def_WeierstrassCurve_PointChart
 import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
 import P2M.Util
 import P2M.Sol.S_WeierstrassProjModel_exists_isPointsEval_apply_eq_some_of_eq_comp_zChartInclusion_of_isDomain
+import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
 attribute [-simp] WeierstrassProjModel.kw_lrThird_substHom_X WeierstrassCurve.DrinfeldGlobal.LevelTransport.mk.injEq WeierstrassCurve.DrinfeldGlobal.LevelTransport.mk.sizeOf_spec
 
 set_option autoImplicit false

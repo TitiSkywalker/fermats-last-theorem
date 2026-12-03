@@ -1,3 +1,4 @@
+import Mathlib.Topology.Category.UniformSpace
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
 import P2M.Util

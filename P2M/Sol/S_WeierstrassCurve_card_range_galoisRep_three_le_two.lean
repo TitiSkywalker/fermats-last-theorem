@@ -11,15 +11,20 @@ import Mathlib.NumberTheory.Cyclotomic.Gal
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
 import Definitions.Def_FLTPrelim_Ramification
-import Mathlib.RingTheory.DedekindDomain.Different
 import Mathlib.NumberTheory.RamificationInertia.Basic
-import Mathlib.LinearAlgebra.Projection
-import Mathlib.NumberTheory.NumberField.Discriminant.Different
-import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
-import Mathlib.RingTheory.KrullDimension.Basic
 import Definitions.Def_GaloisRep_Residual
 import Theorems.Thm_WeierstrassCurve_apply_eq_self_of_galoisRep_eq_one_of_pow_eq_one
-import P2M.Util
+import Mathlib.AlgebraicGeometry.Morphisms.FormallyUnramified
+import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Order
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
+import Mathlib.NumberTheory.NumberField.Ideal.Basic
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RepresentationTheory.Maschke
+import Mathlib.RingTheory.Coalgebra.CoassocSimps
+import Mathlib.RingTheory.Valuation.AlgebraInstances
+import Mathlib.RingTheory.WittVector.Isocrystal
 namespace P2MW.S_WeierstrassCurve_card_range_galoisRep_three_le_two
 set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 400000

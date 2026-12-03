@@ -1,4 +1,7 @@
-import Definitions.Def_FLTPrelim_FreyPackage
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import Mathlib.Data.ZMod.Basic
+import Mathlib.RingTheory.Int.Basic
 import Definitions.Def_FLTPrelim_GaloisRep
 
 set_option autoImplicit false

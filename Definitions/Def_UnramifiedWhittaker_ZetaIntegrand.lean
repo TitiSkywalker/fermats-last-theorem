@@ -1,6 +1,8 @@
 import Definitions.Def_AdelicDock_LocalEmbedding
 import Definitions.Def_NumberField_TateGlobalZeta
 import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+import Definitions.Def_AbstractHeckeOperator
+import Definitions.Def_AutomorphicForm_HeckeEigensystem
 import Definitions.Def_NumberField_IdeleBox
 
 set_option autoImplicit false

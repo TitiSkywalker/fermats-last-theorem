@@ -1,5 +1,6 @@
 import Definitions.Def_AutomorphicForm_CuspidalConstituent
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_CuspidalConstituent_eq_of_isCuspConstituent_of_exists_mem_ne_zero
 
 set_option autoImplicit false

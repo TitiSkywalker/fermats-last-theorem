@@ -1,7 +1,9 @@
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.Topology.Algebra.IsUniformGroup.DiscreteSubgroup
 import Definitions.Def_RepTheory_SmoothVectors
 import Definitions.Def_RepTheory_GL2CongruenceSubgroup
 import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_IntegralSubgroupOpen
 import Definitions.Def_LocalLanglands_IntegralSubgroupCompact
 import Definitions.Def_LocalNewvector_CongruenceSubgroupK1
 import Definitions.Def_LocalNewvector_ConductorDatum
@@ -9,7 +11,6 @@ import Definitions.Def_LocalNewvector_CharConductor
 import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
 import Theorems.Thm_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio
 import Theorems.Thm_LocalNewvector_PSCarrier_finrank_fixedSubmodule_padicK1
-import P2M.Util
 namespace P2MW.S_LocalNewvector_PSCarrier_finrank_inf_fixedSubmodule_padicK1_of_stable
 
 set_option Elab.async false

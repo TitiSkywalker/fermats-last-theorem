@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronObjectAtP_NeronExtension
-import P2M.Util
 import P2M.Sol.S_ModularCurve_JZeroNeronObjectAtP_NeronExtension_mem_range_openImm_of_base_ne_closedPoint
 
 set_option autoImplicit false

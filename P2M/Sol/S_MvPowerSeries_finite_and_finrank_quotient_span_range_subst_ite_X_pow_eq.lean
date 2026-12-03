@@ -1,6 +1,12 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Order.Sub.Prod
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib
 import P2M.Sol.S_MvPowerSeries_finite_flat_exists_basis_substAlgHom_of_finite_quotient
-import P2M.Util
 
 namespace P2MW.S_MvPowerSeries_finite_and_finrank_quotient_span_range_subst_ite_X_pow_eq
 attribute [-instance] instTopologicallyFGOfFiniteType

@@ -2,11 +2,6 @@ import Definitions.Def_AlgebraicGeometry_TwoChartCech
 import Definitions.Def_AlgebraicGeometry_CoherentBaseChangeFamily
 import Theorems.Thm_TwoChartCech_exists_fibreH0Family
 import Theorems.Thm_CoherentBaseChange_FibreH0Family_isClosed_setOf_le_h0
-import Mathlib.AlgebraicGeometry.AffineScheme
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.Noetherian.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import P2M.Util
 
 namespace P2MW.S_TwoChartCech_isClosed_setOf_le_finrank_ker_baseChange
 

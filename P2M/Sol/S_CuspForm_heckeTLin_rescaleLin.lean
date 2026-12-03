@@ -1,10 +1,10 @@
 import Definitions.Def_FreyPackage_ModMCarrier_Rescale
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Order.Category.PartOrdEmb
 import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_FLTPrelim_Modularity
 import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
 import Theorems.Thm_ModularFormClass_qCoeff_heckeT
 import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import P2M.Util
 namespace P2MW.S_CuspForm_heckeTLin_rescaleLin
 
 set_option autoImplicit false

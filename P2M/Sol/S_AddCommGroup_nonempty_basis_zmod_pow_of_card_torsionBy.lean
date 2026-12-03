@@ -1,6 +1,6 @@
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import P2M.Sol.S_AddCommGroup_exists_basis_smul_eq_of_card_torsionBy
-import P2M.Util
 namespace P2MW.S_AddCommGroup_nonempty_basis_zmod_pow_of_card_torsionBy
 
 set_option autoImplicit false

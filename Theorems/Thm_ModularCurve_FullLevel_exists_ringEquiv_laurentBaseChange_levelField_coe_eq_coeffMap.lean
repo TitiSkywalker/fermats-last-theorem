@@ -1,7 +1,4 @@
 import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_LaurentCoeff
 import P2M.Util
 import P2M.Sol.S_ModularCurve_FullLevel_exists_ringEquiv_laurentBaseChange_levelField_coe_eq_coeffMap
 

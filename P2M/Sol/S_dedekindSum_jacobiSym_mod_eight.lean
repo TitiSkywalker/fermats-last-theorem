@@ -2,7 +2,6 @@ import Definitions.Def_NumberTheory_DedekindSum
 import Theorems.Thm_dedekindSum_add_dedekindSum
 import Theorems.Thm_exists_intCast_eq_six_mul_dedekindSum
 import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
-import P2M.Util
 namespace P2MW.S_dedekindSum_jacobiSym_mod_eight
 
 set_option autoImplicit false

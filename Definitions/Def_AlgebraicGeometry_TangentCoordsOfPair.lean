@@ -1,3 +1,6 @@
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.LinearAlgebra.Basis.MulOpposite
+import Mathlib.RingTheory.PicardGroup
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation

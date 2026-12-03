@@ -2,7 +2,6 @@ import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
 import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
 import Mathlib.Algebra.Module.ZLattice.Summable
 import P2M.Sol.S_NumberField_Units_exists_forall_abs_sub_mult_mul_log_le
-import P2M.Util
 
 namespace P2MW.S_NumberField_InfinitePlace_exists_sum_prod_inv_one_add_mul_pow_le
 

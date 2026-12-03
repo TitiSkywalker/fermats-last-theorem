@@ -1,6 +1,7 @@
 import Definitions.Def_CohCarrier_Level
 import Mathlib.Algebra.Field.ZMod
 import P2M.Util
+import Mathlib.Data.Fintype.Order
 namespace P2MW.S_CohCarrier_heckeT_iDeg_interchange
 
 set_option autoImplicit false

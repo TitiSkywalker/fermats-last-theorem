@@ -1,5 +1,4 @@
 import Mathlib.GroupTheory.Transfer
-import Mathlib.GroupTheory.QuotientGroup.Basic
 import P2M.Util
 
 namespace P2MW.S_CohCarrier_transfer_transitive

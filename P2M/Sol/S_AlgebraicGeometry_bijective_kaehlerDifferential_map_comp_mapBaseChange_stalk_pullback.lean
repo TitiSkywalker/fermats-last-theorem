@@ -1,7 +1,6 @@
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_exists_ringEquiv_stalk_pullback_localization_tensorProduct_stalk_stalk
 import P2M.Sol.S_KaehlerDifferential_bijective_map_comp_mapBaseChange_of_isLocalization_tensorProduct
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_bijective_kaehlerDifferential_map_comp_mapBaseChange_stalk_pullback
 

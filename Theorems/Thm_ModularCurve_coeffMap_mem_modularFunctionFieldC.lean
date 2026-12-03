@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_LaurentCoeff
 import Definitions.Def_ModularCurve_JqCoeff
-import Mathlib.RingTheory.Valuation.ValuationRing
 import P2M.Util
 import P2M.Sol.S_ModularCurve_coeffMap_mem_modularFunctionFieldC
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA

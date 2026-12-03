@@ -1,5 +1,6 @@
 import Definitions.Def_CuspForm_HeckeGaloisRepDatum
 import Definitions.Def_CuspForm_Newforms
+import Definitions.Def_FreyPackage_LevelRaising
 import Definitions.Def_HeckeGalois_EichlerShimura
 import Definitions.Def_ModularCurve_EichlerShimuraData
 import Definitions.Def_ModularCurve_HeckeModule

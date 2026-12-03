@@ -3,6 +3,7 @@ import Definitions.Def_AutomorphicForm_SigmaAdelicAction
 import Definitions.Def_AutomorphicForm_AdelicLsXi
 import Definitions.Def_M4aHerbrand_GenuineDescent
 import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
+import Lean
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_map_genuineRingEquiv_sigmaGL_and_toTensorGL_and_includeLeft
 

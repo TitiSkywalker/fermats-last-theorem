@@ -1,5 +1,4 @@
 import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.RingTheory.Localization.Away.Basic
 
 namespace Ihara

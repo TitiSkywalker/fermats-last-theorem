@@ -1,7 +1,7 @@
+import Mathlib.RepresentationTheory.Continuous.TopRep
 import Mathlib
 import P2M.Sol.S_Pencil_exists_rootOfUnity_torus_covector_sum_log_ge
 import P2M.Sol.S_RingHom_mem_range_of_pow_eq_one
-import P2M.Util
 
 namespace P2MW.S_Pencil_exists_covector_sum_log_ge_of_ringHom
 attribute [-simp] MvPolynomial.logMahlerMeasure_C MvPolynomial.logMahlerMeasure_X MvPolynomial.logMahlerMeasure_zero MvPolynomial.volume_torusBox MvPolynomial.logMahlerMeasure_monomial MvPolynomial.logMahlerMeasure_one MvPolynomial.norm_circleMap_zero_one MvPolynomial.volume_real_torusBox

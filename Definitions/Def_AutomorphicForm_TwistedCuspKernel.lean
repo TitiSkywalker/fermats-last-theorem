@@ -2,13 +2,9 @@ import Definitions.Def_TwistedNormClasses
 import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
 import Definitions.Def_AutomorphicForm_TruncationOperator
 import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_ConstantTerm
 import Definitions.Def_AutomorphicForm_BorelSubgroup
 import Definitions.Def_AutomorphicForm_SigmaAdelicAction
 import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
 
 set_option autoImplicit false
 

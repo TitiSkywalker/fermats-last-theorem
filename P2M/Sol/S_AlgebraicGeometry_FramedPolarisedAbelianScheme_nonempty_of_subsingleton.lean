@@ -1,4 +1,6 @@
 import Definitions.Def_AlgebraicGeometry_FramedPolarisedAbelianScheme
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.GroupTheory.IsPerfect
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_nonempty_of_subsingleton
 

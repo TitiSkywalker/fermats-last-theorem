@@ -1,11 +1,8 @@
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import Mathlib.RingTheory.DedekindDomain.Dvr
-import Mathlib.RingTheory.DiscreteValuationRing.TFAE
-import Mathlib.RingTheory.Localization.Integral
 import Mathlib.RingTheory.Valuation.LocalSubring
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
 import P2M.Util
+import Std.Sync.Broadcast
+import Std.Sync.Channel
 namespace P2MW.S_AlgebraicCurve_Place_exists_toValuationSubring_eq_comap_ringHom_of_isSeparable
 
 set_option autoImplicit false

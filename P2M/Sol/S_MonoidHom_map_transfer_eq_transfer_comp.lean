@@ -1,5 +1,4 @@
 import Mathlib.GroupTheory.Transfer
-import Mathlib.GroupTheory.Abelianization.Defs
 import P2M.Util
 
 namespace P2MW.S_MonoidHom_map_transfer_eq_transfer_comp

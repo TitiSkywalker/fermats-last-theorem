@@ -3,7 +3,6 @@ import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularCurve_XH
 import Theorems.Thm_CongruenceSubgroup_gamma1_inf_gamma0_mul_eq_gammaH_ker
 import P2M.Sol.S_CongruenceSubgroup_gamma1_inf_gamma0_eq_gamma1_inf_gamma0_mul_of_coprime
-import P2M.Util
 namespace P2MW.S_ModularCurve_x1x0FunctionFieldC_eq_xHFunctionFieldC_unitsMap_ker
 
 set_option autoImplicit false

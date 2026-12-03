@@ -1,3 +1,12 @@
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import Mathlib
 import Definitions.Def_SemilocalAdicCompletion
 import Definitions.Def_AdicCompletionGaloisAction
@@ -7,7 +16,6 @@ import Definitions.Def_AdicCompletionTensorRing
 
 import P2M.Sol.S_AdicCompletion_map_algebraLinearMap_injective_and_mem_range_iff_of_isInvariant
 import Theorems.Thm_AdicCompletion_semilocalComponent_smul_and_injOn_and_surjOn_fixedPoints
-import P2M.Util
 namespace P2MW.S_Algebra_IsInvariant_isInvariant_adicCompletion_stabilizer_and_injective_and_finite
 
 set_option autoImplicit false

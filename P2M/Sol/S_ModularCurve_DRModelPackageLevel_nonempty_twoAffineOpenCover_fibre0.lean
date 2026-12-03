@@ -1,8 +1,13 @@
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.AlgebraicGeometry.QuasiAffine
+import Mathlib.CategoryTheory.Groupoid.Grpd.Basic
+import Mathlib.CategoryTheory.Groupoid.VertexGroup
+import Mathlib.CategoryTheory.Limits.SmallComplete
+import Mathlib.CategoryTheory.Monoidal.Cartesian.Normal
 import Mathlib
 import Definitions.Def_ModularCurve_DRModelPackageLevel
 import Definitions.Def_ModularCurve_DRModelPackageLevelAPI
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import P2M.Util
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_nonempty_twoAffineOpenCover_fibre0
 
 set_option autoImplicit false

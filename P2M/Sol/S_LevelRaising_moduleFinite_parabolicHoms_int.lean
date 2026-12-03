@@ -1,8 +1,6 @@
 import Definitions.Def_ModularCurve_PeriodMap
 import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
 import Mathlib.GroupTheory.Schreier
-import Mathlib.RingTheory.Finiteness.Basic
-import Mathlib.RingTheory.Noetherian.Basic
 import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 import P2M.Util
 namespace P2MW.S_LevelRaising_moduleFinite_parabolicHoms_int

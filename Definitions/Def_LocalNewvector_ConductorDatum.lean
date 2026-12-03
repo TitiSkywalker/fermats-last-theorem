@@ -1,5 +1,11 @@
 import Definitions.Def_LocalNewvector_CongruenceSubgroupK1
 import Definitions.Def_RepTheory_GL2CongruenceSubgroup
+import Mathlib.Analysis.Complex.UnitDisc.Basic
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.NumberTheory.Pell
+import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import Definitions.Def_LocalLanglands_LocalHeckeInstance
 
 set_option autoImplicit false

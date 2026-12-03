@@ -1,12 +1,11 @@
 import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Definitions.Def_LanglandsTunnell_ArchBessel
 import Theorems.Thm_LanglandsTunnell_ArchBessel_hasDerivAt_besselKernel_and_hasDerivAt_deriv_besselKernel
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.RingTheory.SimpleRing.Principal
 import Theorems.Thm_LanglandsTunnell_ArchBessel_exists_besselKernel_ne_zero
-import P2M.Util
 namespace P2MW.S_LanglandsTunnell_ArchBessel_sq_eq_sq_of_whittakerODE_pair_of_add_mul_eq_mul_cpow_mul_besselKernel
 
 set_option autoImplicit false

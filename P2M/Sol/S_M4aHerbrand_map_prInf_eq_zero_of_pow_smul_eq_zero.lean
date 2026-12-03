@@ -1,10 +1,8 @@
 import Mathlib
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+import Definitions.Def_M4aHerbrand_IdeleClassVocab
 import Definitions.Def_NumberField_PlaceDecompositionAction
 import Definitions.Def_NumberField_ArchimedeanIdeleModule
-import Definitions.Def_NumberField_SIdeleModule
 import P2M.Sol.S_groupCohomology_exists_corestriction_comp_res_eq_index_nsmul
-import P2M.Util
 namespace P2MW.S_M4aHerbrand_map_prInf_eq_zero_of_pow_smul_eq_zero
 
 set_option autoImplicit false

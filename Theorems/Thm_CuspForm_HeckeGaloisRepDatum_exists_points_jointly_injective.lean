@@ -1,5 +1,4 @@
 import Definitions.Def_CuspForm_HeckeGaloisRepDatum
-import P2M.Util
 import P2M.Sol.S_CuspForm_HeckeGaloisRepDatum_exists_points_jointly_injective
 attribute [-simp] PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU
 

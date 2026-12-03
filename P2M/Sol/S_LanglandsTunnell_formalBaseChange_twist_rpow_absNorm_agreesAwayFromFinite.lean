@@ -1,8 +1,16 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Algebra.Quaternion
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib
 import Definitions.Def_AutomorphicForm_FormalBaseChange
 import Definitions.Def_LanglandsTunnell_BcWeight
 import Theorems.Thm_LanglandsTunnell_agrees_formalBaseChange_twist
-import P2M.Util
 namespace P2MW.S_LanglandsTunnell_formalBaseChange_twist_rpow_absNorm_agreesAwayFromFinite
 
 set_option autoImplicit false

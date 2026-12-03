@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Polarisation_isIso_lift_fst_addMor
 
 set_option autoImplicit false

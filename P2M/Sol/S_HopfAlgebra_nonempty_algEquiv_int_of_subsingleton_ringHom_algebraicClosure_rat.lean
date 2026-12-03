@@ -6,8 +6,9 @@ import Mathlib.RingTheory.Nullstellensatz
 import Mathlib.RingTheory.MvPolynomial.Localization
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
-import P2M.Util
-import Mathlib
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.ModelTheory.Graph
+import Mathlib.Topology.Category.LightProfinite.Basic
 
 namespace P2MW.S_HopfAlgebra_nonempty_algEquiv_int_of_subsingleton_ringHom_algebraicClosure_rat
 

@@ -1,3 +1,13 @@
+import Mathlib.Algebra.Homology.HomotopyCategory.HomComplex
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
+import Mathlib.Analysis.LocallyConvex.WeakOperatorTopology
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Analysis.Quaternion
+import Mathlib.Topology.Compactness.DeltaGeneratedSpace
+import Mathlib.Topology.Homotopy.LocallyContractible
+import Mathlib.Topology.Order.Completion
+import Mathlib.Topology.Order.WithTop
 import Mathlib
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Definitions.Def_AlgebraicCurve_IsCurveOver
@@ -6,7 +16,6 @@ import Definitions.Def_AlgebraicCurve_PlaceEvaluation
 import Definitions.Def_AlgebraicCurve_RegularDifferentials
 import Definitions.Def_AlgebraicCurve_ComplexLineIntegral
 import Theorems.Thm_AlgebraicCurve_exists_isPrimitiveAlong_of_forall_ordDifferential_nonneg
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_exists_path_forall_pathIntegral_eq_sum_mul
 
 open scoped Manifold ContDiff Topology

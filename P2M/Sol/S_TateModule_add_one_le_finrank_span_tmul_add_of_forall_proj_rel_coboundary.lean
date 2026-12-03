@@ -1,10 +1,4 @@
 import Definitions.Def_ModularCurve_JZeroTateModule
-import Mathlib.RingTheory.Localization.Module
-import Mathlib.RingTheory.Localization.BaseChange
-import Mathlib.RingTheory.Localization.Integer
-import Mathlib.RingTheory.Filtration
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import P2M.Util
 namespace P2MW.S_TateModule_add_one_le_finrank_span_tmul_add_of_forall_proj_rel_coboundary
 

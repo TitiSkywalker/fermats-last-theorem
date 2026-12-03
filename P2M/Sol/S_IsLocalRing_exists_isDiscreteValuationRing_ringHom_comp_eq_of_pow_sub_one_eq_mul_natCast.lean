@@ -1,10 +1,6 @@
+import Mathlib.RingTheory.FormalGroup.Basic
 import Mathlib
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_FormalGroup_PointTransport
 import P2M.Sol.S_IsLocalRing_exists_isDiscreteValuationRing_ringHom_of_finite_residueField
-import P2M.Util
 
 namespace P2MW.S_IsLocalRing_exists_isDiscreteValuationRing_ringHom_comp_eq_of_pow_sub_one_eq_mul_natCast
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal

@@ -1,9 +1,11 @@
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.GroupTheory.MonoidLocalization.Order
+import Mathlib.RingTheory.MvPowerSeries.Inverse
 import Mathlib
 import Definitions.Def_MvFormalGroup_BasicV2
 import Definitions.Def_MvFormalGroup_EndRingV2
 import P2M.Sol.S_MvPolynomial_exists_isHomogeneous_eq_sub_sub_of_cocycle_of_symmetric
 import P2M.Sol.S_MvPowerSeries_coeff_sumElim_single_subst_add_sum_X_mul_eq
-import P2M.Util
 namespace P2MW.S_MvFormalGroup_exists_rescaledLog_of_isAdicComplete
 
 set_option autoImplicit false

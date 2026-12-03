@@ -1,6 +1,12 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
+import Mathlib.Data.FinEnum
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Theorems.Thm_AlgebraicGeometry_exists_opens_flat_morphismRestrict_and_finrank_eq_and_mem_of_ringKrullDim_le_one_of_isFinite
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_flat_and_finrank_eq_of_isFinite_of_surjective_of_ringKrullDim_le_one
 

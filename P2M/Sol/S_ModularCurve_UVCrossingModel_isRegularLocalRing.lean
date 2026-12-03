@@ -1,9 +1,10 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.Topology.Algebra.Ring.Compact
 import Definitions.Def_ModularCurve_UVCrossingModel
 import Theorems.Thm_ModularCurve_UVCrossingModel_isNoetherianRing
 import Theorems.Thm_ModularCurve_UVCrossingModel_maximalIdeal_eq_span_pair
 import Theorems.Thm_ModularCurve_UVCrossingModel_ringKrullDim_eq_two
-import Theorems.Thm_ModularCurve_UVCrossingModel_isLocalRing_of_not_isUnit
-import P2M.Util
 namespace P2MW.S_ModularCurve_UVCrossingModel_isRegularLocalRing
 
 open ModularCurve ModularCurve.UVCrossingModel in

@@ -1,6 +1,6 @@
+import Definitions.Def_NumberField_AdelicLevel
 import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
 import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Mathlib.MeasureTheory.Group.FundamentalDomain
 import P2M.Util
 import P2M.Sol.S_AutomorphicForm_isFundamentalDomain_boxSheet_rationalCentreUnipotent
 

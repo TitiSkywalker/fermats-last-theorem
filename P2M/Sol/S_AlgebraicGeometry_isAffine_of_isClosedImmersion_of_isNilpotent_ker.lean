@@ -1,6 +1,13 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicGeometry.AffineTransitionLimit
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.ModelTheory.Order
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_isAffine_of_isClosedImmersion_of_ker_mul_ker_eq_bot
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_isAffine_of_isClosedImmersion_of_isNilpotent_ker
 
 set_option autoImplicit false

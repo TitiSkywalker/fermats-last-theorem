@@ -1,9 +1,11 @@
+import Mathlib.Data.Int.Star
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_LaurentCoeff
 import Definitions.Def_FLTPrelim_Ramification
 import P2M.Sol.S_ValuationSubring_ratCast_mem_iff_padicValRat_nonneg
 import P2M.Sol.S_ValuationSubring_valuation_ratCast_eq_one_iff_padicValRat_eq_zero
-import P2M.Util
 namespace P2MW.S_ModularCurve_coeffEmb_smul_coeff_mem_and_not_mem_nonunits_of_le_padicValRat
 
 set_option autoImplicit false

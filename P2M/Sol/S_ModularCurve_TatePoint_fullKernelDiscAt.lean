@@ -6,7 +6,6 @@ import Theorems.Thm_WeierstrassCurve_fiberAdd_asymWeight_cleared_sixteen
 import Theorems.Thm_ModularCurve_TatePoint_fullKernelDiscAt_of_odd
 import Theorems.Thm_WeierstrassCurve_isElliptic_veluQuotient2_of_isElliptic
 import P2M.Sol.S_WeierstrassCurve_Affine_Point_two_smul_some_eq_zero_iff
-import P2M.Util
 namespace P2MW.S_ModularCurve_TatePoint_fullKernelDiscAt
 
 set_option autoImplicit false

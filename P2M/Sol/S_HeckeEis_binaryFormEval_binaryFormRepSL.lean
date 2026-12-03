@@ -1,3 +1,4 @@
+import Mathlib.AlgebraicGeometry.Properties
 import Mathlib
 import Definitions.Def_ProjectiveLineMatrixAction
 import Definitions.Def_HeckeEis_BinaryFormRep

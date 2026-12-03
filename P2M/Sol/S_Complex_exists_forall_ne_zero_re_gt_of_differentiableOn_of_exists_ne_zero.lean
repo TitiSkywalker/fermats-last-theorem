@@ -1,7 +1,4 @@
 import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Analytic.IsolatedZeros
-import Mathlib.Analysis.Analytic.Uniqueness
-import Mathlib.Analysis.Convex.Basic
 import Mathlib.Analysis.Complex.Convex
 import P2M.Util
 

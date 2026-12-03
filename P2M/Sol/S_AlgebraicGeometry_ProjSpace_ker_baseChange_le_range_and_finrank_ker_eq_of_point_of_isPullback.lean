@@ -1,3 +1,11 @@
+import Mathlib.ModelTheory.Order
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.GradedAlgebra.AlgHom
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ProjSpace
 import Definitions.Def_AlgebraicGeometry_ProjSpaceCover
@@ -5,9 +13,6 @@ import Definitions.Def_AlgebraicGeometry_ProjTwistDatum
 import Definitions.Def_AlgebraicGeometry_HilbertFunctor
 import Theorems.Thm_AlgebraicGeometry_ProjSpace_exists_linearEquiv_baseChange_cochain_twist_of_isPullback
 import Theorems.Thm_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq
-import Theorems.Thm_AlgebraicGeometry_ProjSpace_map_preimage_basicOpen_X
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_ProjSpace_ker_baseChange_le_range_and_finrank_ker_eq_of_point_of_isPullback
 
 set_option autoImplicit false

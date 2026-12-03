@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_ComponentGroup
 import Definitions.Def_ModularCurve_JWidth
 import Theorems.Thm_ModularCurve_zmultiples_componentGroupProj_smul_coord_eq_top_of_pairwise_coprime
-import P2M.Util
 namespace P2MW.S_ModularCurve_zmultiples_componentGroupProj_smul_coord_eq_top_of_width_eq_jWidth
 
 open ModularCurve

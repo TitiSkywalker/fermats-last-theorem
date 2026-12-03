@@ -1,7 +1,5 @@
 import Definitions.Def_NumberField_AdelicTraceFin
-import Mathlib.Analysis.Fourier.FourierTransform
 import Theorems.Thm_NumberField_StandardAddChar_AdelicTraceData_psiK_apply_mk_zero_eq_fourierChar_trace
-import P2M.Util
 namespace P2MW.S_NumberField_StandardAddChar_stdAddChar_apply_mk_zero_eq_fourierChar_trace
 
 open NumberField NumberField.StandardAddChar IsDedekindDomain

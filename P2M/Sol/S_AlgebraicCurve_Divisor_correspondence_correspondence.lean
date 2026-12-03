@@ -1,7 +1,6 @@
 import Definitions.Def_AlgebraicCurve_Correspondence
 import Theorems.Thm_AlgebraicCurve_Divisor_pullbackAlong_pullbackAlong
 import Theorems.Thm_AlgebraicCurve_Divisor_pushforwardAlong_pushforwardAlong
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_Divisor_correspondence_correspondence
 
 set_option autoImplicit false

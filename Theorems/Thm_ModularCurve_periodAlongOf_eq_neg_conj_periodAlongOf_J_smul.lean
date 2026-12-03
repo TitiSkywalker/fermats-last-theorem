@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodOf
-import P2M.Util
 import P2M.Sol.S_ModularCurve_periodAlongOf_eq_neg_conj_periodAlongOf_J_smul
 attribute [-simp] ModularCurve.Period.jConjMat_apply_zero_one ModularCurve.Period.jConjSL_coe ModularCurve.Period.jConjMat_apply_one_zero ModularCurve.Period.jConjMat_apply_one_one ModularCurve.Period.jConjGamma0_coe ModularCurve.Period.charInvolution_apply ModularCurve.Period.jConjMat_apply_zero_zero
 

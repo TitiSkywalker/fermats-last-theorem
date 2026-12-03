@@ -1,7 +1,15 @@
 import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.RingTheory.Valuation.Discrete.Basic
+import Mathlib.Data.Nat.Totient
+import Mathlib.RingTheory.DiscreteValuationRing.Basic
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
+import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+import Mathlib.Data.Nat.Cast.Field
+import Mathlib.Data.Nat.Factorization.Induction
+import Mathlib.Data.Nat.Periodic
+import Mathlib.RingTheory.AdicCompletion.Basic
+import Mathlib.RingTheory.Length
+import Mathlib.RingTheory.Valuation.PrimeMultiplicity
 import Mathlib.RingTheory.Valuation.ExtendToLocalization
-import Mathlib.RingTheory.Localization.FractionRing
 import P2M.Util
 
 namespace P2MW.S_Valuation_exists_le_one_iff_exists_eq_mk_of_forall_exists_eq_pow_mul

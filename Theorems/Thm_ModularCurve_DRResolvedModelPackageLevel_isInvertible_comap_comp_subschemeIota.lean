@@ -1,7 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_DRResolvedModelPackageLevel
-import Definitions.Def_AlgebraicCurve_RelCartier
-import P2M.Util
 import P2M.Sol.S_ModularCurve_DRResolvedModelPackageLevel_isInvertible_comap_comp_subschemeIota
 
 set_option autoImplicit false

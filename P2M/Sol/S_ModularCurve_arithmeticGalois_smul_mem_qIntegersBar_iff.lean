@@ -1,6 +1,9 @@
-import Definitions.Def_ModularCurve_AtkinLehner
+import Definitions.Def_ModularCurve_ArithmeticGalois
+import Definitions.Def_ModularCurve_QAdicPlace
+import Definitions.Def_AlgebraicCurve_BaseChangeGalois
+import Definitions.Def_ModularCurve_LaurentCoeff
+import Definitions.Def_ModularCurve_X0
 import Theorems.Thm_ModularCurve_order_coeffMap
-import P2M.Util
 namespace P2MW.S_ModularCurve_arithmeticGalois_smul_mem_qIntegersBar_iff
 
 open ModularCurve AlgebraicCurve

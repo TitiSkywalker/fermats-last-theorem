@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
@@ -5,7 +6,6 @@ import Definitions.Def_AlgebraicGeometry_RelPicardPullback
 import Definitions.Def_AlgebraicGeometry_TwoGluedCurvesNodeUnitModule
 import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
 import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_isNodeUnitModule_one_unit
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_TwoGluedCurves_injective_and_range_eq_nodeCondition_of_forall_exists_isFrameOn
 
 set_option autoImplicit false

@@ -1,3 +1,7 @@
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Data.Int.Star
+import Mathlib.GroupTheory.MonoidLocalization.Order
+import Mathlib.RingTheory.Etale.StandardEtale
 import Mathlib
 import Definitions.Def_CuspForm_HeckeAlgebra
 import Definitions.Def_CuspForm_IntegralStructure
@@ -7,7 +11,6 @@ import P2M.Sol.S_DeligneSerre_charZero_quotient
 import Theorems.Thm_CuspForm_HasIntegralStructure_exists_ne_zero_forall_apply_eq_smul
 import Theorems.Thm_CuspForm_exists_isNormalizedEigenform_of_forall_heckeTLin_eq_smul
 import Theorems.Thm_CuspForm_isNormalizedEigenform_iff_heckeT
-import P2M.Util
 namespace P2MW.S_CuspForm_exists_isNormalizedEigenform_ker_le_of_isPrime
 
 namespace LaneB

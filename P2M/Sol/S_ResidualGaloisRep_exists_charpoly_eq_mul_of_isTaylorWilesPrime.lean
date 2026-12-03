@@ -4,7 +4,15 @@ import Theorems.Thm_NumberField_exists_isFrobenius_lift_arithFrobAt
 import P2M.Sol.S_NumberField_exists_valuationSubring_eq_localization
 import Theorems.Thm_ValuationSubring_isFrobeniusAt_of_forall_smul_sub_pow_mem
 import Theorems.Thm_GlobalGaloisRep_IsUnramifiedAt_exists_apply_eq_apply_conj_of_isFrobeniusAt
-import P2M.Util
+import Mathlib.Algebra.Lie.Derivation.Basic
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.ModelTheory.Order
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
 namespace P2MW.S_ResidualGaloisRep_exists_charpoly_eq_mul_of_isTaylorWilesPrime
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 

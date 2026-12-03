@@ -3,7 +3,6 @@ import Definitions.Def_ModularCurve_MultCoveringCharts
 import Definitions.Def_ModularCurve_MultCoveringFamily
 import Definitions.Def_ModularCurve_MultCoveringLink
 import Theorems.Thm_ModularCurve_MultCovering_mem_of_eq_sum_smul_goodFamily
-import P2M.Util
 namespace P2MW.S_ModularCurve_MultCovering_compConst_eq_compConst
 
 set_option autoImplicit false

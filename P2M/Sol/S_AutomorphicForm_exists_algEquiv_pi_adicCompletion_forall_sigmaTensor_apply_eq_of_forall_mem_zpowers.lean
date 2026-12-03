@@ -1,6 +1,7 @@
 import Definitions.Def_AutomorphicForm_TwistedOrbital
 import Definitions.Def_NumberField_PlaceTransport
 import Theorems.Thm_NumberField_PlaceTransport_transport_adicCompletionSemialgHom
+import Lean
 import Theorems.Thm_NumberField_PlaceTransport_exists_pow_smul_eq_of_forall_mem_zpowers
 import Theorems.Thm_NumberField_PlaceTransport_under_smul
 import P2M.Util

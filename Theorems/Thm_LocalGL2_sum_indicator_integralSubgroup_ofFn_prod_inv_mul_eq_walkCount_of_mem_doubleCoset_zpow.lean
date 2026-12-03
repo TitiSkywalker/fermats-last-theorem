@@ -1,5 +1,4 @@
 import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckePair
 import Definitions.Def_LocalLanglands_HeckeCosetSystem
 import P2M.Util
 import P2M.Sol.S_LocalGL2_sum_indicator_integralSubgroup_ofFn_prod_inv_mul_eq_walkCount_of_mem_doubleCoset_zpow

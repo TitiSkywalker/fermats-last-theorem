@@ -1,6 +1,5 @@
 import Definitions.Def_ModularForm_HeckeOperator
 import Mathlib.NumberTheory.ModularForms.Basic
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 import P2M.Util
 import P2M.Sol.S_ModularForm_exists_degeneracy_Gamma0
 

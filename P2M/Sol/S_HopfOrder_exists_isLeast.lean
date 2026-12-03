@@ -5,9 +5,6 @@ import Theorems.Thm_HopfOrder_exists_dual_hopfOrder
 import Theorems.Thm_HopfOrder_exists_predual_hopfOrder
 import Theorems.Thm_HopfOrder_mem_of_forall_mem_dual_apply_mem_range
 import P2M.Sol.S_HopfAlgebra_algebra_etale_of_module_finite_of_charZero
-import P2M.Util
-import Definitions.Def_HopfAlgebra_HopfOrderData
-import Definitions.Def_HopfAlgebra_FVectStructure
 
 namespace P2MW.S_HopfOrder_exists_isLeast
 

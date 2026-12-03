@@ -3,6 +3,7 @@ import Definitions.Def_NumberField_AdelicHaar
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.MeasureTheory.Integral.Pi
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_exists_integral_twistedCentralizer_eq_mul_integral_mul_prod_integral_of_isHaarMeasure
 
 set_option autoImplicit false

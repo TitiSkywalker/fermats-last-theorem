@@ -1,6 +1,5 @@
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Mathlib.RingTheory.Kaehler.Basic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 
 set_option autoImplicit false
 

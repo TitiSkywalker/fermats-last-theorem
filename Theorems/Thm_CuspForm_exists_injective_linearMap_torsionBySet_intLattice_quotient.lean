@@ -1,5 +1,4 @@
 import Definitions.Def_CuspForm_LatticeHeckeFamily
-import P2M.Util
 import P2M.Sol.S_CuspForm_exists_injective_linearMap_torsionBySet_intLattice_quotient
 
 theorem CuspForm.exists_injective_linearMap_torsionBySet_intLattice_quotient (N p : ℕ) [NeZero N]

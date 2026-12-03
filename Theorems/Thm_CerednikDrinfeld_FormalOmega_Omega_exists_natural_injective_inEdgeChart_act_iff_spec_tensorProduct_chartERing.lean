@@ -1,5 +1,4 @@
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
 import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
 import P2M.Util

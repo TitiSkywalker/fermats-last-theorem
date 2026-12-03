@@ -1,10 +1,6 @@
 import Mathlib
 import Definitions.Def_M4aHerbrand_SIdeleClassGroup
 import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_NumberField_ArchimedeanIdeleModule
-import Definitions.Def_NumberField_SIdeleModule
-import Definitions.Def_NumberField_PlaceAbove
-import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
 import P2M.Util
 namespace P2MW.S_M4aHerbrand_exists_hom_ideles_ideleClassGroup_apply
 set_option autoImplicit false

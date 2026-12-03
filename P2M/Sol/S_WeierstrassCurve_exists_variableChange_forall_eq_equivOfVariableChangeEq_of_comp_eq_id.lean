@@ -1,9 +1,11 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Order.SuccPred.Tree
 import Mathlib
 import Definitions.Def_WeierstrassCurve_RationalEnd
 import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
 import Theorems.Thm_WeierstrassCurve_exists_polynomial_rep_of_injective_of_mem_rationalHomSet
 import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_exists_variableChange_forall_eq_equivOfVariableChangeEq_of_comp_eq_id
 
 set_option autoImplicit false

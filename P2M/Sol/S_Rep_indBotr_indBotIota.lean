@@ -1,9 +1,11 @@
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.FinEnum
+import Mathlib.ModelTheory.Basic
 import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
 import Definitions.Def_GroupCohomology_TateDimensionShift
 import Theorems.Thm_Rep_indBotIota_apply
 import Theorems.Thm_Rep_indBotr_indBotMk
-import P2M.Util
 namespace P2MW.S_Rep_indBotr_indBotIota
 
 set_option autoImplicit false

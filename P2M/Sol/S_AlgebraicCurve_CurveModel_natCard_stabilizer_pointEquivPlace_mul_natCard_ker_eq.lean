@@ -1,7 +1,13 @@
 import Definitions.Def_AlgebraicCurve_CurveModel
 import Definitions.Def_AlgebraicCurve_BaseChangeGalois
 import Theorems.Thm_AlgebraicCurve_CurveModel_exists_semilinearAut_baseAut_eq_and_pointEquivPlace_eq_smul
-import P2M.Util
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Quandle
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.RepresentationTheory.Continuous.TopRep
 namespace P2MW.S_AlgebraicCurve_CurveModel_natCard_stabilizer_pointEquivPlace_mul_natCard_ker_eq
 
 set_option autoImplicit false

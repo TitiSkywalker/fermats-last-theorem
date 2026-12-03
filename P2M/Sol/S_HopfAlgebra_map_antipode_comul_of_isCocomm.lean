@@ -1,6 +1,9 @@
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.NumberTheory.Padics.Complex
 import Mathlib
 import P2M.Sol.S_HopfAlgebra_comul_antipode
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_map_antipode_comul_of_isCocomm
 
 open scoped TensorProduct

@@ -2,6 +2,7 @@ import Definitions.Def_CerednikDrinfeld_ShimuraCurve
 import Definitions.Def_CerednikDrinfeld_ClassSetGraph
 import P2M.Util
 import P2M.Sol.S_QuaternionAlgebra_IsEichlerOrder_exists_mem_primeHeckeSet_coe_eq_tmul_one_of_nrd_eq
+import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
 attribute [-simp] QuaternionAlgebra.qmPeriodMap_apply
 
 set_option autoImplicit false

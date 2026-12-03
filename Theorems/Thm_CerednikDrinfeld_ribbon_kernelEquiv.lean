@@ -1,14 +1,6 @@
 import Definitions.Def_ModularCurve_ComponentGroup
 import Definitions.Def_HeckeGalois_EichlerShimura
 import Definitions.Def_CerednikDrinfeld_Ribbon
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.Data.Nat.Prime.Defs
-import Mathlib.Data.PNat.Defs
-import Mathlib.Algebra.Module.Submodule.LinearMap
-import Mathlib.LinearAlgebra.Quotient.Defs
-import Mathlib.RingTheory.Noetherian.Basic
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.RingTheory.Finiteness.Basic
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_ribbon_kernelEquiv
 set_option autoImplicit false

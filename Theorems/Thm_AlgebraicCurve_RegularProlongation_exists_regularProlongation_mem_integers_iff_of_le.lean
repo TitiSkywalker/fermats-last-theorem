@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_AlgebraicCurve_RegularProlongation
 import P2M.Util
 import P2M.Sol.S_AlgebraicCurve_RegularProlongation_exists_regularProlongation_mem_integers_iff_of_le
+import Lean
 
 open AlgebraicCurve
 

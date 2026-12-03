@@ -1,7 +1,8 @@
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
 import Mathlib
 import Definitions.Def_MvPolynomial_CrossingResolutionScheme
 import Theorems.Thm_MvPolynomial_CrossingQuotient_isRegularRing_of_irreducible
-import P2M.Util
 namespace P2MW.S_MvPolynomial_CrossingQuotient_Resolution_isRegularLocalRing_stalk
 
 set_option autoImplicit false

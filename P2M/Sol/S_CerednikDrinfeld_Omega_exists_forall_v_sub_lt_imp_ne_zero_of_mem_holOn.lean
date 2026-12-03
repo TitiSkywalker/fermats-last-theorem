@@ -1,3 +1,5 @@
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Computability.TuringMachine.Computable
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
 import P2M.Util

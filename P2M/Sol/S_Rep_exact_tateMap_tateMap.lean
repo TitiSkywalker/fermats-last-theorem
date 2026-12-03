@@ -4,7 +4,6 @@ import Definitions.Def_GroupCohomology_TateSeam
 import Definitions.Def_GroupCohomology_TateShiftMaps
 import Theorems.Thm_Rep_exact_tateH0Map_tateH0Map
 import Theorems.Thm_Rep_exact_tateHneg1Map_tateHneg1Map
-import P2M.Util
 namespace P2MW.S_Rep_exact_tateMap_tateMap
 
 set_option autoImplicit false

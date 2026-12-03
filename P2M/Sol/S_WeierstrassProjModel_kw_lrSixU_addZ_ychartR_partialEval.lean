@@ -1,8 +1,6 @@
 import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
 import Theorems.Thm_WeierstrassProjModel_kw_lrAdd_Z_aeval_right_infty
 import Theorems.Thm_WeierstrassProjModel_kwYChartEval_gen_eq
-import P2M.Util
 namespace P2MW.S_WeierstrassProjModel_kw_lrSixU_addZ_ychartR_partialEval
 
 set_option autoImplicit false

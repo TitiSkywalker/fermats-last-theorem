@@ -3,6 +3,9 @@ import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
 import Theorems.Thm_CerednikDrinfeld_Omega_smul_stdVertex_eq_of_mem_affinoid_zero
 import P2M.Util
+import Definitions.Def_CerednikDrinfeld_MumfordVertexType
+import Lean
+import Mathlib
 namespace P2MW.S_CerednikDrinfeld_Omega_eq_one_of_pmoebius_eq_of_mem_affinoid_zero
 attribute [-simp] LT.LatticeTree.IntegralHom.mk.sizeOf_spec LT.LatticeTree.Vertex.baseChange_mk LT.LatticeTree.vecMap_apply LT.LatticeTree.vecMap_refl LT.LatticeTree.IntegralHom.mk.injEq LocalGL2.swapUnit_val
 

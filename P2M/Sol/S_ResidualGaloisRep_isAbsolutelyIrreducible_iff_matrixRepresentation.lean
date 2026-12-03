@@ -1,10 +1,15 @@
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.ModelTheory.Bundled
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_GaloisRep_Residual
 import Definitions.Def_Representation_AbsolutelyIrreducible
 import Definitions.Def_Deformations_MatrixRepresentation
 import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_iff_span_eq_top
 import Theorems.Thm_Representation_isAbsolutelyIrreducible_matrix_iff_span_range_eq_top
-import P2M.Util
 namespace P2MW.S_ResidualGaloisRep_isAbsolutelyIrreducible_iff_matrixRepresentation
 
 set_option autoImplicit false

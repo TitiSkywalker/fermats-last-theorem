@@ -1,9 +1,9 @@
+import Mathlib.Algebra.Order.Ring.Cone
 import Mathlib
 import Definitions.Def_GaloisRep_CompletionBridge
 import Definitions.Def_ExtCitation_KummerBridge
 
 import Theorems.Thm_ExtCitation_exists_isPrimitiveRoot_smul_eq_pow_cycloChar_localGaloisToGlobal
-import P2M.Util
 namespace P2MW.S_ExtCitation_exists_isPrimitiveRoot_of_cycloChar_localGaloisToGlobal_eq_one
 
 set_option autoImplicit false

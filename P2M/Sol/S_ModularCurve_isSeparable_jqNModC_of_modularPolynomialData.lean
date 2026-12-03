@@ -5,9 +5,7 @@ import Theorems.Thm_ModularCurve_coeffMap_qExpand
 import Theorems.Thm_ModularCurve_dedekindPsi_prime
 import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import Mathlib.Algebra.Polynomial.Bivariate
-import Mathlib.FieldTheory.Separable
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
-import P2M.Util
 namespace P2MW.S_ModularCurve_isSeparable_jqNModC_of_modularPolynomialData
 
 noncomputable section

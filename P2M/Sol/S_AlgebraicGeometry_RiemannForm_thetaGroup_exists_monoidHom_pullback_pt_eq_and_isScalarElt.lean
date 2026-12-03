@@ -1,7 +1,11 @@
+import Mathlib.CategoryTheory.Enriched.Limits.HasConicalProducts
+import Mathlib.CategoryTheory.Limits.FunctorCategory.Filtered
+import Mathlib.CategoryTheory.Presentable.LocallyPresentable
+import Mathlib.CategoryTheory.Triangulated.Pretriangulated
+import Mathlib.Computability.Primrec.Basic
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RiemannForm
 import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Definitions.Def_AlgebraicGeometry_ThetaGroup
 import Definitions.Def_CerednikDrinfeld_QMModuli
 import P2M.Util

@@ -1,7 +1,12 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_GroupCohomology_ContinuousUnramified
 import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
 import Definitions.Def_FieldTheory_RatAlgClosureGalois
 import P2M.Util
 namespace P2MW.S_groupCohomology_exists_cocycles2_units_eq_pow_of_levelCocyclesS2_ofChar_cycloChar

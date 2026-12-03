@@ -1,11 +1,5 @@
 import Definitions.Def_LanglandsTunnell_ArchPlace
 import Definitions.Def_LanglandsTunnell_ArchParam
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_LanglandsTunnell_ArchEpsilon
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.SpecialFunctions.PolarCoord
-import Mathlib.Analysis.Complex.Circle
 import P2M.Util
 namespace P2MW.S_LanglandsTunnell_ArchPlace_realZeta_realTestFun_realCharFun_eq_GammaReal
 

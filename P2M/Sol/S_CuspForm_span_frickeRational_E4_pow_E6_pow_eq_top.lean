@@ -1,3 +1,22 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.ModelTheory.Basic
+import Mathlib.NumberTheory.ModularForms.LFunction
+import Mathlib.Probability.Kernel.Defs
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
+import Mathlib.RingTheory.PiTensorProduct
 import Mathlib
 import P2M.Sol.S_WLight_frickeFunction_modularity_package
 import P2M.Sol.S_WLight_levelN_structure_package
@@ -12,7 +31,6 @@ import P2M.Sol.S_WLight_span_inter_rational_of_twist_stable
 import P2M.Sol.S_IsAlgClosed_exists_algEquiv_apply_ne_of_notMem_range
 import P2M.Sol.S_WLight_isZeroAtImInfty_mul_disc_iff_qExpansion_coeff_le
 import P2M.Sol.S_CuspForm_exists_mul_E4_pow_mul_E6_pow_eq_iff
-import P2M.Util
 
 namespace P2MW.S_CuspForm_span_frickeRational_E4_pow_E6_pow_eq_top
 

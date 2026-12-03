@@ -1,8 +1,9 @@
 import Mathlib
 import Definitions.Def_CuspForm_AtkinLehnerOperator
 import Definitions.Def_ModularForm_HeckeOperatorForms
-import P2M.Util
 import P2M.Sol.S_CuspForm_heckeULin_eq_neg_atkinLehnerLin_of_prime_level
+import Definitions.Def_FLTPrelim_FreyPackage
+import Definitions.Def_FLTPrelim_GaloisRep
 attribute [-instance] instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv
 attribute [-simp] CuspForm.coe_traceLin_apply FreyPackage.mk.sizeOf_spec FreyPackage.mk.injEq
 

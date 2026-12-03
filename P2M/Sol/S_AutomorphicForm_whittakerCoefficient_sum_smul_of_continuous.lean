@@ -2,6 +2,7 @@ import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
 import Definitions.Def_AutomorphicForm_WhittakerCoefficient
 import Definitions.Def_NumberField_AdelicBox
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_whittakerCoefficient_sum_smul_of_continuous
 
 set_option autoImplicit false

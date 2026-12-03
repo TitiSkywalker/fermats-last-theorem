@@ -1,8 +1,12 @@
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_CartierModule
 import Theorems.Thm_MvFormalGroup_coeff_eq_zero_of_linearPart_eq_zero_of_subst_eq_charP
-import P2M.Util
 namespace P2MW.S_MvFormalGroup_CartierModule_tangent_eq_zero_iff_exists_verschiebung_eq
 
 set_option autoImplicit false

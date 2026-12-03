@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_X0
 import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.GroupTheory.Index
 import P2M.Util
 import P2M.Sol.S_ModularCurve_Gamma0_index
 attribute [-instance] ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.PhiGen.instNeZeroPhiGenCosetA

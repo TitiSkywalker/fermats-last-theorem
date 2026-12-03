@@ -1,6 +1,5 @@
 import Mathlib
 import P2M.Sol.S_LinearMap_exists_forall_sub_mem_pow_smul_top_and_mkQ_comp_eq_of_compatible
-import P2M.Util
 namespace P2MW.S_LinearMap_exists_forall_sub_eq_comp_comp_and_sub_mem_pow_smul_top_of_comp_eq_of_comp_eq
 
 set_option autoImplicit false

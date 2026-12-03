@@ -1,5 +1,8 @@
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_ModularForm_HeckeOperator
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.RingTheory.PiTensorProduct
 import Definitions.Def_ModularForm_AtkinLehnerDatum
 import Definitions.Def_CuspForm_AtkinLehnerOperator
 import P2M.Sol.S_ModularForm_eisenstein_qCoeff_p_integral_dvd
@@ -8,8 +11,6 @@ import Theorems.Thm_ModularFormClass_qCoeff_heckeU
 import P2M.Sol.S_ModularForm_exists_gamma0_qExpansion_eq_of_levelOne
 import Theorems.Thm_CuspForm_exists_coe_eq_heckeU
 import Theorems.Thm_CuspForm_exists_coe_eq_add_smul_heckeU_alSlash
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
-import P2M.Util
 namespace P2MW.S_CuspForm_exists_weight_ge_qCoeff_congr_level_div_of_alSlash_p_integral
 
 set_option autoImplicit false

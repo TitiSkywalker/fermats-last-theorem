@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDifferentialsModL
-import P2M.Util
 namespace P2MW.S_CuspForm_span_tmul_intTwoCuspReduce_eq_top
 
 set_option autoImplicit false

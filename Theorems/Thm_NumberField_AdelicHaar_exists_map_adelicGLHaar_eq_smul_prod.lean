@@ -1,5 +1,4 @@
 import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_AdelicHaar
 import P2M.Util
 import P2M.Sol.S_NumberField_AdelicHaar_exists_map_adelicGLHaar_eq_smul_prod
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions

@@ -1,6 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import P2M.Util
 
 namespace P2MW.S_EisensteinGeneral_Arch_exists_norm_archIntegral_le

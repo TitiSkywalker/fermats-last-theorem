@@ -1,5 +1,6 @@
 import Mathlib.Topology.KrullDimension
 import Definitions.Def_JacJ1Iface
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation

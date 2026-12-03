@@ -1,9 +1,9 @@
+import Mathlib.AlgebraicGeometry.Morphisms.FormallyUnramified
+import Mathlib.Topology.MetricSpace.Ultra.Pi
 import Mathlib
 import Definitions.Def_ExtCitation_LocalLevelResidues
 import Theorems.Thm_IntermediateField_finrank_adjoin_rootsOfUnity_padic_eq_orderOf
 import P2M.Sol.S_IntermediateField_exists_norm_eq_adjoin_rootsOfUnity_padic
-import P2M.Sol.S_IntermediateField_finiteDimensional_normal_adjoin_rootsOfUnity_padic
-import P2M.Util
 
 namespace P2MW.S_PadicAlgCl_finrank_adjoin_rootsOfUnity_eq_and_forall_norm_eq_zpow
 

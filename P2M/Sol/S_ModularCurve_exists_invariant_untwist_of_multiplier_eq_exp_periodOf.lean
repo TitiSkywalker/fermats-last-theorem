@@ -1,9 +1,27 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.Normed.Field.Instances
+import Mathlib.CategoryTheory.Countable
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.Data.Seq.Defs
+import Mathlib.ModelTheory.Bundled
+import Mathlib.Order.Grade
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Order.ScottTopology
+import Mathlib.Topology.UniformSpace.Uniformizable
 import Mathlib
+import Definitions.Def_ModularCurve_PeriodMapBundled
 import Definitions.Def_ModularCurve_PeriodOf
 import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitiveOf
 import Theorems.Thm_ModularCurve_periodAlongOf_smul_sub_periodAlongOf_eq_periodOf
 import P2M.Sol.S_ModularCurve_exists_meromorphicOrderAt_eq_coe_of_tendsto_atImInfty
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_invariant_untwist_of_multiplier_eq_exp_periodOf
 
 set_option autoImplicit false

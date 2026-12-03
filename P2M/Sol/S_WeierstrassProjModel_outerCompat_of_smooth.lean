@@ -3,15 +3,6 @@ import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
 import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
 import Theorems.Thm_WeierstrassProjModel_kw_a2_sixU_class_eq_addMap_of_delta_ne_zero
 import Theorems.Thm_WeierstrassProjModel_sixU_toE_over
-import Mathlib.AlgebraicGeometry.FunctionField
-import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
-import Mathlib.AlgebraicGeometry.Geometrically.Integral
-import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import Mathlib.AlgebraicGeometry.Pullbacks
-import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Point
-import Mathlib.AlgebraicGeometry.Limits
-import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Formula
-import P2M.Util
 namespace P2MW.S_WeierstrassProjModel_outerCompat_of_smooth
 
 set_option Elab.async false

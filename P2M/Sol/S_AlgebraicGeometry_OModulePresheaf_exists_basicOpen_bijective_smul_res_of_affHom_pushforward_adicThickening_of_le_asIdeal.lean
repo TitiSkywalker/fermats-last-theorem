@@ -1,3 +1,7 @@
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
 import Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
@@ -6,7 +10,6 @@ import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Definitions.Def_AlgebraicGeometry_AdicThickening
 import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_isFrameOn
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_exists_basicOpen_bijective_smul_res_of_affHom_pushforward_adicThickening_of_le_asIdeal
 
 set_option autoImplicit false

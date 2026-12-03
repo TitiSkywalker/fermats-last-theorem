@@ -1,8 +1,9 @@
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
 import Definitions.Def_CerednikDrinfeld_QMModuli
 import Theorems.Thm_CerednikDrinfeld_QM_exists_injective_range_isTangentVector_of_isFormalCoordinates
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_eq_of_isFormalCoordinates
 
 set_option autoImplicit false

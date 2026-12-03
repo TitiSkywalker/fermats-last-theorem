@@ -1,15 +1,18 @@
+import Mathlib.Algebra.DualNumber
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Analysis.Normed.Algebra.TrivSqZeroExt
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.LinearAlgebra.RootSystem.Hom
+import Mathlib.RingTheory.FormalGroup.Basic
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.PiTensorProduct
 import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_WeierstrassCurve_FormalGroup
 import Definitions.Def_WeierstrassCurve_HasseInvariant
 import Definitions.Def_Polynomial_DeuringPolynomial
 import Theorems.Thm_WeierstrassCurve_exists_variableChange_eq_legendreCurve_of_isUnit_two
 import Theorems.Thm_WeierstrassCurve_hasseInvariant_legendreCurve
 import Theorems.Thm_Polynomial_separable_deuringPolynomial_map
 import Theorems.Thm_WeierstrassCurve_hasseInvariant_variableChange
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_exists_map_fstHom_eq_and_snd_hasseInvariant_ne_zero
 
 set_option autoImplicit false

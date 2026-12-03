@@ -1,8 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronIdentityComponent
-import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
 import Theorems.Thm_AlgebraicGeometry_Scheme_small_fppfCohomology_one_specInt_of_small_sections
-import P2M.Util
 namespace P2MW.S_ModularCurve_JZeroNeronIdentityComponent_small_fppfCohomology_one_kernel_zsmul
 
 set_option autoImplicit false

@@ -1,5 +1,6 @@
 import Definitions.Def_ModularCurve_Eisenstein
-import Definitions.Def_ModularCurve_MazurStepThree
+import Definitions.Def_ModularCurve_CuspidalClass
+import Definitions.Def_EllipticCurve_ZeroComponentAt
 
 set_option autoImplicit false
 

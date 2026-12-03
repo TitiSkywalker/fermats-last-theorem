@@ -1,7 +1,16 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.GroupWithZero.Action.ConjAct
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Complex.HasPrimitives
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodOf
 import P2M.Sol.S_Subgroup_IsArithmetic_exists_nat_mem_strictPeriods_conj
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_hasEquivariantPrimitiveOf
 
 open scoped MatrixGroups Real Manifold ModularForm

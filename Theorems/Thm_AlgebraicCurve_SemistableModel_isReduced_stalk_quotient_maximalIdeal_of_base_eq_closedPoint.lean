@@ -1,6 +1,5 @@
 import Definitions.Def_AlgebraicCurve_SemistableCharts
 import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_Repartitions
 import Definitions.Def_AlgebraicCurve_SemistableModel
 import P2M.Util
 import P2M.Sol.S_AlgebraicCurve_SemistableModel_isReduced_stalk_quotient_maximalIdeal_of_base_eq_closedPoint

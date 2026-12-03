@@ -1,5 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroSchemeV2
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullbackSection_eq_zero_iff_mem_support_monoidalV2
 
 set_option autoImplicit false

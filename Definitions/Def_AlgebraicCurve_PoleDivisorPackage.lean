@@ -1,3 +1,4 @@
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
 import Mathlib
 import Definitions.Def_AlgebraicCurve_DivisorPushPull
 import Definitions.Def_AlgebraicCurve_AdelicIndex

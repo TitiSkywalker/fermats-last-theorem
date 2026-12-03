@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_JqCoeff
 import Definitions.Def_ModularCurve_PrimCosetReps
 import P2M.Util
 import P2M.Sol.S_ModularCurve_card_primCosetReps_eq_dedekindPsi

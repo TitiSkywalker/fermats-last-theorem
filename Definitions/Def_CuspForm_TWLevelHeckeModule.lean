@@ -1,5 +1,24 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.Bialgebra.Equiv
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.RingTheory.WittVector.IsPoly
 import Mathlib
-import Definitions.Def_CuspForm_AuxLevelHeckeModule
+import Definitions.Def_CohCarrier_Inst
+import Definitions.Def_CuspForm_HeckeAlgebra
+import Definitions.Def_CohCarrier_HeckeData
+import Definitions.Def_CohCarrier_Level
+import Theorems.Thm_CuspForm_heckeTLin_comm
+import Theorems.Thm_CuspForm_heckeTLin_heckeULin_comm
+import Theorems.Thm_CuspForm_heckeULin_comm
 
 set_option autoImplicit false
 

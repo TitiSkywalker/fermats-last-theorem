@@ -1,6 +1,5 @@
 import Mathlib
 import P2M.Sol.S_ValuationSubring_map_maximalIdeal_comap_fixedPoints_eq_maximalIdeal_pow_card_inertia
-import P2M.Util
 
 namespace P2MW.S_ValuationSubring_map_maximalIdeal_comap_fixedPoints_eq_pow_of_eq_smul_of_natCard_eq
 

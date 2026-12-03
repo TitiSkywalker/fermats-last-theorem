@@ -1,8 +1,10 @@
+import Mathlib.Data.Seq.Defs
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
 import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
 import Theorems.Thm_IntermediateField_exists_normal_isUnramifiedOutside_of_le
-import P2M.Util
 namespace P2MW.S_groupCohomology_nonempty_continuousH1S_coind_equiv_continuousH1Sr
 
 set_option autoImplicit false

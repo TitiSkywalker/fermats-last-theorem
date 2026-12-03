@@ -1,7 +1,8 @@
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import Definitions.Def_PDivisibleGroup_Points
 import Theorems.Thm_PDivisibleGroup_tateModule_induced_mem_and_comm_and_add_and_comp
-import P2M.Util
 namespace P2MW.S_PDivisibleGroup_forall_mem_adjoin_tateModule_apply_mem_and_comp_tateModuleRep_eq
 
 set_option autoImplicit false

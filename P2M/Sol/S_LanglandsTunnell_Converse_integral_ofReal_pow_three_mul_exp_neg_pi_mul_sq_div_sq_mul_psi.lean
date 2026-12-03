@@ -2,6 +2,7 @@ import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
 import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
 import Mathlib
 import P2M.Sol.S_LanglandsTunnell_integral_ofReal_pow_mul_exp_neg_pi_mul_sq_mul_cexp_eq_iteratedDeriv
+import Lean
 import P2M.Util
 namespace P2MW.S_LanglandsTunnell_Converse_integral_ofReal_pow_three_mul_exp_neg_pi_mul_sq_div_sq_mul_psi
 

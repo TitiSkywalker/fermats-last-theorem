@@ -17,6 +17,7 @@ import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import Mathlib.Algebra.Module.ZLattice.Basic
 import P2M.Sol.S_NumberField_AdelicFourier_exists_smul_eq_of_isAddHaarMeasure_adeleRing
+import Lean
 import P2M.Util
 
 namespace P2MW.S_EisensteinGeneral_Glue_integrable_mul_of_integrable_of_integrable

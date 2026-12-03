@@ -1,5 +1,9 @@
 import Definitions.Def_HeckeGalois_EichlerShimura
 import Definitions.Def_CuspForm_HeckeAlgebra
+import Mathlib.Analysis.Normed.Field.UnitBall
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 
 noncomputable section
 

@@ -1,6 +1,15 @@
+import Mathlib.Algebra.DualNumber
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import P2M.Sol.S_IsLocalRing_exists_powerSeries_algEquiv_apply_X_eq_of_forall_exists_comp_eq_of_notMem_sq_sup_map
-import P2M.Util
 namespace P2MW.S_IsLocalRing_exists_powerSeries_algEquiv_of_forall_exists_comp_eq_of_forall_algHom_dualNumber
 
 set_option autoImplicit false

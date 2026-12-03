@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_ChartSemicontinuity
 import Theorems.Thm_ValuationSubring_ringHom_apply_eq_zero_of_mem_maximalIdeal
-import P2M.Util
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ramificationIndexAlong_heckeAlphaBar_eq_one_and_eq_of_isChartAt_of_isStrictFst
 
 set_option autoImplicit false

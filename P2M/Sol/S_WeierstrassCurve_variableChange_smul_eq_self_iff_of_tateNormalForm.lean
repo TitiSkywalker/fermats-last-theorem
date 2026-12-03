@@ -1,6 +1,5 @@
 import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
 import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
-import Mathlib.Tactic.LinearCombination
 import P2M.Util
 
 namespace P2MW.S_WeierstrassCurve_variableChange_smul_eq_self_iff_of_tateNormalForm

@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_AbelFibreSum
-import P2M.Util
 import P2M.Sol.S_ModularCurve_eventually_abelFibreSum_sub_mem_periodLattice
 attribute [-simp] ModularCurve.Period.IsEquivariantPrimitive.periodHom_apply ModularCurve.Period.IsEquivariantPrimitive.period_one
 

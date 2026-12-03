@@ -2,6 +2,9 @@ import Mathlib
 import Definitions.Def_TwoChartCech_GluedLines
 import P2M.Util
 import P2M.Sol.S_TwoChartCech_exists_linearEquiv_gluedLinesSections_of_invertible
+import Lean
+import P2M.Sol.S_LaurentPolynomial_isUnit_iff_exists_C_mul_T
+import P2M.Sol.S_Module_Invertible_of_ringEquiv
 
 set_option autoImplicit false
 

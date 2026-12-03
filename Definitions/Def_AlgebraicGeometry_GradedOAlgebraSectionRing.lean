@@ -1,6 +1,10 @@
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.RingTheory.FilteredAlgebra.Basic
 import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
+import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+import Definitions.Def_AlgebraicGeometry_ModulesTensorPow
+import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
+import Definitions.Def_PresheafOfModules_PullbackMonoidal
 
 set_option autoImplicit false
 

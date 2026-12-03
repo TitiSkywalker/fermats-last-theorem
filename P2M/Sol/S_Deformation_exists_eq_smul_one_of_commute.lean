@@ -1,9 +1,11 @@
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.Order.CompletePartialOrder
 import Mathlib
 import Definitions.Def_Deformations_MatrixRepresentation
 import Definitions.Def_Representation_AbsolutelyIrreducible
 import P2M.Sol.S_Matrix_exists_eq_smul_one_of_commute_of_map_span_eq_top
 import Theorems.Thm_Representation_span_range_eq_top_of_isAbsolutelyIrreducible_matrix
-import P2M.Util
 namespace P2MW.S_Deformation_exists_eq_smul_one_of_commute
 
 universe u v

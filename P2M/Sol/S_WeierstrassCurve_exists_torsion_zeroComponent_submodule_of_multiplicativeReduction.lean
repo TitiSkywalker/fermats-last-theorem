@@ -1,15 +1,15 @@
 import Mathlib.Algebra.Algebra.Rat
 import Mathlib.RingTheory.Valuation.RamificationGroup
-import Mathlib.RingTheory.Valuation.LocalSubring
+import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
+import Mathlib.RingTheory.Polynomial.Ideal
 import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.Algebra.Module.ZMod
-import Mathlib.Algebra.CharP.Basic
 import Definitions.Def_FLTPrelim_GaloisRep
 import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_EllipticCurve_ZeroComponentAt
 import P2M.Util
+import Mathlib.LinearAlgebra.Dual.Lemmas
 namespace P2MW.S_WeierstrassCurve_exists_torsion_zeroComponent_submodule_of_multiplicativeReduction
 
 set_option autoImplicit false

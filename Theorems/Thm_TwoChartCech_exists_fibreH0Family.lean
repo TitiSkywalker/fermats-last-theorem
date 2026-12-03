@@ -1,9 +1,6 @@
 import Definitions.Def_AlgebraicGeometry_TwoChartCech
 import Definitions.Def_AlgebraicGeometry_CoherentBaseChangeFamily
-import Mathlib.AlgebraicGeometry.AffineScheme
 import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.Noetherian.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
 import P2M.Util
 import P2M.Sol.S_TwoChartCech_exists_fibreH0Family
 

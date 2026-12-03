@@ -1,6 +1,6 @@
 import Mathlib
 import P2M.Sol.S_IsCyclotomicExtension_Rat_surjective_algebraMap_int_residueField_of_isDiscreteValuationRing
-import P2M.Util
+import Definitions.Def_GaloisRep_Adic
 
 namespace P2MW.S_IsCyclotomicExtension_Rat_frobenius_comp_algebraMap_eq
 

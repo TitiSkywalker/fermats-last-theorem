@@ -1,11 +1,15 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Kernels
+import Mathlib.CategoryTheory.Enriched.Limits.HasConicalTerminal
+import Mathlib.CategoryTheory.Sites.LocalSite
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_IdealSheafModule
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Definitions.Def_AlgebraicCurve_RelCartier
-import Definitions.Def_PresheafOfModules_InternalHom
-import P2M.Sol.S_PresheafOfModules_isMonoidal_inverseImage_W_toPresheaf
-import Definitions.Def_SheafOfModules_Monoidal
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isInvertible_module
 
 set_option autoImplicit false

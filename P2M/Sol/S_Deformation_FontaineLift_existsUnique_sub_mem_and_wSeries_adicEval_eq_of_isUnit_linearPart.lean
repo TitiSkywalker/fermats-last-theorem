@@ -1,3 +1,5 @@
+import Mathlib.Order.Category.Semilat
+import Mathlib.Order.SuccPred.Tree
 import Mathlib
 import Definitions.Def_Dieudonne_DatumAndHonda
 import Definitions.Def_Dieudonne_WittVectorHom
@@ -15,7 +17,6 @@ import P2M.Sol.S_Matrix_isUnit_of_isUnit_map_of_le_jacobson_bot
 import P2M.Sol.S_Matrix_existsUnique_add_mulVec_pow_eq_of_forall_mem_of_isNilpotent
 import Theorems.Thm_Deformation_FontaineLift_isPadicLimit_wPartialSum_adicEval
 import Theorems.Thm_Deformation_FontaineLift_wSeries_adicEval_sub_wSeries_adicEval_mem_powSub
-import P2M.Util
 namespace P2MW.S_Deformation_FontaineLift_existsUnique_sub_mem_and_wSeries_adicEval_eq_of_isUnit_linearPart
 
 universe u v

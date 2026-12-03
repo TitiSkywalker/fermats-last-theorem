@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_GlueData
 import Theorems.Thm_ModularCurve_arithmeticGalois_smul_heckeAlphaBar
 import Theorems.Thm_AlgebraicCurve_SemilinearAut_restrict_smul
-import P2M.Util
 namespace P2MW.S_ModularCurve_PlaceSpecialization_reduceFst_arithmeticGalois_smul
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000

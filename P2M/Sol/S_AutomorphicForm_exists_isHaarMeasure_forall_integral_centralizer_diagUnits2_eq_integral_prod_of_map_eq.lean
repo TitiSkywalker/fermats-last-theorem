@@ -2,6 +2,7 @@ import Definitions.Def_AutomorphicForm_TwistedOrbital
 import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_exists_isHaarMeasure_forall_integral_centralizer_diagUnits2_eq_integral_prod_of_map_eq
 
 set_option autoImplicit false

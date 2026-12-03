@@ -4,7 +4,6 @@ import Mathlib.AlgebraicGeometry.Noetherian
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
 import Definitions.Def_AlgebraicCurve_RelCartier
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_isInvertible_zeroSchemeIdeal_and_flat
 
 set_option autoImplicit false

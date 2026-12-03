@@ -1,8 +1,6 @@
 import Mathlib
 import Theorems.Thm_ExtCitation_LocalLevel_aeval_pow_card_residueField_minpoly_eq_zero
 import P2M.Sol.S_IntermediateField_exists_algEquiv_adjoin_rootsOfUnity_apply_eq_pow
-import Definitions.Def_ExtCitation_LocalLevelResidues
-import P2M.Util
 namespace P2MW.S_IntermediateField_exists_frobenius_adjoin_rootsOfUnity_padic
 
 set_option autoImplicit false

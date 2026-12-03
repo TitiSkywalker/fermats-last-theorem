@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_ModularCurve_LaurentCoeff
 import P2M.Util
 import P2M.Sol.S_ModularCurve_transcendental_and_finiteDimensional_adjoin_laurentBaseChange_of_coe_eq_coeffEmb
+import Definitions.Def_FieldTheory_RatAlgClosureGalois
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
 attribute [-simp] ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul
 

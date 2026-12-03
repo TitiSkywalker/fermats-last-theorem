@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_IgusaScheme
-import Definitions.Def_GaloisRep_Flat
 import Definitions.Def_ModularCurve_AtkinLehnerPartial
 import Definitions.Def_ModularCurve_ModularUnit
 import Definitions.Def_ModularCurve_SupersingularModuli

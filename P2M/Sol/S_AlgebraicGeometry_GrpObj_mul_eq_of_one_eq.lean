@@ -1,6 +1,7 @@
+import Mathlib.CategoryTheory.Monoidal.OfHasFiniteProducts
+import Mathlib.CategoryTheory.Pi.Monoidal
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_exists_eq_pullback_snd_comp_of_isProper
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_GrpObj_mul_eq_of_one_eq
 

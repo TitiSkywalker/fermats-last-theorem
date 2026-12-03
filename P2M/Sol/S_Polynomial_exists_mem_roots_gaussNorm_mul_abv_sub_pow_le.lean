@@ -1,6 +1,12 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.FinEnum
+import Mathlib.Data.Int.Star
+import Mathlib.ModelTheory.Basic
+import Mathlib.RingTheory.LittleWedderburn
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import P2M.Sol.S_Polynomial_log_abv_eval_eq_log_gaussNorm_add_sum
-import P2M.Util
 namespace P2MW.S_Polynomial_exists_mem_roots_gaussNorm_mul_abv_sub_pow_le
 
 set_option autoImplicit false

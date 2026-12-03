@@ -1,6 +1,7 @@
 import Definitions.Def_AutomorphicForm_CuspidalConstituent
 import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_CuspidalConstituent_continuous_and_isSmoothCuspAutomorphicFnAt_rightTranslate_of_mem_cuspKFiniteSubmodule
 
 set_option autoImplicit false

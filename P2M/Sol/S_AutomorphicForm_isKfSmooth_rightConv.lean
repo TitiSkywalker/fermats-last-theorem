@@ -1,9 +1,10 @@
 import Definitions.Def_AutomorphicForm_RightConvolution
 import Definitions.Def_AutomorphicForm_FactorizableTestFn
 import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Data.Analysis.Topology
 import Definitions.Def_NumberField_AdelicBox
 import P2M.Sol.S_IsLocallyConstant_exists_nhds_one_forall_apply_mul_mul_eq_of_hasCompactSupport
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_isKfSmooth_rightConv
 
 set_option autoImplicit false

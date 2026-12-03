@@ -1,5 +1,6 @@
 import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_AlgebraicGeometry_ProjectiveWeierstrassPolynomialPrime
+import Mathlib.CategoryTheory.Sites.Types
+import Mathlib.RingTheory.SimpleRing.Principal
 import P2M.Util
 namespace P2MW.S_WeierstrassProjModel_exists_genericPoint_projModelCR_of_field
 

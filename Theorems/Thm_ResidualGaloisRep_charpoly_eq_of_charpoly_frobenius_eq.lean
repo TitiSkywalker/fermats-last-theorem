@@ -1,7 +1,6 @@
 import Definitions.Def_TaylorWiles_Primes
 import Definitions.Def_EllipticCurve_FrobeniusTrace
 import Definitions.Def_GaloisRep_Residual
-import Mathlib.LinearAlgebra.Charpoly.Basic
 import P2M.Util
 import P2M.Sol.S_ResidualGaloisRep_charpoly_eq_of_charpoly_frobenius_eq
 attribute [-instance] AlgebraicClosure.Rat.isGalois

@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_TateCurve_TorsionParametrization
-import P2M.Util
 namespace P2MW.S_TateCurve_point_mul_eq_add_of_norm_eq_one
 
 set_option linter.unusedSectionVars false

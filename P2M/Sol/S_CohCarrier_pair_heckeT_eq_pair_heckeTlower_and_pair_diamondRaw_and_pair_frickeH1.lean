@@ -1,3 +1,5 @@
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
 import Mathlib
 import Definitions.Def_CohCarrier_Lower
 import Definitions.Def_CohCarrier_Fricke
@@ -6,9 +8,6 @@ import Definitions.Def_ModularCurve_PeriodTransfer
 import Definitions.Def_ModularCurve_CupPairing
 import Theorems.Thm_ModularCurve_CupPairing_mult_mul_pair_coresAdd_eq
 import Theorems.Thm_ModularCurve_CupPairing_pair_comp_eq_of_conjRel
-import Theorems.Thm_ModularCurve_CupPairing_exists_isPrimitive
-import Theorems.Thm_ModularCurve_CupPairing_pair_eq_cuspSum_div_of_isPrimitive
-import P2M.Util
 namespace P2MW.S_CohCarrier_pair_heckeT_eq_pair_heckeTlower_and_pair_diamondRaw_and_pair_frickeH1
 
 set_option autoImplicit false

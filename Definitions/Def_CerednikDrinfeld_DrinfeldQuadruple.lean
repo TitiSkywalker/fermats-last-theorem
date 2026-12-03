@@ -1,3 +1,4 @@
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
 

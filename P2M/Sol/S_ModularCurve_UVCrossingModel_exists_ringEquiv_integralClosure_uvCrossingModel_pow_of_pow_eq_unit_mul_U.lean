@@ -1,3 +1,12 @@
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Order.Sub.Prod
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.Order.Category.FinBddDistLat
+import Mathlib.RingTheory.FormalGroup.Basic
+import Mathlib.RingTheory.HopfAlgebra.Quotient
+import Mathlib.RingTheory.MvPowerSeries.Expand
 import Mathlib
 import Definitions.Def_ModularCurve_UVCrossingModel
 import Theorems.Thm_ModularCurve_UVCrossingModel_isNoetherianRing
@@ -5,7 +14,6 @@ import Theorems.Thm_ModularCurve_UVCrossingModel_const_mem_nonZeroDivisors
 import Theorems.Thm_ModularCurve_UVCrossingModel_U_mem_nonZeroDivisors
 import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow_of_isAdicComplete
 import Theorems.Thm_ModularCurve_UVCrossingModel_isAdicComplete_maximalIdeal
-import P2M.Util
 namespace P2MW.S_ModularCurve_UVCrossingModel_exists_ringEquiv_integralClosure_uvCrossingModel_pow_of_pow_eq_unit_mul_U
 
 set_option autoImplicit false

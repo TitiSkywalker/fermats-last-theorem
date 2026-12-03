@@ -1,6 +1,7 @@
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.NumberTheory.NumberField.CMField
 import Mathlib
 import P2M.Sol.S_Module_Grassmannian_exists_chart_equiv_linearMap
-import P2M.Util
 
 namespace P2MW.S_Module_Grassmannian_exists_pluckerCoordinate_eq_det_and_bijective_iff_isUnit
 

@@ -1,10 +1,11 @@
+import Mathlib.RingTheory.Etale.Finite
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_GaloisRep_Flat
 import Definitions.Def_GaloisRep_Twist
 import Theorems.Thm_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection
 import Theorems.Thm_GaloisRep_exists_finiteFlat_pi_of_forall_smul_eq_of_not_dvd_discr
 import Theorems.Thm_IntermediateField_not_dvd_discr_of_inertiaSubgroupIn_le_fixingSubgroup
-import P2M.Util
 namespace P2MW.S_GaloisRepAdic_isFlatAt_twist_of_forall_inertia_apply_eq_one
 
 set_option autoImplicit false

@@ -1,3 +1,11 @@
+import Mathlib.AlgebraicTopology.SimplicialComplex.Basic
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Order.Category.Semilat
+import Mathlib.RingTheory.HahnSeries.Multiplication
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_QuaternionAlgebra_EichlerOrder
 import P2M.Util

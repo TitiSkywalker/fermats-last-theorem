@@ -1,5 +1,8 @@
 import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Analysis.Quaternion
+import Mathlib.RingTheory.Valuation.LocalSubring
+import Mathlib.Tactic.Monotonicity.Lemmas
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_norm_algEquiv_sub_mul_eq_norm_mul_max_of_norm_ne_one
 

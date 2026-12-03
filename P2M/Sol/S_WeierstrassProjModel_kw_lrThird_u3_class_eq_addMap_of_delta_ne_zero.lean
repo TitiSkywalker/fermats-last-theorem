@@ -1,5 +1,9 @@
 import Definitions.Def_WeierstrassCurve_ProjModel_ThirdLawCharts
-import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Point
+import Mathlib.CategoryTheory.Sites.Types
+import Mathlib.Combinatorics.SimpleGraph.Extremal.Turan
 import P2M.Util
 namespace P2MW.S_WeierstrassProjModel_kw_lrThird_u3_class_eq_addMap_of_delta_ne_zero
 

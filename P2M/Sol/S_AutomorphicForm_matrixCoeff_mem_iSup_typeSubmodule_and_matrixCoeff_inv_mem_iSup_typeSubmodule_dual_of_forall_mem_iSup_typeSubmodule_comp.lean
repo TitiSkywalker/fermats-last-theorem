@@ -1,5 +1,6 @@
 import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_matrixCoeff_mem_iSup_typeSubmodule_and_matrixCoeff_inv_mem_iSup_typeSubmodule_dual_of_forall_mem_iSup_typeSubmodule_comp
 
 set_option autoImplicit false

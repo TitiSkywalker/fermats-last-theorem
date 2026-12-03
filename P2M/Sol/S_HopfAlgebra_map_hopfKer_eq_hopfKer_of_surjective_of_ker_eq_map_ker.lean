@@ -1,3 +1,7 @@
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.Flat.FaithfullyFlat.Descent
 import Mathlib
 import Definitions.Def_HopfAlgebra_HopfKer
 import Definitions.Def_HopfAlgebra_HopfKerHopf
@@ -5,7 +9,6 @@ import Definitions.Def_HopfAlgebra_HopfTower
 import Theorems.Thm_HopfAlgebra_isHopfGalois_iff_ker_le_span_of_surjective
 import Theorems.Thm_HopfAlgebra_isHopfGalois_of_surjective
 import P2M.Sol.S_HopfAlgebra_faithfullyFlat_subalgebra_of_comul_mem_span_of_antipode_mem
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_map_hopfKer_eq_hopfKer_of_surjective_of_ker_eq_map_ker
 
 set_option autoImplicit false

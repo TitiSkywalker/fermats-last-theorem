@@ -1,9 +1,8 @@
+import Mathlib.CategoryTheory.Functor.Functorial
 import Mathlib
-import Definitions.Def_GroupCohomology_RepPi
 import Definitions.Def_GroupCohomology_RelationModule
 import Definitions.Def_GroupCohomology_RelationModuleRes
 import P2M.Sol.S_groupCohomology_coindIso_hom_eq_map_subtype_comp_map_eval_one
-import P2M.Util
 namespace P2MW.S_groupCohomology_map_resIhom_comp_ihom_map_counit_one_bijective
 
 set_option autoImplicit false

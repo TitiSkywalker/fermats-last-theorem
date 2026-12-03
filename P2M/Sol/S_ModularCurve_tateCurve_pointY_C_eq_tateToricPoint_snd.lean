@@ -1,3 +1,11 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Quandle
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.Finset.Functor
+import Mathlib.Order.Category.Semilat
+import Mathlib.Order.Interval.Finset.Box
+import Mathlib.Topology.MetricSpace.Ultra.Pi
 import Mathlib
 import Definitions.Def_LaurentSeries_XAdic
 import Definitions.Def_TateCurve_PointSeries

@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_NodeDepth
 import Definitions.Def_ModularCurve_UVCrossingModel
-import P2M.Util
 import P2M.Sol.S_ModularCurve_PlaceSpecialization_ProlongationTuple_hasValue_nodeResidueFst_div_nodeResidueFst_y_pow_of_sub_mul_V_pow_mem_of_hasValue
 
 set_option synthInstance.maxHeartbeats 400000

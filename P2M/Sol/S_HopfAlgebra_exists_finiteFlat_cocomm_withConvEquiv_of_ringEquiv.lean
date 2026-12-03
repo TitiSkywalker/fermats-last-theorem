@@ -1,6 +1,7 @@
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.RingTheory.HopfAlgebra.TensorProduct
 import Mathlib
 import P2M.Sol.S_AlgHom_liftEquiv_symm_withConv_mul
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_exists_finiteFlat_cocomm_withConvEquiv_of_ringEquiv
 

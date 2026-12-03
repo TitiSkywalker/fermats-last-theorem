@@ -1,3 +1,6 @@
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Topology.Algebra.Group.TopologicalAbelianization
 import Mathlib
 import Definitions.Def_ExtEndgame_ProductionDatum
 import Definitions.Def_EllipticCurve_FrobeniusTrace
@@ -6,7 +9,6 @@ import P2M.Sol.S_Ideal_exists_monoidHom_inertia_residueFieldUnits_ker_iff_of_uni
 import P2M.Sol.S_Ideal_conj_smul_sub_mul_pow_mem_sq_of_frobenius
 import Theorems.Thm_ExtCitation_liesOverPrime_primeLocalPlace
 import Definitions.Def_ExtCitation_LocalLevelSubgroupsPD
-import P2M.Util
 namespace P2MW.S_ExtCitation_exists_tame_generator_at_level
 
 set_option autoImplicit false

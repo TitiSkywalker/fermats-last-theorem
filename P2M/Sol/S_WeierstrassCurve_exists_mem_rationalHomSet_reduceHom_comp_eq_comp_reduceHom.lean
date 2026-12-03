@@ -1,13 +1,18 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Order.Category.PartOrdEmb
 import Mathlib
 import Definitions.Def_WeierstrassCurve_RationalEnd
 import Definitions.Def_WeierstrassCurve_ReduceHom
 import Theorems.Thm_WeierstrassCurve_exists_xCoord_rep_of_mem_rationalHomSet
 import Theorems.Thm_WeierstrassCurve_surjective_of_mem_rationalHomSet
-import P2M.Sol.S_WeierstrassCurve_Psi2Sq_ne_zero_of_isElliptic
 import P2M.Sol.S_ValuationSubring_exists_eval_eq_zero_and_residue_eq
 import P2M.Sol.S_ValuationSubring_exists_root_mem_of_monic
 import P2M.Sol.S_ValuationSubring_isAlgClosed_residueField
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_exists_mem_rationalHomSet_reduceHom_comp_eq_comp_reduceHom
 
 open Polynomial IsLocalRing

@@ -1,6 +1,7 @@
 import Definitions.Def_GaloisRep_Residual
 import P2M.Util
 import P2M.Sol.S_ResidualGaloisRep_isAbsolutelyIrreducible_of_isAbsolutelyIrreducible_of_charpoly_eq
+import Definitions.Def_GaloisRep_ResidualEquiv
 attribute [-simp] ResidualGaloisRep.Equiv.mk.sizeOf_spec ResidualGaloisRep.Equiv.mk.injEq
 
 theorem ResidualGaloisRep.isAbsolutelyIrreducible_of_isAbsolutelyIrreducible_of_charpoly_eq

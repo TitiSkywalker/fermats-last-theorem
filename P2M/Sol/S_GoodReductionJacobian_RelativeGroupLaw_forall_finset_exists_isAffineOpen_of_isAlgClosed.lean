@@ -1,6 +1,9 @@
 import Definitions.Def_JacJ1Iface
+import Mathlib.AlgebraicGeometry.AlgClosed.Basic
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
+import Mathlib.AlgebraicGeometry.Geometrically.Integral
+import Mathlib.ModelTheory.Graph
 import P2M.Sol.S_AlgebraicGeometry_isIntegral_of_smooth_of_preconnectedSpace
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_forall_finset_exists_isAffineOpen_of_isAlgClosed
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 

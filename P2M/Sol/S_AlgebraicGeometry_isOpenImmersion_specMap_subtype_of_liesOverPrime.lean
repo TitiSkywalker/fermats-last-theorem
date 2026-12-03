@@ -1,7 +1,7 @@
+import Mathlib.Algebra.Category.CommBialgCat
 import Mathlib
 import Definitions.Def_FLTPrelim_Ramification
 import Theorems.Thm_ValuationSubring_isLocalization_away_natCast_of_liesOverPrime
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_isOpenImmersion_specMap_subtype_of_liesOverPrime
 
 set_option autoImplicit false

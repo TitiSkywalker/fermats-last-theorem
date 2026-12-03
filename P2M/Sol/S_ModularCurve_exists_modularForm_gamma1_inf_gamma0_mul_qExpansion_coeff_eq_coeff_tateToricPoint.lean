@@ -1,9 +1,9 @@
+import Mathlib.Algebra.GroupWithZero.Action.ConjAct
 import Mathlib
 import Definitions.Def_ModularForm_HeckeOperator
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularCurve_KatzLevelPCusps
 import P2M.Sol.S_PeriodPair_exists_gamma1_two_eq_weierstrassP_and_slash_and_qExpansion_coeff
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_modularForm_gamma1_inf_gamma0_mul_qExpansion_coeff_eq_coeff_tateToricPoint
 
 set_option autoImplicit false

@@ -1,6 +1,9 @@
 import Definitions.Def_ModularCurve_JZeroNeronIdentityComponent
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.SimpleRing.Principal
 import P2M.Sol.S_AlgebraicGeometry_locallyOfFinitePresentation_of_comp_eq_of_isLocallyNoetherian
-import P2M.Util
 namespace P2MW.S_ModularCurve_JZeroNeronIdentityComponent_locallyOfFinitePresentation_schemeNsmul
 
 set_option maxHeartbeats 1600000

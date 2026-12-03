@@ -1,4 +1,11 @@
-import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Nat.Prime.Defs
+import Mathlib.Tactic.Finiteness.Attr
+import Mathlib.Algebra.Group.Nat.Units
+import Mathlib.Algebra.GroupWithZero.Nat
+import Mathlib.Algebra.Prime.Defs
+import Mathlib.Data.Int.Cast.Defs
+import Mathlib.Data.Nat.Sqrt
+import Mathlib.Order.Basic
 import Mathlib.Algebra.Ring.Defs
 
 set_option autoImplicit false

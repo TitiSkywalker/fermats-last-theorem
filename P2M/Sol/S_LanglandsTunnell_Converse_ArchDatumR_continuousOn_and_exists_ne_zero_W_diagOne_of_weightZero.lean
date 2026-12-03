@@ -1,6 +1,7 @@
 import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
 import Definitions.Def_AutomorphicForm_ArchWeightChar
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_Converse_ArchDatumR_continuousOn_and_exists_ne_zero_W_diagOne_of_weightZero
 
 set_option autoImplicit false

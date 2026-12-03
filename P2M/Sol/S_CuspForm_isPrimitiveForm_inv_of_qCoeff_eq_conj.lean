@@ -1,9 +1,11 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.NumberTheory.MulChar.Lemmas
+import Mathlib.Probability.Kernel.Defs
 import Mathlib
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_CuspForm_PrimitiveFormGamma1
 import Theorems.Thm_CuspForm_exists_gamma1_apply_eq_conj_and_qCoeff_eq_conj
 import Theorems.Thm_UpperHalfPlane_eq_of_forall_qCoeff_eq
-import P2M.Util
 namespace P2MW.S_CuspForm_isPrimitiveForm_inv_of_qCoeff_eq_conj
 
 set_option autoImplicit false

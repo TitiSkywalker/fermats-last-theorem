@@ -1,8 +1,8 @@
 import Definitions.Def_CerednikDrinfeld_ShimuraCurve
 import Theorems.Thm_CerednikDrinfeld_det_map_eq_nrd
+import Mathlib.Analysis.Complex.UpperHalfPlane.ProperAction
 import Theorems.Thm_CerednikDrinfeld_exists_isCompact_finset_forall_sl
 import Theorems.Thm_CerednikDrinfeld_exists_finset_forall_nrd_eq_exists_mul_unit
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_exists_isCompact_forall_exists_fuchsianGroup_smul_mem
 
 set_option autoImplicit false

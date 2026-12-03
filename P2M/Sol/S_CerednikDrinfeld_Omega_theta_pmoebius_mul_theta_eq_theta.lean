@@ -1,3 +1,5 @@
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_DrinfeldUpperHalfPlane
 import P2M.Util

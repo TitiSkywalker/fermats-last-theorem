@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_ExtCitation_LocalLevelResidues
 import Theorems.Thm_ExtCitation_LocalLevel_exists_ramification_inertia_Rw
 import Theorems.Thm_ExtCitation_LocalLevel_index_toAddSubgroup_maximalIdeal_pow_Rw
-import P2M.Util
 namespace P2MW.S_ExtCitation_LocalLevel_finiteIndex_toAddSubgroup_span_pow_Rw
 
 set_option autoImplicit false

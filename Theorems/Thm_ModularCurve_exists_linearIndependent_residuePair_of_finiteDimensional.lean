@@ -3,7 +3,6 @@ import Definitions.Def_AlgebraicCurve_RegularProlongation
 import Definitions.Def_ModularCurve_CharPReduction
 import Definitions.Def_ModularCurve_CuspidalClass
 import Definitions.Def_ModularCurve_X0ModL
-import P2M.Util
 import P2M.Sol.S_ModularCurve_exists_linearIndependent_residuePair_of_finiteDimensional
 
 set_option synthInstance.maxHeartbeats 400000

@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
 import Definitions.Def_ModularCurve_DRResolvedModelCharts
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
 import P2M.Util
 import P2M.Sol.S_ModularCurve_DRResolvedModelPackage_DRResolvedModelCharts_not_ringKrullDim_stalk_crossingPt_le_one
 

@@ -1,6 +1,5 @@
 import Definitions.Def_AutomorphicForm_InducedSection
 import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_BorelSubgroup
 import Definitions.Def_AutomorphicForm_WeylIntertwining
 import Definitions.Def_NumberField_AdelicHeight
 import P2M.Util

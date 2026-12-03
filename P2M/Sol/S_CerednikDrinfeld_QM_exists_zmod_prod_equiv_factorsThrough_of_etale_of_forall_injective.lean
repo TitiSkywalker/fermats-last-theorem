@@ -1,8 +1,6 @@
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_QMModuli
-import Mathlib.AlgebraicGeometry.Morphisms.Etale
 import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_group_forall_nonempty_pointsEquiv_of_isFinite_of_etale
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_exists_zmod_prod_equiv_factorsThrough_of_etale_of_forall_injective
 
 set_option autoImplicit false

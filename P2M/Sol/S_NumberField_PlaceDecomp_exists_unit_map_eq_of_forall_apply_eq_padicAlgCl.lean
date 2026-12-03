@@ -1,12 +1,16 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.NumberTheory.Padics.RingHoms
+import Mathlib.NumberTheory.Padics.ValuativeRel
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.Topology.Algebra.ProperAction.Basic
+import Mathlib.Topology.Order.WithTop
 import Mathlib
 import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_GaloisRep_ComplexConjugation
 import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_NumberField_ArchimedeanIdeleModule
-import Definitions.Def_GroupCohomology_GaloisUnitsInflation
-import Definitions.Def_GroupCohomology_ContinuousH1
 import Theorems.Thm_localGaloisToGlobal_mem_fixingSubgroup_iff
-import P2M.Util
 namespace P2MW.S_NumberField_PlaceDecomp_exists_unit_map_eq_of_forall_apply_eq_padicAlgCl
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000

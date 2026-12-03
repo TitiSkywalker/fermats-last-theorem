@@ -1,4 +1,6 @@
 import Definitions.Def_AutomorphicForm_ArchType
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 
 open AutomorphicForm AutomorphicForm.WindowedSiegel NumberField IsDedekindDomain Matrix
 

@@ -1,3 +1,6 @@
+import Mathlib.Algebra.Group.Translate
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawTranslate

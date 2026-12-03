@@ -2,9 +2,16 @@ import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_ModularForm_HeckeOperator
 import Definitions.Def_CuspForm_IntegralStructure
 import P2M.Sol.S_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
+import Mathlib.Algebra.Category.Ring.FilteredColimits
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.CompletePartialOrder
 import Theorems.Thm_ModularFormClass_qCoeff_heckeT
 import Theorems.Thm_ModularForm_coeffHeckeT_int
-import P2M.Util
 namespace P2MW.S_CuspForm_mem_intLattice_of_coe_eq_heckeT
 
 set_option autoImplicit false

@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_QAdicPlace
 import Theorems.Thm_ModularCurve_deg_of_toValuationSubring_eq_qIntegersBar
-import P2M.Util
 namespace P2MW.S_ModularCurve_deg_qInftyPlaceRat
 
 open ModularCurve AlgebraicCurve

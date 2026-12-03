@@ -1,12 +1,26 @@
 import Definitions.Def_NumberField_AdelicBox
 import Definitions.Def_LanglandsTunnell_TateLocalZeta
 import Theorems.Thm_AutomorphicForm_LocalIntertwining_integral_unramifiedWeylIntegrand_adicCompletion
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.CategoryTheory.DifferentialObject
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.MeasureTheory.Category.MeasCat
+import Mathlib.Order.Category.CompleteLat
+import Mathlib.Order.Category.OmegaCompletePartialOrder
+import Mathlib.Probability.Distributions.Gaussian.Basic
+import Mathlib.Probability.Kernel.IonescuTulcea.Traj
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Order.Completion
 import P2M.Sol.S_NumberField_tsum_prod_absNorm_heightOneSpectrum_pow_rpow_neg_lt_top
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Integral.Pi
 import Mathlib.Analysis.SpecialFunctions.Log.Summable
-import Mathlib.Topology.Algebra.InfiniteSum.Order
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_LocalIntertwining_integral_finiteAdeleRing_prod_mul_finprod_unramifiedWeylIntegrand_mul_tprod
 set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 400000

@@ -1,7 +1,6 @@
 import Definitions.Def_ModularForm_AtkinLehnerDatum
 import Definitions.Def_ModularForm_HeckeOperator
 import Theorems.Thm_ModularForm_alSlash_alSlash
-import P2M.Util
 namespace P2MW.S_ModularForm_alSlash_eq_neg_heckeU_of_trace_alSlash_eq_zero
 
 set_option autoImplicit false

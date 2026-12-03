@@ -1,3 +1,5 @@
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.RingTheory.Etale.Finite
 import Mathlib
 import Definitions.Def_Patching_SystemTypes
 import Definitions.Def_Mathlib_RingTheory_RegularLocalRingFlatLocalAscent
@@ -5,7 +7,6 @@ import Theorems.Thm_IsRegularLocalRing_depth_self_eq_ringKrullDim
 import Theorems.Thm_IsLocalRing_isRegular_of_systemOfParameters
 import P2M.Sol.S_Module_flat_of_isLocalHom_of_finite_of_isZero_tor_one_residueField
 import P2M.Sol.S_RingTheory_Sequence_IsWeaklyRegular_isZero_tor_one_quotient_ofList
-import P2M.Util
 
 namespace P2MW.S_Module_Flat_of_isLocalHom_of_isRegularLocalRing_of_ringKrullDim_quotient_eq_zero
 

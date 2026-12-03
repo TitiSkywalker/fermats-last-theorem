@@ -2,6 +2,7 @@ import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
 import Definitions.Def_LanglandsTunnell_C8Character
 import P2M.Util
 import P2M.Sol.S_LanglandsTunnell_P2_raySymbol_artinValue_span_eq_one_of_artinPairCore
+import Definitions.Def_TaylorWiles_Primes
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
 

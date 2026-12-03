@@ -1,8 +1,9 @@
+import Mathlib.AlgebraicGeometry.Artinian
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
 import Mathlib
 import Definitions.Def_AdicCompletionLocalRing
 import P2M.Sol.S_AdicCompletion_isNoetherianRing_of_isNoetherianRing
 import P2M.Sol.S_AlgebraicGeometry_bijective_appTop_of_isProper_of_flat_of_isAdicComplete
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_bijective_appTop_of_isProper_of_flat_of_isNoetherianRing_of_isLocalRing
 

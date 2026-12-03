@@ -2,7 +2,6 @@ import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_eq_of_forall_specMap_comp_eq_of_flat_of_isReduced_of_isSeparated
 import P2M.Sol.S_AlgebraicGeometry_isReduced_of_flat_of_isReduced_pullback_of_isFractionRing
 import P2M.Sol.S_AlgebraicGeometry_isReduced_of_smooth_over_field
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_eq_of_forall_specMap_comp_eq_of_smooth_of_isSeparated
 

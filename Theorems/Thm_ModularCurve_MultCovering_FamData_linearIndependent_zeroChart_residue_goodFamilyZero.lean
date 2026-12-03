@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_MultCoveringFamily
-import P2M.Util
 import P2M.Sol.S_ModularCurve_MultCovering_FamData_linearIndependent_zeroChart_residue_goodFamilyZero
 
 set_option autoImplicit false

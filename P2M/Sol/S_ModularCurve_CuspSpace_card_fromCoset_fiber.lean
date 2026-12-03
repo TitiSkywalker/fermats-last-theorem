@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_CuspSpace
 import Definitions.Def_ModularCurve_GenusNumerics
 import Theorems.Thm_ModularCurve_CuspSpace_conj_T_zpow_mem_Gamma0_iff
-import P2M.Util
 namespace P2MW.S_ModularCurve_CuspSpace_card_fromCoset_fiber
 
 set_option autoImplicit false

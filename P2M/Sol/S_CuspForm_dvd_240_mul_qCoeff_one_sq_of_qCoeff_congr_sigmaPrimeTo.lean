@@ -1,11 +1,21 @@
 import Definitions.Def_ModularCurve_EisensteinTwoCoeff
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_CuspForm_AtkinLehnerOperator
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Data.Seq.Defs
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.SimpleRing.Principal
 import Theorems.Thm_CuspForm_exists_modularForm_qCoeff_eq_of_qCoeff_congr_sigmaPrimeTo
 import Theorems.Thm_ModularForm_exists_levelOne_coe_eq_zpow_smul_add_heckeU_slash_fricke
 import Theorems.Thm_ModularForm_levelOne_weight_four_qCoeff_one
 import Theorems.Thm_ModularFormClass_qCoeff_heckeU
-import P2M.Util
 namespace P2MW.S_CuspForm_dvd_240_mul_qCoeff_one_sq_of_qCoeff_congr_sigmaPrimeTo
 set_option autoImplicit false
 set_option Elab.async false

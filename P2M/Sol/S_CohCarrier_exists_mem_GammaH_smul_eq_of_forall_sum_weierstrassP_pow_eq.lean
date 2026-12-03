@@ -1,3 +1,17 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Data.Int.Star
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.ModelTheory.Order
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib
 import Definitions.Def_CohCarrier_Level
 import Definitions.Def_PeriodPair_Uniformization
@@ -5,7 +19,6 @@ import P2M.Sol.S_PeriodPair_sub_mem_lattice_or_add_mem_lattice_of_weierstrassP_e
 import Theorems.Thm_PeriodPair_weierstrassP_scale
 import Theorems.Thm_PeriodPair_scale_lattice_eq_of_pow_four_eq_one_or_g2_eq_zero
 import P2M.Sol.S_Polynomial_eq_of_forall_sum_roots_pow_eq
-import P2M.Util
 namespace P2MW.S_CohCarrier_exists_mem_GammaH_smul_eq_of_forall_sum_weierstrassP_pow_eq
 
 set_option autoImplicit false

@@ -1,7 +1,14 @@
+import Mathlib.Algebra.Homology.HomotopyCategory.HomComplex
+import Mathlib.Algebra.Lie.Derivation.Basic
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.RingTheory.HopfAlgebra.Quotient
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.RingTheory.WittVector.Isocrystal
+import Mathlib.Topology.Algebra.Ring.Compact
 import Definitions.Def_CuspForm_AdelicLift
 import Definitions.Def_CuspForm_Newforms
 import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Definitions.Def_LocalNewvector_CongruenceSubgroupK1
 import Definitions.Def_LocalNewvector_ConductorDatum
 import Definitions.Def_LocalNewvector_AdelicSpanCarrier
 import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
@@ -9,7 +16,6 @@ import Definitions.Def_LocalNewvector_ReductionFunctor
 import Theorems.Thm_LocalGL2_iwasawa_decomposition_diag
 import Theorems.Thm_LocalNewvector_gl2CongruenceSubgroup_le_padicK1
 import Theorems.Thm_CuspForm_IsAdelicLiftOf_finite_fixedSubmodule_gl2CongruenceSubgroup_inf_span_range_padic_smul_self
-import P2M.Util
 namespace P2MW.S_CuspForm_IsNewform_exists_linearMap_psCarrier_of_gl2ReductionRep_unipotent_fixed_ne_zero
 
 set_option autoImplicit false

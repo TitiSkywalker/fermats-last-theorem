@@ -34,6 +34,7 @@ import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Topology.Algebra.Module.ModuleTopology
 import Mathlib.RingTheory.TensorProduct.Maps
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_GL2Twisted_exists_isHaarMeasure_eq_smul_map_normSq_det_sq_inv
 
 set_option autoImplicit false

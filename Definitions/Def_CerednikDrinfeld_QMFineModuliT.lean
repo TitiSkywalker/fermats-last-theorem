@@ -1,4 +1,5 @@
 import Definitions.Def_CerednikDrinfeld_QMFineModuli
+import Definitions.Def_CerednikDrinfeld_QMModuliProps
 import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
 
 set_option autoImplicit false

@@ -1,5 +1,8 @@
 import Definitions.Def_MvFormalGroup_BasicV2
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
 
 set_option autoImplicit false

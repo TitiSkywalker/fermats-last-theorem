@@ -3,7 +3,6 @@ import Definitions.Def_PDivisibleGroup_BaseChange
 import Definitions.Def_PDivisibleGroup_CartierDuality
 import Definitions.Def_HopfAlgebra_CharacterClosure
 import Theorems.Thm_CartierDual_dualBaseChangeLin_bijective_integral
-import P2M.Util
 namespace P2MW.S_PDivisibleGroup_IsCartierDual_baseChange
 
 set_option autoImplicit false

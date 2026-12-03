@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
 import Definitions.Def_ModularCurve_SpecializationMap
-import P2M.Util
 import P2M.Sol.S_ModularCurve_isDedekindDomain_integralClosure_adjoin_jGeomGen_of_separable
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000

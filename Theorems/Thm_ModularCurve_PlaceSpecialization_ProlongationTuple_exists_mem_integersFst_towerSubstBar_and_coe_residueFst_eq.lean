@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_ProlongationTuple
 import Definitions.Def_ModularCurve_DegeneracyTower
-import P2M.Util
 import P2M.Sol.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_mem_integersFst_towerSubstBar_and_coe_residueFst_eq
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000

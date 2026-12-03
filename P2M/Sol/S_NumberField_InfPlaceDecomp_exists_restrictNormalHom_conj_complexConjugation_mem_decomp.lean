@@ -1,10 +1,9 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
 import Mathlib
-import Definitions.Def_GaloisRep_CompletionBridge
 import Definitions.Def_GaloisRep_ComplexConjugation
-import Definitions.Def_NumberField_PlaceDecompositionAction
 import Definitions.Def_NumberField_ArchimedeanIdeleModule
-import Definitions.Def_GroupCohomology_GaloisUnitsInflation
-import Definitions.Def_GroupCohomology_ContinuousH1
 import P2M.Util
 namespace P2MW.S_NumberField_InfPlaceDecomp_exists_restrictNormalHom_conj_complexConjugation_mem_decomp
 

@@ -1,3 +1,8 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Data.Int.Star
 import Mathlib
 import Definitions.Def_ModularCurve_X0
 import Definitions.Def_ModularCurve_JqCoeff
@@ -5,7 +10,6 @@ import Definitions.Def_ModularCurve_PrimCosetReps
 import Definitions.Def_ModularForm_HeckeOperator
 import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_E4_cube_div_discriminant_smul_eq_zero
 import P2M.Sol.S_Matrix_SpecialLinearGroup_exists_eq_mul_diagonal_mul_of_gcd_eq_one
-import P2M.Util
 namespace P2MW.S_ModularCurve_ModularPolynomialData_eval_E4_cube_div_discriminant_coset_eq_zero
 
 set_option autoImplicit false

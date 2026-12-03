@@ -1,7 +1,7 @@
 import Definitions.Def_FLTPrelim_GaloisRep
 import Definitions.Def_FLTPrelim_Ramification
 import Theorems.Thm_AlgebraicClosure_subgroup_eq_top_of_inertiaSubgroupIn_le
-import P2M.Util
+import Mathlib.Computability.TuringMachine.Computable
 namespace P2MW.S_AddSubgroup_galois_trivial_quotient_of_inertia_absorbing
 
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point ValuationSubring

@@ -3,14 +3,11 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
-import Mathlib.Data.Rat.Lemmas
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.Algebra.Algebra.Rat
 import P2M.Sol.S_ModularCurve_FifteenA1_coords_of_equation
 import P2M.Sol.S_ModularCurve_psiFifteen_birational_identity
-import P2M.Util
-import Mathlib
 
 namespace P2MW.S_ModularCurve_fifteenIsogenyJ_of_hauptmodul_memberships
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly

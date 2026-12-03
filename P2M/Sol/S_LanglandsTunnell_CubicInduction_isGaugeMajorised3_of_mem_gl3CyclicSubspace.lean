@@ -1,6 +1,7 @@
 import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
 import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_isGaugeMajorised3_of_mem_gl3CyclicSubspace
 
 set_option autoImplicit false

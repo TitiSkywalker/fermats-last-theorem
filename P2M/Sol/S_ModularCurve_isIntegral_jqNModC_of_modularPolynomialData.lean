@@ -5,9 +5,16 @@ import Theorems.Thm_ModularCurve_coeffMap_qExpand
 import Theorems.Thm_ModularCurve_dedekindPsi_prime
 import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import Mathlib.Algebra.Polynomial.Bivariate
-import Mathlib.FieldTheory.Separable
-import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
-import P2M.Util
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.NumberTheory.ArithmeticFunction.Misc
+import Mathlib.Algebra.Field.NegOnePow
+import Mathlib.Algebra.Field.Periodic
+import Mathlib.Algebra.QuadraticDiscriminant
+import Mathlib.Analysis.Normed.Module.RCLike.Real
+import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Data.Nat.Factorization.PrimePow
+import Mathlib.NumberTheory.ArithmeticFunction.Zeta
 namespace P2MW.S_ModularCurve_isIntegral_jqNModC_of_modularPolynomialData
 
 noncomputable section

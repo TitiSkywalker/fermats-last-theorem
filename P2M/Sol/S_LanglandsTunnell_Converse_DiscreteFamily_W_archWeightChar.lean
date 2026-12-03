@@ -1,6 +1,7 @@
 import Definitions.Def_LanglandsTunnell_Converse_ExplicitWhittakerFunctions
 import Definitions.Def_AutomorphicForm_ArchWeightChar
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_Converse_DiscreteFamily_W_archWeightChar
 
 set_option autoImplicit false

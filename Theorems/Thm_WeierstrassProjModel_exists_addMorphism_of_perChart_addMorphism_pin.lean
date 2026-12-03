@@ -1,6 +1,4 @@
 import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import Mathlib.AlgebraicGeometry.Geometrically.Integral
 import P2M.Util
 import P2M.Sol.S_WeierstrassProjModel_exists_addMorphism_of_perChart_addMorphism_pin
 

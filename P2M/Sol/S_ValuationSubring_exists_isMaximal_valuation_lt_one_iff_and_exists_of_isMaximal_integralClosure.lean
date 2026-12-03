@@ -1,6 +1,6 @@
 import Mathlib.RingTheory.Valuation.LocalSubring
 import P2M.Util
-import Mathlib.RingTheory.Valuation.ValuationSubring
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
 
 namespace P2MW.S_ValuationSubring_exists_isMaximal_valuation_lt_one_iff_and_exists_of_isMaximal_integralClosure
 

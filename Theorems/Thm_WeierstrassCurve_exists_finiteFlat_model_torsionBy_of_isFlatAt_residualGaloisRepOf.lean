@@ -1,7 +1,5 @@
 import Mathlib
 import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_FLTPrelim_GaloisRep
 import P2M.Util
 import P2M.Sol.S_WeierstrassCurve_exists_finiteFlat_model_torsionBy_of_isFlatAt_residualGaloisRepOf
 

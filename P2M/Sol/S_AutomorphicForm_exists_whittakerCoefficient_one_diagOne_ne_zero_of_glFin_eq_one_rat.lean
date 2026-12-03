@@ -8,6 +8,7 @@ import Definitions.Def_AutomorphicForm_ArchType
 import Definitions.Def_NumberField_AdelicVolume
 import Definitions.Def_AdelicDock_LocalEmbedding
 import Theorems.Thm_AutomorphicForm_eq_zero_of_forall_torusRay_eq_zero_of_mul_det_pos
+import Lean
 import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
 import P2M.Util
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext

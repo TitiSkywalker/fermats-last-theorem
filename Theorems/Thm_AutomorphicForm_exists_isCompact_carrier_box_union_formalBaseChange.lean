@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_AutomorphicForm_ArithCuspRealization
 import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_AdelicLevel
 import P2M.Util
 import P2M.Sol.S_AutomorphicForm_exists_isCompact_carrier_box_union_formalBaseChange
 

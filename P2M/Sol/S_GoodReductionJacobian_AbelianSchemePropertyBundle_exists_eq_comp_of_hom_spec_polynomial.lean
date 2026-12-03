@@ -1,9 +1,12 @@
+import Mathlib.AlgebraicGeometry.IdealSheaf.IrreducibleComponent
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.CategoryTheory.Functor.Functorial
 import Mathlib
 import Definitions.Def_JacJ1Iface
 import P2M.Sol.S_AlgebraicGeometry_exists_eq_snd_comp_of_comp_eq_const_of_isProper
 import P2M.Sol.S_AlgebraicGeometry_exists_toLaurent_comp_eq_of_isProper
 import P2M.Sol.S_AlgebraicGeometry_exists_isProper_twoAffineLineCover
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_eq_comp_of_hom_spec_polynomial
 
 set_option autoImplicit false

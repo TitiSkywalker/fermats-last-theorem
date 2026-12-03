@@ -1,9 +1,9 @@
+import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
 import Mathlib
 import Definitions.Def_AlgebraicCurve_Correspondence
 import Definitions.Def_AlgebraicCurve_IsCurveOver
 import Theorems.Thm_AlgebraicCurve_Divisor_pullbackAlong_liesOver_of_liesOver
 import Theorems.Thm_AlgebraicCurve_Divisor_pushforwardAlong_liesOver_of_liesOver
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_Pic0_conorm_correspondence_eq_correspondence_conorm
 
 set_option autoImplicit false

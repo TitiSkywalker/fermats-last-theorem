@@ -1,12 +1,19 @@
 import Definitions.Def_ModularCurve_GlueData
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.GradedAlgebra.Noetherian
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
 import Definitions.Def_ModularCurve_SupersingularNodePlaces
 import Definitions.Def_ModularCurve_CoeffSemilinearAut
 import Definitions.Def_ModularCurve_AtkinLehnerPartial
-import Definitions.Def_ModularCurve_CuspidalClass
+import Definitions.Def_FieldTheory_RatAlgClosureGalois
+import Definitions.Def_ModularCurve_GeometricBaseChange
 import Definitions.Def_ModularCurve_X0ModL
 import Definitions.Def_ModularCurve_CharPReduction
 import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_Repartitions
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
 set_option Elab.async false

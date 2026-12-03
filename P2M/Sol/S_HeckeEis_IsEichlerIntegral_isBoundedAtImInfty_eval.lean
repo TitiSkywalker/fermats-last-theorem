@@ -1,3 +1,5 @@
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Data.Seq.Defs
 import Mathlib
 import Definitions.Def_HeckeEis_BinaryFormRep
 import Definitions.Def_Gamma0CoeffCohomology
@@ -6,7 +8,6 @@ import Theorems.Thm_HeckeEis_IsEichlerIntegral_hasDerivAt_eval_iterate_pderiv
 import P2M.Sol.S_MvPolynomial_IsHomogeneous_iterate_pderiv_eq_zero_of_lt
 import P2M.Sol.S_UpperHalfPlane_isBoundedAtImInfty_of_hasDerivAt_of_periodic
 import Theorems.Thm_HeckeEis_jFactor_pow_mul_eval_binaryFormRepSL
-import P2M.Util
 namespace P2MW.S_HeckeEis_IsEichlerIntegral_isBoundedAtImInfty_eval
 
 set_option autoImplicit false

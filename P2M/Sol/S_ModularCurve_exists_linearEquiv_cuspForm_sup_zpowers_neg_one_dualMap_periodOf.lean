@@ -1,7 +1,13 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.Seq.Defs
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodOf
 import P2M.Sol.S_Matrix_SpecialLinearGroup_mem_sup_zpowers_neg_one_iff
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_linearEquiv_cuspForm_sup_zpowers_neg_one_dualMap_periodOf
 
 set_option autoImplicit false

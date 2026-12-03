@@ -1,7 +1,11 @@
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
+import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
+import Mathlib.AlgebraicGeometry.Sites.Fpqc
+import Mathlib.CategoryTheory.ExtremalEpi
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 import P2M.Sol.S_Algebra_exists_weilRestriction_points_equiv_finiteType
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_exists_affine_weilRestriction_forall_existsUnique
 
 set_option autoImplicit false

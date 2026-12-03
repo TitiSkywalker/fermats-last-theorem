@@ -1,12 +1,15 @@
 import Mathlib.LinearAlgebra.TensorProduct.Tower
 import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.RingTheory.TensorProduct.Free
 import Mathlib.RingTheory.TensorProduct.Finite
 import Mathlib.RepresentationTheory.Basic
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
+import Mathlib.Algebra.Lie.Basic
+import Mathlib.RingTheory.SimpleModule.Basic
+import Mathlib.Order.Atoms.Finite
+import Mathlib.Order.CompactlyGenerated.Intervals
+import Mathlib.Order.JordanHolder
+import Mathlib.RingTheory.Ideal.Colon
 import P2M.Util
 
 namespace P2MW.S_Representation_span_range_baseChange_eq_top_iff

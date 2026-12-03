@@ -1,7 +1,9 @@
 import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
-import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
-import Mathlib.RingTheory.Ideal.Maximal
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.Analysis.Convex.PathConnected
+import Mathlib.Analysis.SpecialFunctions.Complex.Log
+import Mathlib.Data.Bundle
+import Mathlib.Topology.IsLocalHomeomorph
+import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 import Definitions.Def_FLTPrelim_FreyPackage
 import Definitions.Def_FLTPrelim_GaloisRep
 import Definitions.Def_FLTPrelim_Modularity

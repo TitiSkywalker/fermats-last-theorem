@@ -1,15 +1,7 @@
 import P2M.Sol.S_RegularSingular_exists_transferMatrix_expLogExpansion_rescale_expTwist
 import P2M.Sol.S_LanglandsTunnell_CubicInduction_expLogSum_coeff_eq_zero_of_re_lt_of_norm_le_rpow
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Analysis.Complex.Exponential
-import Mathlib.Topology.Compactness.LocallyCompact
-import Mathlib.Topology.Sequences
 import Mathlib.Topology.MetricSpace.Sequences
-import Mathlib.Algebra.Order.Floor.Defs
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Tactic
-import P2M.Util
+import Mathlib.Topology.GDelta.MetrizableSpace
 
 namespace P2MW.S_RegularSingular_exists_twoLevel_coeff_of_transport_of_slice_expansion
 

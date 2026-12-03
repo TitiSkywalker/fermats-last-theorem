@@ -2,9 +2,8 @@ import Definitions.Def_Patching_SystemTypes
 import Mathlib.RingTheory.KrullDimension.Basic
 import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
 import Mathlib.RingTheory.Support
-import Mathlib.RingTheory.Regular.RegularSequence
-import Mathlib.RingTheory.Ideal.Quotient.Operations
 import P2M.Util
+import Mathlib.Algebra.Module.Torsion.Field
 namespace P2MW.S_Module_depth_le_ringKrullDim
 
 set_option autoImplicit false

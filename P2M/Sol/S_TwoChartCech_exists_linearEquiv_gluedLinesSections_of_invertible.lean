@@ -1,10 +1,8 @@
+import Mathlib.Order.SuccPred.Tree
 import Mathlib
 import Definitions.Def_TwoChartCech_GluedLines
 import Theorems.Thm_TwoChartCech_exists_linearEquiv_gluedLinesM0_of_invertible
 import Theorems.Thm_TwoChartCech_exists_linearEquiv_gluedLinesM1_of_invertible
-import P2M.Sol.S_LaurentPolynomial_isUnit_iff_exists_C_mul_T
-import P2M.Sol.S_Module_Invertible_of_ringEquiv
-import P2M.Util
 namespace P2MW.S_TwoChartCech_exists_linearEquiv_gluedLinesSections_of_invertible
 
 set_option autoImplicit false

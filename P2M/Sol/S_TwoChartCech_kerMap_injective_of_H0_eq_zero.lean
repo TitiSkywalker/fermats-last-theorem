@@ -1,7 +1,24 @@
-import Definitions.Def_AlgebraicGeometry_TwoChartCech
+import Mathlib.Algebra.Field.Subfield.Defs
+import Mathlib.Algebra.Star.StarAlgHom
+import Mathlib.RingTheory.Ideal.Quotient.Defs
+import Mathlib.RingTheory.PrincipalIdealDomain
+import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Mathlib.Algebra.EuclideanDomain.Basic
+import Mathlib.Algebra.EuclideanDomain.Field
+import Mathlib.Algebra.GCDMonoid.Finset
+import Mathlib.Algebra.Order.Ring.Abs
+import Mathlib.Algebra.Order.SuccPred.PartialSups
+import Mathlib.Algebra.Star.StarRingHom
+import Mathlib.LinearAlgebra.Finsupp.Pi
+import Mathlib.RingTheory.Congruence.Defs
+import Mathlib.RingTheory.Finiteness.Cardinality
+import Mathlib.RingTheory.Finiteness.Finsupp
+import Mathlib.RingTheory.Ideal.Nonunits
+import Mathlib.RingTheory.Ideal.Prod
+import Mathlib.RingTheory.Noetherian.UniqueFactorizationDomain
 import Mathlib.RingTheory.Noetherian.Basic
-import Mathlib.RingTheory.Finiteness.Basic
 import P2M.Util
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
 
 namespace P2MW.S_TwoChartCech_kerMap_injective_of_H0_eq_zero
 

@@ -1,3 +1,9 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Data.Int.Star
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_CuspForm_HeckeAlgebra
 import Definitions.Def_CuspForm_IntegralStructure
@@ -5,9 +11,6 @@ import Definitions.Def_CuspForm_IntegralLattice
 import Definitions.Def_PowerSeries_FormalHeckeOperators
 import Theorems.Thm_CuspForm_mem_intLattice_of_mem_heckeAlgebra
 import Theorems.Thm_CuspForm_mem_intLattice_iff
-import Theorems.Thm_ModularFormClass_qCoeff_heckeT
-import P2M.Sol.S_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
-import P2M.Util
 namespace P2MW.S_CuspForm_exists_reductionModule_of_isLatticeRealized
 
 set_option autoImplicit false

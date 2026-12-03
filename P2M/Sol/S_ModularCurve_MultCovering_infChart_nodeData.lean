@@ -1,8 +1,11 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.ModelTheory.Order
 import Definitions.Def_ModularCurve_MultCoveringFamily
 import Theorems.Thm_ModularCurve_MultCovering_infChart_residue_goodFamily
 import Theorems.Thm_ModularCurve_ord_charLGeomPlaceOfPoint_jqModC_sub_algebraMap
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_ord_placeOfPoint_algebraMap
-import P2M.Util
 namespace P2MW.S_ModularCurve_MultCovering_infChart_nodeData
 
 set_option autoImplicit false

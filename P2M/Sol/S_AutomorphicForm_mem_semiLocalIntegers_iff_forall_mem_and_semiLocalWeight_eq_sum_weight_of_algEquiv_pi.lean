@@ -1,5 +1,6 @@
 import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_mem_semiLocalIntegers_iff_forall_mem_and_semiLocalWeight_eq_sum_weight_of_algEquiv_pi
 
 set_option autoImplicit false

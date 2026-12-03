@@ -2,8 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_PlaceWidth
 import Definitions.Def_ModularCurve_CharLDegeneracyHecke
 import Definitions.Def_ModularCurve_QExpansionDiff
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
 import Definitions.Def_ModularCurve_WeightDivisor
 import Definitions.Def_ModularCurve_SSCarrier
 

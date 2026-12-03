@@ -1,5 +1,4 @@
 import Definitions.Def_LanglandsTunnell_ExplicitLift
-import Mathlib.Algebra.Group.Submonoid.Membership
 import P2M.Util
 import P2M.Sol.S_LanglandsTunnell_ExplicitLift_map_red_injOn_closure
 

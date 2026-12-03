@@ -1,7 +1,6 @@
-import Definitions.Def_EllipticCurve_FrobeniusEndo
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.FieldTheory.Finiteness
+import Definitions.Def_EllipticCurve_FrobeniusTrace
+import Definitions.Def_FLTPrelim_Ramification
+import Mathlib.LinearAlgebra.Trace
 import P2M.Util
 namespace P2MW.S_FrobeniusEndo_trace_det_frob_of_charEq_of_anisotropic
 

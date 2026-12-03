@@ -1,3 +1,4 @@
+import Mathlib.Topology.Category.TopCat.GrothendieckTopology
 import Mathlib
 import Definitions.Def_JacJ1Iface
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
@@ -6,7 +7,6 @@ import Definitions.Def_GoodReductionJacobian_RelativeGroupLawFibre
 import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_fibre_schemeNsmul_eq_schemeFibreEndo
 import Theorems.Thm_GoodReductionJacobian_abelianSchemePropertyBundle_fibreStr
 import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_flat_schemeNsmul_of_isFinite_of_field
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_flat_schemeFibreEndo_schemeNsmul
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply

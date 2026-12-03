@@ -1,8 +1,6 @@
 import Definitions.Def_CohCarrier_LevelPairing
-import Mathlib.RingTheory.Noetherian.Defs
 import Theorems.Thm_IharaTower_jDegL_heckeT_eq_unitRoot_smul_of_ordinary_refinement
-import Theorems.Thm_CohCarrier_jDeg_heckeT_comm_flat
-import P2M.Util
+import Mathlib.Algebra.Field.ZMod
 namespace P2MW.S_IharaTower_jDegL_smul_eq_res_smul_jDegL_of_generators_of_ordinary_refinement
 
 set_option autoImplicit false

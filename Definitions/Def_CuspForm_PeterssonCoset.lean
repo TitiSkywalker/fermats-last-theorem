@@ -1,3 +1,11 @@
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Data.NNRat.BigOperators
+import Mathlib.ModelTheory.Bundled
+import Mathlib.NumberTheory.ModularForms.LFunction
 import Mathlib
 import Definitions.Def_AutomorphicForm_ModularFundamentalDomain
 

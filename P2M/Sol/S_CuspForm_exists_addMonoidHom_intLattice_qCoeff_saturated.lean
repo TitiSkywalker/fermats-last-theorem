@@ -1,3 +1,17 @@
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.CategoryTheory.Preadditive.CommGrp_
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Data.FinEnum
+import Mathlib.GroupTheory.Nilpotent
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_CuspForm_IntegralStructure
@@ -5,8 +19,6 @@ import Definitions.Def_CuspForm_QCoeffLinear
 
 import Theorems.Thm_CuspForm_mem_intLattice_iff
 import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
-import P2M.Sol.S_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
-import P2M.Util
 namespace P2MW.S_CuspForm_exists_addMonoidHom_intLattice_qCoeff_saturated
 
 set_option autoImplicit false

@@ -1,3 +1,14 @@
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.CategoryTheory.Subobject.Lattice
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.PowerSeries.Ideal
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import Definitions.Def_FormalGroup_NSeries
 import Definitions.Def_FormalGroup_DrinfeldBasis
@@ -8,7 +19,6 @@ import Theorems.Thm_FormalGroup_exists_lawIso_refl_appAdic_eq_of_mem
 import Theorems.Thm_FormalGroup_LawHom_exists_comp_series_eq_subst
 import Theorems.Thm_FormalGroup_LawHom_exists_isBaseChange_series_eq_map
 import P2M.Sol.S_IsAdicComplete_of_isNilpotent
-import P2M.Util
 namespace P2MW.S_FormalGroup_IsDrinfeldBasisAdic_injective_algHom_powerSeries_of_universal_of_cover
 
 set_option autoImplicit false

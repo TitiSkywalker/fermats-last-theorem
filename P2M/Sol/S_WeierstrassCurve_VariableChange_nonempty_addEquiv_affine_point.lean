@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
 import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import P2M.Util
 
 namespace P2MW.S_WeierstrassCurve_VariableChange_nonempty_addEquiv_affine_point
 

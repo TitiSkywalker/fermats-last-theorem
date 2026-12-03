@@ -1,7 +1,17 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Data.Num.Lemmas
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.GroupTheory.FiniteAbelian.Duality
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.ModelTheory.Basic
+import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_GroupCohomology_Kummer
 import Theorems.Thm_groupCohomology_Kummer_natCard_H1_eq_natCard_quotient
-import P2M.Util
 namespace P2MW.S_KummerTheory_natCard_algEquiv_eq_natCard_powerSubgroup_quotient
 
 set_option autoImplicit false

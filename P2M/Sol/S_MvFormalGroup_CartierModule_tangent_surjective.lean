@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Order.Quantale
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_CartierModule
@@ -5,7 +6,6 @@ import Definitions.Def_MvFormalGroup_BigWittLaw
 import Definitions.Def_MvFormalGroup_ArtinHasse
 import Theorems.Thm_MvFormalGroup_ArtinHasse_subst_addFam_fam
 import Theorems.Thm_MvFormalGroup_BigWittLaw_exists_hom_subst_curveFam_eq
-import P2M.Util
 namespace P2MW.S_MvFormalGroup_CartierModule_tangent_surjective
 attribute [-simp] MvPowerSeries.blockPermEmbed_apply
 

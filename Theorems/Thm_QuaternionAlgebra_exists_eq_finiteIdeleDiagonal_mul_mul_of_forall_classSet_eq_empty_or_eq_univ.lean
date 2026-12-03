@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_Submodule_LocalBox
 import Definitions.Def_CerednikDrinfeld_ClassSetGraph
 import P2M.Util
 import P2M.Sol.S_QuaternionAlgebra_exists_eq_finiteIdeleDiagonal_mul_mul_of_forall_classSet_eq_empty_or_eq_univ

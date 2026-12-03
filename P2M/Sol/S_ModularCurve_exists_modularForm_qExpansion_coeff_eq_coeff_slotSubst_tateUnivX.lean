@@ -1,11 +1,13 @@
+import Mathlib.Algebra.GroupWithZero.Action.ConjAct
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.Probability.Kernel.Defs
+import Mathlib.Topology.UniformSpace.Uniformizable
 import Mathlib
 import Definitions.Def_ModularForm_HeckeOperator
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularCurve_TateSlots
 import P2M.Sol.S_PeriodPair_weierstrassP_torsion_modularForm_slash_tendsto_atImInfty
-import P2M.Sol.S_WLight_weierstrassP_qExpansion_package
 import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivX
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_modularForm_qExpansion_coeff_eq_coeff_slotSubst_tateUnivX
 
 set_option autoImplicit false

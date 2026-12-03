@@ -1,12 +1,17 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.Algebra.Quaternion
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
+import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.ModelTheory.Graph
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Tactic.ENatToNat
 import Mathlib
-import Definitions.Def_AlgebraicGeometry_PolarisationPicZero
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
-import Definitions.Def_SheafOfModules_MonoidalV2
-import Definitions.Def_AlgebraicGeometry_ModulesTensorPowV2
-import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_translate_mul
+import Definitions.Def_GoodReductionJacobian_RelativeGroupLawTranslate
 import P2M.Util
+import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_translate_mul
 namespace P2MW.S_AlgebraicGeometry_Polarisation_finrank_sections_eq_of_iso_pullback_translate
 
 set_option autoImplicit false

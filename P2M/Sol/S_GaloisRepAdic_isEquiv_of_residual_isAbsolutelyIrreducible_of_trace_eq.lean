@@ -1,7 +1,6 @@
 import Definitions.Def_GaloisRep_Adic
 import P2M.Sol.S_Representation_exists_linearEquiv_of_span_range_eq_top_of_trace_eq_of_isLocalRing
 import Theorems.Thm_GaloisRepAdic_span_range_eq_top_of_residual_isAbsolutelyIrreducible
-import P2M.Util
 namespace P2MW.S_GaloisRepAdic_isEquiv_of_residual_isAbsolutelyIrreducible_of_trace_eq
 
 set_option autoImplicit false

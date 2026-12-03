@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_FLTPrelim_Ramification
 import P2M.Util
 import P2M.Sol.S_ModularCurve_diamondHBar_apply_eq_self_of_mem
 attribute [-simp] ModularCurve.qExpandAlgHomC_apply ModularCurve.jqNModC_one

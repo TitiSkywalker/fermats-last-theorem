@@ -1,3 +1,11 @@
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.CategoryTheory.Groupoid.Grpd.Basic
+import Mathlib.CategoryTheory.Groupoid.VertexGroup
+import Mathlib.CategoryTheory.Limits.SmallComplete
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.RingTheory.Valuation.Extension
 import Mathlib
 import Definitions.Def_Deformations_IsProartinian
 import Definitions.Def_Deformations_IsResidueAlgebra

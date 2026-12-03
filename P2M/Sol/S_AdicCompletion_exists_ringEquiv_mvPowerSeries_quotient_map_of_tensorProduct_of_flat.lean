@@ -1,3 +1,15 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Lie.Extension
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.CategoryTheory.Subobject.Lattice
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.Order.Category.FinBddDistLat
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import P2M.Sol.S_MvPowerSeries_isNoetherianRing_fin
 import Theorems.Thm_MvPowerSeries_span_range_X_eq_ker_constantCoeff
@@ -8,7 +20,6 @@ import P2M.Sol.S_IsAdicComplete_of_finite_of_isNoetherianRing
 import P2M.Sol.S_AdicCompletion_isNoetherianRing_of_isNoetherianRing
 import P2M.Sol.S_IsLocalRing_exists_isLocalRing_adicCompletion_isAdicComplete_map_maximalIdeal_eq
 import P2M.Sol.S_IsLocalRing_ringHom_eq_of_forall_sub_mem_maximalIdeal_of_maximalIdeal_eq_map_of_isSeparable
-import P2M.Util
 
 namespace P2MW.S_AdicCompletion_exists_ringEquiv_mvPowerSeries_quotient_map_of_tensorProduct_of_flat
 

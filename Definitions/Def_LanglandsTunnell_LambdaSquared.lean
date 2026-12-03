@@ -1,8 +1,17 @@
 import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
-import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+import Mathlib.Algebra.Category.Ring.Basic
+import Mathlib.Data.NNReal.Defs
+import Mathlib.RingTheory.DiscreteValuationRing.Basic
+import Mathlib.Tactic.Continuity
+import Mathlib.Algebra.Category.Grp.Basic
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Mathlib.RingTheory.AdicCompletion.Basic
+import Mathlib.RingTheory.Length
+import Mathlib.RingTheory.LocalRing.RingHom.Basic
+import Mathlib.RingTheory.Valuation.PrimeMultiplicity
+import Mathlib.RingTheory.Valuation.ValuationRing
+import Mathlib.Tactic.Continuity.Init
 import Mathlib.RingTheory.Discriminant
-import Mathlib.NumberTheory.RamificationInertia.Basic
 import Mathlib.Data.Complex.Basic
 
 set_option autoImplicit false

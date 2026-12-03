@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_HeckeOperatorModL
-import P2M.Util
 import P2M.Sol.S_ModularCurve_heckeOperatorModL_eq_frobeniusPushforwardModL_of_natCast_smul_eq_zero
 attribute [-simp] AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero
 

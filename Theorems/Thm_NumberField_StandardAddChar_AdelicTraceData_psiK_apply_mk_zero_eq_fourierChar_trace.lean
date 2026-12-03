@@ -1,5 +1,4 @@
 import Definitions.Def_NumberField_StandardGlobalAddChar
-import Mathlib.Analysis.Fourier.FourierTransform
 import P2M.Util
 import P2M.Sol.S_NumberField_StandardAddChar_AdelicTraceData_psiK_apply_mk_zero_eq_fourierChar_trace
 

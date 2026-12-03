@@ -1,3 +1,7 @@
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.ModelTheory.Basic
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.Etale.Weakly
 import Mathlib
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Definitions.Def_AlgebraicCurve_IsCurveOver
@@ -5,7 +9,6 @@ import Definitions.Def_AlgebraicCurve_DivisorPushPull
 import Definitions.Def_AlgebraicCurve_RatFuncPlaces
 import Theorems.Thm_AlgebraicCurve_RationalFunctionField_subsingleton_setOf_forall_ne_ofHeightOneSpectrum
 import Theorems.Thm_AlgebraicCurve_IsCurveOver_exists_separating_transcendental
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_Place_finite_setOf_deg_eq
 
 set_option autoImplicit false

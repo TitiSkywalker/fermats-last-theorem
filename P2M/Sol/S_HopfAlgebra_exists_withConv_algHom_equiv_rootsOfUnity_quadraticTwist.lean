@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_GaloisRep_Flat
 import P2M.Sol.S_HopfAlgebra_exists_finite_cocomm_generated_normOneTorusNTorsion
 import P2M.Sol.S_HopfAlgebra_exists_withConv_equiv_rootsOfUnity_of_comul_gens_quadraticTwist
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_exists_withConv_algHom_equiv_rootsOfUnity_quadraticTwist
 

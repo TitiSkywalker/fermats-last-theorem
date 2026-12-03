@@ -1,10 +1,16 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Quandle
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.ModelTheory.Order
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_GroupCohomology_ContinuousH2
 import Definitions.Def_GroupCohomology_ContinuousH2Map
 import Definitions.Def_GroupCohomology_ContinuousH1
 import Theorems.Thm_groupCohomology_finrank_euler_even_eq_odd_of_continuousH2MapHom_surjective
 import P2M.Sol.S_Rep_exists_coind_res_linearEquiv_quotient_fun
-import P2M.Util
 namespace P2MW.S_groupCohomology_finrank_euler_coind_res_index_eq_mul
 
 set_option autoImplicit false

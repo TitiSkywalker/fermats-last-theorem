@@ -1,6 +1,23 @@
-import Definitions.Def_NumberField_AdelicFourier
+import Mathlib.Algebra.Category.ModuleCat.Basic
+import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
+import Mathlib.Topology.Algebra.Valued.ValuationTopology
+import Mathlib.Algebra.Category.ModuleCat.Semi
+import Mathlib.Algebra.Module.ZLattice.Basic
+import Mathlib.Analysis.Distribution.TemperateGrowth
+import Mathlib.Analysis.Normed.Group.ZeroAtInfty
+import Mathlib.CategoryTheory.Linear.Basic
+import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Measure.Haar.Unique
+import Mathlib.NumberTheory.NumberField.FractionalIdeal
+import Mathlib.NumberTheory.NumberField.Units.Basic
+import Mathlib.RingTheory.Valuation.ValuationSubring
+import Mathlib.Topology.Algebra.Nonarchimedean.Bases
+import Mathlib.Topology.Algebra.UniformFilterBasis
 import Mathlib.Algebra.Module.ZLattice.Summable
 import P2M.Util
+import Mathlib.Analysis.CStarAlgebra.Classes
 
 namespace P2MW.S_NumberField_mixedEmbedding_summable_norm_schwartzMap_ringOfIntegers_translate
 

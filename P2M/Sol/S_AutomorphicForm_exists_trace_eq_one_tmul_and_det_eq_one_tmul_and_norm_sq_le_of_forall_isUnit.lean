@@ -3,6 +3,7 @@ import Definitions.Def_AutomorphicForm_BaseChangePlaces
 import Definitions.Def_NumberField_AdelicHaar
 import Definitions.Def_NumberField_TateGlobalZeta
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_exists_trace_eq_one_tmul_and_det_eq_one_tmul_and_norm_sq_le_of_forall_isUnit
 
 set_option autoImplicit false

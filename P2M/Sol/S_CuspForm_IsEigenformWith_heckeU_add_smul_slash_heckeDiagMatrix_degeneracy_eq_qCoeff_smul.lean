@@ -1,5 +1,26 @@
 import Definitions.Def_ModularForm_HeckeOperator
 import Definitions.Def_CuspForm_PrimitiveFormGamma1
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Category.Ring.FilteredColimits
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.CategoryTheory.Abelian.Basic
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.CategoryTheory.Preadditive.CommGrp_
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.Bialgebra.Equiv
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Theorems.Thm_UpperHalfPlane_qCoeff_heckeU
 import Theorems.Thm_UpperHalfPlane_qCoeff_heckeT
 import Theorems.Thm_UpperHalfPlane_eq_of_forall_qCoeff_eq
@@ -10,7 +31,6 @@ import Theorems.Thm_ModularForm_periodic_heckeU_comp_ofComplex
 import Theorems.Thm_ModularForm_mdifferentiable_heckeT
 import Theorems.Thm_ModularForm_isBoundedAtImInfty_heckeT
 import Theorems.Thm_ModularForm_periodic_heckeT_comp_ofComplex
-import P2M.Util
 namespace P2MW.S_CuspForm_IsEigenformWith_heckeU_add_smul_slash_heckeDiagMatrix_degeneracy_eq_qCoeff_smul
 
 set_option autoImplicit false

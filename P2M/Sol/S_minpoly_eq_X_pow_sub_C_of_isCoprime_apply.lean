@@ -1,6 +1,6 @@
+import Mathlib.Algebra.Ring.CentroidHom
 import Mathlib
 import P2M.Sol.S_Polynomial_X_pow_sub_C_irreducible_of_isCoprime_apply
-import P2M.Util
 namespace P2MW.S_minpoly_eq_X_pow_sub_C_of_isCoprime_apply
 
 set_option autoImplicit false

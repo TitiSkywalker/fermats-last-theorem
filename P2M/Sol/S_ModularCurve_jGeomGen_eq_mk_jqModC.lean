@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
-import P2M.Util
 namespace P2MW.S_ModularCurve_jGeomGen_eq_mk_jqModC
 set_option autoImplicit false
 

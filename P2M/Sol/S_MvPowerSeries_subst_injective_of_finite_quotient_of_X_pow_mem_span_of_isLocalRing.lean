@@ -1,6 +1,5 @@
 import Mathlib
 import P2M.Sol.S_MvPowerSeries_exists_basis_subst_of_finite_quotient_of_isLocalRing
-import P2M.Util
 
 namespace P2MW.S_MvPowerSeries_subst_injective_of_finite_quotient_of_X_pow_mem_span_of_isLocalRing
 attribute [-instance] instTopologicallyFGOfFiniteType

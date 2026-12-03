@@ -2,7 +2,6 @@ import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
 import Definitions.Def_MvFormalGroup_EndRingV2
 import Theorems.Thm_MvFormalGroup_nilEval_X_of_mem
 import Theorems.Thm_MvFormalGroup_nilEval_subst_of_mem
-import P2M.Util
 namespace P2MW.S_MvFormalGroup_nilEval_nthSeries_eq_iterate_nilMul
 
 set_option autoImplicit false

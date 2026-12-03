@@ -1,9 +1,14 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.RingTheory.AdicCompletion.LocalRing
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
-import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
+import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
+import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
+import Definitions.Def_CerednikDrinfeld_OmegaTubes
 import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 import Theorems.Thm_CerednikDrinfeld_FormalOmega_Omega_action_scalarGL
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_AdicPoint_exists_isTwistedAct_iff_exists_eq_act
 
 set_option autoImplicit false

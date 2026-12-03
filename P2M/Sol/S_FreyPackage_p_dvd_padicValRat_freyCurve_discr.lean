@@ -1,8 +1,8 @@
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
 import Definitions.Def_FLTPrelim_FreyPackage
 import Theorems.Thm_FreyPackage_freyCurveInt_map
+import Mathlib.Algebra.Category.CommBialgCat
 import Theorems.Thm_FreyPackage_p_dvd_padicValInt_freyCurveInt_discr
-import P2M.Util
 namespace P2MW.S_FreyPackage_p_dvd_padicValRat_freyCurve_discr
 
 theorem RibetLayer.freyCurve_Δ_eq_cast (P : FreyPackage) : P.freyCurve.Δ = (P.freyCurveInt.Δ : ℚ) := by

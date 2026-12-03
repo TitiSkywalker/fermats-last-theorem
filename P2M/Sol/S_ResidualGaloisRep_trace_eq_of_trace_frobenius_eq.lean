@@ -1,7 +1,7 @@
+import Mathlib.AlgebraicGeometry.Morphisms.FormallyUnramified
 import Mathlib
 import Definitions.Def_GaloisRep_Residual
 import Theorems.Thm_FrobeniusDensity_exists_isFrobeniusAt_conj_mem_of_le_ker
-import P2M.Util
 namespace P2MW.S_ResidualGaloisRep_trace_eq_of_trace_frobenius_eq
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal Deep.NTSupply.instNormalRayClassSubgroup NumberField.NormResidueChar.fintype_G NumberField.NormResidueChar.finite_G
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec

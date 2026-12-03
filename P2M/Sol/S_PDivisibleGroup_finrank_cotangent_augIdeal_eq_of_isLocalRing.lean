@@ -1,7 +1,7 @@
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
 import Definitions.Def_PDivisibleGroup_Basic
 import Theorems.Thm_PDivisibleGroup_Hopf_nsmulAlgHom_sub_nsmul_mem_augIdeal_sq
-import P2M.Util
 namespace P2MW.S_PDivisibleGroup_finrank_cotangent_augIdeal_eq_of_isLocalRing
 
 set_option autoImplicit false

@@ -1,3 +1,5 @@
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import Definitions.Def_Mathlib_Algebra_IsDirectLimit
 import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_Basic

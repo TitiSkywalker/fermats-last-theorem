@@ -1,8 +1,8 @@
 import Mathlib
 import Definitions.Def_SheafOfModules_MonoidalV2
 import Definitions.Def_AlgebraicGeometry_ModulesTensorPowV2
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
-import P2M.Util
+import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+import Definitions.Def_AlgebraicGeometry_ModulesTensorPow
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_rightUnitor_hom_app_tensorSections_monoidalV2
 
 universe u

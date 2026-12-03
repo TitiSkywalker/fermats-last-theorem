@@ -1,7 +1,9 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import P2M.Sol.S_Algebra_Smooth_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
 import Theorems.Thm_IsDiscreteValuationRing_adicCompletion_isDomain_isDiscreteValuationRing_isAdicComplete
-import P2M.Util
 
 namespace P2MW.S_IsLocalRing_isDomain_and_isIntegrallyClosed_adicCompletion_of_formallySmooth_of_ringKrullDim_le_one
 

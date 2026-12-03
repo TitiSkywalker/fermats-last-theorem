@@ -1,9 +1,8 @@
 import Mathlib.Algebra.Polynomial.Reverse
-import Mathlib.Algebra.Polynomial.Eval.Degree
 import Mathlib.Algebra.Polynomial.Monic
 import Mathlib.Algebra.Polynomial.Bivariate
-import Mathlib.Algebra.BigOperators.Fin
 import P2M.Util
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
 
 namespace P2MW.S_ModularCurve_CharPModel_exists_monic_eval2_inv_mul_inv_pow_eq_zero
 

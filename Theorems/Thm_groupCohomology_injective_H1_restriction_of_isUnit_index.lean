@@ -1,7 +1,4 @@
 import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.Data.ZMod.Basic
 import P2M.Util
 import P2M.Sol.S_groupCohomology_injective_H1_restriction_of_isUnit_index
 

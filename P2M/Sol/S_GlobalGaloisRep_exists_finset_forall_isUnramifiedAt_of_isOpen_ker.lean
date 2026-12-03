@@ -1,8 +1,34 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Divisibility.Finite
+import Mathlib.Algebra.Quaternion
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.FinEnum
+import Mathlib.Data.Num.Lemmas
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.RingTheory.Valuation.Integral
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_GaloisRep_GlobalUnramifiedAt
-import Definitions.Def_EllipticCurve_FrobeniusTrace
 import P2M.Sol.S_ValuationSubring_exists_inertiaSubgroup_restrictNormal_eq
-import P2M.Util
 namespace P2MW.S_GlobalGaloisRep_exists_finset_forall_isUnramifiedAt_of_isOpen_ker
 
 open scoped Pointwise NumberField

@@ -1,6 +1,8 @@
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.NumberTheory.NumberField.CMField
 import Mathlib
 import Definitions.Def_ModularCurve_XHDifferentialsModL
-import P2M.Util
 namespace P2MW.S_ModularCurve_qDecimate_inv_mul_qEuler_eq_inv_mul_qEuler_coeffMap_frobenius
 
 set_option autoImplicit false

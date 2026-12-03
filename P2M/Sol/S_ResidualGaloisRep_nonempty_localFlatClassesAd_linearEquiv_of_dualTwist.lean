@@ -1,15 +1,18 @@
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.Data.Seq.Defs
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
+import Mathlib.Topology.Instances.ZMod
 import Mathlib
 import Definitions.Def_GaloisRep_AdZero
 import Definitions.Def_GroupCohomology_TangentSpace
 import Definitions.Def_ExtEndgame_ProductionDatum
 import Definitions.Def_GaloisRep_LocalFlatClasses
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_ExtCitation_KummerBridge
 import Theorems.Thm_CartierDual_exists_equiv_algHom_padicAlgCl_monoidHom_units
 import Theorems.Thm_ExtCitation_exists_isPrimitiveRoot_smul_eq_pow_cycloChar_localGaloisToGlobal
-import P2M.Util
 namespace P2MW.S_ResidualGaloisRep_nonempty_localFlatClassesAd_linearEquiv_of_dualTwist
 
 set_option autoImplicit false

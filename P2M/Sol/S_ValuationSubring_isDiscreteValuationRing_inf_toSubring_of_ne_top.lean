@@ -1,6 +1,12 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.Normed.Algebra.Basic
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.RingTheory.Valuation.Integral
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import P2M.Sol.S_ValuationSubring_isDiscreteValuationRing_of_algebraMap_mem_of_finite
-import P2M.Util
 
 namespace P2MW.S_ValuationSubring_isDiscreteValuationRing_inf_toSubring_of_ne_top
 

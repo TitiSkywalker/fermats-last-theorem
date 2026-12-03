@@ -2,6 +2,7 @@ import Definitions.Def_NumberField_AdelicLevel
 import Definitions.Def_AutomorphicForm_AdelicLsXi
 import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
 import P2M.Util
+import Lean
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_coe_finComponent_glFin_centralScalar_localUnit_mul_diagUnits2
 

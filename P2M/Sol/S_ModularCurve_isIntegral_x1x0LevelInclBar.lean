@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_X1DegeneracyPullback
 import Theorems.Thm_ModularCurve_finiteAlong_x1x0LevelInclBar
-import P2M.Util
 namespace P2MW.S_ModularCurve_isIntegral_x1x0LevelInclBar
 
 set_option autoImplicit false

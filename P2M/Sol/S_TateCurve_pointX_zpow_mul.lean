@@ -1,6 +1,5 @@
 import Definitions.Def_TateCurve_PointSeries
 import Theorems.Thm_TateCurve_pointX_q_mul
-import P2M.Util
 namespace P2MW.S_TateCurve_pointX_zpow_mul
 open TateCurve
 open scoped NNReal

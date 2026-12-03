@@ -1,8 +1,11 @@
+import Mathlib.Algebra.Azumaya.Defs
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.NumberTheory.Padics.ValuativeRel
+import Mathlib.RingTheory.PicardGroup
 import Mathlib
 import P2M.Sol.S_QuadraticForm_exists_rat_ternary_pureNrd_eq_of_forall_adicCompletion_of_real
 import P2M.Sol.S_QuadraticForm_exists_ternary_pureNrd_eq_adicCompletion_of_not_isSquare_neg_of_not_split
 import P2M.Sol.S_QuadraticForm_forall_exists_ternary_pureNrd_eq_of_exists_ne_zero_eq_zero
-import P2M.Util
 
 namespace P2MW.S_Rat_exists_ternary_eq_neg_prime_of_forall_padic_isotropic
 

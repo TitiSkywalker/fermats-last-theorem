@@ -1,12 +1,10 @@
 import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib.RingTheory.HopfAlgebra.Convolution
-import Mathlib.RingTheory.Bialgebra.Hom
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.TensorProduct.Basis
 import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.Finiteness.Basic
 import P2M.Util
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
 
 namespace P2MW.S_HopfAlgebra_exists_finite_free_quotient_bialgHom
 

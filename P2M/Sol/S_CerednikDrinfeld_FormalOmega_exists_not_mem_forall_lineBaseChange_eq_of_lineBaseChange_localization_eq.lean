@@ -1,4 +1,11 @@
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.ModelTheory.Basic
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_exists_not_mem_forall_lineBaseChange_eq_of_lineBaseChange_localization_eq
 

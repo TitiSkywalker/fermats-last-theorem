@@ -1,5 +1,8 @@
 import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_QuaternionAlgebra_Order
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Tactic.Polynomial.Basic
 import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_forall_mapPt_fullLevel_eq_pushPt_act_of_isOrder_of_conj_of_pow_modEq_one
 

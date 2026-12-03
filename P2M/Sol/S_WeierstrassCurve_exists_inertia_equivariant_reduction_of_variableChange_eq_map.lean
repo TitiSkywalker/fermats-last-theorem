@@ -1,8 +1,12 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.NumberTheory.NumberField.CMField
 import Mathlib
 import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
 import Definitions.Def_WeierstrassCurve_ZeroComponentReduction
 import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_exists_inertia_equivariant_reduction_of_variableChange_eq_map
 
 set_option autoImplicit false

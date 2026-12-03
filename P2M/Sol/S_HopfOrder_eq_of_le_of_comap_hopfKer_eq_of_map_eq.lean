@@ -1,3 +1,5 @@
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Order.Category.PartOrdEmb
 import Mathlib
 import Definitions.Def_HopfAlgebra_HopfKer
 import Definitions.Def_HopfAlgebra_HopfOrderData
@@ -5,7 +7,6 @@ import P2M.Sol.S_HopfOrder_isHopfOrder_map
 import Theorems.Thm_HopfOrder_map_hopfKer_eq_inf_hopfKer
 import Theorems.Thm_HopfAlgebra_isHopfGalois_of_surjective
 import Theorems.Thm_HopfAlgebra_finite_projective_hopfKer_of_surjective
-import P2M.Util
 namespace P2MW.S_HopfOrder_eq_of_le_of_comap_hopfKer_eq_of_map_eq
 
 set_option autoImplicit false

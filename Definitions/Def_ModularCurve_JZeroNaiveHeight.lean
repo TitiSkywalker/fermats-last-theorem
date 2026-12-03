@@ -1,8 +1,7 @@
 import Definitions.Def_ModularCurve_AtkinLehner
-import Mathlib.Algebra.Ring.Action.Submonoid
-import Mathlib.FieldTheory.Galois.Basic
 import Mathlib.NumberTheory.Height.NumberField
 import Definitions.Def_Compat_Mathlib430
+import Mathlib.Algebra.DirectSum.Internal
 
 noncomputable section
 

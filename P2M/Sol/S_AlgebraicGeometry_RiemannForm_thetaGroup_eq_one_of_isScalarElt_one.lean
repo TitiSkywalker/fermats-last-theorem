@@ -1,8 +1,7 @@
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RiemannForm
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_SheafOfModules_MonoidalV2
+import Lean
 import Definitions.Def_AlgebraicGeometry_ThetaGroup
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_RiemannForm_thetaGroup_eq_one_of_isScalarElt_one

@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegrallyClosed_chartAlg
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_isIntegrallyClosed_stalk
 
 set_option autoImplicit false

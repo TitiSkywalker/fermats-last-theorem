@@ -1,8 +1,7 @@
 import Definitions.Def_AlgebraicGeometry_PolarisationPicZero
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
+import Definitions.Def_SheafOfModules_MonoidalV2
 import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_tensor_monoidalV2
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Polarisation_InPicZero_tensor
 
 set_option autoImplicit false

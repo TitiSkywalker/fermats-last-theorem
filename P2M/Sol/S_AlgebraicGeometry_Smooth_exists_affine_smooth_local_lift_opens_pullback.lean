@@ -1,8 +1,8 @@
+import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
 import P2M.Sol.S_AlgebraicGeometry_isPullback_pullback_lift_morphismRestrict_of_isPullback
 import P2M.Sol.S_AlgebraicGeometry_exists_isAffineOpen_isPullback_restrict_of_isPullback_of_isNilpotent
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Smooth_exists_affine_smooth_local_lift_opens_pullback
 

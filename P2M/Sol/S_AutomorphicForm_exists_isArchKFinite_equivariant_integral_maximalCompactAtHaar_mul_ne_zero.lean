@@ -1,11 +1,14 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.Fourier.AddCircle
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Topology.Algebra.Star.Unitary
 import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
 import Definitions.Def_AutomorphicForm_ArchKFinite
 import Definitions.Def_AutomorphicForm_BorelSubgroup
 import Theorems.Thm_AutomorphicForm_eq_zero_of_continuous_of_forall_isArchKFinite_integral_maximalCompactAtHaar_mul_eq_zero
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_exists_isArchKFinite_equivariant_integral_maximalCompactAtHaar_mul_ne_zero
 
 set_option autoImplicit false

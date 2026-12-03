@@ -1,4 +1,10 @@
 import Definitions.Def_AutomorphicForm_SiegelReduction
+import Mathlib.Algebra.FiniteSupport.Basic
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.RingTheory.LaurentSeries
+import Mathlib.Topology.Category.LightProfinite.Basic
+import Mathlib.Topology.MetricSpace.Ultra.Pi
 
 open NumberField IsDedekindDomain Matrix
 

@@ -1,10 +1,8 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JHNeronObjectAtP
 import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_ModularCurve_ComponentGroup
 import Definitions.Def_AlgebraicCurve_SemistableCharts
 import Definitions.Def_ModularCurve_JHNodeDepth
-import P2M.Util
 import P2M.Sol.S_ModularCurve_JHPlaceSpecialization_valuation_evalAt_param_eq_of_annulus_of_annulus
 
 set_option autoImplicit false

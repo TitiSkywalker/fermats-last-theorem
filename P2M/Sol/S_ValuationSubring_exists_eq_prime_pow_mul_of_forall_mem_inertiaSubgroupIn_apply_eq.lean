@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_FLTPrelim_Ramification
 import Theorems.Thm_ValuationSubring_exists_dvr_subring_mem_inertiaSubgroupIn_iff_forall_apply_eq
-import P2M.Util
 namespace P2MW.S_ValuationSubring_exists_eq_prime_pow_mul_of_forall_mem_inertiaSubgroupIn_apply_eq
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 

@@ -1,20 +1,9 @@
 import Definitions.Def_IharaMennickeCarrier
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Algebra.Group.Commutator
-import Mathlib.GroupTheory.Commutator.Basic
-import Mathlib.GroupTheory.Abelianization.Defs
 import Mathlib.GroupTheory.IsPerfect
-import Mathlib.GroupTheory.Subgroup.Centralizer
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Algebra.IsPrimePow
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Group
 import Mathlib.Tactic.NormNum.Prime
 import P2M.Util
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.SimpUtil
 namespace P2MW.S_Ihara_principalCongruenceAway_le_commutator_sup_mennickeQ
 
 set_option Elab.async false

@@ -1,6 +1,8 @@
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.GroupTheory.Nilpotent
 import Mathlib
 import P2M.Sol.S_MvPolynomial_lmul_eq_pderiv_of_tmul_one_sub_one_tmul_eq_sum_mul
-import P2M.Util
 namespace P2MW.S_Algebra_lmul_bezoutian_eq_jacobianDet
 
 set_option autoImplicit false

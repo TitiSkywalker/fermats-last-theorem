@@ -1,19 +1,14 @@
 import Mathlib.RingTheory.Regular.RegularSequence
 import Mathlib.RingTheory.FiniteLength
-import Mathlib.RingTheory.Artinian.Module
 import Mathlib.RingTheory.DiscreteValuationRing.Basic
 import Mathlib.RingTheory.MvPowerSeries.Inverse
-import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
-import Mathlib.LinearAlgebra.TensorProduct.Basic
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Definitions.Def_Algebra_PatchingDatum
 import P2M.Sol.S_Module_free_of_isWeaklyRegular_of_isRegular_ofList_eq_maximalIdeal
 import P2M.Sol.S_MvPowerSeries_isRegular_C_cons_X
 import P2M.Sol.S_MvPowerSeries_ofList_C_cons_X_eq_maximalIdeal
 import P2M.Sol.S_MvPowerSeries_isNoetherianRing_of_finite
+import Mathlib.RingTheory.HopkinsLevitzki
 import P2M.Sol.S_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
-import P2M.Util
 namespace P2MW.S_Algebra_PatchingLevel_free_and_ker_eq_span
 
 namespace PDescent

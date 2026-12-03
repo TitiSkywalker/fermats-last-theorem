@@ -1,6 +1,9 @@
+import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
 import Mathlib
 import P2M.Sol.S_CategoryTheory_IsPullback_fst_pullbackMap_of_comp_eq
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Scheme_Hom_finrank_pullbackMap_of_comp_eq
 

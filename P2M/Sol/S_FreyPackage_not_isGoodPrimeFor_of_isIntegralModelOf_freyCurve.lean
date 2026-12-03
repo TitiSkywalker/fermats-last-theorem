@@ -1,10 +1,10 @@
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_FLTPrelim_FreyPackage
 import Definitions.Def_FLTPrelim_Modularity
 import Theorems.Thm_FreyPackage_frey_isSemistableModel
 import Theorems.Thm_FreyPackage_freyCurveInt_map
 import Theorems.Thm_FreyPackage_dvd_freyCurveInt_discr_iff
-import P2M.Util
 namespace P2MW.S_FreyPackage_not_isGoodPrimeFor_of_isIntegralModelOf_freyCurve
 
 set_option autoImplicit false

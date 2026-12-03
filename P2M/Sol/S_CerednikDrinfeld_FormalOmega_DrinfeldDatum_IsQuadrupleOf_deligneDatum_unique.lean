@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
 import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_eq_of_inEdgeChart_of_line_eq
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_DrinfeldDatum_IsQuadrupleOf_deligneDatum_unique
 
 set_option autoImplicit false

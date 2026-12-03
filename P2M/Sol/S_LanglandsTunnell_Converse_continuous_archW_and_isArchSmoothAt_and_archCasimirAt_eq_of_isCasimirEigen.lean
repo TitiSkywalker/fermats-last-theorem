@@ -4,6 +4,7 @@ import Definitions.Def_AutomorphicForm_ArchDerivCasimir
 import Definitions.Def_LanglandsTunnell_JLConverse
 import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_Converse_continuous_archW_and_isArchSmoothAt_and_archCasimirAt_eq_of_isCasimirEigen
 
 set_option autoImplicit false

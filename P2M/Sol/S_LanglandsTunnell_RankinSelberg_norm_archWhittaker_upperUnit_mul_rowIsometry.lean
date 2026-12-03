@@ -32,6 +32,7 @@ import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
 import Definitions.Def_LanglandsTunnell_RSCarrier
 import Definitions.Def_LanglandsTunnell_DeltaLift
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_norm_archWhittaker_upperUnit_mul_rowIsometry
 
 set_option autoImplicit false

@@ -2,9 +2,6 @@ import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_CartierModule
 import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
-import Definitions.Def_MvFormalGroup_BigWittLaw
-import Definitions.Def_MvFormalGroup_BigWittFrobenius
-import Definitions.Def_MvFormalGroup_ArtinHasse
 import P2M.Util
 import P2M.Sol.S_MvFormalGroup_CartierModule_exists_forall_coeff_sub_sum_eq_zero
 

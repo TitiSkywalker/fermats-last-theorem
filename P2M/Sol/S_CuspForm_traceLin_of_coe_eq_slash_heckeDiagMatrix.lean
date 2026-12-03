@@ -1,7 +1,12 @@
 import Definitions.Def_CuspForm_AtkinLehnerOperator
+import Mathlib.Analysis.Complex.UnitDisc.Basic
+import Mathlib.Data.Seq.Defs
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.NumberTheory.Pell
+import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 import Definitions.Def_CuspForm_LevelLoweringTrace
 import Definitions.Def_ModularForm_HeckeOperatorForms
-import P2M.Util
 namespace P2MW.S_CuspForm_traceLin_of_coe_eq_slash_heckeDiagMatrix
 
 set_option Elab.async false

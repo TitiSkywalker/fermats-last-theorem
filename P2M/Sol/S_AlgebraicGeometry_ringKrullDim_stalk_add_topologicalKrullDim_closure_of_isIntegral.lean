@@ -1,7 +1,9 @@
+import Mathlib.AlgebraicTopology.SimplicialComplex.Basic
+import Mathlib.ModelTheory.Basic
+import Mathlib.Topology.Category.UniformSpace
 import Mathlib
 import P2M.Sol.S_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType
 import P2M.Sol.S_AlgebraicGeometry_topologicalKrullDim_eq_ringKrullDim_of_isAffineOpen_of_isIntegral
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_ringKrullDim_stalk_add_topologicalKrullDim_closure_of_isIntegral
 

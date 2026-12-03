@@ -1,20 +1,24 @@
-import Mathlib.RingTheory.Ideal.Cotangent
+import Mathlib.Algebra.Module.ZMod
+import Mathlib.GroupTheory.Torsion
+import Mathlib.LinearAlgebra.Dimension.Finite
+import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
+import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import Mathlib.RingTheory.Coprime.Ideal
+import Mathlib.RingTheory.FiniteType
+import Mathlib.RingTheory.Ideal.Over
+import Mathlib.RingTheory.LocalRing.RingHom.Basic
+import Mathlib.RingTheory.SimpleModule.Basic
 import Mathlib.RingTheory.Length
 import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.MvPowerSeries.Basic
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Defs
+import Mathlib.LinearAlgebra.Matrix.SemiringInverse
 import Mathlib.RingTheory.TensorProduct.Basic
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+import Mathlib.RingTheory.TensorProduct.Maps
 import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.Dual.Defs
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.LinearAlgebra.FreeModule.PID
 import Mathlib.LinearAlgebra.Quotient.Pi
-import Mathlib.Algebra.Module.Projective
 import P2M.Util
+import Mathlib.Data.Fintype.Order
 
 namespace P2MW.S_Module_length_quotient_torsionBySet_sup_eq_add_of_map_torsionBySet_eq
 

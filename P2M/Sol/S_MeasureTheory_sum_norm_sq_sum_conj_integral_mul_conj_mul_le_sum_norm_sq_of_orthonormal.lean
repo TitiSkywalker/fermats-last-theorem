@@ -1,6 +1,8 @@
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import P2M.Sol.S_MeasureTheory_sum_norm_sq_integral_mul_conj_le_integral_norm_sq_of_orthonormal
-import P2M.Util
 
 namespace P2MW.S_MeasureTheory_sum_norm_sq_sum_conj_integral_mul_conj_mul_le_sum_norm_sq_of_orthonormal
 

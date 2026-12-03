@@ -1,6 +1,5 @@
-import Definitions.Def_ModularCurve_JqCoeff
+import Definitions.Def_ModularCurve_X0
 import Theorems.Thm_ModularCurve_map_intCast_pow_char_eq_qExpand
-import P2M.Util
 namespace P2MW.S_ModularCurve_StarBank_delta_pow_ne
 
 set_option autoImplicit false

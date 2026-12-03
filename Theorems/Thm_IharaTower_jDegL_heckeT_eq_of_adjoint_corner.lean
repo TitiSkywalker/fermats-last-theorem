@@ -1,5 +1,4 @@
 import Definitions.Def_CohCarrier_LevelPairing
-import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 import P2M.Util
 import P2M.Sol.S_IharaTower_jDegL_heckeT_eq_of_adjoint_corner
 

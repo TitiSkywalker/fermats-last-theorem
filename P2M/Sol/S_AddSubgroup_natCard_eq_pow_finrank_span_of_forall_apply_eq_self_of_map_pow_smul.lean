@@ -1,6 +1,5 @@
 import Mathlib
 import P2M.Sol.S_AddMonoidHom_natCard_le_pow_finrank_of_apply_eq_self_of_map_pow_smul
-import P2M.Util
 
 namespace P2MW.S_AddSubgroup_natCard_eq_pow_finrank_span_of_forall_apply_eq_self_of_map_pow_smul
 

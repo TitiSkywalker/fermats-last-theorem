@@ -1,4 +1,6 @@
-import Definitions.Def_CerednikDrinfeld_FakeEllipticFrobenius
+import Definitions.Def_CerednikDrinfeld_QMModuliProps
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
+import Definitions.Def_CerednikDrinfeld_QMModuli
 import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_extraLevel_isLevelIsogeny_of_isPullback
 

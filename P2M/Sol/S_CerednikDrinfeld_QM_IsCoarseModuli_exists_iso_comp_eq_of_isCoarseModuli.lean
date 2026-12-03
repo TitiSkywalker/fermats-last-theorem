@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
 import Theorems.Thm_CerednikDrinfeld_QM_IsCoarseModuli_existsUnique_comp_eq_and_isIso
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_IsCoarseModuli_exists_iso_comp_eq_of_isCoarseModuli
 
 set_option autoImplicit false

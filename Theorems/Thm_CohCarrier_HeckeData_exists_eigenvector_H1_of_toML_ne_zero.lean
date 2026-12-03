@@ -1,6 +1,5 @@
 import Definitions.Def_CohCarrier_Inst
 import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.AdicCompletion.Basic
 import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import P2M.Util

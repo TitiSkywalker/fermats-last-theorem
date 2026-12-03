@@ -1,6 +1,7 @@
 import Definitions.Def_NumberField_IdeleProductMeasure
 import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
 import P2M.Util
+import Lean
 namespace P2MW.S_NumberField_Idele_exists_forall_measure_eq_mul_idelicHaar
 
 set_option autoImplicit false

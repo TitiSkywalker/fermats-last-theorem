@@ -1,5 +1,4 @@
 import Definitions.Def_CuspForm_ModPForms
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.FieldTheory.Finite.Basic
 import P2M.Util
 import P2M.Sol.S_ModPForms_exists_weight_le_succ_mem_modPMod_isModPEigen_pow_mul_of_isModPEigen_algebraicClosure

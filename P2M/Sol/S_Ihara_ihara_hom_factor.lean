@@ -1,13 +1,8 @@
 import Theorems.Thm_Ihara_amalgamToGamma0Away_injective
 import Theorems.Thm_Ihara_amalgamToGamma0Away_surjective
 import Definitions.Def_Gamma0UnitsChar
-import Definitions.Def_Gamma0Away
 import Definitions.Def_Gamma0AwayUnitsChar
-import Definitions.Def_IharaIota
-import Definitions.Def_IharaAmalgam
-import Definitions.Def_IharaAmalgamMap
 import Theorems.Thm_Ihara_gamma0Away_hom_factor
-import P2M.Util
 namespace P2MW.S_Ihara_ihara_hom_factor
 attribute [-instance] Ihara.instNormalSpecialLinearGroupFinOfNatNatZAwayPrincipalCongruenceAway
 attribute [-simp] Ihara.mennickeA_coe Ihara.mennickeU_coe Ihara.gamma0FinUnitsChar_coe Ihara.gamma0FinMap_apply

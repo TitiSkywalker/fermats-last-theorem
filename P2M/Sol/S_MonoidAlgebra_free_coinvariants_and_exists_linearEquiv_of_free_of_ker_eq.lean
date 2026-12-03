@@ -1,17 +1,11 @@
 import Mathlib.Algebra.MonoidAlgebra.Basic
 import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
-import Mathlib.RingTheory.Ideal.Operations
-import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.LinearAlgebra.FreeModule.Basic
 import Mathlib.LinearAlgebra.Dimension.Basic
 import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
-import Mathlib.LinearAlgebra.Dimension.Free
 import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
-import Mathlib.LinearAlgebra.Isomorphisms
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import Mathlib.RingTheory.FiniteType
-import Mathlib.RingTheory.Finiteness.Basic
 import P2M.Util
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
+import Mathlib.RingTheory.Coalgebra.CoassocSimps
 
 namespace P2MW.S_MonoidAlgebra_free_coinvariants_and_exists_linearEquiv_of_free_of_ker_eq
 

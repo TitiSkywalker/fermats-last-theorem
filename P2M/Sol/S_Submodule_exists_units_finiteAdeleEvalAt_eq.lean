@@ -1,10 +1,11 @@
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_Submodule_FiniteAdeleBox
 import Definitions.Def_Submodule_LocalBox
 import Theorems.Thm_Submodule_exists_forall_finiteAdeleEvalAt_eq
 import Theorems.Thm_Submodule_eq_of_forall_finiteAdeleEvalAt_eq
-import P2M.Util
 namespace P2MW.S_Submodule_exists_units_finiteAdeleEvalAt_eq
 
 set_option autoImplicit false

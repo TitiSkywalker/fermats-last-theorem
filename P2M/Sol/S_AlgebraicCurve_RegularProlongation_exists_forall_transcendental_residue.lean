@@ -1,7 +1,9 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.RingTheory.Adjoin.Polynomial.Bivariate
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib
 import Definitions.Def_AlgebraicCurve_RegularProlongation
 import P2M.Sol.S_ValuationSubring_exists_forall_mem_and_sub_mem_nonunits
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_exists_forall_transcendental_residue
 
 set_option autoImplicit false

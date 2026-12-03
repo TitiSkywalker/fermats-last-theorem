@@ -1,5 +1,4 @@
 import Definitions.Def_DifferentFiltrationFormula
-import Mathlib.NumberTheory.RamificationInertia.Galois
 import P2M.Util
 import P2M.Sol.S_card_lowerRamificationGroup_zero_eq_ramificationIdxIn
 

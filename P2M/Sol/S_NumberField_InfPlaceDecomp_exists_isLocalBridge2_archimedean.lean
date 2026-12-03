@@ -1,3 +1,5 @@
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
 import Definitions.Def_GaloisRep_CompletionBridge
 import Definitions.Def_GaloisRep_ComplexConjugation
@@ -10,7 +12,6 @@ import Definitions.Def_GroupCohomology_LocalBridge
 import Theorems.Thm_groupCohomology_exists_isLocalBridge2
 import Theorems.Thm_groupCohomology_isLocalBridge2_injective
 import Theorems.Thm_NumberField_InfPlaceDecomp_localBridge_hypotheses_archimedean
-import P2M.Util
 namespace P2MW.S_NumberField_InfPlaceDecomp_exists_isLocalBridge2_archimedean
 set_option autoImplicit false
 set_option maxHeartbeats 3200000

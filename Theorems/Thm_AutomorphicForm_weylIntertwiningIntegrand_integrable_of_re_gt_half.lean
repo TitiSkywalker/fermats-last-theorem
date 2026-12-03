@@ -2,7 +2,6 @@ import Definitions.Def_AutomorphicForm_InducedSection
 import Definitions.Def_AutomorphicForm_EtaFamily
 import Definitions.Def_AutomorphicForm_WeylIntertwining
 import Definitions.Def_NumberField_AdelicHaar
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
 import P2M.Util
 import P2M.Sol.S_AutomorphicForm_weylIntertwiningIntegrand_integrable_of_re_gt_half
 attribute [-instance] instCountableOfNumberField_definitions

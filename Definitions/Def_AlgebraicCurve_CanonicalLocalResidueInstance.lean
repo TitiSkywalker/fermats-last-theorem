@@ -4,7 +4,6 @@ import Definitions.Def_AlgebraicCurve_IsCurveOver
 import Definitions.Def_AlgebraicCurve_DivisorPushPull
 import Definitions.Def_AlgebraicCurve_PlaceCompletion
 import Definitions.Def_AlgebraicCurve_CanonicalLocalResidueInstanceV2
-import Definitions.Def_AlgebraicCurve_WeilOfKaehler
 
 set_option autoImplicit false
 set_option maxHeartbeats 1600000

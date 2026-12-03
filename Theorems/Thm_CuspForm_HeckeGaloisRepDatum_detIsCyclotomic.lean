@@ -1,6 +1,5 @@
 import Definitions.Def_CuspForm_HeckeGaloisRepDatum
 import Definitions.Def_GaloisRep_LocalConditions
-import P2M.Util
 import P2M.Sol.S_CuspForm_HeckeGaloisRepDatum_detIsCyclotomic
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal FrobeniusDensity.liesOver_ratBelow AlgebraicClosure.Rat.isGalois
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec

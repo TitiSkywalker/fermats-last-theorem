@@ -1,6 +1,8 @@
 import Definitions.Def_SheafOfModules_MonoidalV2
 import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
 import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+import Lean
+import Mathlib
 
 set_option autoImplicit false
 

@@ -1,3 +1,9 @@
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.HahnSeries.Multiplication
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_CartierModule
@@ -11,7 +17,6 @@ import Definitions.Def_CerednikDrinfeld_CartierNModule
 import Definitions.Def_CerednikDrinfeld_CartierLMapFibre
 import Theorems.Thm_CerednikDrinfeld_FormalODModule_isCompl_gradedPiece_zero_one_of_isCompl_lieZero_lieOne
 import Theorems.Thm_MvFormalGroup_CartierModule_tangent_surjective_and_tangent_eq_zero_iff_exists_verschiebung_eq
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_SpecialFormalODModule_isCritical_or_isPiBijective_of_field
 attribute [-simp] MvPowerSeries.blockPermEmbed_apply
 

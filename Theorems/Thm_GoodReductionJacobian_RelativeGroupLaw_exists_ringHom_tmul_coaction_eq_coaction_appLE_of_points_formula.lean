@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
 import Definitions.Def_AlgebraicGeometry_OModulePresheafEulerChar
 import Definitions.Def_PDivisibleGroup_Basic

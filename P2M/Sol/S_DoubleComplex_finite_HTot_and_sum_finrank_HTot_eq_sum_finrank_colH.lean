@@ -1,9 +1,10 @@
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Data.Pi.Interval
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_DoubleComplex
 import Theorems.Thm_DoubleComplex_finite_HTot_and_sum_finrank_HTot_eq_sub_of_rowShift
 import Theorems.Thm_DoubleComplex_nonempty_HTot_transpose_equiv
 import Theorems.Thm_DoubleComplex_subsingleton_HTot_of_forall_subsingleton_colH
-import P2M.Util
 namespace P2MW.S_DoubleComplex_finite_HTot_and_sum_finrank_HTot_eq_sum_finrank_colH
 
 set_option autoImplicit false

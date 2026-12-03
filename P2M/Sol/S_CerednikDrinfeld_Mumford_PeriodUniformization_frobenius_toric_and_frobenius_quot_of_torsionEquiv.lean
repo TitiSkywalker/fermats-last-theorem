@@ -1,8 +1,15 @@
 import Definitions.Def_CerednikDrinfeld_MumfordUniformization
-import Definitions.Def_CerednikDrinfeld_ToricUniformization
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
 import P2M.Sol.S_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
 namespace P2MW.S_CerednikDrinfeld_Mumford_PeriodUniformization_frobenius_toric_and_frobenius_quot_of_torsionEquiv
 
 set_option autoImplicit false

@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_DRModelPackageLevelCrossingFrame
-import P2M.Util
 namespace P2MW.S_ModularCurve_DRLevel_bcMap_apply_notMem_preimage_basicOpen
 
 set_option autoImplicit false

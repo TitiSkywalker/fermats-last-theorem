@@ -1,8 +1,6 @@
 import Mathlib.CategoryTheory.Monoidal.Closed.Basic
 import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 import Mathlib.CategoryTheory.Adjunction.Unique
-import Mathlib.CategoryTheory.Yoneda
-import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 import P2M.Util
 
 namespace P2MW.S_CategoryTheory_MonoidalClosed_isIso_ev_app_and_isIso_curry_braiding_ev_of_tensor_iso_unit

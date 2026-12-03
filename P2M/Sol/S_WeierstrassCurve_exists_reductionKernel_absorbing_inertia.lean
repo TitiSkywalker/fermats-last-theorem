@@ -1,8 +1,8 @@
 import Mathlib.Algebra.Algebra.Rat
 import Mathlib.RingTheory.Valuation.RamificationGroup
-import Mathlib.RingTheory.Valuation.LocalSubring
+import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
+import Mathlib.RingTheory.Polynomial.Ideal
 import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Definitions.Def_FLTPrelim_GaloisRep
 import Definitions.Def_FLTPrelim_Ramification

@@ -1,7 +1,9 @@
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
 import Definitions.Def_FLTPrelim_FreyPackage
 import Theorems.Thm_FreyPackage_padicValInt_freyCurveInt_discr
-import P2M.Util
+import Mathlib.Algebra.Ring.BooleanRing
+import Mathlib.Data.Num.Lemmas
+import Mathlib.RingTheory.LittleWedderburn
 namespace P2MW.S_FreyPackage_p_dvd_padicValInt_freyCurveInt_discr
 
 theorem solution (P : FreyPackage) {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓ2 : ℓ ≠ 2) : P.p ∣ padicValInt ℓ P.freyCurveInt.Δ :=

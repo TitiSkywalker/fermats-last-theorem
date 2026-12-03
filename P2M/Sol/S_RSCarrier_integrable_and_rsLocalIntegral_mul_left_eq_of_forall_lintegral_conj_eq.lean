@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_HaarQuotient
 import Definitions.Def_LanglandsTunnell_RSCarrier
 import P2M.Util
+import Lean
 namespace P2MW.S_RSCarrier_integrable_and_rsLocalIntegral_mul_left_eq_of_forall_lintegral_conj_eq
 
 set_option autoImplicit false

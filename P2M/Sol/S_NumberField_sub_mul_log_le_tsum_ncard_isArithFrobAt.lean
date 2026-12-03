@@ -1,6 +1,11 @@
+import Mathlib.Algebra.Order.Sub.Prod
+import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas
+import Mathlib.Analysis.SpecialFunctions.RegularizedHypergeometric
+import Mathlib.FieldTheory.PerfectClosure
+import Mathlib.NumberTheory.PrimesCongruentOne
+import Mathlib.NumberTheory.SumTwoSquares
 import Mathlib
 import P2M.Sol.S_NumberField_sub_mul_log_le_tsum_ncard_isArithFrobAt_of_isCyclotomicExtension
-import P2M.Util
 namespace P2MW.S_NumberField_sub_mul_log_le_tsum_ncard_isArithFrobAt
 set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 400000

@@ -1,8 +1,25 @@
 import Definitions.Def_AutomorphicForm_ConstantTerm
 import Definitions.Def_NumberField_AdelicBox
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Dynamics.Ergodic.Action.Regular
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.MeasureTheory.Category.MeasCat
+import Mathlib.MeasureTheory.Measure.RegularityCompacts
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.LaurentSeries
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Topology.Category.Compactum
+import Mathlib.Topology.Category.UniformSpace
+import Mathlib.Topology.EMetricSpace.Paracompact
 import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
 import P2M.Sol.S_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_integral_mul_eq_integral_mul_weight_mul_tsum_sub_average_of_isCuspidalFn
 
 open NumberField NumberField.AdelicHaar NumberField.AdelicBox AutomorphicForm MeasureTheory

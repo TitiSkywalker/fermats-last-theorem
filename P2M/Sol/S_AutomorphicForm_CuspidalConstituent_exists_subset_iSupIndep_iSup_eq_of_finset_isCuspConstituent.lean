@@ -1,5 +1,6 @@
 import Definitions.Def_AutomorphicForm_CuspidalConstituent
 import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
+import Lean
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_CuspidalConstituent_exists_subset_iSupIndep_iSup_eq_of_finset_isCuspConstituent
 

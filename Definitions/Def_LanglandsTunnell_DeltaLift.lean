@@ -1,4 +1,14 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsCompact
+import Definitions.Def_NumberField_AdelicLevel
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.FinEnum
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.NumberTheory.ModularForms.Discriminant
+import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
+import Mathlib.Order.Category.FinBddDistLat
+import Mathlib.Order.Category.PartOrdEmb
+import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
 import Definitions.Def_AutomorphicForm_ArithCuspRealization
 
 set_option autoImplicit false

@@ -2,7 +2,7 @@ import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 import Mathlib.NumberTheory.ModularForms.Discriminant
 import Definitions.Def_ModularForm_HeckeOperator
 import Theorems.Thm_ModularCurve_exists_sl2_heckeDiagMatrix_smul_eq
-import P2M.Util
+import Mathlib.Analysis.Normed.Algebra.Spectrum
 namespace P2MW.S_ModularCurve_discriminant_div_discriminant_heckeDiagMatrix_smul
 
 set_option autoImplicit false

@@ -1,4 +1,10 @@
 import Definitions.Def_AutomorphicForm_ArchWeightChar
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_eq_zero_of_forall_torusRay_eq_zero_of_mul_det_pos
 

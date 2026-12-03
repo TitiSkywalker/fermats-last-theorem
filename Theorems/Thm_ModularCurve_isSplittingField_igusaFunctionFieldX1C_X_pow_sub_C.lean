@@ -4,7 +4,6 @@ import Definitions.Def_ModularCurve_JqCoeff
 import Definitions.Def_ModularCurve_SupersingularModuli
 import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
 import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import P2M.Util
 import P2M.Sol.S_ModularCurve_isSplittingField_igusaFunctionFieldX1C_X_pow_sub_C
 

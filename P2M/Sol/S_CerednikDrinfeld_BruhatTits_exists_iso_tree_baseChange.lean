@@ -1,5 +1,6 @@
 import Definitions.Def_LatticeTreeBaseChange
 import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+import Mathlib.Combinatorics.SimpleGraph.Maps
 import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_BruhatTits_exists_iso_tree_baseChange
 

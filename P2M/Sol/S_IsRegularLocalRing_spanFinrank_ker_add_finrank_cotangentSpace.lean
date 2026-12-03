@@ -1,7 +1,12 @@
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicTopology.SimplicialComplex.Basic
+import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
+import Mathlib.Order.Category.FinBddDistLat
+import Mathlib.RingTheory.Bialgebra.Equiv
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import P2M.Sol.S_IsRegularLocalRing_isDomain
 import Definitions.Def_Mathlib_RingTheory_RegularLocalRingQuotientRegular
-import P2M.Util
 
 namespace P2MW.S_IsRegularLocalRing_spanFinrank_ker_add_finrank_cotangentSpace
 

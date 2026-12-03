@@ -1,7 +1,7 @@
 import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_GroupCohomology_Selmer
 import P2M.Util
 import P2M.Sol.S_TWNum_subsingleton_H1_extArithLoc_inl_dualTwist
+import Definitions.Def_FieldTheory_RatAlgClosureGalois
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 set_option autoImplicit false
 open CategoryTheory Module groupCohomology ExtCitation

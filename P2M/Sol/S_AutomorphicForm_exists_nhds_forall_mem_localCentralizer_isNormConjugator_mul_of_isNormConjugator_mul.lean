@@ -1,6 +1,7 @@
 import Definitions.Def_AutomorphicForm_TwistedOrbital
 import Definitions.Def_AutomorphicForm_ConstantTerm
 import Theorems.Thm_AutomorphicForm_exists_nhds_forall_exists_pow_eq_of_isRegularSemisimple
+import Lean
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_exists_nhds_forall_mem_localCentralizer_isNormConjugator_mul_of_isNormConjugator_mul
 

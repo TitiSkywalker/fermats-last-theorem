@@ -1,7 +1,23 @@
 import Mathlib.Analysis.MellinTransform
 import Definitions.Def_LanglandsTunnell_ArchBessel
 import P2M.Sol.S_LanglandsTunnell_ArchBessel_integrableOn_exp_neg_mul_add_inv_mul_cpow
-import P2M.Util
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Algebra.Ring.BooleanRing
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RepresentationTheory.Invariants
+import Mathlib.RingTheory.Bialgebra.Equiv
+import Mathlib.RingTheory.LittleWedderburn
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Algebra.ProperAction.Basic
+import Mathlib.Topology.Order.WithTop
 namespace P2MW.S_LanglandsTunnell_ArchBessel_mul_besselKernel_eq_mul_sub
 
 set_option autoImplicit false

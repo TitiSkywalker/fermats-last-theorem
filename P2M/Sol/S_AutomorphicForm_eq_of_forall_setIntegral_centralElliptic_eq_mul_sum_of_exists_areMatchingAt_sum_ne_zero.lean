@@ -21,6 +21,7 @@ import Definitions.Def_AutomorphicForm_AdelicKernel
 import Definitions.Def_AutomorphicForm_TruncationOperator
 import Definitions.Def_NumberField_AdelicHeight
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_eq_of_forall_setIntegral_centralElliptic_eq_mul_sum_of_exists_areMatchingAt_sum_ne_zero
 
 set_option autoImplicit false

@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_ComponentGroupKirchhoff
-import P2M.Util
 import P2M.Sol.S_ModularCurve_gramMatrixOf_diffChar_marked_apply
 
 open ModularCurve Module

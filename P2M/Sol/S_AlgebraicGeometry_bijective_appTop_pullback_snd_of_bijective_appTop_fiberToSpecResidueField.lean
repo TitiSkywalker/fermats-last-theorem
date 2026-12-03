@@ -1,6 +1,6 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_bijective_appTop_pullback_snd_of_bijective_appTop
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_bijective_appTop_pullback_snd_of_bijective_appTop_fiberToSpecResidueField
 

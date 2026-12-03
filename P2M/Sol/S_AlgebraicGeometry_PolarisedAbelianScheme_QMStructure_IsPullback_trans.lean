@@ -1,5 +1,4 @@
 import Definitions.Def_CerednikDrinfeld_QMStructureOnPolarised
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_PolarisedAbelianScheme_QMStructure_IsPullback_trans
 
 set_option autoImplicit false

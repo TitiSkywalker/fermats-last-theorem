@@ -1,11 +1,4 @@
 import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import Mathlib.AlgebraicGeometry.Properties
-import Mathlib.RingTheory.RingHom.LocallyStandardSmooth
-import Mathlib.RingTheory.Unramified.Field
-import Mathlib.RingTheory.Localization.Away.Basic
-import Mathlib.RingTheory.Etale.Basic
-import Mathlib.RingTheory.Smooth.Flat
-import Mathlib.RingTheory.Flat.Basic
 import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_isReduced_of_smooth_over_field

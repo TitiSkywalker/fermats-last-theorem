@@ -1,8 +1,8 @@
 import Mathlib
 import Definitions.Def_SheafOfModules_MonoidalV2
 import Definitions.Def_PresheafOfModules_PullbackMonoidal
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
-import P2M.Util
+import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+import Definitions.Def_AlgebraicGeometry_ModulesTensorPow
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_tensorHom_app_tensorSections_monoidalV2
 
 set_option autoImplicit false

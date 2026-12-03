@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_TwoChartModel
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularCurve_X1HeckeOperator
-import Definitions.Def_ModularCurve_X0
 import Definitions.Def_ModularCurve_FibrePoly
 import P2M.Util
 import P2M.Sol.S_ModularCurve_XOneP_eval_fibrePoly_apply_heckePin_jChartFin_eq_zero_of_modularPolynomialData_twoChartModel_x1_mul

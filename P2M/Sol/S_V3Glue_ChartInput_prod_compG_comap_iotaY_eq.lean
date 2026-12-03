@@ -1,7 +1,8 @@
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ResolvedModelGlueComponents
 import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
-import P2M.Util
 namespace P2MW.S_V3Glue_ChartInput_prod_compG_comap_iotaY_eq
 
 set_option autoImplicit false

@@ -1,9 +1,17 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_NumberField_ArchimedeanIdeleModule
 import Definitions.Def_GroupCohomology_TateCohomology
 import Theorems.Thm_NumberField_InfPlaceDecomp_extensionEmbedding_smul_of_ne_one
 import Theorems.Thm_Rep_nonempty_tate_addEquiv_elementwise
-import P2M.Util
 namespace P2MW.S_NumberField_InfPlaceDecomp_card_tateH0_units_eq_card_and_subsingleton_tateHneg1
 
 set_option autoImplicit false

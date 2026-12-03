@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_FullLevelJacobian
 import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_FLTPrelim_Ramification
 import P2M.Util
 import P2M.Sol.S_ModularCurve_FullLevel_residue_mem_qExpFunctionFieldC_gamma0_and_surj
 

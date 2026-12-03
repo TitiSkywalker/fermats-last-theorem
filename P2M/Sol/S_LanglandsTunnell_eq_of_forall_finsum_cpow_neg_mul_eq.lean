@@ -1,6 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.LinearAlgebra.LinearIndependent.Basic
-import Mathlib.Algebra.BigOperators.Finprod
 import P2M.Util
 
 namespace P2MW.S_LanglandsTunnell_eq_of_forall_finsum_cpow_neg_mul_eq

@@ -1,7 +1,8 @@
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 import Mathlib
 import P2M.Sol.S_HopfAlgebra_faithfullyFlat_subalgebra_of_comul_mem_span_of_antipode_mem
 import P2M.Sol.S_HopfAlgebra_finrank_quotient_span_pow_prime_eq_pow_finrank_cotangent
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_exists_forall_apply_mul_eq_of_symm_cocycle_of_forall_apply_pow_pred_eq_pow
 attribute [-instance] HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra

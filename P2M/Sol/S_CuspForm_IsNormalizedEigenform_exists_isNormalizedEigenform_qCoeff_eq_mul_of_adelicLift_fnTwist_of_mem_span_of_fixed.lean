@@ -1,4 +1,14 @@
 import Definitions.Def_CuspForm_Newforms
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Algebra.Order.Sub.Prod
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.LinearAlgebra.SymplecticGroup
+import Mathlib.NumberTheory.NumberField.Completion.Ramification
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.Topology.Order.WithTop
 import Definitions.Def_CuspForm_AdelicLift
 import Definitions.Def_LocalNewvector_AdelicSpanCarrier
 import Definitions.Def_AutomorphicForm_FnTwist
@@ -10,7 +20,6 @@ import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne
 import P2M.Sol.S_CuspForm_exists_eq_sum_smul_slash_of_forall_slash_eq
 import Theorems.Thm_CuspForm_IsAdelicLiftOf_levelZero_inv
 import Theorems.Thm_CuspForm_exists_isNormalizedEigenform_of_forall_heckeTLin_eq_smul
-import P2M.Util
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_CuspForm_IsNormalizedEigenform_exists_isNormalizedEigenform_qCoeff_eq_mul_of_adelicLift_fnTwist_of_mem_span_of_fixed

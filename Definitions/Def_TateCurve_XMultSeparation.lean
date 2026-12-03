@@ -1,3 +1,4 @@
+import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Order
 import Mathlib
 import Definitions.Def_TateCurve_XMultDistinctRouteB
 

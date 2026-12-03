@@ -1,8 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JLinePlaces
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import Definitions.Def_ModularCurve_GenusNumerics
-import P2M.Util
 namespace P2MW.S_ModularCurve_deg_jLinePlace1728
 
 set_option autoImplicit false

@@ -1,7 +1,24 @@
 import Definitions.Def_HeckeCharacter_FiniteOrder
+import Mathlib.Algebra.Ring.WithZero
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.Order.Category.FinBddDistLat
+import Mathlib.Order.Grade
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
+import Mathlib.Topology.Category.LightProfinite.Basic
+import Mathlib.Topology.ExtremallyDisconnected
+import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
+import Mathlib.Topology.Order.Priestley
+import Mathlib.Topology.Order.ScottTopology
+import Mathlib.Topology.Separation.Lemmas
 import Definitions.Def_NumberField_AdelicLevel
 import Theorems.Thm_NumberField_denseRange_algebraMap_adicCompletion_pi_prod_infinitePlace_pi
-import P2M.Util
 namespace P2MW.S_HeckeCharacter_eq_of_forall_apply_localUnit_uniformizerUnit_eq
 
 set_option autoImplicit false

@@ -1,8 +1,13 @@
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.Meromorphic.Divisor
+import Mathlib.Analysis.Quaternion
+import Mathlib.Combinatorics.SimpleGraph.Extremal.Turan
+import Mathlib.Data.Seq.Defs
+import Mathlib.Topology.Order.ScottTopology
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodOf
 import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
-import Definitions.Def_AutomorphicForm_SiegelSetCover
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_finset_orbitReps_of_meromorphicOrderAt_ne_zero_of_finiteIndex
 
 set_option autoImplicit false

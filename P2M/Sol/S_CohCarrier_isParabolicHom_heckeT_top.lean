@@ -2,7 +2,6 @@ import Definitions.Def_CohCarrier_Level
 import Definitions.Def_ModularCurve_PeriodMap
 import Theorems.Thm_ModularCurve_Period_heckeOperatorHom_preserves_parabolic
 import Theorems.Thm_CohCarrier_heckeT_top_apply_eq_heckeOperatorHom
-import P2M.Util
 namespace P2MW.S_CohCarrier_isParabolicHom_heckeT_top
 
 set_option autoImplicit false

@@ -6,7 +6,6 @@ import Definitions.Def_AlgebraicCurve_AdelicIndex
 import Theorems.Thm_AlgebraicCurve_indexOfSpecialty_eq_of_genusReached
 import Theorems.Thm_AlgebraicCurve_mem_adeleSpace_iff_mem_repartitions
 import Theorems.Thm_AlgebraicCurve_mem_repartitionsOf_iff_coe_mem_adeleBdd
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_finite_H1_of_genusReached
 
 set_option autoImplicit false

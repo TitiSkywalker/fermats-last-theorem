@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_X0
-import Mathlib.Algebra.Polynomial.Eval.Defs
 import P2M.Util
 import P2M.Sol.S_ModularCurve_modularPolynomial_kronecker
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA

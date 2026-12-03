@@ -1,12 +1,14 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_IgusaScheme
 import Definitions.Def_ModularCurve_X0ModL
 import Definitions.Def_ModularCurve_ReductionModL
-import Definitions.Def_ModularCurve_ArithmeticGalois
 import Definitions.Def_ModularCurve_FibreModel
 import Definitions.Def_AlgebraicCurve_CurveModelConstruction
 import Theorems.Thm_ModularCurve_IgusaScheme_chartRing_le_span_coeffEmb_chartAlg
-import P2M.Util
 namespace P2MW.S_ModularCurve_IgusaScheme_exists_algEquiv_tensor_chartAlg_chartRing
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
 attribute [-simp] ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul

@@ -1,10 +1,17 @@
 import Definitions.Def_LanglandsTunnell_CubicInduction_Growth
-import Definitions.Def_NumberField_AdelicHaar
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.MeasureTheory.Category.MeasCat
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
+import Mathlib.Topology.Category.LightProfinite.Basic
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.ExtremallyDisconnected
+import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
+import Mathlib.Topology.Order.Priestley
+import Mathlib.Topology.Order.UpperLowerSetTopology
+import Mathlib.Topology.Separation.AlexandrovDiscrete
+import Mathlib.Topology.Separation.Lemmas
 import Definitions.Def_NumberField_HeightOneSpectrum
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
-import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.Topology.Instances.Matrix
 import P2M.Util
 namespace P2MW.S_LanglandsTunnell_CubicInduction_measurable_gauge3
 

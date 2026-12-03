@@ -1,7 +1,11 @@
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.CategoryTheory.Sites.Descent.DescentDataPrime
+import Mathlib.ModelTheory.Graph
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
 import Mathlib
 import Definitions.Def_MvPolynomial_CrossingResolutionScheme
 import P2M.Sol.S_Algebra_IsUnramifiedAt_isEtaleAt_of_ringKrullDim_le
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_crossingChart_of_crossingPresentation_stalk
 
 set_option autoImplicit false

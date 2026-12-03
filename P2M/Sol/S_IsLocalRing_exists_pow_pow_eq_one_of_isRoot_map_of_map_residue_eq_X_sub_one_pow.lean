@@ -5,14 +5,9 @@ import Mathlib.Algebra.Polynomial.Degree.Defs
 import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import Mathlib.RingTheory.Nakayama
 import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.RingTheory.Ideal.Maps
-import Mathlib.Algebra.CharP.Lemmas
 import Mathlib.Algebra.CharP.Algebra
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Data.Int.GCD
 import P2M.Util
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
 
 namespace P2MW.S_IsLocalRing_exists_pow_pow_eq_one_of_isRoot_map_of_map_residue_eq_X_sub_one_pow
 

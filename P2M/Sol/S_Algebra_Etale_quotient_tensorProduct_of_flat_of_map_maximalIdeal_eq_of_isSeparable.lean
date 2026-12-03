@@ -1,7 +1,6 @@
 import Mathlib
 import P2M.Sol.S_Module_Flat_finite_free_finrank_quotient_tensorProduct_of_map_maximalIdeal_eq
 import Theorems.Thm_Algebra_Etale_of_formallyUnramified_residueField_baseChange
-import P2M.Util
 
 namespace P2MW.S_Algebra_Etale_quotient_tensorProduct_of_flat_of_map_maximalIdeal_eq_of_isSeparable
 

@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_JZeroHeightForm
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
 import Definitions.Def_ModularCurve_FinitePlaceLift
 import P2M.Util
 import P2M.Sol.S_ModularCurve_exists_constantReduction_chartData_of_isEmbBasis

@@ -1,3 +1,7 @@
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_ModularCurve_X0MqResolvedTable
 import Definitions.Def_ModularCurve_DRResolvedModelPackageV4

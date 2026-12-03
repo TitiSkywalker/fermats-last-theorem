@@ -1,7 +1,7 @@
-import Mathlib.NumberTheory.ModularForms.Bounds
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+import Mathlib.NumberTheory.Modular
+import Mathlib.NumberTheory.ModularForms.Petersson
+import Mathlib.NumberTheory.ModularForms.QExpansion
 import Mathlib.Analysis.Complex.UpperHalfPlane.Measure
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 set_option autoImplicit false
 

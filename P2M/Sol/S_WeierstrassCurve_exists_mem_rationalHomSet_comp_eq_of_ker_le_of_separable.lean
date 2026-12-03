@@ -1,8 +1,21 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
+import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.RingTheory.Polynomial.Wronskian
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import Definitions.Def_WeierstrassCurve_RationalEnd
 import Theorems.Thm_WeierstrassCurve_surjective_of_mem_rationalHomSet
 import P2M.Sol.S_WeierstrassCurve_Psi2Sq_ne_zero_of_isElliptic
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_exists_mem_rationalHomSet_comp_eq_of_ker_le_of_separable
 
 p2m_open "Polynomial P2MW.S_WeierstrassCurve_exists_mem_rationalHomSet_comp_eq_of_ker_le_of_separable.Polynomial"

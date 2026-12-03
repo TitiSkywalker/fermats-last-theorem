@@ -1,4 +1,7 @@
 import Definitions.Def_AutomorphicForm_CarrierPins
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
 import Definitions.Def_AutomorphicForm_ConstantTerm
 
 set_option autoImplicit false

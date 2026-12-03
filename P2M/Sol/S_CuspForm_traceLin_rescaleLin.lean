@@ -1,9 +1,11 @@
 import Mathlib
-import Definitions.Def_FreyPackage_ModMCarrier_OldSublattice
+import Definitions.Def_FreyPackage_ModMCarrier_Rescale
+import Definitions.Def_FLTPrelim_Modularity
+import Definitions.Def_ModularForm_AtkinLehnerDatum
+import Definitions.Def_ModularForm_HeckeOperator
 import Definitions.Def_CuspForm_LevelLoweringTrace
 import Definitions.Def_ModularForm_HeckeOperatorForms
 import Theorems.Thm_CuspForm_traceLin_of_coe_eq_slash_heckeDiagMatrix
-import P2M.Util
 namespace P2MW.S_CuspForm_traceLin_rescaleLin
 
 set_option autoImplicit false

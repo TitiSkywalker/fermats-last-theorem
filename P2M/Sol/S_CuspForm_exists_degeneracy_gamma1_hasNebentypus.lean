@@ -1,10 +1,20 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.CharP.Pi
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.Data.Seq.Defs
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 import Mathlib
 import Definitions.Def_ModularForm_HeckeOperator
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_CuspForm_PrimitiveFormGamma1
 import Definitions.Def_FreyPackage_ModMCarrier_Rescale
 import Theorems.Thm_UpperHalfPlane_qCoeff_comp_heckeDiagMatrix_smul
-import P2M.Util
 namespace P2MW.S_CuspForm_exists_degeneracy_gamma1_hasNebentypus
 
 set_option autoImplicit false

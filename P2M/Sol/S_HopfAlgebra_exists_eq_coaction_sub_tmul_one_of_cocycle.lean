@@ -1,10 +1,21 @@
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Ring.Subring.Order
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.ModelTheory.Order
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_PointsV2
 import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 import P2M.Sol.S_HopfAlgebra_bijective_lift_coinvariants_and_bijective_mkQ_of_isHopfModule
 import P2M.Sol.S_Coalgebra_eq_lTensor_comul_sub_tmul_one_of_cocycle
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_exists_eq_coaction_sub_tmul_one_of_cocycle
 

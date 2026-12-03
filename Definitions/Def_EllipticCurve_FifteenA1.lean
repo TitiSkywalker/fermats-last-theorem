@@ -1,5 +1,4 @@
 import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.Data.Rat.Defs
 
 set_option autoImplicit false
 

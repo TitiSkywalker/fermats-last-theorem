@@ -3,6 +3,7 @@ import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
 import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
 import P2M.Util
 import P2M.Sol.S_GoodReductionJacobian_RelativeGroupLaw_exists_schemeHomOver_pullback_unit_equiv_ker
+import Definitions.Def_JacJ1Iface
 attribute [-simp] GoodReductionJacobian.RelativePic0Designation.mk.sizeOf_spec GoodReductionJacobian.AvatarSchemeBridge.mk.injEq MilneJVScheme.JacobianSchemeData.mk.injEq GoodReductionJacobian.AvatarSchemeBridge.mk.sizeOf_spec MilneJVScheme.JacobianSchemeData.mk.sizeOf_spec GoodReductionJacobian.RelativePic0Designation.mk.injEq
 
 set_option autoImplicit false

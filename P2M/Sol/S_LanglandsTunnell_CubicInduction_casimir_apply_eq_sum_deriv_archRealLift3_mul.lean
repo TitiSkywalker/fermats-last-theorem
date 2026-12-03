@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Order.Ring.Cone
 import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
 import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
 import Theorems.Thm_LanglandsTunnell_CubicInduction_archRealLift3_mul_eq_mul_archRealLift3_conj
@@ -5,7 +6,6 @@ import Theorems.Thm_LanglandsTunnell_CubicInduction_isArchSmooth3_deriv_archReal
 import P2M.Sol.S_Matrix_sum_apply_conj_single_eq_sum_apply_single
 import P2M.Sol.S_deriv_deriv_comm_of_contDiffOn
 import P2M.Sol.S_deriv_deriv_deriv_reverse_of_contDiffOn
-import P2M.Util
 namespace P2MW.S_LanglandsTunnell_CubicInduction_casimir_apply_eq_sum_deriv_archRealLift3_mul
 
 set_option autoImplicit false

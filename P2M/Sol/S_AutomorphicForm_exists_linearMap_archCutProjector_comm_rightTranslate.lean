@@ -2,6 +2,7 @@ import Definitions.Def_AutomorphicForm_CuspidalConstituent
 import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
 import Definitions.Def_AutomorphicForm_ArchWeightChar
 import P2M.Sol.S_Representation_exists_isCompl_forall_mem_of_compactSpace_of_continuous
+import Lean
 import P2M.Sol.S_Representation_exists_extend_forall_apply_mul_of_injective
 import P2M.Util
 attribute [-ext] NumberField.InfinitePlace.Completion.ext

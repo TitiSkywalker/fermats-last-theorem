@@ -1,21 +1,9 @@
 import Definitions.Def_GaloisRep_Adic
 import Theorems.Thm_FrobeniusDensity_statement
 import Theorems.Thm_FrobeniusDensity_exists_frobenius_conj_pow_of_statement
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import Mathlib.RingTheory.Filtration
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import Theorems.Thm_GaloisRepAdic_detIsCyclotomic_of_forall_quotient
 import Theorems.Thm_GaloisRepAdic_det_baseChangeAlong
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Algebra.CharP.Basic
-import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_LocalConditions
-import P2M.Util
 namespace P2MW.S_GaloisRepAdic_detIsCyclotomic_of_forall_frobenius_det_eq
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow AlgebraicClosure.Rat.isGalois
 

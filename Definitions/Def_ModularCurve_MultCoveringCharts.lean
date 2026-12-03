@@ -1,5 +1,5 @@
 import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_ChordalProximity
+import Definitions.Def_ModularCurve_AtkinLehner
 import Definitions.Def_ModularCurve_SupersingularModuli
 import Definitions.Def_ModularCurve_LevelOneProlongationPair
 import Definitions.Def_AlgebraicCurve_SemistableChartsComap

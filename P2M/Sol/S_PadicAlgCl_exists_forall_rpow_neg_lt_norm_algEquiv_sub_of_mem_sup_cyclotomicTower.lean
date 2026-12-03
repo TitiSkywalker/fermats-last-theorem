@@ -1,10 +1,23 @@
+import Mathlib.Algebra.BrauerGroup.Defs
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
+import Mathlib.AlgebraicGeometry.Morphisms.FormallyUnramified
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.Pi.Interval
+import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.NumberTheory.FunctionField
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import Definitions.Def_PadicAlgCl_CyclotomicTower
 import P2M.Sol.S_PadicAlgCl_exists_forall_exists_polynomial_aeval_eq_of_norm_le_one
 import Theorems.Thm_PadicAlgCl_norm_apply_sub_le_norm_apply_sub_of_mem_cyclotomicTower
 import Theorems.Thm_PadicAlgCl_norm_apply_sub_self_eq_of_isPrimitiveRoot_of_mem_fixingSubgroup
 import Theorems.Thm_PadicAlgCl_finrank_cyclotomicTower_and_pow_mem_fixingSubgroup
-import P2M.Util
 namespace P2MW.S_PadicAlgCl_exists_forall_rpow_neg_lt_norm_algEquiv_sub_of_mem_sup_cyclotomicTower
 
 set_option autoImplicit false

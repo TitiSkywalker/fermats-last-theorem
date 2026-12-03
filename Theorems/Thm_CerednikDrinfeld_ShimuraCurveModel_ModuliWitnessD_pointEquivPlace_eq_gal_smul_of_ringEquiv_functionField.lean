@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_CerednikDrinfeld_QMModuliProps
 import Definitions.Def_CerednikDrinfeld_QMModuliPropsD
 import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_ShimuraCurveModel_ModuliWitnessD_pointEquivPlace_eq_gal_smul_of_ringEquiv_functionField
 

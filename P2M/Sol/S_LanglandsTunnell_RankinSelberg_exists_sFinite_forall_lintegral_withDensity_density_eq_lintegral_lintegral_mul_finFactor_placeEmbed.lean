@@ -6,6 +6,8 @@ import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
 import Definitions.Def_LanglandsTunnell_RSCarrier
 import Definitions.Def_AdelicDock_LocalEmbedding
 import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+import Definitions.Def_AutomorphicForm_ProductionPinsCompact
+import Definitions.Def_AutomorphicForm_SmoothCuspRealization
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Analysis.SpecialFunctions.Pow.Complex

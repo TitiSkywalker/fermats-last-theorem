@@ -1,8 +1,13 @@
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.Topology.Category.Compactum
+import Mathlib.Topology.Category.TopCat.GrothendieckTopology
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
 import Definitions.Def_ModularCurve_DRModelPackageLevel
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import P2M.Util
 namespace P2MW.S_ModularCurve_fromSpecStalk_genericPoint_comp_eq_of_xHDRModelAtP_top_drModelPackageLevel
 
 set_option autoImplicit false

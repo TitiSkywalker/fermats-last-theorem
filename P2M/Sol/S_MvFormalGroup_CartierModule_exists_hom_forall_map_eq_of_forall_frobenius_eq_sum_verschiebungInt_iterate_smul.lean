@@ -1,3 +1,5 @@
+import Mathlib.NumberTheory.Padics.PadicIntegers
+import Mathlib.Order.Category.Semilat
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_CartierModule
@@ -8,7 +10,6 @@ import Definitions.Def_MvFormalGroup_WittPointFamily
 import Definitions.Def_MvFormalGroup_WittPointFamilyInt
 import Theorems.Thm_MvFormalGroup_CartierModule_exists_forall_le_order_coeff_sub_and_frobIntPt_iterate_of_forall_le_order_presPi
 import Theorems.Thm_MvFormalGroup_exists_subst_eq_X_of_linearPart_eq_one
-import P2M.Util
 namespace P2MW.S_MvFormalGroup_CartierModule_exists_hom_forall_map_eq_of_forall_frobenius_eq_sum_verschiebungInt_iterate_smul
 
 set_option autoImplicit false

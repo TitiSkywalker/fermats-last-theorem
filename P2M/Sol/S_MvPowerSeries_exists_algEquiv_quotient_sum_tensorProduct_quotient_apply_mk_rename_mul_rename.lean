@@ -1,6 +1,8 @@
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import P2M.Sol.S_MvPowerSeries_exists_algEquiv_tensorProduct_quotient_span_map_of_pow_span_X_le
-import P2M.Util
 
 namespace P2MW.S_MvPowerSeries_exists_algEquiv_quotient_sum_tensorProduct_quotient_apply_mk_rename_mul_rename
 

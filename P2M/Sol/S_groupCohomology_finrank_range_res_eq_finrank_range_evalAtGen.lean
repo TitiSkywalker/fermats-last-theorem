@@ -1,6 +1,13 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Quandle
+import Mathlib.Algebra.Quaternion
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import Definitions.Def_GroupCohomology_TateTwist
-import P2M.Sol.S_groupCohomology_finrank_H1_eq_finrank_invariants_of_norm_eq_zero
+import Lean
 import P2M.Util
 namespace P2MW.S_groupCohomology_finrank_range_res_eq_finrank_range_evalAtGen
 

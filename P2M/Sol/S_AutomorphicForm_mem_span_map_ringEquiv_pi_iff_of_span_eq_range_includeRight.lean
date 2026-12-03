@@ -1,4 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
+import Definitions.Def_AutomorphicForm_HeckeEigensystem
+import Definitions.Def_Mathlib_Algebra_Algebra_Hom
+import Definitions.Def_Mathlib_RightActionInstances
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.NumberTheory.NumberField.InfiniteAdeleRing
+import Mathlib.RingTheory.HopfAlgebra.TensorProduct
+import Mathlib.RingTheory.PicardGroup
+import Mathlib
 import P2M.Util
 
 namespace P2MW.S_AutomorphicForm_mem_span_map_ringEquiv_pi_iff_of_span_eq_range_includeRight

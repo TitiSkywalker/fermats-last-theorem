@@ -21,6 +21,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
 import Mathlib.Topology.Algebra.Module.Cardinality
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_Converse_ArchDatumR_exists_W_eq_fderivWithin_mul
 
 set_option Elab.async false

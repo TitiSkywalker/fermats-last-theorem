@@ -1,7 +1,4 @@
 import Definitions.Def_ModularCurve_X0
-import Mathlib.Data.Nat.Squarefree
-import Mathlib.NumberTheory.Divisors
-import Mathlib.Tactic.IntervalCases
 import P2M.Util
 namespace P2MW.S_ModularCurve_dedekindPsi_prime_pow
 

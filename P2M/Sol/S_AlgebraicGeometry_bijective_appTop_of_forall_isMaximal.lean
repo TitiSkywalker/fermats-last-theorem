@@ -1,6 +1,9 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_isPushout_appTop_pullback_fst_appTop_pullback_snd_of_flat
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_bijective_appTop_of_forall_isMaximal
 

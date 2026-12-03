@@ -1,6 +1,5 @@
 import Definitions.Def_TwistedNormClasses
 import Theorems.Thm_LT_TwistedNorm_exists_eq_sigmaConj_of_sigmaNormPow_eq_of_forall_mem_zpowers
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_exists_inv_mul_mul_map_eq_scalar_of_sigmaNormPow_eq_map_scalar_of_odd
 
 set_option autoImplicit false

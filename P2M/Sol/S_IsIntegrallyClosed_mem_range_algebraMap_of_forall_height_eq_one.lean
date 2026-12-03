@@ -1,6 +1,14 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import Mathlib
 import P2M.Sol.S_IsIntegrallyClosed_height_eq_one_of_mem_associatedPrimes
-import P2M.Util
 
 namespace P2MW.S_IsIntegrallyClosed_mem_range_algebraMap_of_forall_height_eq_one
 set_option autoImplicit false

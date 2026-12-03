@@ -1,6 +1,4 @@
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Mathlib.GroupTheory.QuotientGroup.Defs
-import Mathlib.Algebra.Group.AddChar
 
 set_option autoImplicit false
 

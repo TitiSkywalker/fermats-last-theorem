@@ -1,5 +1,4 @@
 import Definitions.Def_CuspForm_TWLevelHeckeModule
-import P2M.Util
 import P2M.Sol.S_CuspForm_TWLevel_exists_mem_HR_piQ_eq_and_card_Delta_and_relIndex_HQ_HR
 
 set_option autoImplicit false

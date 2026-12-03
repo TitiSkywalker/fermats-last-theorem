@@ -1,3 +1,6 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.StructureSheaf
+import Mathlib.Data.Seq.Defs
 import Mathlib
 import Definitions.Def_Gamma0CoeffCohomologyEigen
 import P2M.Util

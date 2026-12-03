@@ -1,6 +1,15 @@
+import Mathlib.AlgebraicGeometry.QuasiAffine
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.CategoryTheory.Groupoid.Grpd.Basic
+import Mathlib.CategoryTheory.Groupoid.VertexGroup
+import Mathlib.CategoryTheory.Limits.SmallComplete
+import Mathlib.CategoryTheory.Monoidal.Cartesian.Normal
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.SetTheory.ZFC.PSet
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_isIntegral_of_smooth_of_preconnectedSpace
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Smooth_algebraMap_stalk_ne_zero_and_isPrime_span_of_apply_eq_closedPoint
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply

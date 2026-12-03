@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_FLTPrelim_Modularity
 import P2M.Util
 import P2M.Sol.S_CuspForm_IsNormalizedEigenform_eq_of_forall_prime_qCoeff_eq
+import Definitions.Def_ModularForm_HeckeOperator
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
 open ModularFormClass

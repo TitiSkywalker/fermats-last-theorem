@@ -1,9 +1,5 @@
 import Mathlib
 import Theorems.Thm_FormalGroup_subst_nthSeries_invDiff_mul_derivative
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_FormalGroup_PointTransport
-import P2M.Util
 namespace P2MW.S_FormalGroup_exists_isUnit_derivative_nthSeries_eq_natCast_mul
 
 set_option autoImplicit false

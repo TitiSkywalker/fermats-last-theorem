@@ -1,29 +1,19 @@
 import Mathlib.Algebra.MonoidAlgebra.Basic
 import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 import Mathlib.RingTheory.LocalRing.RingHom.Basic
 import Mathlib.RingTheory.Nakayama
 import Mathlib.RingTheory.Finiteness.Ideal
-import Mathlib.RingTheory.Finiteness.Finsupp
 import Mathlib.GroupTheory.PGroup
 import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.RingTheory.MvPowerSeries.Inverse
 import Mathlib.RingTheory.AdicCompletion.Noetherian
 import Mathlib.RingTheory.Ideal.Quotient.Noetherian
-import Mathlib.Data.ZMod.Basic
 import P2M.Sol.S_MonoidAlgebra_isLocalRing_of_isPGroup
 import P2M.Sol.S_MvPowerSeries_exists_algHom_apply_X_eq
 import P2M.Sol.S_MvPowerSeries_algHom_ext_of_apply_X_mem
 import P2M.Sol.S_IsLocalRing_isAdicComplete_of_module_finite
 import P2M.Sol.S_MvPowerSeries_isNoetherianRing_of_finite
-import P2M.Util
-import Mathlib.RingTheory.MvPowerSeries.Basic
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.RingTheory.Noetherian.Basic
-import Mathlib.Algebra.Polynomial.Basic
-import Mathlib.RingTheory.Ideal.Quotient.Operations
+import Mathlib.Data.Fintype.Order
 
 namespace P2MW.S_MonoidAlgebra_exists_mvPowerSeries_algHom_surjective_ker_eq
 

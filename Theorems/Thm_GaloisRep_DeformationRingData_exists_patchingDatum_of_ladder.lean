@@ -1,10 +1,6 @@
 import Definitions.Def_GaloisRep_DeformationRingData
 import Definitions.Def_Algebra_PatchingDatum
 import Mathlib.RingTheory.Ideal.Cotangent
-import Mathlib.RingTheory.Length
-import Mathlib.RingTheory.MvPowerSeries.Basic
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
 import P2M.Util
 import P2M.Sol.S_GaloisRep_DeformationRingData_exists_patchingDatum_of_ladder
 

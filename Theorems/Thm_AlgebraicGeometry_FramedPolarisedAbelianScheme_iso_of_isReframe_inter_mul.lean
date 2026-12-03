@@ -1,7 +1,5 @@
 import Definitions.Def_AlgebraicGeometry_ThetaReframe
 import Definitions.Def_AlgebraicGeometry_ThetaLevelGroup
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_iso_of_isReframe_inter_mul
 
 set_option autoImplicit false

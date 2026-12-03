@@ -1,5 +1,4 @@
 import Mathlib.RingTheory.Frobenius
-import Mathlib.RingTheory.Ideal.Pointwise
 import Mathlib.FieldTheory.Galois.IsGaloisGroup
 import Mathlib.NumberTheory.RamificationInertia.Galois
 import Definitions.Def_ArithFrobResidue

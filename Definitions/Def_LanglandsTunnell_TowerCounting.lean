@@ -1,5 +1,4 @@
 import Definitions.Def_TaylorWiles_Primes
-import Mathlib.FieldTheory.Galois.IsGaloisGroup
 
 set_option autoImplicit false
 

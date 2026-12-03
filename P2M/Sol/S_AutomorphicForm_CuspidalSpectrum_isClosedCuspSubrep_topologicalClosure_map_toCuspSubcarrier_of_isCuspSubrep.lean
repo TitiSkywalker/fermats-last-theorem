@@ -1,6 +1,7 @@
 import Definitions.Def_AutomorphicForm_CuspidalSpectrumSubrep
 import Definitions.Def_AutomorphicForm_FactorizableTestFn
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_CuspidalSpectrum_isClosedCuspSubrep_topologicalClosure_map_toCuspSubcarrier_of_isCuspSubrep
 
 set_option autoImplicit false

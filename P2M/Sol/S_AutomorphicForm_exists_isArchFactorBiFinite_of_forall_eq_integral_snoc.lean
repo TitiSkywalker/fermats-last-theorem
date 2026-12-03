@@ -1,5 +1,6 @@
 import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_exists_isArchFactorBiFinite_of_forall_eq_integral_snoc
 
 set_option autoImplicit false

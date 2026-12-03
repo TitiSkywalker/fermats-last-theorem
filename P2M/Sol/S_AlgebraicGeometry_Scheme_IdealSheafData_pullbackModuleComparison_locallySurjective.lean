@@ -1,9 +1,9 @@
 import Definitions.Def_AlgebraicGeometry_IdealSheafModuleMaps
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Category.Compactum
 import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_range_moduleIota_app_and_injective
-import Mathlib.Algebra.Category.Ring.Constructions
-import Mathlib.LinearAlgebra.TensorProduct.RightExactness
-import Mathlib.RingTheory.IsTensorProduct
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_pullbackModuleComparison_locallySurjective
 
 set_option autoImplicit false

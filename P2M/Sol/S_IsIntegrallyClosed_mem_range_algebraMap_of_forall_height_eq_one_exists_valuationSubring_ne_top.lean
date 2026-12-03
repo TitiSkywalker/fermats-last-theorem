@@ -1,7 +1,12 @@
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Valuation.Integral
 import Mathlib
 import P2M.Sol.S_IsIntegrallyClosed_mem_range_algebraMap_of_forall_height_eq_one
 import P2M.Sol.S_IsIntegrallyClosed_exists_valuationSubring_mem_iff_of_height_eq_one
-import P2M.Util
 
 namespace P2MW.S_IsIntegrallyClosed_mem_range_algebraMap_of_forall_height_eq_one_exists_valuationSubring_ne_top
 

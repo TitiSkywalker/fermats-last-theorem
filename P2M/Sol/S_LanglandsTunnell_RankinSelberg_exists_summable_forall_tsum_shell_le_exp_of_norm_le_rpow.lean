@@ -1,16 +1,17 @@
-import Definitions.Def_LanglandsTunnell_RSCarrier
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.Order.Category.Lat
+import Mathlib.Order.Interval.Finset.Box
+import Definitions.Def_NumberField_AdelicLevel
+import Mathlib
 import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_HaarQuotient
-import Definitions.Def_AutomorphicForm_ConstantTerm
+import Definitions.Def_AutomorphicForm_FactorizableTestFn
 
 import Theorems.Thm_UnramifiedWhittaker_norm_heckeRecursionSeq_le_mul_pow_of_norm_le_rpow
 import P2M.Sol.S_NumberField_summable_heightOneSpectrum_tsum_pow_mul_absNorm_rpow_neg_rat
-import P2M.Sol.S_NumberField_summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt
-import Mathlib
-import P2M.Util
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_summable_forall_tsum_shell_le_exp_of_norm_le_rpow
 
 set_option autoImplicit false

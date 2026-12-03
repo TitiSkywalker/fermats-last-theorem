@@ -1,6 +1,5 @@
 import Mathlib.RingTheory.AdicCompletion.Basic
 import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.Noetherian.Basic
 import Definitions.Def_GaloisRep_Adic
 
 namespace GaloisRep

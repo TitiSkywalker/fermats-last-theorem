@@ -1,3 +1,10 @@
+import Mathlib.Algebra.Quaternion
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.NumberTheory.ModularForms.Bounds
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Topology.Algebra.ProperAction.Basic
 import Mathlib
 import Definitions.Def_CuspForm_PeterssonOn
 import Definitions.Def_AutomorphicForm_HyperbolicMeasure

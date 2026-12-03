@@ -1,6 +1,16 @@
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.FinEnum
+import Mathlib.ModelTheory.Basic
+import Mathlib.RingTheory.Bialgebra.Equiv
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Theorems.Thm_IsLocalRing_comap_map_adicCompletion_eq
-import P2M.Util
 
 namespace P2MW.S_IsLocalRing_exists_units_eq_mul_of_algebraMap_adicCompletion_eq_mul_units
 

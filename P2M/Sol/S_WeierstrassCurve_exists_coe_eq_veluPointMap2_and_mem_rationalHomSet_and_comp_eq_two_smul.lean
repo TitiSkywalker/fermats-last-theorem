@@ -1,3 +1,5 @@
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import Definitions.Def_WeierstrassCurve_RationalEnd
 import Definitions.Def_WeierstrassCurve_VeluPointMap2
@@ -10,7 +12,6 @@ import Theorems.Thm_WeierstrassCurve_isElliptic_veluQuotient2_of_isElliptic
 import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_comp_eq_of_ker_le_of_separable
 import Theorems.Thm_WeierstrassCurve_comp_mem_rationalHomSet
 import P2M.Sol.S_WeierstrassCurve_exists_addEquiv_point_variableChange
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_exists_coe_eq_veluPointMap2_and_mem_rationalHomSet_and_comp_eq_two_smul
 attribute [-simp] WeierstrassCurve.vcInvEmbedding_apply
 

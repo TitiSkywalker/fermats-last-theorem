@@ -1,7 +1,16 @@
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Geometrically.Integral
+import Mathlib.AlgebraicGeometry.Sites.Fpqc
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.CategoryTheory.Sites.Descent.DescentDataPrime
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.Topology.Category.Compactum
 import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 import P2M.Sol.S_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
-import P2M.Util
 namespace P2MW.S_NeronModelInfra_exists_opens_forall_range_subset_of_comp_translation_eq_of_etale
 
 set_option autoImplicit false

@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_PlaceSpecialization
-import P2M.Util
 namespace P2MW.S_ModularCurve_PlaceSpecialization_spPic0_eq_of_sp_eq
 
 open AlgebraicCurve ModularCurve

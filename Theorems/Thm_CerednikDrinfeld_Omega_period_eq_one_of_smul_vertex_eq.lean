@@ -1,7 +1,6 @@
 import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
 import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
 import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_Omega_period_eq_one_of_smul_vertex_eq
 attribute [-simp] LT.LatticeTree.IntegralHom.mk.sizeOf_spec LT.LatticeTree.Vertex.baseChange_mk LT.LatticeTree.vecMap_apply LT.LatticeTree.vecMap_refl LT.LatticeTree.IntegralHom.mk.injEq LocalGL2.swapUnit_val

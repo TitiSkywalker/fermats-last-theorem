@@ -1,7 +1,12 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.Analysis.Complex.UnitDisc.Basic
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.NumberTheory.Pell
+import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 import Mathlib
 import Definitions.Def_ModularCurve_XHDifferentialsModL
+import Definitions.Def_ModularCurve_XH
 import P2M.Sol.S_LaurentSeries_injective_of_forall_apply_tmul_eq_smul_map
-import P2M.Util
 namespace P2MW.S_ModularCurve_IsInfReductionMap_mem_span_tmul_intTwoCuspReduce_of_apply_eq_zero
 
 set_option autoImplicit false

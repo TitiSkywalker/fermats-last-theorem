@@ -1,10 +1,10 @@
+import Mathlib.FieldTheory.Galois.Profinite
 import Mathlib
 import Definitions.Def_ExtCitation_LocalLevelResidues
 import Definitions.Def_GroupCohomology_CyclicCarry
 import Theorems.Thm_groupCohomology_carryFun_mem_cocycles2
 import P2M.Sol.S_ExtCitation_LocalLevel_natCard_H2_units_eq_natCard_of_isCyclic
 import P2M.Sol.S_ExtCitation_LocalLevel_exists_fixedLevel_quotientToInvariants_iso
-import P2M.Util
 namespace P2MW.S_ExtCitation_LocalLevel_exists_addEquiv_H2_quotientToInvariants_units_zmod_forall_carryFun
 attribute [-simp] IsLocalRing.principalUnits_zero
 

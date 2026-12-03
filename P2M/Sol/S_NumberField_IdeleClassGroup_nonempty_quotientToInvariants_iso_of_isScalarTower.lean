@@ -1,8 +1,13 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
+import Mathlib.RepresentationTheory.Coinduced
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90
+import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
 import Mathlib
 import Definitions.Def_M4aHerbrand_IdeleClassVocab
 import Definitions.Def_M4aHerbrand_GenuineDescent
 import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
-import P2M.Util
 namespace P2MW.S_NumberField_IdeleClassGroup_nonempty_quotientToInvariants_iso_of_isScalarTower
 
 set_option autoImplicit false

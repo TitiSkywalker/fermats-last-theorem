@@ -1,7 +1,6 @@
 import Definitions.Def_CerednikDrinfeld_ThetaMer
 import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
 import Theorems.Thm_CerednikDrinfeld_Omega_exists_holRing_div_eq_theta
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_isThetaPair_thetaMer_eq_mk
 
 set_option autoImplicit false

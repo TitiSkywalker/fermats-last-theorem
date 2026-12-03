@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Definitions.Def_AlgebraicGeometry_RelPicardPullback
 import P2M.Sol.S_CategoryTheory_IsPullback_fst_pullbackMap_of_comp_eq
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_RelPicard_isPullback_baseChangeSnd_curveChange
 
 set_option autoImplicit false

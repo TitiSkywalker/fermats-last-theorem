@@ -1,6 +1,6 @@
+import Mathlib.Algebra.Category.CommBialgCat
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_existsUnique_section_comp_eq_of_universallyClosed_of_isSeparated
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_existsUnique_section_comp_eq_of_isFinite_valuationSubring
 

@@ -1,5 +1,4 @@
 import Definitions.Def_AutomorphicForm_WindowedSiegelSet
-import Definitions.Def_AutomorphicForm_AdelicLsXi
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_archHeight_glArch_centralScalar_mul
 

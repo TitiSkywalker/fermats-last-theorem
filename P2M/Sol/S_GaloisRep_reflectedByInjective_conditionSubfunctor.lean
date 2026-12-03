@@ -1,3 +1,6 @@
+import Mathlib.Algebra.Lie.Derivation.Basic
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Computability.TuringMachine.Computable
 import Mathlib
 import Definitions.Def_GaloisRep_DeformationCondition
 import Definitions.Def_GaloisRep_ConditionLifts
@@ -5,7 +8,6 @@ import Definitions.Def_Deformations_ConjQuotSubfunctor
 import Definitions.Def_Deformations_ProartinianCompact
 import Theorems.Thm_Deformation_reflectedByInjective_liftFunctor
 import Theorems.Thm_IsProartinian_finite_quotient_of_isOpen
-import P2M.Util
 namespace P2MW.S_GaloisRep_reflectedByInjective_conditionSubfunctor
 
 set_option autoImplicit false

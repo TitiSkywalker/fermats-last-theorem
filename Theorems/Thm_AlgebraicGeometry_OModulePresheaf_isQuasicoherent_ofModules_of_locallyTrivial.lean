@@ -1,6 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
-import Mathlib.AlgebraicGeometry.Modules.Sheaf
-import Mathlib.AlgebraicGeometry.AffineScheme
 import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_ofModules_of_locallyTrivial
 

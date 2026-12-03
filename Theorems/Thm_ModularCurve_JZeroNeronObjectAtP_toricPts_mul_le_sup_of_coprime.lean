@@ -2,8 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
 import Definitions.Def_ModularCurve_JZeroNeronAtPData
 import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_ModularCurve_ToricMonodromyPart
-import P2M.Util
 import P2M.Sol.S_ModularCurve_JZeroNeronObjectAtP_toricPts_mul_le_sup_of_coprime
 
 set_option autoImplicit false

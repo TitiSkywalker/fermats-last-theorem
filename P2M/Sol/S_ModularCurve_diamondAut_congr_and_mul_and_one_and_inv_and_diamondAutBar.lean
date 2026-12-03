@@ -1,12 +1,13 @@
+import Batteries.Data.Nat.Gcd
+import Mathlib.ModelTheory.Graph
 import Mathlib
 import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_X1HeckeOperator
 import Definitions.Def_ModularCurve_X1Diamond
 import Definitions.Def_ModularCurve_XH
 import Definitions.Def_ModularCurve_GeometricBaseChange
+import Definitions.Def_FieldTheory_RatAlgClosureGalois
 import Theorems.Thm_ModularCurve_exists_isDiamondAut
 import Theorems.Thm_ModularCurve_exists_monoidHom_diamondAut_mem_xHFunctionField_iff
-import P2M.Util
 namespace P2MW.S_ModularCurve_diamondAut_congr_and_mul_and_one_and_inv_and_diamondAutBar
 
 set_option autoImplicit false

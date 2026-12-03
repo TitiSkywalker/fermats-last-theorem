@@ -1,6 +1,21 @@
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_pullback_locally_mem_span_unit
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_exists_basis_pullback_of_field_point
 

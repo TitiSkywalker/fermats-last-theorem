@@ -1,10 +1,13 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.ModelTheory.Order
+import Mathlib.NumberTheory.Padics.Complex
 import Mathlib
 import Definitions.Def_GaloisRep_AdZeroMatrixGlue
-import Definitions.Def_Deformations_TaylorWilesLocal
 import Definitions.Def_TaylorWiles_Primes
 import Theorems.Thm_ResidualGaloisRep_finrank_ker_adZeroRep_sub_one_eq
 import Theorems.Thm_TaylorWiles_finrank_inf_traceZero_of_hasDistinctRationalEigenvalues
-import P2M.Util
 namespace P2MW.S_ResidualGaloisRep_finrank_ker_adZeroRep_sub_one_eq_one_of_charpoly_eq
 
 open Module TaylorWiles

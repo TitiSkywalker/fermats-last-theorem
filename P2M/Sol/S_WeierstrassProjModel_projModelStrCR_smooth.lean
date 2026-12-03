@@ -1,17 +1,9 @@
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.GroupTheory.MonoidLocalization.Order
+import Mathlib.RingTheory.SimpleRing.Principal
 import Definitions.Def_WeierstrassCurve_ProjModel
-import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import Mathlib.RingTheory.RingHom.Smooth
-import Mathlib.RingTheory.RingHom.LocallyStandardSmooth
-import Mathlib.RingTheory.Smooth.StandardSmooth
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
-import Mathlib.RingTheory.Localization.Away.Basic
-import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Basic
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
 import P2M.Sol.S_WeierstrassProjModel_exists_ringEquiv_zChartAwayDegreeZero
 import Theorems.Thm_WeierstrassProjModel_projModelStrCR_smooth_of_zChartBridge_of_yChartSmooth
-import P2M.Util
 namespace P2MW.S_WeierstrassProjModel_projModelStrCR_smooth
 
 set_option autoImplicit false

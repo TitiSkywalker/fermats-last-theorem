@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDifferentialsModL
-import P2M.Util
 import P2M.Sol.S_CuspForm_exists_gamma1_coe_eq_alSlash_diamondLinH
 
 set_option autoImplicit false

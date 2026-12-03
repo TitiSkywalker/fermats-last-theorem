@@ -1,8 +1,11 @@
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
 import Mathlib
 import Definitions.Def_GroupCohomology_Kummer
 import Theorems.Thm_groupCohomology_Kummer_ker_kummerHom
 import Theorems.Thm_groupCohomology_Kummer_kummerHom_surjective
-import P2M.Util
 namespace P2MW.S_groupCohomology_Kummer_natCard_H1_eq_natCard_quotient
 
 set_option autoImplicit false

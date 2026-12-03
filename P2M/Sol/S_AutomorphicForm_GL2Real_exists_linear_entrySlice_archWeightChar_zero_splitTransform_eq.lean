@@ -1,13 +1,27 @@
 import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
+import Definitions.Def_AutomorphicForm_ArchWeightChar
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Complex.Isometry
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.Data.Seq.Defs
+import Mathlib.MeasureTheory.Measure.Typeclasses.ZeroOne
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.Order.Grade
+import Mathlib.Probability.Distributions.Gaussian.Basic
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Order.ScottTopology
+import Mathlib.Topology.Order.WithTop
+import Mathlib.Topology.Separation.AlexandrovDiscrete
 import P2M.Sol.S_exists_abelInverse_linear_contDiff_eq_zero_of_le_integral_div_sqrt_sub_eq
 import P2M.Sol.S_exists_linear_contDiff_hasCompactSupport_apply_sq_eq_of_even_of_odd
-import Mathlib.Analysis.CStarAlgebra.Classes
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Data.Real.StarOrdered
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
 import Mathlib.Topology.UniformSpace.Uniformizable
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_GL2Real_exists_linear_entrySlice_archWeightChar_zero_splitTransform_eq
 
 set_option autoImplicit false

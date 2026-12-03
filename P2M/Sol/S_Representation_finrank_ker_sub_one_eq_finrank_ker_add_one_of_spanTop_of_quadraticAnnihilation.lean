@@ -1,6 +1,8 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
 import Mathlib
 import P2M.Sol.S_Representation_exists_blrDecomposition_of_spanTop_of_quadraticAnnihilation
-import P2M.Util
 
 namespace P2MW.S_Representation_finrank_ker_sub_one_eq_finrank_ker_add_one_of_spanTop_of_quadraticAnnihilation
 

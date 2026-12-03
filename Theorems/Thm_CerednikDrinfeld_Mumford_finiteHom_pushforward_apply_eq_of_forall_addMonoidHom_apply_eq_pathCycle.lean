@@ -1,7 +1,5 @@
 import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
 import Definitions.Def_AlgebraicCurve_TotallyDegenerateCovering_Hom
-import Mathlib.GroupTheory.Abelianization.Defs
-import Mathlib.GroupTheory.Transfer
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_Mumford_finiteHom_pushforward_apply_eq_of_forall_addMonoidHom_apply_eq_pathCycle
 

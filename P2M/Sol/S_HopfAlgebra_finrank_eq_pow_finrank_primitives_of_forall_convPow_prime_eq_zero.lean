@@ -1,10 +1,13 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.RingTheory.Etale.StandardEtale
 import Mathlib
 import Definitions.Def_HopfAlgebra_CartierDual
 import Definitions.Def_HopfAlgebra_CartierDualInstances
 import Definitions.Def_Dieudonne_DatumAndHonda
 import Definitions.Def_Dieudonne_ModpRealization
 import P2M.Sol.S_HopfAlgebra_finrank_eq_pow_finrank_cotangent_of_forall_pow_prime_eq_zero
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_finrank_eq_pow_finrank_primitives_of_forall_convPow_prime_eq_zero
 
 set_option autoImplicit false

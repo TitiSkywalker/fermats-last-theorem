@@ -1,8 +1,9 @@
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.RepresentationTheory.Invariants
 import Mathlib
 import P2M.Sol.S_IsRegularLocalRing_isDomain
 import P2M.Sol.S_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
 import P2M.Sol.S_IsIntegrallyClosed_isRegularLocalRing_localization_of_ne_maximalIdeal_of_ringKrullDim_le_two
-import P2M.Util
 
 namespace P2MW.S_IsRegularLocalRing_isRegularRing_of_ringKrullDim_le_two
 

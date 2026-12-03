@@ -1,6 +1,5 @@
 import Definitions.Def_AlgebraicGeometry_SmoothProperCurveFiniteMapData
 import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
-import Mathlib.RingTheory.Noetherian.Basic
 import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_SmoothProperCurve_FiniteMapData_finite_H0_H1_sectionsOf
 

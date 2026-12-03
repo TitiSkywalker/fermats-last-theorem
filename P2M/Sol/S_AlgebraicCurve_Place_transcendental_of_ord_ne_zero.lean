@@ -1,5 +1,4 @@
 import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Mathlib.RingTheory.Algebraic.Basic
 import P2M.Util
 namespace P2MW.S_AlgebraicCurve_Place_transcendental_of_ord_ne_zero
 

@@ -6,7 +6,6 @@ import Definitions.Def_SheafOfModules_Monoidal
 import Definitions.Def_PresheafOfModules_PullbackMonoidal
 import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullback_dual
 
 set_option autoImplicit false

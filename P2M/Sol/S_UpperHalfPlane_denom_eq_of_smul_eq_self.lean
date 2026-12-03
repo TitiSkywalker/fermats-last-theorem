@@ -1,5 +1,18 @@
-import Mathlib.NumberTheory.ModularForms.Basic
-import Mathlib.Analysis.Meromorphic.Order
+import Mathlib.Algebra.GradedMonoid
+import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Combinatorics.Matroid.Init
+import Mathlib.Geometry.Manifold.StructureGroupoid
+import Mathlib.LinearAlgebra.UnitaryGroup
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.Analysis.Complex.Convex
+import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Analysis.InnerProductSpace.Defs
+import Mathlib.Data.Matrix.Reflection
+import Mathlib.LinearAlgebra.SesquilinearForm.Basic
+import Mathlib.MeasureTheory.Integral.Bochner.L1
+import Mathlib.Topology.OpenPartialHomeomorph.Composition
 import P2M.Util
 
 namespace P2MW.S_UpperHalfPlane_denom_eq_of_smul_eq_self

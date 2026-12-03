@@ -1,7 +1,11 @@
+import Mathlib.Algebra.Category.ModuleCat.Sheaf.Localization
+import Mathlib.CategoryTheory.IsoCat
+import Mathlib.CategoryTheory.Localization.Monoidal.Basic
+import Mathlib.CategoryTheory.Monoidal.Braided.Reflection
+import Mathlib.CategoryTheory.Subobject.Classifier.Defs
 import Mathlib
 import Definitions.Def_PresheafOfModules_InternalHom
 import Theorems.Thm_PresheafOfModules_isSheaf_ihomObj
-import P2M.Util
 
 namespace P2MW.S_PresheafOfModules_isMonoidal_inverseImage_W_toPresheaf
 

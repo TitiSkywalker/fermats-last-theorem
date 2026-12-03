@@ -1,9 +1,10 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RiemannForm
 import Definitions.Def_SheafOfModules_MonoidalV2
 import Definitions.Def_PresheafOfModules_PullbackMonoidal
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
-import P2M.Util
+import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+import Definitions.Def_AlgebraicGeometry_ModulesTensorPow
 namespace P2MW.S_AlgebraicGeometry_RiemannForm_isConstScalar_tensorHom
 
 set_option autoImplicit false

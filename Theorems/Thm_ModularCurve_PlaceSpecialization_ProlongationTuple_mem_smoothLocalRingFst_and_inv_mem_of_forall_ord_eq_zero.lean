@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_ProlongationTuple
 import Definitions.Def_ModularCurve_ProlongationTupleSmoothPoint
-import P2M.Util
 import P2M.Sol.S_ModularCurve_PlaceSpecialization_ProlongationTuple_mem_smoothLocalRingFst_and_inv_mem_of_forall_ord_eq_zero
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000

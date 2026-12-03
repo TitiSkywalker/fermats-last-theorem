@@ -1,6 +1,5 @@
 import Theorems.Thm_TaylorWiles_exists_isTaylorWilesPrime
 import Theorems.Thm_ResidualGaloisRep_exists_charpoly_eq_mul_of_isTaylorWilesPrime
-import P2M.Util
 namespace P2MW.S_ResidualGaloisRep_exists_taylorWilesPrime_notMem_of_seed
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow AlgebraicClosure.Rat.isGalois
 

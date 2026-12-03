@@ -1,5 +1,4 @@
 import Definitions.Def_AlgebraicCurve_SemistableModel
-import Definitions.Def_AlgebraicCurve_SemistableCharts
 import Definitions.Def_ModularCurve_UVCrossingModel
 import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_mem_localRing_node_iff_exists_mul_eq_of_nodeChart_of_forall_not_dominates

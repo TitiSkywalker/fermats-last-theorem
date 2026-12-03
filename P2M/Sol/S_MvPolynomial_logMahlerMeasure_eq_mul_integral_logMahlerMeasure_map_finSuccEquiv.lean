@@ -1,6 +1,5 @@
 import Definitions.Def_MvPolynomial_LogMahlerMeasure
 import Theorems.Thm_MvPolynomial_integrableOn_log_norm_eval_circleMap
-import P2M.Util
 namespace P2MW.S_MvPolynomial_logMahlerMeasure_eq_mul_integral_logMahlerMeasure_map_finSuccEquiv
 
 open MeasureTheory Real

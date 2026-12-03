@@ -23,6 +23,7 @@ import Mathlib.Analysis.MellinTransform
 import Definitions.Def_AutomorphicForm_RightConvolution
 import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_exists_unipotent_shellSupport_of_shapedRaw_bundle_transl_rat
 
 set_option autoImplicit false

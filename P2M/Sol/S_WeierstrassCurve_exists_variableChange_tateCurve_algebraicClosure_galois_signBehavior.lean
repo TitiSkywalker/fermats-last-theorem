@@ -1,9 +1,9 @@
+import Mathlib.AlgebraicGeometry.Properties
 import Mathlib
 import Definitions.Def_TateCurve_TateParameter
 import P2M.Sol.S_WeierstrassCurve_variableChange_smul_eq_self_iff_of_tateNormalForm
 import Theorems.Thm_WeierstrassCurve_exists_variableChange_tateCurve_galois_signBehavior_of_stabilizer
 import Theorems.Thm_TateCurve_nnnorm_c_six
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_exists_variableChange_tateCurve_algebraicClosure_galois_signBehavior
 
 open scoped NNReal WeierstrassCurve.Affine

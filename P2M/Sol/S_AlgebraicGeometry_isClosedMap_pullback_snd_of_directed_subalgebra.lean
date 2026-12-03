@@ -1,6 +1,7 @@
+import Mathlib.AlgebraicGeometry.Fiber
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_Scheme_exists_mem_preimage_le_of_directed_subalgebra
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_isClosedMap_pullback_snd_of_directed_subalgebra
 
 set_option autoImplicit false

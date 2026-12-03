@@ -1,6 +1,10 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Analysis.Quaternion
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Order.Category.Lat
 import Mathlib
 import P2M.Sol.S_NumberField_mixedEmbedding_exists_contDiff_periodic_forall_apply_eq_prod_zpow_neg_mul_apply_mul_of_polarCoord
-import P2M.Util
 
 namespace P2MW.S_NumberField_mixedEmbedding_exists_kinkWindows_forall_add_sum_abs_one_sub_exp_mul_add_sum_norm_one_sub_cexp_sq_mul_log_mul_eq_prod_zpow_neg_mul_of_polarCoord
 

@@ -22,6 +22,7 @@ import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
 import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
 import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_gl3CyclicSubspace_detTwist_and_rsIntegrand_detTwist_eq
 
 set_option autoImplicit false

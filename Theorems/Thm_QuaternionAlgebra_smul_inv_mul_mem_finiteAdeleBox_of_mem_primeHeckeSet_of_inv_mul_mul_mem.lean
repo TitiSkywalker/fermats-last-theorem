@@ -5,7 +5,6 @@ import Definitions.Def_WeierstrassCurve_KernelIdeal
 import Definitions.Def_CerednikDrinfeld_ClassSetGraph
 import Definitions.Def_ModularCurve_SSDegeneracyHecke
 import Definitions.Def_ModularCurve_ModuliPlace
-import P2M.Util
 import P2M.Sol.S_QuaternionAlgebra_smul_inv_mul_mem_finiteAdeleBox_of_mem_primeHeckeSet_of_inv_mul_mul_mem
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 

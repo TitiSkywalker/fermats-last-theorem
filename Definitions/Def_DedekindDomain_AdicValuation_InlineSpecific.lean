@@ -1,10 +1,7 @@
 import Mathlib.Topology.Algebra.Valued.ValuationTopology
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
 import Mathlib.RingTheory.DedekindDomain.AdicValuation
 import Mathlib.Analysis.Normed.Ring.Lemmas
 import Mathlib.NumberTheory.RamificationInertia.Inertia
-import Mathlib.RingTheory.Valuation.Discrete.Basic
 import Mathlib.Topology.Path
 import Mathlib.Algebra.Group.Int.TypeTags
 import Mathlib.RingTheory.Valuation.Discrete.RankOne

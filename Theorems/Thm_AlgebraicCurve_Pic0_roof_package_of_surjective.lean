@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
 import Definitions.Def_Isogeny_ConditionalCurrency
 import Definitions.Def_ModularCurve_ShimuraKernel
 import P2M.Util

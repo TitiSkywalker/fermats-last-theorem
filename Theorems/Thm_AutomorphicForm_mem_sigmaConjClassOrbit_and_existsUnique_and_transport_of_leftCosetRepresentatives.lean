@@ -13,7 +13,6 @@ import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
 import Definitions.Def_NumberField_AdelicHeight
 import Definitions.Def_AutomorphicForm_WeylIntertwining
 import Definitions.Def_HaarQuotient
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
 import P2M.Util
 import P2M.Sol.S_AutomorphicForm_mem_sigmaConjClassOrbit_and_existsUnique_and_transport_of_leftCosetRepresentatives
 

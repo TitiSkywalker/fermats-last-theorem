@@ -1,6 +1,6 @@
 import Definitions.Def_ModularCurve_AtkinLehner
 import Theorems.Thm_ModularCurve_arithmeticGalois_smul_mem_qIntegersBar_iff
-import P2M.Util
+import Mathlib.Algebra.Ring.Action.ConjAct
 namespace P2MW.S_ModularCurve_arithmeticGalois_smul_cuspInftyBar
 
 open ModularCurve AlgebraicCurve

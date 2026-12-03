@@ -3,7 +3,6 @@ import Definitions.Def_WeierstrassCurve_RationalEnd
 import Theorems.Thm_WeierstrassCurve_add_mem_rationalHomSet
 import Theorems.Thm_WeierstrassCurve_comp_mem_rationalHomSet
 import Theorems.Thm_WeierstrassCurve_neg_mem_rationalHomSet
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_mem_rationalEndSubring_iff_mem_rationalHomSet
 
 set_option autoImplicit false

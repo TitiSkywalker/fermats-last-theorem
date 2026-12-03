@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_CycSubRootBridgeN
-import P2M.Util
 import P2M.Sol.S_ModularCurve_TatePoint_fullKernelDiscAt_univ
 attribute [-simp] WeierstrassCurve.veluPointMap2_zero
 

@@ -1,9 +1,6 @@
 import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
 import Theorems.Thm_WeierstrassProjModel_perChart_addMorphism_pin_over
 import Theorems.Thm_WeierstrassProjModel_kw_pcmpin_outerCompat_dense_witness
-import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
-import Mathlib.AlgebraicGeometry.Limits
-import P2M.Util
 namespace P2MW.S_WeierstrassProjModel_perChart_addMorphism_pin_outerCompat
 
 set_option autoImplicit false

@@ -1,8 +1,9 @@
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import P2M.Sol.S_AnalyticOnNhd_log_norm_sub_mul_le_circleAverage
 import P2M.Sol.S_AnalyticOnNhd_integrableOn_log_norm_ball
 import P2M.Sol.S_Complex_integral_ball_eq_integral_smul_intervalIntegral_circleMap
-import P2M.Util
 
 namespace P2MW.S_AnalyticOnNhd_log_norm_sub_mul_le_setAverage_ball
 

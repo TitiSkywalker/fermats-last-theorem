@@ -1,6 +1,7 @@
 import Definitions.Def_AutomorphicForm_TwistedOrbital
 import Definitions.Def_AutomorphicForm_AdelicTracePushforward
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_isLocallyConstant_and_hasCompactSupport_indicator_prod_semiLocalEval
 
 set_option autoImplicit false

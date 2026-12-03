@@ -1,6 +1,6 @@
+import Mathlib.RingTheory.MvPowerSeries.Inverse
 import Definitions.Def_ModularCurve_UVCrossingModel
 import Theorems.Thm_ModularCurve_UVCrossingModel_nontrivial_of_not_isUnit
-import P2M.Util
 namespace P2MW.S_ModularCurve_UVCrossingModel_isLocalRing_of_not_isUnit
 
 open ModularCurve ModularCurve.UVCrossingModel

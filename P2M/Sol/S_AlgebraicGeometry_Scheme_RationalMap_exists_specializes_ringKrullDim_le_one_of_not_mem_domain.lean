@@ -1,6 +1,6 @@
+import Mathlib.AlgebraicGeometry.Birational.RationalMap
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_existsUnique_extension_to_affine_of_isIntegrallyClosed_stalk
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Scheme_RationalMap_exists_specializes_ringKrullDim_le_one_of_not_mem_domain
 set_option maxHeartbeats 1600000

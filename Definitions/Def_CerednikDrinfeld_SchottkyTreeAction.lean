@@ -1,5 +1,5 @@
 import Definitions.Def_CerednikDrinfeld_MumfordPeriod
-import Mathlib.Algebra.Group.Action.Faithful
+import Mathlib.Combinatorics.SimpleGraph.Acyclic
 
 set_option autoImplicit false
 

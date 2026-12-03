@@ -1,5 +1,6 @@
 import Definitions.Def_AutomorphicForm_BaseChangePlaces
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_exists_finset_mem_nhds_forall_tensorPlace_mem_semiLocalIntegralSet
 
 set_option autoImplicit false

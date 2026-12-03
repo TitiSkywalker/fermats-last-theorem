@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
-import P2M.Util
 namespace P2MW.S_ModularCurve_XHDRLevel_snd_pullback_comp_injective
 
 set_option autoImplicit false

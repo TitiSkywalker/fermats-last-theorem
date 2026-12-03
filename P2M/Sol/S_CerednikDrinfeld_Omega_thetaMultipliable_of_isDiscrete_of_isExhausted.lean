@@ -1,7 +1,6 @@
 import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
 import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
 import Theorems.Thm_CerednikDrinfeld_Omega_thetaMultipliable_of_isDiscrete_of_mem_affinoid
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Omega_thetaMultipliable_of_isDiscrete_of_isExhausted
 
 set_option autoImplicit false

@@ -1,9 +1,11 @@
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_le
 import P2M.Sol.S_AlgebraicGeometry_isReduced_of_smooth_of_field
 import P2M.Sol.S_HopfAlgebra_faithfullyFlat_subalgebra_of_comul_mem_span_of_antipode_mem
 import P2M.Sol.S_AddMonoidAlgebra_ringKrullDim_pi_fin_int_eq
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_free_and_finite_and_finrank_groupLike_le_of_locally_isStandardSmoothOfRelativeDimension
 attribute [-instance] HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra

@@ -1,6 +1,5 @@
 import Mathlib
 import Theorems.Thm_IntermediateField_exists_finiteDimensional_forall_mem_fixingSubgroup_smul_eq
-import P2M.Util
 
 namespace P2MW.S_IntermediateField_exists_forall_mem_fixingSubgroup_smul_eq_of_cofinal
 

@@ -4,7 +4,6 @@ import Definitions.Def_Gamma0CoeffCohomology
 import Definitions.Def_HeckeEis_BinaryFormRep
 import Definitions.Def_ModularForm_HeckeOperatorForms
 import Definitions.Def_CuspForm_HeckeAlgebra
-import P2M.Util
 import P2M.Sol.S_HeckeEis_exists_coeffH1par_binaryFormRepSL_eigenclass_of_ideal_heckeAlgebra_of_ne_two
 attribute [-simp] HeckeEis.coe_linePow
 

@@ -1,9 +1,22 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.CharP.Subring
+import Mathlib.Algebra.GCDMonoid.PUnit
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.FieldTheory.Galois.Profinite
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.ModelTheory.Basic
+import Mathlib.Order.Category.Semilat
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_EllipticCurve_FrobeniusTrace
 import Definitions.Def_WeierstrassCurve_ReductionMap
 import P2M.Sol.S_ValuationSubring_exists_algEquiv_residue_pow_eq_of_nonunits
-import P2M.Util
 namespace P2MW.S_ValuationSubring_exists_forall_apply_eq_and_isFrobeniusAt_natCard_of_liesOverPrime
 set_option autoImplicit false
 set_option maxHeartbeats 3200000

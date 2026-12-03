@@ -1,9 +1,8 @@
+import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.RingTheory.LocalRing.Module
-import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 import Mathlib.RingTheory.Regular.IsSMulRegular
 import Mathlib.RingTheory.Regular.RegularSequence
 import P2M.Sol.S_QuotSMulTop_exists_basis_lift
-import P2M.Util
 
 namespace P2MW.S_Module_free_of_quotSMulTop_free
 

@@ -1,3 +1,4 @@
+import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
 import Mathlib
 import Definitions.Def_CohCarrier_Level
 import Definitions.Def_PeriodPair_Uniformization
@@ -6,7 +7,6 @@ import P2M.Sol.S_ModularForm_exists_gamma1_coe_eq_pow_of_forall_slash_eq
 import Theorems.Thm_ModularForm_exists_gammaH_coe_eq_sum_of_forall_slash_eq
 import Theorems.Thm_PeriodPair_g2_ofTau_and_g3_ofTau
 import Theorems.Thm_CohCarrier_exists_mem_GammaH_smul_eq_of_forall_sum_weierstrassP_pow_eq
-import P2M.Util
 namespace P2MW.S_ModularForm_exists_gammaH_apply_mul_apply_ne_of_forall_smul_ne_of_gamma0_smul_eq
 
 set_option autoImplicit false

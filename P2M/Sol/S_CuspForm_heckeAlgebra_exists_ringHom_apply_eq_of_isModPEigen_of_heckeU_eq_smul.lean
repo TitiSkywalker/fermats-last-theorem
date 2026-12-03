@@ -1,3 +1,7 @@
+import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_CuspForm_ModPForms
 import Definitions.Def_CuspForm_HeckeAlgebra
@@ -5,11 +9,8 @@ import Definitions.Def_CuspForm_IntegralStructure
 import Definitions.Def_PowerSeries_FormalHeckeOperators
 import Theorems.Thm_CuspForm_mem_intLattice_iff
 import Theorems.Thm_CuspForm_mem_intLattice_of_mem_heckeAlgebra
-import Theorems.Thm_ModularFormClass_qCoeff_heckeT
 import Theorems.Thm_ModularFormClass_qExpansion_heckeU_eq_heckeU
-import P2M.Sol.S_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
 import Theorems.Thm_ModPForms_heckeT_apply_eq_heckePS
-import P2M.Util
 namespace P2MW.S_CuspForm_heckeAlgebra_exists_ringHom_apply_eq_of_isModPEigen_of_heckeU_eq_smul
 
 set_option autoImplicit false

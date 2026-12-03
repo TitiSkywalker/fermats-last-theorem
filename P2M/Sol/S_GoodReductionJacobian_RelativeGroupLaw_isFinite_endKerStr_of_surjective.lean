@@ -1,10 +1,23 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Quandle
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
+import Mathlib.LinearAlgebra.SymmetricAlgebra.Basis
+import Mathlib.LinearAlgebra.TensorAlgebra.Basis
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.Category.OmegaCompletePartialOrder
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLawEndDegree
 import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_isIntegral_of_field
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_isFinite_endKerStr_of_surjective
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 

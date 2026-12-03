@@ -1,8 +1,6 @@
 import Mathlib
 import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FLTPrelim_GaloisRep
 import Theorems.Thm_HopfAlgebra_exists_signTwist_withConv_equiv_padicInt_of_odd_of_not_isSquare
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_exists_finiteFlat_prolongation_torsion_padicInt_of_signTwist_addEquiv_of_odd_of_not_isSquare
 
 open scoped NNReal WeierstrassCurve.Affine

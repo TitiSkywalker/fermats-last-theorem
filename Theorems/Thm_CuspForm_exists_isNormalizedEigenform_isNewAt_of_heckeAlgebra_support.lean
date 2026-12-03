@@ -3,8 +3,6 @@ import Definitions.Def_CuspForm_HeckeAlgebra
 import Definitions.Def_ModularForm_AtkinLehnerDatum
 import Definitions.Def_CuspForm_LevelLoweringTrace
 import Definitions.Def_CuspForm_AtkinLehnerOperator
-import Definitions.Def_FLTPrelim_Modularity
-import P2M.Util
 import P2M.Sol.S_CuspForm_exists_isNormalizedEigenform_isNewAt_of_heckeAlgebra_support
 attribute [-instance] instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv
 attribute [-simp] PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU FreyPackage.mk.sizeOf_spec FreyPackage.mk.injEq

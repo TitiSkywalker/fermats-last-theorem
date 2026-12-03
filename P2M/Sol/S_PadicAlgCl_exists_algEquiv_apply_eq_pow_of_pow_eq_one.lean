@@ -1,7 +1,10 @@
 import Mathlib
 import Theorems.Thm_IntermediateField_exists_frobenius_adjoin_rootsOfUnity_padic
-import Theorems.Thm_ExtCitation_LocalLevel_exists_ramification_inertia_Rw
-import P2M.Util
+import Definitions.Def_ClassGroup_ModP
+import Definitions.Def_EllipticCurve_FrobeniusTrace
+import Definitions.Def_ExtEndgame_ProductionDatum
+import Definitions.Def_GroupCohomology_SelmerAdm
+import Definitions.Def_Stickelberger_Basic
 
 namespace P2MW.S_PadicAlgCl_exists_algEquiv_apply_eq_pow_of_pow_eq_one
 

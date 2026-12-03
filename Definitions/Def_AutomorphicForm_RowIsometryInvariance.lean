@@ -1,4 +1,5 @@
 import Definitions.Def_AutomorphicForm_WindowedSiegelSet
+import Mathlib.Tactic.Polynomial.Basic
 
 open IsDedekindDomain NumberField
 

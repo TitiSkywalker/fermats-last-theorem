@@ -1,5 +1,6 @@
 import Definitions.Def_AutomorphicForm_TwistedOrbital
 import P2M.Sol.S_MeasureTheory_contDiff_integral_smul_comp_of_contDiff_of_hasCompactSupport
+import Lean
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_contDiff_and_hasCompactSupport_integral_mul_comp_conjAe_toTensorGL_mul_scalar
 

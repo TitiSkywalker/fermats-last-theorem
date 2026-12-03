@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodLattice
-import P2M.Util
 import P2M.Sol.S_ModularCurve_abelJacobi_mem_periodLattice_of_meromorphicOrderAt_eq_card_stabilizer
 attribute [-simp] ModularCurve.Period.IsEquivariantPrimitive.periodHom_apply ModularCurve.Period.IsEquivariantPrimitive.period_one
 

@@ -1,7 +1,4 @@
 import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_FLTPrelim_Ramification
-import Mathlib.LinearAlgebra.Trace
 import P2M.Util
 import P2M.Sol.S_ResidualGaloisRep_trace_inertiaCoinvariants_ne_zero_of_isOrdinaryAt_of_detIsCyclotomic
 

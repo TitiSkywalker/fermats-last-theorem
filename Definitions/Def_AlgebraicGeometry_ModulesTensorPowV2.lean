@@ -1,5 +1,6 @@
 import Mathlib
-import Definitions.Def_SheafOfModules_MonoidalV2
+import Definitions.Def_SheafOfModules_Monoidal
+import P2M.Sol.S_PresheafOfModules_isMonoidal_inverseImage_W_toPresheaf
 
 set_option autoImplicit false
 

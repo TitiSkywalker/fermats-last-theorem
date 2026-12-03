@@ -1,7 +1,7 @@
-import Definitions.Def_JacJ1Iface
+import Mathlib.Topology.Category.Compactum
+import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import P2M.Sol.S_AlgebraicGeometry_Smooth_exists_lift_comp_eq_of_isNilpotent_of_isAffine
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Smooth_exists_section_comp_eq_of_isPullback_of_isNilpotent_ker
 
 set_option autoImplicit false

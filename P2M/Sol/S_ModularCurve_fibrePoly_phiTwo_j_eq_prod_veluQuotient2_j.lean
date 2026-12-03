@@ -1,3 +1,8 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.FinEnum
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import Definitions.Def_ModularCurve_FibrePoly
 import Definitions.Def_ModularCurve_ClassicalModularPolynomials
@@ -5,7 +10,6 @@ import Definitions.Def_WeierstrassCurve_Velu
 import Definitions.Def_WeierstrassCurve_VeluOrderTwo
 import Theorems.Thm_WeierstrassCurve_isElliptic_veluQuotient2_of_isElliptic
 import Theorems.Thm_WeierstrassCurve_veluQuotient2_j
-import P2M.Util
 namespace P2MW.S_ModularCurve_fibrePoly_phiTwo_j_eq_prod_veluQuotient2_j
 attribute [-instance] WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4
 attribute [-simp] WeierstrassCurve.veluX_empty

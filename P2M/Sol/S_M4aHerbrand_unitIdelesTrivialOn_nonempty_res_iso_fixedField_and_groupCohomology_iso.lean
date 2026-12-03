@@ -1,7 +1,11 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
 import Mathlib
 import Definitions.Def_M4aHerbrand_SIdeleClassGroup
 import Theorems.Thm_M4aHerbrand_ideleGaloisDescent_restrict_intermediateField
-import P2M.Util
 namespace P2MW.S_M4aHerbrand_unitIdelesTrivialOn_nonempty_res_iso_fixedField_and_groupCohomology_iso
 
 set_option autoImplicit false

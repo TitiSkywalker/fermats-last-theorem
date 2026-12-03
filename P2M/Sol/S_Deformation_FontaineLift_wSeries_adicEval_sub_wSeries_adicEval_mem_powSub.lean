@@ -12,7 +12,6 @@ import Definitions.Def_MvFormalGroup_PointsV2
 
 import Theorems.Thm_Deformation_FontaineLift_isPadicLimit_wPartialSum_adicEval
 import Theorems.Thm_MvFormalGroup_adicEval_add_sub_adicEval_sub_sum_mul_mem_span_sq
-import P2M.Util
 namespace P2MW.S_Deformation_FontaineLift_wSeries_adicEval_sub_wSeries_adicEval_mem_powSub
 
 set_option autoImplicit false

@@ -1,6 +1,5 @@
 import Mathlib
 import P2M.Sol.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three
-import P2M.Util
 namespace P2MW.S_NumberField_abs_discr_le_three_pow_95_of_isGalois_of_finrank_eq_48
 
 set_option autoImplicit false

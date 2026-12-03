@@ -1,4 +1,6 @@
-import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
+import Definitions.Def_CerednikDrinfeld_QMModuli
+import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+import Definitions.Def_JacJ1Iface
 
 set_option autoImplicit false
 

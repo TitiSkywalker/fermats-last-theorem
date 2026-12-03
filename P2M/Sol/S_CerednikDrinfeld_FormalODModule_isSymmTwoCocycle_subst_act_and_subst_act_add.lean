@@ -1,3 +1,5 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.FieldTheory.IsRealClosed.Basic
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_TwoCocycle

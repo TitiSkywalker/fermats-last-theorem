@@ -1,10 +1,18 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
+import Mathlib.NumberTheory.NumberField.ClassNumber
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.Artinian.Instances
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.UniqueFactorizationDomain.ClassGroup
+import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
-import Definitions.Def_NumberField_SIdeleModule
 import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
 import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_IsDedekindDomain_FiniteUnitIdeles
 import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_contentHom_eq_finprod_and_mem_sup_unitIdelesOutside_iff
-import P2M.Util
 namespace P2MW.S_NumberField_AdeleRing_finiteIndex_principalIdeles_sup_unitIdelesOutside
 
 set_option autoImplicit false

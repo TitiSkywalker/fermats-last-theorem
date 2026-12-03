@@ -1,4 +1,5 @@
 import Definitions.Def_CerednikDrinfeld_QMModuli
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLawEndDegree
 import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_mapPt_mapPt_mul_zpow_eq_zpow_sub_of_mapPt_mapPt_mul_zpow_eq_zpow

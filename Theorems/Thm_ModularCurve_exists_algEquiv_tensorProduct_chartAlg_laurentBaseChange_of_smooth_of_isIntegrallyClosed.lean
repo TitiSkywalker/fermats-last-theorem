@@ -4,6 +4,7 @@ import Definitions.Def_ModularCurve_LaurentCoeff
 import Definitions.Def_GaloisRep_Flat
 import P2M.Util
 import P2M.Sol.S_ModularCurve_exists_algEquiv_tensorProduct_chartAlg_laurentBaseChange_of_smooth_of_isIntegrallyClosed
+import Definitions.Def_FieldTheory_RatAlgClosureGalois
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
 attribute [-simp] ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul
 

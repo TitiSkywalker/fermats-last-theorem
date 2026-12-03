@@ -1,6 +1,7 @@
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.RepresentationTheory.Continuous.TopRep
 import Mathlib
 import P2M.Sol.S_ValuationSubring_exists_forall_mem_and_sub_mem_nonunits
-import P2M.Util
 
 namespace P2MW.S_ValuationSubring_exists_forall_mem_and_forall_isUnit_polynomialEval2_of_finset_of_isDiscreteValuationRing
 

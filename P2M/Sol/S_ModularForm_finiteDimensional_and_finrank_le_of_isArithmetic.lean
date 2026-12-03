@@ -1,9 +1,7 @@
 import Mathlib.NumberTheory.ModularForms.QExpansion
 import Mathlib.RingTheory.PowerSeries.Order
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import P2M.Sol.S_ModularForm_sturm_bound_of_isArithmetic
 import P2M.Sol.S_ModularForm_finiteDimensional_of_isArithmetic
-import P2M.Util
 
 namespace P2MW.S_ModularForm_finiteDimensional_and_finrank_le_of_isArithmetic
 

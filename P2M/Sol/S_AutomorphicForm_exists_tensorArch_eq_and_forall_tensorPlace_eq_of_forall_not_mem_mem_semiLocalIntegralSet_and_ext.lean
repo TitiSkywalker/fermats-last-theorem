@@ -2,6 +2,7 @@ import Definitions.Def_AutomorphicForm_TwistedOrbital
 import Definitions.Def_AutomorphicForm_BaseChangePlaces
 import Definitions.Def_AdelicDock_LocalEmbedding
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_exists_tensorArch_eq_and_forall_tensorPlace_eq_of_forall_not_mem_mem_semiLocalIntegralSet_and_ext
 
 set_option autoImplicit false

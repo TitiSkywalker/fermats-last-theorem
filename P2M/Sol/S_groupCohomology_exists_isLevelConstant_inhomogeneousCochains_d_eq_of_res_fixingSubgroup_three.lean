@@ -1,8 +1,11 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.FieldTheory.PerfectClosure
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_GroupCohomology_ContinuousUnramified
 import Definitions.Def_GroupCohomology_CorestrictionFin
 import Theorems.Thm_IntermediateField_exists_normal_isUnramifiedOutside_of_le
-import P2M.Util
 namespace P2MW.S_groupCohomology_exists_isLevelConstant_inhomogeneousCochains_d_eq_of_res_fixingSubgroup_three
 
 set_option autoImplicit false

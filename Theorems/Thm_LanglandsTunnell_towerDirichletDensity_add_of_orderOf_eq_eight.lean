@@ -1,5 +1,4 @@
 import Definitions.Def_LanglandsTunnell_AnalyticGates
-import Mathlib.RingTheory.Frobenius
 import P2M.Util
 import P2M.Sol.S_LanglandsTunnell_towerDirichletDensity_add_of_orderOf_eq_eight
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow

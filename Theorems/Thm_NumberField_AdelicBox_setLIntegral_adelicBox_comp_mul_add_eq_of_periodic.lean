@@ -1,6 +1,5 @@
 import Definitions.Def_AutomorphicForm_WhittakerCoefficient
 import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_NumberField_AdelicBox
 import P2M.Util
 import P2M.Sol.S_NumberField_AdelicBox_setLIntegral_adelicBox_comp_mul_add_eq_of_periodic
 

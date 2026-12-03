@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_ProlongationTuple
 import Definitions.Def_ModularCurve_FibreModel
-import Mathlib.Algebra.Polynomial.Derivative
 
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 400000

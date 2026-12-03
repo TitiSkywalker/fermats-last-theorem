@@ -1,8 +1,19 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Ring.Subring.Order
+import Mathlib.Algebra.Ring.WithZero
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.ModelTheory.Order
+import Mathlib.NumberTheory.Padics.HeightOneSpectrum
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import Definitions.Def_ValuationSubring_CompletionRatClosure
+import Definitions.Def_ValuationSubring_CompletionDecompositionAction
 import Definitions.Def_FLTPrelim_Ramification
 import P2M.Sol.S_ValuationSubring_mulArchimedean_valueGroup_of_isAlgebraic_of_valuation_natCast_lt_one
-import P2M.Util
 namespace P2MW.S_ValuationSubring_exists_ringEquiv_adicCompletion_ratClosure_of_liesOverPrime
 
 set_option autoImplicit false

@@ -1,6 +1,5 @@
 import Mathlib.GroupTheory.GroupAction.Quotient
 import Mathlib.GroupTheory.Index
-import Mathlib.Data.Set.Card
 import Mathlib.Tactic.Group
 import P2M.Util
 

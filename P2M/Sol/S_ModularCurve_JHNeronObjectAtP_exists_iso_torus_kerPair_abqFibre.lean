@@ -1,10 +1,19 @@
+import Mathlib.Algebra.AffineMonoid.UniqueSums
+import Mathlib.Algebra.Category.CoalgCat.Basic
+import Mathlib.Algebra.Group.UniqueProds.VectorSpace
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.Groupoid.Grpd.Basic
+import Mathlib.CategoryTheory.Groupoid.VertexGroup
+import Mathlib.CategoryTheory.Limits.SmallComplete
+import Mathlib.CategoryTheory.Monoidal.Cartesian.Normal
 import Mathlib
 import Definitions.Def_ModularCurve_JHNeronObjectAtP
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKerPair
 
 import P2M.Sol.S_AlgebraicGeometry_ext_of_forall_geometricPoint_comp_eq_of_flat
 import P2M.Sol.S_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
-import P2M.Util
 namespace P2MW.S_ModularCurve_JHNeronObjectAtP_exists_iso_torus_kerPair_abqFibre
 
 set_option autoImplicit false

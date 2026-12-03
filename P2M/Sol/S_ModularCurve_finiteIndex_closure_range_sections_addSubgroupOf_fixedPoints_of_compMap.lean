@@ -1,12 +1,26 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
+import Mathlib.AlgebraicGeometry.ValuativeCriterion
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
+import Mathlib.RingTheory.Ideal.Int
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
 import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronIdentityComponent
+import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+import Definitions.Def_HeckeGalois_EichlerShimura
+import Definitions.Def_ModularCurve_ArithmeticGalois
 import Definitions.Def_ModularCurve_JZeroSemistableSpecialization
 import Definitions.Def_FieldTheory_RatAlgClosureGalois
 import P2M.Sol.S_AlgebraicGeometry_exists_comp_eq_of_forall_algEquiv_comp_eq
 import P2M.Sol.S_AlgebraicGeometry_exists_comp_eq_and_comp_eq_of_valuationSubring_comap
 import Theorems.Thm_NeronModelInfra_existsUnique_extension_of_exists_isLocalization_atPrime
-import P2M.Util
 namespace P2MW.S_ModularCurve_finiteIndex_closure_range_sections_addSubgroupOf_fixedPoints_of_compMap
 
 set_option autoImplicit false

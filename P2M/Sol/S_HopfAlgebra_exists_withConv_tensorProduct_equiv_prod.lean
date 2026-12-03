@@ -1,6 +1,22 @@
-import Mathlib.RingTheory.HopfAlgebra.TensorProduct
-import Definitions.Def_GaloisRep_Flat
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.Bialgebra.TensorProduct
+import Mathlib.RingTheory.Coalgebra.Convolution
+import Mathlib.Algebra.GradedMonoid
+import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+import Mathlib.Combinatorics.Matroid.Init
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.RingTheory.Algebraic.Integral
+import Mathlib.RingTheory.Bialgebra.Convolution
+import Mathlib.RingTheory.Valuation.Basic
+import Mathlib.Algebra.Order.GroupWithZero.Range
+import Mathlib.Algebra.Ring.Hom.InjSurj
+import Mathlib.LinearAlgebra.Dimension.Localization
+import Mathlib.MeasureTheory.Integral.Bochner.L1
+import Mathlib.RingTheory.Algebraic.Basic
+import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
+import Mathlib.RingTheory.Polynomial.Subring
 import P2M.Util
+import Mathlib.RingTheory.Coalgebra.CoassocSimps
 
 namespace P2MW.S_HopfAlgebra_exists_withConv_tensorProduct_equiv_prod
 

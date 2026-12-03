@@ -1,6 +1,10 @@
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.Combinatorics.Quiver.ReflQuiver
 import Mathlib
 import P2M.Sol.S_isRegularLocalRing_localization_atPrime_of_isStandardSmooth
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply

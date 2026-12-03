@@ -1,5 +1,6 @@
 import Definitions.Def_LanglandsTunnell_ConverseData
 import P2M.Util
+import Lean
 namespace P2MW.S_NumberField_TateGlobal_prod_localChar_apply_neg_one_eq_neg_one_zpow_of_isArchCompAt
 
 set_option autoImplicit false

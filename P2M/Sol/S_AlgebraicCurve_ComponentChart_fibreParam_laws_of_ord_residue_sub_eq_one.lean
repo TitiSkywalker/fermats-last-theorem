@@ -1,8 +1,9 @@
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.FieldTheory.IsRealClosed.Basic
 import Mathlib
 import Definitions.Def_AlgebraicCurve_SemistableCharts
 import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
 import Theorems.Thm_AlgebraicCurve_ComponentChart_ord_eq_of_fibre_of_ord_residue_eq_one
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_ComponentChart_fibreParam_laws_of_ord_residue_sub_eq_one
 
 set_option maxHeartbeats 800000

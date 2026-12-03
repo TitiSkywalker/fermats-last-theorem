@@ -1,3 +1,5 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_NumberField_SUnitsModule
 import Definitions.Def_M4aHerbrand_SIdeleClassGroup
@@ -8,7 +10,6 @@ import Definitions.Def_GroupCohomology_RelationHomDefect
 import Theorems.Thm_Rep_isZero_tateCohomology_ihom_free
 import Theorems.Thm_Rep_homSeqOne_shortExact
 import Theorems.Thm_NumberField_SUnits_isGlobalBridge2_apply_map_homSeq_f_eq_continuousH2Spi_of_eq_delta
-import P2M.Util
 namespace P2MW.S_NumberField_SUnits_exists_isGlobalBridge2_apply_eq_continuousH2Spi_of_forall_mul_eq
 set_option autoImplicit false
 p2m_open "CategoryTheory groupCohomology NumberField P2MW.S_NumberField_SUnits_exists_isGlobalBridge2_apply_eq_continuousH2Spi_of_forall_mul_eq.NumberField IsDedekindDomain ExtCitation"

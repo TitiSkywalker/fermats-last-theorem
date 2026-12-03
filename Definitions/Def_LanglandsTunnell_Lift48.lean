@@ -1,5 +1,5 @@
 import Definitions.Def_LanglandsTunnell_ExplicitLift
-import Mathlib.Algebra.Group.Submonoid.Membership
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.Trace
 
 set_option autoImplicit false

@@ -1,6 +1,4 @@
 import Definitions.Def_ModularCurve_IgusaScheme
-import Definitions.Def_GaloisRep_Flat
-import Mathlib.AlgebraicGeometry.Properties
 import P2M.Util
 namespace P2MW.S_ModularCurve_IgusaScheme_isIntegral
 

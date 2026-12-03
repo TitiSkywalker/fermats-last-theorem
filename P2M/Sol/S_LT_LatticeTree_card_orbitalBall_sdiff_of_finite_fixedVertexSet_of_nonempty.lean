@@ -1,6 +1,5 @@
 import Definitions.Def_LatticeTreeBaseChange
 import Theorems.Thm_LT_LatticeTree_card_twistedOrbitalBall_sdiff_of_finite_twistedFixedVertexSet_of_nonempty
-import P2M.Util
 namespace P2MW.S_LT_LatticeTree_card_orbitalBall_sdiff_of_finite_fixedVertexSet_of_nonempty
 set_option autoImplicit false
 

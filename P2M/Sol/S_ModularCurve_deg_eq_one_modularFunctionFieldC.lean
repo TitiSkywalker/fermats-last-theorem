@@ -1,6 +1,7 @@
 import Definitions.Def_AlgebraicCurve_IsCurveOver
 import Definitions.Def_ModularCurve_JqCoeff
 import P2M.Util
+import Lean
 namespace P2MW.S_ModularCurve_deg_eq_one_modularFunctionFieldC
 
 open AlgebraicCurve ModularCurve

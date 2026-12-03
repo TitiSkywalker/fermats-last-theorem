@@ -1,11 +1,6 @@
 import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
-import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
 import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
-import Mathlib.AlgebraicGeometry.Noetherian
-import Mathlib.AlgebraicGeometry.RationalMap
-import Mathlib.AlgebraicGeometry.Morphisms.Proper
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_ChowDatum_nonempty
 

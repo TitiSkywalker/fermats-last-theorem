@@ -4,7 +4,6 @@ import Definitions.Def_NumberField_PlaceAbove
 import Definitions.Def_NumberField_PlaceDecompositionAction
 import Definitions.Def_NumberField_FiniteSIdeleModule
 import Definitions.Def_NumberField_SUnitsModule
-import Definitions.Def_GroupCohomology_RepCokernel
 
 set_option autoImplicit false
 

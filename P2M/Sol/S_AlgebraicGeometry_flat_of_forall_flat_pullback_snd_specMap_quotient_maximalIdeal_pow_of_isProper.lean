@@ -1,8 +1,19 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.AlgebraicGeometry.QuasiAffine
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import P2M.Sol.S_Module_Flat_of_forall_flat_quotient_pow_tensor_of_map_le_jacobson
 import P2M.Sol.S_AlgebraicGeometry_flat_quotient_tensor_stalk_of_flat_pullback_snd_specMap_quotientMk
 import P2M.Sol.S_AlgebraicGeometry_Flat_of_forall_isClosed_flat_stalk
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_flat_of_forall_flat_pullback_snd_specMap_quotient_maximalIdeal_pow_of_isProper
 

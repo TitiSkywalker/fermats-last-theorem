@@ -1,7 +1,9 @@
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.LinearAlgebra.SymmetricAlgebra.Basis
+import Mathlib.LinearAlgebra.TensorAlgebra.Basis
 import Mathlib
 import Definitions.Def_AlgebraicCurve_IsCurveOver
 import Theorems.Thm_AlgebraicCurve_IsCurveOver_finiteDimensional_adjoin_simple_of_transcendental_of_essFiniteType
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_IsCurveOver_trdeg_eq_one
 
 set_option autoImplicit false

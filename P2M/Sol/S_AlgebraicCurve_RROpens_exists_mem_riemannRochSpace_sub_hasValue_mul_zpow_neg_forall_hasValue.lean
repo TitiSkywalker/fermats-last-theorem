@@ -1,3 +1,6 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.LinearAlgebra.RootSystem.Defs
 import Mathlib
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Definitions.Def_AlgebraicCurve_Repartitions
@@ -6,7 +9,6 @@ import Definitions.Def_AlgebraicCurve_AdelicIndex
 import Definitions.Def_AlgebraicCurve_GluedPic0
 import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
 import Theorems.Thm_AlgebraicCurve_ell_eq_zero_of_degree_neg
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_RROpens_exists_mem_riemannRochSpace_sub_hasValue_mul_zpow_neg_forall_hasValue
 
 set_option autoImplicit false

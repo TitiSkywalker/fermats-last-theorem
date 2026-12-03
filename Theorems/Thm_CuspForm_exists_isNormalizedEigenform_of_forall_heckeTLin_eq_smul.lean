@@ -1,7 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_FLTPrelim_Modularity
-import P2M.Util
 import P2M.Sol.S_CuspForm_exists_isNormalizedEigenform_of_forall_heckeTLin_eq_smul
 
 theorem CuspForm.exists_isNormalizedEigenform_of_forall_heckeTLin_eq_smul {N : ℕ} [NeZero N]

@@ -1,7 +1,12 @@
+import Mathlib.Algebra.Category.Ring.FilteredColimits
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_Deformations_LocalSplitting
 import P2M.Sol.S_Matrix_sub_smul_one_mul_sub_smul_one_eq_zero
-import P2M.Util
 namespace P2MW.S_TaylorWiles_isEigenIdempotent_smul_sub
 
 set_option autoImplicit false

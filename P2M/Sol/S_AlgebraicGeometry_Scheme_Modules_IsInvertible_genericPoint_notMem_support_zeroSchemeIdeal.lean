@@ -1,6 +1,8 @@
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Quandle
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
 import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_genericPoint_notMem_support_zeroSchemeIdeal
 
 set_option autoImplicit false

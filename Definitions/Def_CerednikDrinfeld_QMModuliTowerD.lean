@@ -1,5 +1,8 @@
-import Definitions.Def_CerednikDrinfeld_QMModuliPropsD
-import Definitions.Def_CerednikDrinfeld_QMModuliTower
+import Definitions.Def_CerednikDrinfeld_QMModuliProps
+import Definitions.Def_CerednikDrinfeld_QMModuli
+import Definitions.Def_AlgebraicCurve_CurveModel
+import Definitions.Def_CerednikDrinfeld_HeckeTower
+import Definitions.Def_AlgebraicCurve_Correspondence
 
 set_option autoImplicit false
 

@@ -1,9 +1,9 @@
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.RingTheory.HopfAlgebra.Quotient
 import Mathlib
 import Definitions.Def_PDivisibleGroup_Basic
 import Definitions.Def_PDivisibleGroup_Points
-import Definitions.Def_FLTPrelim_Ramification
 import P2M.Sol.S_ValuationSubring_algHom_apply_mem_of_moduleFinite
-import P2M.Util
 namespace P2MW.S_PDivisibleGroup_ringHom_apply_eq_residue_counit_of_forall_point_valuation_sub_lt_one
 
 set_option autoImplicit false

@@ -1,10 +1,17 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Analysis.Complex.AbsMax
+import Mathlib.Analysis.InnerProductSpace.OfNorm
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.NumberTheory.Modular
+import Mathlib.Topology.Order.ScottTopology
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodLattice
 import Definitions.Def_ModularCurve_PeriodMap
 import Definitions.Def_ModularCurve_PeriodMapBundled
 import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitive
 import Theorems.Thm_ModularCurve_period_apply_eq_sub_of_hasEquivariantPrimitive
-import P2M.Util
 namespace P2MW.S_ModularCurve_eq_zero_of_forall_re_period_eq_zero
 
 open scoped MatrixGroups Real Manifold ModularForm

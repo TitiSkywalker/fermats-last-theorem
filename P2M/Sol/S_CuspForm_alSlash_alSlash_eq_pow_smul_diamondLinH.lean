@@ -1,8 +1,14 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.LinearAlgebra.Matrix.CharP
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
 import Definitions.Def_ModularForm_AtkinLehnerDatum
 import Theorems.Thm_CuspForm_stableD
-import P2M.Util
 namespace P2MW.S_CuspForm_alSlash_alSlash_eq_pow_smul_diamondLinH
 
 set_option autoImplicit false

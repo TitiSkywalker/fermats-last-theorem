@@ -2,7 +2,6 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.MeasureTheory.Measure.Haar.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Topology.Algebra.Support
 import P2M.Util
 import P2M.Sol.S_DixmierMalliavin_exists_eq_sum_integral_mul_comp_mul
 

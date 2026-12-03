@@ -1,7 +1,10 @@
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.AlgebraicGeometry.Morphisms.Integral
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
 import P2M.Sol.S_RingHom_existsUnique_forall_quotientMap_comp_eq_of_forall_smul_eq_of_isNoetherianRing
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_existsUnique_nilpPoints_factor_of_quotient_of_isAffine_of_isAffine_of_isNoetherianRing
 
 set_option autoImplicit false

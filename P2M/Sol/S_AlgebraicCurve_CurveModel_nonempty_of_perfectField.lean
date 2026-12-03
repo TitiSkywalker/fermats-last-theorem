@@ -1,9 +1,22 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Field.Shrink
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.CategoryTheory.SmallObject.Construction
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.LinearAlgebra.SymmetricAlgebra.Basis
+import Mathlib.LinearAlgebra.TensorAlgebra.Basis
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_AlgebraicCurve_CurveModel
 import Definitions.Def_AlgebraicCurve_CurveModelConstruction
 import Definitions.Def_AlgebraicCurve_RatFuncPlaces
 import Theorems.Thm_AlgebraicCurve_CurveModel_isProper_smooth_places_affineCover_glued
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_CurveModel_nonempty_of_perfectField
 
 set_option autoImplicit false

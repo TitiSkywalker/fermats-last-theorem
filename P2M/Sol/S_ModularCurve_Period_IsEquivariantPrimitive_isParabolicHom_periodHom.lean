@@ -1,8 +1,5 @@
 import Definitions.Def_ModularCurve_PeriodMap
 import Mathlib.Analysis.Complex.UpperHalfPlane.FunctionsBoundedAtInfty
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.RingTheory.Coprime.Lemmas
-import Mathlib.Tactic.LinearCombination
 import P2M.Util
 namespace P2MW.S_ModularCurve_Period_IsEquivariantPrimitive_isParabolicHom_periodHom
 

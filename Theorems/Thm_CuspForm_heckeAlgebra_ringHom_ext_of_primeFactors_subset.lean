@@ -1,5 +1,4 @@
 import Definitions.Def_CuspForm_HeckeAlgebra
-import P2M.Util
 import P2M.Sol.S_CuspForm_heckeAlgebra_ringHom_ext_of_primeFactors_subset
 
 theorem CuspForm.heckeAlgebra_ringHom_ext_of_primeFactors_subset {N : ℕ} [NeZero N] {S : Set ℕ}

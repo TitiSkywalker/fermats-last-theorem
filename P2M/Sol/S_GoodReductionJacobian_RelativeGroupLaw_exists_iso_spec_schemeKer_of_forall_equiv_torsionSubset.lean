@@ -1,6 +1,6 @@
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+import Mathlib.Algebra.WithConv
 import Theorems.Thm_AlgebraicGeometry_SchemeHomOver_exists_iso_spec_of_forall_equiv_algHom
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_iso_spec_schemeKer_of_forall_equiv_torsionSubset
 
 set_option autoImplicit false

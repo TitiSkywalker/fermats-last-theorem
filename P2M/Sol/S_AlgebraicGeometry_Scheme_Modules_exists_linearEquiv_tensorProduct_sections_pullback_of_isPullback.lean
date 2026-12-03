@@ -1,5 +1,14 @@
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
+import Mathlib.AlgebraicGeometry.Morphisms.Proper
+import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.CategoryTheory.Sites.Descent.DescentDataPrime
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.ModelTheory.Graph
+import Mathlib.Tactic.ENatToNat
 import Mathlib
-import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
+import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
+import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
 import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_exists_linearEquiv_tensorProduct_sections_pullback_of_isPullback

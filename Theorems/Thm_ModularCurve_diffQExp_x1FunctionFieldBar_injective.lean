@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularCurve_HeckeDifferential
-import Definitions.Def_AlgebraicCurve_RegularDifferentials
 import P2M.Util
 import P2M.Sol.S_ModularCurve_diffQExp_x1FunctionFieldBar_injective
 

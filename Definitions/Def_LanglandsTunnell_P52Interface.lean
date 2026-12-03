@@ -1,5 +1,5 @@
 import Definitions.Def_AutomorphicForm_HeckeEigensystem
-import Definitions.Def_AutomorphicForm_FormalBaseChange
+import Mathlib.NumberTheory.Padics.HeightOneSpectrum
 import Definitions.Def_ModularForm_EisensteinChiNegThree
 
 set_option autoImplicit false

@@ -1,6 +1,5 @@
 import Definitions.Def_TateCurve_PointSeries
 import Definitions.Def_TateCurve_Tails
-import Mathlib.Analysis.Normed.Ring.InfiniteSum
 
 set_option autoImplicit false
 

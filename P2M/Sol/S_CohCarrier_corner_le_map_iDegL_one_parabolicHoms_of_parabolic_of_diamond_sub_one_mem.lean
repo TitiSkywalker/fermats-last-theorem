@@ -6,7 +6,6 @@ import Definitions.Def_IharaLemma_IdempotentSplitting
 import Definitions.Def_CohCarrier_Inst
 import Definitions.Def_ModularCurve_PeriodMap
 import Theorems.Thm_CohCarrier_mem_map_iDegL_one_parabolicHoms_iff
-import P2M.Util
 namespace P2MW.S_CohCarrier_corner_le_map_iDegL_one_parabolicHoms_of_parabolic_of_diamond_sub_one_mem
 
 set_option autoImplicit false

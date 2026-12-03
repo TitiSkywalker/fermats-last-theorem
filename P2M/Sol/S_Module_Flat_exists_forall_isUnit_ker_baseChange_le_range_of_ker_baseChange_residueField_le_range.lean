@@ -1,8 +1,9 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_TwoChartCech
 import P2M.Sol.S_Module_Flat_ker_baseChange_le_range_of_forall_ker_baseChange_residueField_le_range
 import Theorems.Thm_Module_Flat_bijective_kerBaseChangeHom_and_nonempty_homology_baseChange_linearEquiv
-import P2M.Util
 
 namespace P2MW.S_Module_Flat_exists_forall_isUnit_ker_baseChange_le_range_of_ker_baseChange_residueField_le_range
 

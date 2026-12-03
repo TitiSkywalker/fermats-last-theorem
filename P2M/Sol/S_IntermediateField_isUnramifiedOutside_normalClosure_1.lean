@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_GroupCohomology_ContinuousUnramified
 import Theorems.Thm_IntermediateField_IsUnramifiedOutside_normalClosure
-import P2M.Util
 namespace P2MW.S_IntermediateField_isUnramifiedOutside_normalClosure_1
 set_option autoImplicit false
 

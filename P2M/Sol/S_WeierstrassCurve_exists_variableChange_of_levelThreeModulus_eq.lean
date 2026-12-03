@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
 import Mathlib
 import Definitions.Def_WeierstrassCurve_LevelThreeModulus
 import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv

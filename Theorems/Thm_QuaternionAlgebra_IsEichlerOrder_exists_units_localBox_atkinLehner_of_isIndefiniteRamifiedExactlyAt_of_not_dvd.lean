@@ -1,7 +1,5 @@
 import Mathlib
 import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_Submodule_LocalBox
 import Definitions.Def_CerednikDrinfeld_ShimuraCurve
 import P2M.Util
 import P2M.Sol.S_QuaternionAlgebra_IsEichlerOrder_exists_units_localBox_atkinLehner_of_isIndefiniteRamifiedExactlyAt_of_not_dvd

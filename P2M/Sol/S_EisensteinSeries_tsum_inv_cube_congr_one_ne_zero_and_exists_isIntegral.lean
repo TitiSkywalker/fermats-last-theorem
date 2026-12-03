@@ -1,6 +1,12 @@
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.Algebra.Quaternion
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Summable
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import P2M.Sol.S_ZMod_tsum_intCast_pow_inv_eq_sum_bernoulliFun
-import P2M.Util
 namespace P2MW.S_EisensteinSeries_tsum_inv_cube_congr_one_ne_zero_and_exists_isIntegral
 
 set_option autoImplicit false

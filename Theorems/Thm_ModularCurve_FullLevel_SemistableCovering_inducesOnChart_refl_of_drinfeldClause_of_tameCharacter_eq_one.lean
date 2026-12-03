@@ -1,7 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_ModularCurve_ArithmeticGalois
 import P2M.Util
 import P2M.Sol.S_ModularCurve_FullLevel_SemistableCovering_inducesOnChart_refl_of_drinfeldClause_of_tameCharacter_eq_one
 

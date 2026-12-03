@@ -1,4 +1,8 @@
-import Mathlib.NumberTheory.ModularForms.QExpansion
+import Mathlib.Combinatorics.Matroid.Init
+import Mathlib.Analysis.Complex.Periodic
+import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+import Mathlib.RingTheory.MvPowerSeries.Basic
+import Mathlib.Tactic.MoveAdd
 import P2M.Util
 import Mathlib.Analysis.Complex.UpperHalfPlane.Exp
 import Mathlib.RingTheory.PowerSeries.Basic

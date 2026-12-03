@@ -1,8 +1,9 @@
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.Data.Finsupp.Pointwise
 import Mathlib
 import Definitions.Def_ModularCurve_HeckeModule
 import Definitions.Def_GaloisRep_Flat
 import Theorems.Thm_HopfAlgebra_eq_of_forall_algHom_algebraicClosure_apply_eq_of_flat_ratLocalizedAt
-import P2M.Util
 namespace P2MW.S_ModularCurve_finiteFlatModel_heckeEndo_one_mul_add
 
 set_option autoImplicit false

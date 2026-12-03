@@ -5,7 +5,6 @@ import Theorems.Thm_ExtCitation_LocalLevel_isDiscreteValuationRing_Rw
 import Theorems.Thm_ExtCitation_LocalLevel_finite_residueField_Rw
 import Theorems.Thm_IsLocalRing_index_principalUnits_one
 import Theorems.Thm_IsDiscreteValuationRing_relIndex_principalUnits_add
-import P2M.Util
 namespace P2MW.S_ExtCitation_LocalLevel_index_principalUnits_Rw
 
 set_option autoImplicit false

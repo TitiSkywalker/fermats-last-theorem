@@ -2,9 +2,15 @@ import Definitions.Def_AlgebraicCurve_DivisorPushPull
 import Definitions.Def_AlgebraicCurve_BaseChangeGalois
 import Mathlib.NumberTheory.RamificationInertia.Basic
 import Mathlib.RingTheory.Valuation.RamificationGroup
-import Mathlib.FieldTheory.Galois.Basic
 import P2M.Sol.S_ValuationSubring_exists_smul_eq_and_card_stabilizer_eq_ramificationIdx_mul_inertiaDeg
-import P2M.Util
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
+import Mathlib.Data.Int.Star
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.HahnSeries.Multiplication
 namespace P2MW.S_AlgebraicCurve_Place_ramificationIndex_mul_inertiaDeg_mul_natCard_stabilizer_eq_natCard_stabilizer
 
 set_option autoImplicit false

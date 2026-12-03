@@ -1,7 +1,6 @@
 import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
 
 import Theorems.Thm_AlgebraicCurve_Place_taylorRem_eq_mul_inv_pow_of_forall_taylorCoeff_eq_zero
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_Place_taylorCoeff_eq_evalAt_mul_inv_pow_of_forall_taylorCoeff_eq_zero
 
 set_option autoImplicit false

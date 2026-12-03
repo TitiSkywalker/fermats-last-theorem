@@ -1,6 +1,8 @@
+import Mathlib.CategoryTheory.Triangulated.HomologicalFunctor
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.RepresentationTheory.Coinduced
 import Mathlib
 import P2M.Sol.S_Representation_finrank_invariants_linHom_eq_add_of_exact_of_isUnit_card
-import P2M.Util
 
 namespace P2MW.S_Rep_finrank_hom_eq_add_of_shortExact_of_card_coprime
 

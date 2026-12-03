@@ -1,9 +1,7 @@
 import Mathlib
 import Definitions.Def_GroupCohomology_TateDimensionShift
 import Theorems.Thm_Rep_dimShiftDown_shortExact
-import Theorems.Thm_Rep_indBotPi_indBotSigma
 import P2M.Sol.S_Rep_shortExact_map_tensorRight_of_splitting
-import P2M.Util
 namespace P2MW.S_Rep_shortExact_dimShiftDown_map_tensorRight
 
 set_option autoImplicit false

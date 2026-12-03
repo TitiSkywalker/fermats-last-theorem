@@ -2,10 +2,8 @@ import Mathlib
 import Definitions.Def_ModularCurve_XH
 import Definitions.Def_ModularCurve_XHDifferentialsModL
 
-import Definitions.Def_AlgebraicCurve_Correspondence
 import Theorems.Thm_ModularCurve_finiteAlong_laurentBaseChange_qExpFunctionFieldC
 import Theorems.Thm_ModularCurve_GammaH_le_GammaH_div_infSubgroup
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_algHom_xHFunctionFieldBar_div_infSubgroup_isIntegral_and_coe_eq
 
 set_option autoImplicit false

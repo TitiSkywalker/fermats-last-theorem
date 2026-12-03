@@ -7,7 +7,6 @@ import Definitions.Def_GaloisRep_Flat
 import P2M.Sol.S_HopfAlgebra_exists_withConv_tensorProduct_equiv_prod
 import Theorems.Thm_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection
 import Theorems.Thm_GaloisRep_exists_finiteFlat_quotient_of_equivariant_surjection
-import P2M.Util
 namespace P2MW.S_GaloisRepAdic_isFlatAt_of_jointly_injective
 
 open scoped TensorProduct

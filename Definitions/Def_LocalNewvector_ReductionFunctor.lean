@@ -1,4 +1,12 @@
 import Definitions.Def_LocalNewvector_ConductorDatum
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.ModelTheory.Basic
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.FilteredAlgebra.Basic
+import Std.Sat.CNF.Basic
 
 set_option autoImplicit false
 

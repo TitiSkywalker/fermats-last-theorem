@@ -1,7 +1,13 @@
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.Artinian.Instances
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import P2M.Sol.S_Algebra_adjoin_isDiscreteValuationRing_localization_and_maximalIdeal_eq_of_separable_map
 import P2M.Sol.S_IsRegularLocalRing_adjoinRoot_of_monic_of_coeff_mem_maximalIdeal_of_coeff_zero_not_mem_sq
-import P2M.Util
 
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevelOne_exists_unramified_subDVR_adjoin_eq_top_of_ne
 

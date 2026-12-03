@@ -1,10 +1,8 @@
 import Mathlib
 import P2M.Sol.S_MvPolynomial_exists_tmul_one_sub_one_tmul_eq_sum_mul
 import P2M.Sol.S_Algebra_bijective_rTensor_dual_bezoutian_of_square_presentation
-import P2M.Sol.S_Algebra_tmul_one_mul_bezoutian_eq_one_tmul_mul
 import Theorems.Thm_Algebra_lmul_bezoutian_eq_jacobianDet
 import P2M.Sol.S_Algebra_trace_eq_dual_lmul_of_bijective_rTensor
-import P2M.Util
 
 namespace P2MW.S_Algebra_exists_dual_bijective_mul_and_trace_eq_jacobianDet_mul_of_square_presentation
 

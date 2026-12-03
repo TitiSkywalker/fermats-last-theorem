@@ -3,7 +3,6 @@ import Mathlib.RingTheory.TensorProduct.Finite
 import Definitions.Def_GaloisRep_LocalConditions
 import Definitions.Def_EllipticCurve_TateModule
 import P2M.Sol.S_LinearMap_charpoly_eq_X_sub_one_sq_of_sub_one_mul_self_eq_zero
-import P2M.Util
 namespace P2MW.S_GaloisRepAdic_isUnipotentOnInertiaAt_of_tateModule_quotient
 
 set_option autoImplicit false

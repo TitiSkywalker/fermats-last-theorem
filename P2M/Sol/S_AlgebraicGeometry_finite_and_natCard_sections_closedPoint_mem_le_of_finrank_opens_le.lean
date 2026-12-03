@@ -1,7 +1,8 @@
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.ModelTheory.Graph
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
 import Theorems.Thm_AlgebraicGeometry_finite_and_natCard_sections_le_of_finrank_specialFibre_le
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_finite_and_natCard_sections_closedPoint_mem_le_of_finrank_opens_le
 
 set_option autoImplicit false

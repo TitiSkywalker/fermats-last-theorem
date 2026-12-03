@@ -1,11 +1,8 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Topology.Algebra.Polynomial
 import Mathlib.Topology.Algebra.Module.Cardinality
-import Mathlib.Tactic.LinearCombination
 import P2M.Util
 
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocal_fe32_of_rsLocal_fe32_of_eq_rational

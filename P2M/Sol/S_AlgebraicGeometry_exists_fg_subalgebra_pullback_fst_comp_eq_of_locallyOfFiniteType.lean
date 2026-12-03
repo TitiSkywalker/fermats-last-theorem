@@ -1,7 +1,10 @@
+import Mathlib.AlgebraicGeometry.AffineTransitionLimit
+import Mathlib.AlgebraicTopology.SimplicialComplex.Basic
+import Mathlib.ModelTheory.Basic
+import Mathlib.Order.Category.Semilat
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_SubalgebraStages
 import Theorems.Thm_AlgebraicGeometry_SubalgebraStages_nonempty_isLimit_cone
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_exists_fg_subalgebra_pullback_fst_comp_eq_of_locallyOfFiniteType
 

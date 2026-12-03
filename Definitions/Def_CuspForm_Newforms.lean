@@ -1,5 +1,8 @@
-import Definitions.Def_FreyPackage_LevelRaising
+import Definitions.Def_FLTPrelim_ModularRep
+import Definitions.Def_FLTPrelim_FreyPackage
 import Definitions.Def_FLTPrelim_GaloisRep
+import Definitions.Def_FLTPrelim_Modularity
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
 set_option autoImplicit false
 

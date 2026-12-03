@@ -1,4 +1,7 @@
-import Definitions.Def_WeierstrassCurve_ModularityProps
+import Definitions.Def_FLTPrelim_Modularity
+import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+import Mathlib.Data.Finite.Card
+import Mathlib.NumberTheory.ModularForms.QExpansion
 
 set_option autoImplicit false
 

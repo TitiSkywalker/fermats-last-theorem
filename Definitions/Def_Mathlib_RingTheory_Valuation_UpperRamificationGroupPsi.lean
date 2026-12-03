@@ -1,3 +1,5 @@
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
 import Mathlib
 import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
 

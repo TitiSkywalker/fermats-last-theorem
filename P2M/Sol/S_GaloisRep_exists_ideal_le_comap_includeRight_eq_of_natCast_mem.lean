@@ -1,8 +1,14 @@
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.ModelTheory.Graph
+import Mathlib.Order.Category.Semilat
+import Mathlib.RingTheory.HopfAlgebra.Quotient
+import Mathlib.RingTheory.HopfAlgebra.TensorProduct
+import Mathlib.RingTheory.IntegralClosure.GoingDown
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
 import Definitions.Def_GaloisRep_RatLocalizedAtResidue
-import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
-import P2M.Util
 namespace P2MW.S_GaloisRep_exists_ideal_le_comap_includeRight_eq_of_natCast_mem
 
 set_option autoImplicit false

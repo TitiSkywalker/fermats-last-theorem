@@ -1,9 +1,14 @@
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Subsemiring
+import Mathlib.RingTheory.HahnSeries.Multiplication
+import Mathlib.RingTheory.PiTensorProduct
 import Mathlib
 import P2M.Sol.S_ValuationSubring_exists_ringHom_extend_of_isAlgClosed
 import P2M.Sol.S_AlgebraicCurve_linearIndependent_of_constantFieldExtension_of_isAlgClosed
 import Definitions.Def_AlgebraicCurve_RegularProlongation
 import P2M.Sol.S_ValuationSubring_tensorProduct_exists_primitive_factor
-import P2M.Util
 
 namespace P2MW.S_AlgebraicCurve_exists_regularProlongation_retraction_of_constantField_valuationSubring
 

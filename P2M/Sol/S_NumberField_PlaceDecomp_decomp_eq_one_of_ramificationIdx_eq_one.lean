@@ -1,7 +1,13 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.NumberTheory.RamificationInertia.Galois
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
 import Mathlib
 import Definitions.Def_NumberField_PlaceDecompositionAction
 import Theorems.Thm_NumberField_PlaceDecomp_smul_algebraMap
-import P2M.Util
 namespace P2MW.S_NumberField_PlaceDecomp_decomp_eq_one_of_ramificationIdx_eq_one
 
 set_option autoImplicit false

@@ -1,3 +1,10 @@
+import Mathlib.Algebra.Quaternion
+import Mathlib.ModelTheory.Graph
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
@@ -11,7 +18,6 @@ import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsLocallyFreeOfRank_pullbac
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsLocallyFreeOfRank_of_forall_exists_opens
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_exists_fibreProduct_sections_bijective
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_nonempty_pullback_iso_of_bijective_app_of_le_opensRange
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_isInvertible_sectionsOf_equiv_of_projective
 
 set_option autoImplicit false

@@ -1,6 +1,5 @@
 import Mathlib
 import P2M.Sol.S_MvPowerSeries_exists_eq_X_sub_subst_mul_add_subst_of_constantCoeff_eq_zero
-import P2M.Util
 
 namespace P2MW.S_MvPowerSeries_exists_eq_X_sub_subst_mul_of_subst_eq_zero
 

@@ -1,5 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_ThetaAdaptedFrame
-import Definitions.Def_AlgebraicGeometry_ProjSpace
 import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Polarisation_lift_one_comp_translate_comp_fst
 

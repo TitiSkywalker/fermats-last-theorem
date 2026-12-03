@@ -2,6 +2,10 @@ import Mathlib
 import Definitions.Def_ModularCurve_X0MqResolvedTable
 import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
 import P2M.Util
+import Definitions.Def_AlgebraicGeometry_IdealSheafHom
+import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+import Lean
 namespace P2MW.S_ModularCurve_intersectionAlpha_x0MqResolvedTable_inl
 
 set_option autoImplicit false

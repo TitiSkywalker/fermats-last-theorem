@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import P2M.Util
 import P2M.Sol.S_ModularCurve_JHNeronObjectAtP_exists_schemeHomOver_baseChange_pts_comp_of_forall_pts_eq
 
 set_option autoImplicit false

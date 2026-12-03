@@ -3,6 +3,7 @@ import Definitions.Def_NumberField_AdelicFourier
 import Definitions.Def_NumberField_TateGlobalZeta
 import Definitions.Def_AutomorphicForm_ConstantTerm
 import P2M.Util
+import Lean
 namespace P2MW.S_NumberField_AdelicFourier_exists_mem_schwartzBruhat_hasDerivAt_comp_sub_smul
 
 set_option autoImplicit false

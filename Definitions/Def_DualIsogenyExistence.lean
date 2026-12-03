@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_DualIsogenyAPI
 
-import Mathlib.Algebra.Group.Subgroup.Basic
 
 set_option autoImplicit false
 

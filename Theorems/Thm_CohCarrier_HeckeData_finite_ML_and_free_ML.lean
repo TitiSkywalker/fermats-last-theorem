@@ -1,7 +1,6 @@
 import Definitions.Def_CohCarrier_HeckeData
 import Mathlib.RingTheory.AdicCompletion.Basic
 import Mathlib.RingTheory.Noetherian.Defs
-import Mathlib.RingTheory.Finiteness.Defs
 import Mathlib.LinearAlgebra.FreeModule.Basic
 import Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
 import P2M.Util

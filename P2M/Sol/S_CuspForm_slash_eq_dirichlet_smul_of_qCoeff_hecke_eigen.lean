@@ -1,3 +1,6 @@
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.ModelTheory.Graph
+import Mathlib.NumberTheory.DirichletCharacter.Basic
 import Mathlib
 import Definitions.Def_ModularForm_HeckeOperator
 import Definitions.Def_FLTPrelim_Modularity
@@ -6,7 +9,6 @@ import Theorems.Thm_CuspForm_eq_zero_of_slash_heckeDiagMatrix_slash_eq_of_mem_Ga
 import Theorems.Thm_UpperHalfPlane_eq_of_forall_qCoeff_eq
 import Theorems.Thm_UpperHalfPlane_qCoeff_heckeU
 import Theorems.Thm_UpperHalfPlane_qCoeff_comp_heckeDiagMatrix_smul
-import P2M.Util
 namespace P2MW.S_CuspForm_slash_eq_dirichlet_smul_of_qCoeff_hecke_eigen
 attribute [-instance] Ihara.instGroupIharaAmalgam
 attribute [-simp] Ihara.wConj_coe Ihara.wConj_symm_coe Ihara.coe_iota1 Ihara.coe_iota1SL Ihara.iota1Mat_apply_one_zero Ihara.iota1Mat_apply_zero_zero Ihara.iota1Mat_apply_zero_one Ihara.iota1Mat_apply_one_one Ihara.coe_iota0 Ihara.iharaEdge_one Ihara.pairFamily_zero Ihara.iharaEdge_zero Ihara.pairFamily_one Ihara.coe_amalgamToGamma0Away Ihara.coe_vertexZero Ihara.coe_slToAway

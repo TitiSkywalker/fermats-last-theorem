@@ -1,9 +1,7 @@
 import Definitions.Def_ModularCurve_EtaQuotient
 import Definitions.Def_NumberTheory_DedekindSum
-import Mathlib.Data.Int.ModEq
 import Theorems.Thm_ModularCurve_sharpUnitNecessary_of_witness
 import Theorems.Thm_rademacher_phi_level_witness_mod_sixty_eq_thirteen
-import P2M.Util
 namespace P2MW.S_ModularCurve_sharpUnitNecessary_of_mod_sixty_eq_thirteen
 
 set_option autoImplicit false

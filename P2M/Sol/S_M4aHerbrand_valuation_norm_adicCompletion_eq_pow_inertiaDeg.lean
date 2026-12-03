@@ -1,4 +1,11 @@
 import Definitions.Def_DedekindDomain_Completion_BaseChange
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.RingTheory.Ideal.Norm.RelNorm
+import Mathlib.RingTheory.Valuation.AlgebraInstances
+import Mathlib.RingTheory.Valuation.LocalSubring
 import P2M.Util
 namespace P2MW.S_M4aHerbrand_valuation_norm_adicCompletion_eq_pow_inertiaDeg
 

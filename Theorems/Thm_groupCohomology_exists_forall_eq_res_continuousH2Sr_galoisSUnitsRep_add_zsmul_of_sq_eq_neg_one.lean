@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_ContinuousH2Map
 import Definitions.Def_GroupCohomology_GaloisSUnits
 import P2M.Util
 import P2M.Sol.S_groupCohomology_exists_forall_eq_res_continuousH2Sr_galoisSUnitsRep_add_zsmul_of_sq_eq_neg_one

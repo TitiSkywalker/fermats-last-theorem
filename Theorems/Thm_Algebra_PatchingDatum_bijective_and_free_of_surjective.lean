@@ -1,7 +1,6 @@
 import Definitions.Def_Algebra_PatchingDatum
 import Mathlib.RingTheory.DiscreteValuationRing.Basic
 import Mathlib.RingTheory.LocalRing.ResidueField.Defs
-import Mathlib.RingTheory.Ideal.Quotient.Operations
 import P2M.Util
 import P2M.Sol.S_Algebra_PatchingDatum_bijective_and_free_of_surjective
 

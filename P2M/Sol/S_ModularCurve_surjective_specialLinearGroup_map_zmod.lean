@@ -1,7 +1,5 @@
 import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.Data.ZMod.Basic
 import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.Data.Int.GCD
 import P2M.Util
 
 namespace P2MW.S_ModularCurve_surjective_specialLinearGroup_map_zmod

@@ -1,12 +1,10 @@
 import Mathlib
 import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_ExtCitation_KummerBridge
 import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
 import Definitions.Def_GroupCohomology_LevelSubgroup
 import Definitions.Def_NumberField_SUnitsMax
 import Definitions.Def_NumberField_LevelArithmeticModP
 import Theorems.Thm_NumberField_LevelArith_levelGal_surjective_and_ker
-import P2M.Util
 namespace P2MW.S_NumberField_LevelArith_isPGroup_levelGal_of_isPGroup_quotient
 
 set_option autoImplicit false

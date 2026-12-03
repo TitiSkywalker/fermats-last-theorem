@@ -1,9 +1,10 @@
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
 import Mathlib
 import P2M.Sol.S_HopfAlgebra_exists_subalgebra_pow_char_pow_isReduced
 import P2M.Sol.S_HopfAlgebra_exists_hopfAlgebra_surjective_ker_eq_span_of_comul_mem_span_of_antipode_mem
 import P2M.Sol.S_HopfAlgebra_free_subalgebra_of_isNilpotent_ker_counit
 import P2M.Sol.S_HopfAlgebra_faithfullyFlat_map_toAlgHom_tensor_of_free_map_of_ker_eq_span
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_faithfullyFlat_subalgebra_of_forall_isReduced_of_perfectField
 

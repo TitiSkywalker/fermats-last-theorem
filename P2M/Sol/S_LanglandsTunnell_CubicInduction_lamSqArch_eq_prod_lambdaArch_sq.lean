@@ -2,6 +2,7 @@ import Definitions.Def_LanglandsTunnell_LambdaSquared
 import Definitions.Def_LanglandsTunnell_CubicLambda
 import Mathlib.NumberTheory.NumberField.Discriminant.Basic
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_lamSqArch_eq_prod_lambdaArch_sq
 
 set_option autoImplicit false

@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
 import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
 import Theorems.Thm_ModularCurve_exists_map_eq_and_isGamma0PowAt_of_isGamma0PowAt_map
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_map_eq_and_isGamma0PowAt_tuple_of_isGamma0PowAt_map
 
 set_option autoImplicit false

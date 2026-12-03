@@ -1,8 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_QExpFrobeniusModL
 import Definitions.Def_ModularCurve_QExpCoeffSemilinearAut
-import Definitions.Def_AlgebraicCurve_Correspondence
-import P2M.Util
 import P2M.Sol.S_ModularCurve_qExpFrobeniusModL_eq_inv_qExpArithFrobC_smul_pow
 attribute [-simp] ModularCurve.toRingAut_coeffSemilinearAut ModularCurve.baseAut_arithFrobC_apply ModularCurve.coe_coeffRingAut_apply ModularCurve.baseAut_coeffSemilinearAut
 

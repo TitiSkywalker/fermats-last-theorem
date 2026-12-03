@@ -1,3 +1,4 @@
+import Mathlib.AlgebraicGeometry.Morphisms.FormallyUnramified
 import Mathlib
 import Definitions.Def_GroupCohomology_ContinuousUnramified
 import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
@@ -9,7 +10,6 @@ import P2M.Sol.S_NumberField_natCast_mem_asIdeal_of_forall_map_mem_iff_valuation
 import P2M.Sol.S_NumberField_exists_valuationSubring_forall_map_mem_iff_valuation_le_one
 import Theorems.Thm_NumberField_LevelArith_sUnitsMaxStable_eq_sUnitsMax
 import Theorems.Thm_NumberField_LevelArith_levelGal_surjective_and_ker
-import P2M.Util
 namespace P2MW.S_NumberField_LevelArith_exists_addEquiv_quotientToInvariants_sUnitsMaxRep_sUnitsRep
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 

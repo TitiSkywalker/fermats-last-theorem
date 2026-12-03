@@ -1,6 +1,12 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.Analysis.Quaternion
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Topology.Order.WithTop
 import Mathlib
 import P2M.Sol.S_Complex_contDiffOn_infty_of_differentiableOn_pi
-import P2M.Util
 
 namespace P2MW.S_LocalGroupLaw_exists_ball_eq_localExp_comp_fderiv_of_map_add
 

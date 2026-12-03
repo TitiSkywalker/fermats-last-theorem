@@ -1,8 +1,11 @@
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.ModelTheory.Basic
 import Mathlib
 import Definitions.Def_GaloisRep_GlobalUnramifiedAt
 import Definitions.Def_EllipticCurve_FrobeniusTrace
 import Theorems.Thm_ValuationSubring_exists_algEquiv_smul_eq_of_liesOverPrime
-import P2M.Util
 namespace P2MW.S_GlobalGaloisRep_IsUnramifiedAt_exists_apply_eq_apply_conj_of_isFrobeniusAt
 
 open scoped Pointwise

@@ -1,7 +1,5 @@
 import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Theorems.Thm_CerednikDrinfeld_Omega_exists_eq_algebraMap_of_forall_v_apply_le
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_eq_algebraMap_of_isUnit_of_v_apply_eq
 
 set_option autoImplicit false

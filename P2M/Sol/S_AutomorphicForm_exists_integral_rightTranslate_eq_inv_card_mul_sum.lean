@@ -1,5 +1,6 @@
 import Definitions.Def_AutomorphicForm_CuspidalConstituent
 import P2M.Sol.S_MeasureTheory_exists_integral_eq_inv_card_mul_sum_of_isOpen_subgroup
+import Lean
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_exists_integral_rightTranslate_eq_inv_card_mul_sum
 

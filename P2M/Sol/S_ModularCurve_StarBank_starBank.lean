@@ -11,11 +11,6 @@ import Theorems.Thm_ModularCurve_StarBank_hassePolyDescent
 import Theorems.Thm_ModularCurve_StarBank_onePoint
 import Theorems.Thm_ModularCurve_StarBank_press
 import Theorems.Thm_ModularCurve_StarBank_starK
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Algebra.CharP.Algebra
-import P2M.Util
 namespace P2MW.S_ModularCurve_StarBank_starBank
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 

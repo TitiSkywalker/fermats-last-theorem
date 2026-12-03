@@ -1,3 +1,4 @@
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
 import Mathlib
 import Definitions.Def_GaloisRep_CompletionBridge
 import Definitions.Def_GaloisRep_ComplexConjugation
@@ -14,7 +15,6 @@ import P2M.Sol.S_Rep_nonempty_res_free_iso_free
 import Theorems.Thm_NumberField_PlaceDecomp_exists_extension_fixed_of_injective_padicAlgCl
 import Theorems.Thm_NumberField_PlaceDecomp_exists_unit_map_eq_of_forall_apply_eq_padicAlgCl
 import Theorems.Thm_NumberField_PlaceDecomp_exists_fixed_d01_eq_of_isLevelConstant1_padicAlgCl
-import P2M.Util
 namespace P2MW.S_NumberField_PlaceDecomp_exists_isLocalBridge1_padicAlgCl
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000

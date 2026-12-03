@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_ModPFormFn
-import P2M.Util
 import P2M.Sol.S_ModularCurve_isModPFormFn_zero_and_add_and_smul
 
 set_option autoImplicit false

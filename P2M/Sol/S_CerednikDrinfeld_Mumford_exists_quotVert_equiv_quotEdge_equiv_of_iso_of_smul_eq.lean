@@ -2,6 +2,9 @@ import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
 import Definitions.Def_CerednikDrinfeld_MumfordVertexType
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
 import P2M.Util
+import Lean
+import Mathlib.Algebra.Exact
+import Mathlib.Data.ZMod.QuotientRing
 namespace P2MW.S_CerednikDrinfeld_Mumford_exists_quotVert_equiv_quotEdge_equiv_of_iso_of_smul_eq
 
 set_option autoImplicit false

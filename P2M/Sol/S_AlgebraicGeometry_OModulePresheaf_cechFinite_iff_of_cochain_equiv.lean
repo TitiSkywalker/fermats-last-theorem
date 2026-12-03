@@ -1,5 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Mathlib.RingTheory.Finiteness.Basic
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_cechFinite_iff_of_cochain_equiv
 

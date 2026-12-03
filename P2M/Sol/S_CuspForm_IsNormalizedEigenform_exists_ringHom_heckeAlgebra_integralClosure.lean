@@ -1,9 +1,7 @@
 import Definitions.Def_CuspForm_HeckeAlgebra
 import Definitions.Def_CuspForm_IntegralStructure
-import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 import Theorems.Thm_CuspForm_IsNormalizedEigenform_exists_integralClosure_coe_eq_qCoeff
 import Theorems.Thm_CuspForm_IsNormalizedEigenform_exists_ringHom_heckeAlgebra
-import P2M.Util
 namespace P2MW.S_CuspForm_IsNormalizedEigenform_exists_ringHom_heckeAlgebra_integralClosure
 
 noncomputable section

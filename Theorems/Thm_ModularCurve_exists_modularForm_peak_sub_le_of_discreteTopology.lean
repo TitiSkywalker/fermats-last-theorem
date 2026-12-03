@@ -1,5 +1,4 @@
 import Mathlib.NumberTheory.ModularForms.Basic
-import Mathlib.Analysis.Meromorphic.Order
 import P2M.Util
 import P2M.Sol.S_ModularCurve_exists_modularForm_peak_sub_le_of_discreteTopology
 

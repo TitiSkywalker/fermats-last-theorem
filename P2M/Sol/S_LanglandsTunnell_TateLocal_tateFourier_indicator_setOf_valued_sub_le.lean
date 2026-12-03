@@ -1,6 +1,5 @@
 import Definitions.Def_LanglandsTunnell_TateLocalZeta
 import Definitions.Def_NumberField_AdelicLevel
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
 import P2M.Util
 namespace P2MW.S_LanglandsTunnell_TateLocal_tateFourier_indicator_setOf_valued_sub_le
 

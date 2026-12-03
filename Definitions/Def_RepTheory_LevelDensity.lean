@@ -1,7 +1,10 @@
 import Mathlib.Algebra.Module.LinearMap.End
 import Mathlib.Algebra.Group.Subgroup.Defs
 import Mathlib.Data.Complex.Basic
-import Mathlib.Topology.Compactness.Compact
+import Mathlib.Data.Finset.Attr
+import Mathlib.Topology.Defs.Filter
+import Mathlib.Order.Filter.Defs
+import Mathlib.Topology.Defs.Basic
 
 set_option autoImplicit false
 

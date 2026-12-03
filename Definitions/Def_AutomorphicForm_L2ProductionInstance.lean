@@ -1,7 +1,7 @@
+import Mathlib.Order.Category.OmegaCompletePartialOrder
 import Mathlib
 import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
 import Definitions.Def_AutomorphicForm_L2AutomorphicCarrier
-import Definitions.Def_AutomorphicForm_TruncatedDomainPartition
 
 set_option autoImplicit false
 

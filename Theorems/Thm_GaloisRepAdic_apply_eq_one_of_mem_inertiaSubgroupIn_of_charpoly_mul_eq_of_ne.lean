@@ -1,5 +1,4 @@
 import Definitions.Def_GaloisRep_Adic
-import Definitions.Def_EllipticCurve_FrobeniusTrace
 import P2M.Util
 import P2M.Sol.S_GaloisRepAdic_apply_eq_one_of_mem_inertiaSubgroupIn_of_charpoly_mul_eq_of_ne
 attribute [-instance] GaloisRep.DeformationRingData.instIsLocalHom GaloisRep.DeformationRingData.instCommRing GaloisRep.DeformationRingData.instIsLocalRing GaloisRep.DeformationRingData.instIsNoetherianRing GaloisRep.DeformationRingData.instIsAdicComplete GaloisRep.DeformationRingData.instAlgebra

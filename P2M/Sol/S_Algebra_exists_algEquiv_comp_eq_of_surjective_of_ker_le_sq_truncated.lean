@@ -1,6 +1,17 @@
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Data.FinEnum
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.ModelTheory.Basic
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
+import Mathlib.RingTheory.HopfAlgebra.Quotient
+import Mathlib.RingTheory.MvPowerSeries.Evaluation
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import P2M.Sol.S_MvPolynomial_bijective_algHom_truncated_of_forall_exists_sub_mem_sq
-import P2M.Util
 
 namespace P2MW.S_Algebra_exists_algEquiv_comp_eq_of_surjective_of_ker_le_sq_truncated
 

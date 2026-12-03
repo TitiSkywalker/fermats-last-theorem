@@ -2,8 +2,6 @@ import Mathlib
 import Definitions.Def_LocalRing_PrincipalUnits
 import Theorems.Thm_IsLocalRing_finrank_invariants_linHom_units_modPow_eq
 import P2M.Sol.S_Representation_finrank_invariants_linHom_eq_add_of_exact_of_isUnit_card
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
 namespace P2MW.S_IsLocalRing_finrank_invariants_linHom_fieldUnits_modPow_eq
 
 set_option autoImplicit false

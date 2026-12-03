@@ -1,11 +1,14 @@
-import Definitions.Def_CuspForm_ModPForms
-import Mathlib.NumberTheory.ModularForms.Derivative
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Transform
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
+import Mathlib.RingTheory.FractionalIdeal.Basic
+import Mathlib.Algebra.MvPolynomial.PDeriv
+import Mathlib.Algebra.Polynomial.Derivation
+import Mathlib.Data.Nat.Prime.Int
 import Mathlib.NumberTheory.ModularForms.QExpansion
-import Mathlib.Analysis.Complex.UpperHalfPlane.Exp
+import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
+import Mathlib.RingTheory.Localization.Submodule
+import Mathlib.RingTheory.Spectrum.Prime.Basic
+import Mathlib.NumberTheory.ModularForms.Derivative
 import P2M.Util
+import Mathlib.Algebra.Order.Star.Real
 
 namespace P2MW.S_ModularForm_exists_gamma0_coe_eq_serreDerivative
 

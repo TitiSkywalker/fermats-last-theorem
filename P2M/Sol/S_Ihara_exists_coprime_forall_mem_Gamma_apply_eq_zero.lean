@@ -1,14 +1,11 @@
 import Definitions.Def_IharaIota
 import Definitions.Def_Gamma0Away
 import Definitions.Def_Gamma0AwayUnitsChar
-import Definitions.Def_IharaAmalgam
-import Definitions.Def_IharaAmalgamMap
 import Definitions.Def_IharaMennickeCarrier
 import Theorems.Thm_Ihara_amalgamToGamma0Away_injective
 import Theorems.Thm_Ihara_amalgamToGamma0Away_surjective
 import Theorems.Thm_Ihara_finite_abelianization_gamma0Away
 import Theorems.Thm_Ihara_exists_principalCongruenceAway_le_of_finiteIndex
-import P2M.Util
 namespace P2MW.S_Ihara_exists_coprime_forall_mem_Gamma_apply_eq_zero
 attribute [-simp] Ihara.gamma0FinUnitsChar_coe Ihara.gamma0FinMap_apply
 

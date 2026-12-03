@@ -1,13 +1,19 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.Normed.Operator.Basic
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Algebra.Algebra.TransferInstance
+import Mathlib.Analysis.Calculus.Deriv.AffineMap
+import Mathlib.Analysis.Calculus.Deriv.Comp
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Slope
+import Mathlib.Analysis.Normed.Group.AddTorsor
+import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+import Mathlib.Data.Nat.Choose.Cast
+import Mathlib.Topology.Algebra.ContinuousAffineMap
+import Mathlib.Topology.LocallyConstant.Basic
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 import Mathlib.Topology.Instances.Matrix
 import Mathlib.Tactic
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Analysis.Normed.Group.Bounded
 import P2M.Sol.S_RegularSingular_hasDerivAt_expLogCoeff_of_hasDerivAt_of_norm_sub_sum_le
 import P2M.Sol.S_RegularSingular_norm_sum_shifted_sub_sum_reindexed_le
-import P2M.Util
 
 namespace P2MW.S_RegularSingular_hasDerivAt_coeff_inv_smul_fold_of_system_of_norm_sub_expansion_le
 

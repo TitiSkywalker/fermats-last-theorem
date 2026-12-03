@@ -1,3 +1,4 @@
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
 import Mathlib
 import Definitions.Def_FormalGroup_NSeries
 import Definitions.Def_WeierstrassCurve_FormalGroupLaw
@@ -10,7 +11,6 @@ import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_originChart_rel
 import P2M.Sol.S_WeierstrassCurve_DrinfeldGlobal_originChart_rel_unique_of_mem_maximalIdeal
 import P2M.Sol.S_IsAdicComplete_of_isNilpotent
 import Theorems.Thm_FormalGroup_exists_ringHom_evalSeries_eq
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_mem_comap_maximalIdeal_pow_of_map_mem_maximalIdeal_pow
 
 set_option autoImplicit false

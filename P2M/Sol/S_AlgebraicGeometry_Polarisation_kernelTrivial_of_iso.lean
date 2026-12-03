@@ -1,8 +1,8 @@
 import Mathlib
 import Definitions.Def_JacJ1Iface
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawTranslate
+import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
 import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Polarisation_kernelTrivial_of_iso
 
 set_option autoImplicit false

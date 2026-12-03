@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_JqCoeff
-import Mathlib.FieldTheory.Separable
 import P2M.Util
 import P2M.Sol.S_ModularCurve_ModularPolynomialData_separable_map_jqModC_of_prime
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA

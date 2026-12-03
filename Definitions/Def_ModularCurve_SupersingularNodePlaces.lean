@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
 import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
 
 set_option autoImplicit false
 

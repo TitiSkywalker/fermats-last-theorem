@@ -1,5 +1,6 @@
 import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_eq_zero_of_coe_eq_diagonal_of_valued_lt_of_isGL3PsiWhittakerFn
 
 set_option autoImplicit false

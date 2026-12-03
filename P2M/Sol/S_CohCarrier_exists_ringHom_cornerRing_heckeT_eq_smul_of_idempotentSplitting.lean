@@ -1,11 +1,25 @@
+import Mathlib.Algebra.Azumaya.Defs
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.Algebra.Lie.Derivation.Basic
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_CohCarrier_Inst
 import Definitions.Def_IharaLemma_IdempotentSplitting
 import Definitions.Def_ModularCurve_PeriodMap
 import P2M.Sol.S_Module_End_exists_forall_apply_eq_smul_of_pairwise_commute
 import Theorems.Thm_CohCarrier_exists_injective_linearMap_baseChange_H1_heckeTL
-import Theorems.Thm_CohCarrier_H1_moduleFinite
-import P2M.Util
 namespace P2MW.S_CohCarrier_exists_ringHom_cornerRing_heckeT_eq_smul_of_idempotentSplitting
 
 set_option autoImplicit false

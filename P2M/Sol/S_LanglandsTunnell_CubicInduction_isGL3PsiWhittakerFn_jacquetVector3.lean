@@ -2,6 +2,7 @@ import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
 import Definitions.Def_NumberField_StandardGlobalAddCharRat
 import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_isGL3PsiWhittakerFn_jacquetVector3
 
 set_option autoImplicit false

@@ -1,8 +1,9 @@
+import Mathlib.Analysis.SpecialFunctions.Log.Base
+import Mathlib.Order.Category.CompleteLat
 import Mathlib
 import Definitions.Def_PadicAlgCl_CyclotomicTower
 import P2M.Sol.S_PadicAlgCl_exists_norm_le_one_and_trace_eq_of_forall_traceDual_norm_le
 import Theorems.Thm_PadicAlgCl_exists_forall_traceDual_norm_le_rpow_sup_cyclotomicTower
-import P2M.Util
 namespace P2MW.S_PadicAlgCl_exists_norm_le_one_and_trace_eq_of_norm_lt_one_sup_cyclotomicTower
 
 set_option autoImplicit false

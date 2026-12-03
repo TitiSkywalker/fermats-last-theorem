@@ -1,3 +1,4 @@
+import Mathlib.GroupTheory.FiniteAbelian.Basic
 import Mathlib
 import Definitions.Def_FLTPrelim_ModularRep
 import Definitions.Def_ModularCurve_EigenformIdeal
@@ -5,7 +6,6 @@ import Definitions.Def_CuspForm_HeckeAlgebra
 import Theorems.Thm_CuspForm_fg_toSubmodule_heckeAlgebra
 import Theorems.Thm_CuspForm_IsNormalizedEigenform_heckeTLin_apply_eq_qCoeff_smul
 import Theorems.Thm_CuspForm_IsNormalizedEigenform_heckeULin_apply_eq_qCoeff_smul
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_isEigenformIdeal_of_isResiduallyModularOfLevel
 attribute [-simp] PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU
 

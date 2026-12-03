@@ -1,3 +1,9 @@
+import Mathlib.CategoryTheory.Adhesive.Basic
+import Mathlib.CategoryTheory.Pi.Monoidal
+import Mathlib.CategoryTheory.Subobject.Classifier.Defs
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
 import Definitions.Def_GroupCohomology_TateSeam
@@ -7,7 +13,6 @@ import Theorems.Thm_Rep_tateMap_id
 import Theorems.Thm_Rep_tateMap_comp
 import Theorems.Thm_Rep_exact_tateDelta_tateMap
 import Theorems.Thm_Rep_tateMap_add
-import P2M.Util
 namespace P2MW.S_Rep_tateMap_tateDelta_add_tateMap_tateDelta_eq_zero
 
 set_option autoImplicit false

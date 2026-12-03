@@ -1,8 +1,13 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Order.SuccPred.Tree
 import Mathlib
 import Definitions.Def_WeierstrassCurve_RationalEnd
 import Theorems.Thm_WeierstrassCurve_exists_polynomial_rep_of_injective_of_mem_rationalHomSet
 import P2M.Sol.S_WeierstrassCurve_finite_stabilizer_variableChange
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_finite_rationalHomSet_units
 
 open Polynomial

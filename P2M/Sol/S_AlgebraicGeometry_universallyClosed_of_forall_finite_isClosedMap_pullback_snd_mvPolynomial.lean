@@ -1,6 +1,11 @@
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.AlgebraicGeometry.Morphisms.UniversallyClosed
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.Bialgebra.Equiv
 import Mathlib
 import Theorems.Thm_AlgebraicGeometry_isClosedMap_pullback_snd_of_directed_subalgebra
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_universallyClosed_of_forall_finite_isClosedMap_pullback_snd_mvPolynomial
 
 set_option autoImplicit false

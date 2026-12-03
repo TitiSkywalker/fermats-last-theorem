@@ -1,5 +1,4 @@
 import Definitions.Def_AutomorphicForm_GL2TwistedOrbitalTransforms
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 
 open MeasureTheory
 

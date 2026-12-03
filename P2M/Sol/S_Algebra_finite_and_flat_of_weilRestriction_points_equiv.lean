@@ -1,7 +1,13 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.Finiteness.Descent
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import Mathlib
 import P2M.Sol.S_Algebra_Etale_exists_finite_etale_faithfullyFlat_tensorProduct_algEquiv_pi_of_rankAtStalk_eq
 import P2M.Sol.S_Algebra_finite_and_free_baseChange_of_weilRestriction_points_equiv_of_algEquiv_pi
-import P2M.Util
 
 namespace P2MW.S_Algebra_finite_and_flat_of_weilRestriction_points_equiv
 

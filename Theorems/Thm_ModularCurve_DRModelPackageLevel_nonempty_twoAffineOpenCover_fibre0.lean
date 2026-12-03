@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_DRModelPackageLevel
 import Definitions.Def_ModularCurve_DRModelPackageLevelAPI
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import P2M.Util
 import P2M.Sol.S_ModularCurve_DRModelPackageLevel_nonempty_twoAffineOpenCover_fibre0
 
 set_option autoImplicit false

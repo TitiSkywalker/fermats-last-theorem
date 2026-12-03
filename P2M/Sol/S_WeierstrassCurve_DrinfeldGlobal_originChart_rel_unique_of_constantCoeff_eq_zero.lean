@@ -1,8 +1,9 @@
+import Mathlib.RingTheory.MvPowerSeries.Inverse
+import Mathlib.RingTheory.Spectrum.Prime.IsOpenComapC
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_WeierstrassCurve_ProjModel
 import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_PointChart
 import P2M.Util
 
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_originChart_rel_unique_of_constantCoeff_eq_zero

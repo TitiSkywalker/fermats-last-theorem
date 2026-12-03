@@ -3,6 +3,7 @@ import Definitions.Def_GaloisRep_LocalConditions
 import Definitions.Def_GaloisRep_Residual
 import Definitions.Def_CohCarrier_Tower
 import Definitions.Def_CohCarrier_LevelPairing
+import Definitions.Def_HeckeModule_IharaDataAt
 import Definitions.Def_CohCarrier_Lower
 import Definitions.Def_CohCarrier_Inst
 import Definitions.Def_ModularCurve_PeriodMap

@@ -1,11 +1,17 @@
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Quandle
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.ModelTheory.Graph
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
 import Definitions.Def_GroupCohomology_TateDimensionShift
 import Definitions.Def_GroupCohomology_SplittingModule
 import Theorems.Thm_Rep_indBot_rho_indBotMk
 import Theorems.Thm_Rep_indBotPi_indBotMk
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
 namespace P2MW.S_Rep_nonempty_augShortComplex_iso_dimShiftDown
 
 set_option autoImplicit false

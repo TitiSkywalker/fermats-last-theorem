@@ -1,8 +1,22 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.Data.Seq.Defs
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.Probability.Kernel.Defs
+import Mathlib.RingTheory.GradedAlgebra.Noetherian
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_AlgebraicCurve_RegularProlongation
 import P2M.Sol.S_PowerSeries_exists_eq_C_mul_map_of_mem_span_of_saturated
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_regularProlongation_laurentBaseChange_qExpFunctionFieldC_residue_div
 
 set_option linter.unusedSectionVars false

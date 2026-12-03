@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_CuspForm_ModPForms
 import Definitions.Def_ModularCurve_ModPFormFn
-import P2M.Util
 import P2M.Sol.S_ModPForms_exists_mem_modPMod_zero_ofPowerSeries_eq_qexpOfWeight_zero_of_isModPFormFn
 set_option autoImplicit false
 open ModularCurve

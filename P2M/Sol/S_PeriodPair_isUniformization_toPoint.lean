@@ -1,7 +1,25 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.Analysis.Quaternion
+import Mathlib.CategoryTheory.Countable
+import Mathlib.CategoryTheory.Galois.IsFundamentalgroup
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.LinearAlgebra.FreeProduct.Basic
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.Grade
+import Mathlib.RepresentationTheory.Invariants
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Algebra.ProperAction.Basic
+import Mathlib.Topology.Order.UpperLowerSetTopology
+import Mathlib.Topology.Separation.AlexandrovDiscrete
 import Mathlib
 import Definitions.Def_PeriodPair_Uniformization
 import Theorems.Thm_PeriodPair_discriminant_ne_zero
-import P2M.Util
 namespace P2MW.S_PeriodPair_isUniformization_toPoint
 
 set_option autoImplicit false

@@ -1,8 +1,14 @@
+import Mathlib.Algebra.GradedMonoid
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.GroupTheory.Nilpotent
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import Definitions.Def_GroupCohomology_SelmerAdm
 import Definitions.Def_DualSelmer_ExtConditions
 import Definitions.Def_ExtCitation_KummerBridge
-import Definitions.Def_ExtCitation_AdmissibleExtension
 import Definitions.Def_Stickelberger_Basic
 
 set_option autoImplicit false

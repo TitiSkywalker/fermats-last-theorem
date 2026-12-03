@@ -1,3 +1,7 @@
+import Mathlib.Algebra.CharP.Pi
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Order.Category.FinBddDistLat
+import Mathlib.RingTheory.PicardGroup
 import Mathlib
 import Definitions.Def_Dieudonne_DatumAndHonda
 import Definitions.Def_Dieudonne_WittVectorHom

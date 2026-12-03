@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_Deformations_TraceAlgebra
 import Theorems.Thm_Deformation_hom_ext_of_traceSubalgebra_eq_top
-import P2M.Util
 namespace P2MW.S_Deformation_hom_ext_of_mk_mapRepn_eq
 
 open CategoryTheory

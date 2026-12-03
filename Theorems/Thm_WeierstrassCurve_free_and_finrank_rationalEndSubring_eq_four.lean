@@ -1,5 +1,4 @@
 import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
 import Definitions.Def_WeierstrassCurve_RationalEnd
 import P2M.Util
 import P2M.Sol.S_WeierstrassCurve_free_and_finrank_rationalEndSubring_eq_four

@@ -1,6 +1,6 @@
+import Mathlib.Algebra.Quandle
 import Mathlib
 import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import P2M.Util
 namespace P2MW.S_ModularCurve_JHNeronObjectAtP_mem_finPts_iff
 
 set_option autoImplicit false

@@ -5,7 +5,6 @@ import Definitions.Def_SheafOfModules_Monoidal
 import Definitions.Def_AlgebraicGeometry_ModulesTensorPow
 import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_tensorSections
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsFrameOn_tensorPowSection
 
 universe u

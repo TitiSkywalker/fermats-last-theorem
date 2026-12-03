@@ -1,8 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_X1HeckeModule
-import Definitions.Def_EllipticCurve_TateModule
 import Theorems.Thm_ModularCurve_JOne_galois_smul_heckeAlgOne_smul
-import P2M.Util
 namespace P2MW.S_ModularCurve_rep_tateModule_jOne_comm
 
 set_option autoImplicit false

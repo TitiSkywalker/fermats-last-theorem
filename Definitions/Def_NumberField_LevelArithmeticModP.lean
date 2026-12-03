@@ -1,3 +1,5 @@
+import Mathlib.Analysis.Normed.Field.UnitBall
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_NumberField_SUnitsModule
 import Definitions.Def_ExtEndgame_ProductionDatum

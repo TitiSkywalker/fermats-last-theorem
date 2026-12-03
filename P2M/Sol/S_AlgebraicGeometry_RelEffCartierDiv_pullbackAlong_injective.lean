@@ -1,8 +1,6 @@
 import Mathlib.AlgebraicGeometry.Morphisms.Flat
-import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
 import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
 import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_comap_injective_of_flat_of_surjective
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_RelEffCartierDiv_pullbackAlong_injective
 
 set_option autoImplicit false

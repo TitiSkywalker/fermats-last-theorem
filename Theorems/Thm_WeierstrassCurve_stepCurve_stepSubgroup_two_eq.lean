@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_WeierstrassCurve_CyclicQuotientJ
-import Definitions.Def_WeierstrassCurve_VeluPointMap2
 import P2M.Util
 import P2M.Sol.S_WeierstrassCurve_stepCurve_stepSubgroup_two_eq
 

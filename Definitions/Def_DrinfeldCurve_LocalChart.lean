@@ -1,9 +1,25 @@
 import Mathlib.RingTheory.MvPowerSeries.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.Valuation.ValuationSubring
+import Mathlib.Data.ZMod.Basic
+import Mathlib.RingTheory.Finiteness.Cardinality
+import Mathlib.RingTheory.Ideal.Over
+import Mathlib.RingTheory.LocalRing.Basic
+import Mathlib.Tactic.Continuity.Init
+import Mathlib.Algebra.Ring.Action.Field
+import Mathlib.Order.UpperLower.Closure
+import Mathlib.RingTheory.EssentialFiniteness
+import Mathlib.RingTheory.Localization.Integral
+import Mathlib.Tactic.TautoSet
 import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Definitions.Def_DrinfeldCurve_FunctionField
+import Lean.Elab.Declaration
+import Lean.Elab.MutualDef
+import Lean.Elab.MutualInductive
+import Definitions.Def_DrinfeldCurve_CoordRing
+import Mathlib.FieldTheory.Finite.GaloisField
+import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 
 set_option autoImplicit false
 

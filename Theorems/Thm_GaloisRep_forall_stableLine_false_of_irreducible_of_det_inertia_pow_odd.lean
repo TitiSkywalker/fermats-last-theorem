@@ -1,5 +1,4 @@
 import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_FLTPrelim_Ramification
 import P2M.Util
 import P2M.Sol.S_GaloisRep_forall_stableLine_false_of_irreducible_of_det_inertia_pow_odd
 

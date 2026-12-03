@@ -1,4 +1,5 @@
 import Definitions.Def_ModularCurve_X1
+import Mathlib.Algebra.CharP.MixedCharZero
 
 set_option autoImplicit false
 

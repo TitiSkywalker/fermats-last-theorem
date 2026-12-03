@@ -1,12 +1,17 @@
 import Definitions.Def_Gamma0CoeffCohomologyEigen
 import Definitions.Def_CuspidalType_IsCuspidalOfType
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.CharP.Pi
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Seq.Defs
+import Mathlib.LinearAlgebra.RootSystem.Defs
 import Definitions.Def_CohCarrier_Level
 import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
 import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
 import Theorems.Thm_HeckeEis_sum_repr_sub_coeffHeckeFun_mem_coeffCoboundaries
 import Theorems.Thm_HeckeEis_diagElem_comp_comp_red_heckeConj_eq_comp_red_comp_diagElem_of_ne_zero
 import Theorems.Thm_HeckeEis_coresHom_eq_transfer
-import P2M.Util
 namespace P2MW.S_HeckeEis_exists_coeffH1_restrict_injective_range_iff_equivariant_heckeT_of_charZero
 
 set_option autoImplicit false

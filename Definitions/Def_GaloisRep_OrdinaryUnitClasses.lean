@@ -3,8 +3,6 @@ import Definitions.Def_GaloisRep_AdZero
 import Definitions.Def_GroupCohomology_TangentSpace
 import Definitions.Def_ExtEndgame_ProductionDatum
 import Definitions.Def_GaloisRep_LocalFlatClasses
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_FLTPrelim_Ramification
 
 set_option autoImplicit false
 

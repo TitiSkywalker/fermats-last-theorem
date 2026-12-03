@@ -1,5 +1,4 @@
 import Mathlib.NumberTheory.Padics.PadicIntegers
-import Mathlib.LinearAlgebra.TensorProduct.Tower
 import P2M.Util
 
 namespace P2MW.S_FullLevelTate_exists_linearEquiv_cancelBaseChange_of_algebraMap_eq

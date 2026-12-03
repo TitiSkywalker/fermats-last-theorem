@@ -1,6 +1,4 @@
 import P2M.Sol.S_NumberField_mixedEmbedding_trace_mixedEmbedding
-import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
-import P2M.Util
 
 namespace P2MW.S_NumberField_mixedEmbedding_traceForm_mixedSpace_nondegenerate
 

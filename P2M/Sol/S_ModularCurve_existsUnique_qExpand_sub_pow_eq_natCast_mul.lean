@@ -1,7 +1,10 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_KroneckerTransport
 import Theorems.Thm_ModularCurve_pow_char_eq_map_frobenius_qExpand
-import P2M.Util
 namespace P2MW.S_ModularCurve_existsUnique_qExpand_sub_pow_eq_natCast_mul
 
 set_option autoImplicit false

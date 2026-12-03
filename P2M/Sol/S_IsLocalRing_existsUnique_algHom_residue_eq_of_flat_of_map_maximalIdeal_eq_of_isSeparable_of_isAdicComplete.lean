@@ -1,6 +1,7 @@
+import Mathlib.Algebra.BrauerGroup.Defs
+import Mathlib.RingTheory.AdicCompletion.RingHom
 import Mathlib
 import Theorems.Thm_IsLocalRing_existsUnique_algHom_residue_eq_of_flat_of_map_maximalIdeal_eq_of_isNilpotent_maximalIdeal
-import P2M.Util
 namespace P2MW.S_IsLocalRing_existsUnique_algHom_residue_eq_of_flat_of_map_maximalIdeal_eq_of_isSeparable_of_isAdicComplete
 
 set_option autoImplicit false

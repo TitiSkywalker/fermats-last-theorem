@@ -1,6 +1,6 @@
 import Definitions.Def_ExtEndgame_ProductionDatum
+import Mathlib.RepresentationTheory.Coinduced
 import Theorems.Thm_exists_finiteDimensional_comap_localGaloisToGlobal_iff
-import P2M.Util
 namespace P2MW.S_ExtCitation_forall_exists_finiteDimensional_primeLocalToGlobal_iff
 
 set_option autoImplicit false

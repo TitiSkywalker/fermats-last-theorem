@@ -1,6 +1,5 @@
 import Definitions.Def_GaloisRep_DeformationRingData
 import Mathlib.RingTheory.Ideal.Cotangent
-import Mathlib.RingTheory.Length
 import P2M.Util
 import P2M.Sol.S_GaloisRep_DeformationRingData_length_cotangent_eq_of_forall_iff
 

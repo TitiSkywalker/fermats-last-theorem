@@ -1,11 +1,8 @@
 import Mathlib.LinearAlgebra.Charpoly.BaseChange
 import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.Projection
-import Mathlib.RingTheory.TensorProduct.Free
 import Mathlib.RingTheory.LocalRing.RingHom.Basic
 import Definitions.Def_GaloisRep_LocalConditions
 import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow
-import P2M.Util
 namespace P2MW.S_GaloisRepAdic_isOrdinaryAt_of_jointly_injective
 
 open scoped TensorProduct

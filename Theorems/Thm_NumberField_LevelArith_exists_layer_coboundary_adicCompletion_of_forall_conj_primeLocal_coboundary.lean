@@ -4,9 +4,6 @@ import Definitions.Def_GroupCohomology_LevelSubgroup
 import Definitions.Def_ExtEndgame_ProductionDatum
 import Definitions.Def_NumberField_LevelArithmeticModP
 import Definitions.Def_NumberField_SUnitsMax
-import Definitions.Def_NumberField_PlaceAbove
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_NumberField_SUnitsModule
 import P2M.Util
 import P2M.Sol.S_NumberField_LevelArith_exists_layer_coboundary_adicCompletion_of_forall_conj_primeLocal_coboundary
 attribute [-instance] AlgebraicClosure.Rat.isGalois

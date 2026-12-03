@@ -1,7 +1,7 @@
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
 import Mathlib
 import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
 import Theorems.Thm_ModularCurve_XOneP_exists_ringEquiv_residueField_igusaFunctionFieldX1C_of_gaussPresentation
-import P2M.Util
 namespace P2MW.S_ModularCurve_XOneP_exists_ringEquiv_residueField_comap_igusaFunctionFieldX1C_of_gaussPresentation
 
 set_option autoImplicit false

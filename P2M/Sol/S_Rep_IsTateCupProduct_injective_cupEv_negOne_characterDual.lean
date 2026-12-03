@@ -1,3 +1,8 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
+import Mathlib.Topology.Order.UpperLowerSetTopology
+import Mathlib.Topology.Separation.AlexandrovDiscrete
 import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
 import Definitions.Def_GroupCohomology_TateSeam
@@ -6,7 +11,6 @@ import Definitions.Def_GroupCohomology_CochainCup
 import Definitions.Def_GroupCohomology_IsGradedCupProduct
 import Definitions.Def_GroupCohomology_IsTateCupProduct
 import Theorems.Thm_Rep_IsTateCupProduct_cup_neg_one_mk
-import P2M.Util
 namespace P2MW.S_Rep_IsTateCupProduct_injective_cupEv_negOne_characterDual
 
 set_option autoImplicit false

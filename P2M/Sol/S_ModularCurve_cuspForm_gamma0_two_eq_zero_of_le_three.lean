@@ -1,9 +1,7 @@
 import Mathlib.NumberTheory.ModularForms.Basic
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 import Mathlib.Data.Nat.Squarefree
 import P2M.Sol.S_ModularForm_sturm_bound_Gamma0
 import Theorems.Thm_ModularCurve_Gamma0_index
-import P2M.Util
 
 namespace P2MW.S_ModularCurve_cuspForm_gamma0_two_eq_zero_of_le_three
 attribute [-instance] ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.PhiGen.instNeZeroPhiGenCosetA

@@ -1,7 +1,6 @@
 import Definitions.Def_CerednikDrinfeld_EquivariantUniformization
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_Mumford_EquivariantUniformization_eFull_restrict_U_torsion_and_equiv
-import Definitions.Def_Compat_Mathlib430
 
 set_option autoImplicit false
 

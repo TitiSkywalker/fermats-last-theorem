@@ -1,8 +1,6 @@
 import Mathlib.NumberTheory.Modular
 import Mathlib.NumberTheory.ModularForms.Petersson
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 import Mathlib.Analysis.Complex.UpperHalfPlane.Measure
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 set_option autoImplicit false
 

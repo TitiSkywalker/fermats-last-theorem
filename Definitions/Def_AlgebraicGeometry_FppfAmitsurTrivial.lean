@@ -1,4 +1,9 @@
 import Definitions.Def_Algebra_DescentCofaces
+import Mathlib.AlgebraicGeometry.Sites.Fpqc
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.RingTheory.HopfAlgebra.Basic
 
 set_option autoImplicit false
 

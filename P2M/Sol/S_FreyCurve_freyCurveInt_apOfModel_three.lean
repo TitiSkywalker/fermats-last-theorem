@@ -1,9 +1,9 @@
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_FLTPrelim_FreyPackage
 import Theorems.Thm_FreyCurve_four_dvd_card_reductionMod
+import Mathlib.Data.FinEnum
 import Theorems.Thm_WeierstrassCurve_card_pos
 import Theorems.Thm_WeierstrassCurve_card_le_two_mul_add_one
-import P2M.Util
 namespace P2MW.S_FreyCurve_freyCurveInt_apOfModel_three
 
 open WeierstrassCurve FreyPackage

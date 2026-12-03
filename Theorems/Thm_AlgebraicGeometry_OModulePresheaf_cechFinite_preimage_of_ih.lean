@@ -1,7 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
-import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
-import Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme
-import Mathlib.RingTheory.Finiteness.Basic
 import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_OModulePresheaf_cechFinite_preimage_of_ih
 

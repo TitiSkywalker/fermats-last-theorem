@@ -1,3 +1,8 @@
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.Complex.UnitDisc.Basic
+import Mathlib.NumberTheory.Pell
+import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+import Mathlib.RingTheory.PiTensorProduct
 import Mathlib
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_ModularForm_HeckeOperator
@@ -9,12 +14,9 @@ import P2M.Sol.S_ModularForm_eisenstein_qCoeff_p_integral_dvd
 import Theorems.Thm_ModularForm_alSlash_alSlash
 import P2M.Sol.S_ModularForm_exists_gamma0_qExpansion_eq_of_levelOne
 import Theorems.Thm_CuspForm_qCoeff_heckeULinH_eq_qCoeff_mul
-import Theorems.Thm_CuspForm_stableU
 import Theorems.Thm_CuspForm_stableD
 import Theorems.Thm_CuspForm_exists_GammaH_coe_eq_alSlash
 import Theorems.Thm_CuspForm_exists_GammaH_coe_eq_add_smul_heckeU_alSlash_diamondLinH
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
-import P2M.Util
 namespace P2MW.S_CuspForm_exists_forall_weight_add_mul_qCoeff_congr_gammaH_level_div_of_alSlash_diamondLinH_p_integral
 
 set_option autoImplicit false

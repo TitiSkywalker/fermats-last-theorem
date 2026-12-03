@@ -4,10 +4,8 @@ import Definitions.Def_LocalNewvector_AdelicSpanCarrier
 import Definitions.Def_AutomorphicForm_FnTwist
 import Definitions.Def_HeckeCharacter_FiniteOrder
 import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Definitions.Def_AdelicDock_LocalEmbedding
 import Definitions.Def_CohCarrier_Level
 import Definitions.Def_ModularCurve_PeriodMap
-import Mathlib.NumberTheory.Padics.RingHoms
 import P2M.Util
 import P2M.Sol.S_CuspForm_IsNormalizedEigenform_exists_H1_diamondRaw_eq_smul_heckeT_eq_smul_of_mem_fixedSubmodule_fnTwist
 attribute [-instance] HeckeEis.instFiniteIndexHeckeUpper

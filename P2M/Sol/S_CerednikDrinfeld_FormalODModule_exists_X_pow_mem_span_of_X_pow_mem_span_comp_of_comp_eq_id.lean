@@ -1,8 +1,8 @@
+import Mathlib.Order.Category.Semilat
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 import P2M.Sol.S_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_exists_X_pow_mem_span_of_X_pow_mem_span_comp_of_comp_eq_id
 
 set_option autoImplicit false

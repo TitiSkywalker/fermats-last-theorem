@@ -1,8 +1,20 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.CharP.Pi
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.Data.FinEnum
+import Mathlib.Data.Int.Star
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.ModelTheory.Basic
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
 import Definitions.Def_ModularForm_AtkinLehnerDatum
 import Theorems.Thm_CuspForm_stableU
-import P2M.Util
 namespace P2MW.S_CuspForm_alSlash_coe_heckeULinH_eq_coe_heckeULinH
 attribute [-instance] WeierstrassCurve.Affine.Point.instFinite
 

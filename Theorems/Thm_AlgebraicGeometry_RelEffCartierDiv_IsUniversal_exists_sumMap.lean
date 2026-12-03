@@ -1,6 +1,4 @@
 import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import Mathlib.AlgebraicGeometry.Morphisms.Separated
-import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
 import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSum
 import Definitions.Def_AlgebraicGeometry_RelEffCartierDivFunctor
 import P2M.Util

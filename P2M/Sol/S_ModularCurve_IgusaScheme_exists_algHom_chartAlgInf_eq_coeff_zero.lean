@@ -1,10 +1,7 @@
 import Definitions.Def_ModularCurve_IgusaScheme
+import Mathlib.Data.Finsupp.MonomialOrder
 import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
 import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
-import Mathlib.RingTheory.LaurentSeries
-import Mathlib.RingTheory.PowerSeries.Inverse
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import P2M.Util
 namespace P2MW.S_ModularCurve_IgusaScheme_exists_algHom_chartAlgInf_eq_coeff_zero
 
 set_option autoImplicit false

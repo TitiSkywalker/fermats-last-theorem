@@ -1,10 +1,13 @@
 import Definitions.Def_CohCarrier_Level
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Data.Seq.Defs
 import Definitions.Def_ModularCurve_PeriodOf
-import Definitions.Def_ModularForm_HeckeOperator
 import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitiveOf
 import Theorems.Thm_ModularCurve_periodOf_apply_eq_sub_of_hasEquivariantPrimitiveOf
 import Theorems.Thm_ModularCurve_periodMapOf_apply_eq_periodOf
-import P2M.Util
 namespace P2MW.S_ModularCurve_periodMapOf_gammaH_eq_diamondRaw_of_coe_eq_slash
 
 set_option autoImplicit false

@@ -1,5 +1,7 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Combinatorics.Quiver.ReflQuiver
 import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousH1
+import Definitions.Def_GroupCohomology_ContinuousH2
 
 set_option autoImplicit false
 

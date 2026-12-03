@@ -1,3 +1,5 @@
+import Mathlib.CategoryTheory.Functor.Functorial
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
 import Mathlib
 import Definitions.Def_GroupCohomology_ContinuousH2
 import Definitions.Def_GroupCohomology_LevelSubgroup
@@ -5,7 +7,6 @@ import Definitions.Def_GroupCohomology_ContinuousH2Map
 import Definitions.Def_GroupCohomology_ContinuousH1
 import P2M.Sol.S_groupCohomology_coind_cocycles1_mem_coboundaries1_of_eval_one_mem_coboundaries1
 import Theorems.Thm_groupCohomology_exists_coind_cocycles1_isLevelConstant1_eval_one_eq
-import P2M.Util
 namespace P2MW.S_groupCohomology_nonempty_continuousH1_coind_linearEquiv_continuousH1
 
 set_option autoImplicit false

@@ -1,8 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
 import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroSchemeV2
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_pullbackUnitIso_hom_app_pullbackLocalSection_toUnitSection_monoidalV2
 
 set_option autoImplicit false

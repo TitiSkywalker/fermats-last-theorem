@@ -1,11 +1,13 @@
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.Topology.ContinuousMap.CompactlySupported
+import Mathlib.Topology.Hom.Open
+import Mathlib.Topology.Order.Hom.Esakia
 import Mathlib
 import Definitions.Def_AlgebraicCurve_Pic0Congr
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Definitions.Def_AlgebraicCurve_DifferentialPushPull
 import Definitions.Def_ModularCurve_QExpansionDiff
 import Theorems.Thm_ModularCurve_eq_qExpansionDiffAlong_of_isQExpansionDiffAlong
 import Theorems.Thm_ModularCurve_isQExpansionDiffAlong_qExpansionDiffAlong
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_addMonoidHom_torsion_recipe_qExpansionDiffAlong_congr_eq
 
 set_option autoImplicit false

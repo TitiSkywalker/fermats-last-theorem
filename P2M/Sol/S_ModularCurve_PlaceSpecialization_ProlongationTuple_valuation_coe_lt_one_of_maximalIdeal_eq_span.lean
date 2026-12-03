@@ -1,6 +1,7 @@
 import Mathlib
-import Definitions.Def_ModularCurve_NodeDepth
-import P2M.Util
+import Definitions.Def_ModularCurve_NodeLocalizedPlaces
+import Definitions.Def_ModularCurve_NodeDescent
+import Definitions.Def_ModularCurve_ProlongationTuple
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_valuation_coe_lt_one_of_maximalIdeal_eq_span
 
 set_option autoImplicit false

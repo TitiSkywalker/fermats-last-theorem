@@ -1,3 +1,4 @@
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import Definitions.Def_PDivisibleGroup_Basic
 import Definitions.Def_PDivisibleGroup_Points

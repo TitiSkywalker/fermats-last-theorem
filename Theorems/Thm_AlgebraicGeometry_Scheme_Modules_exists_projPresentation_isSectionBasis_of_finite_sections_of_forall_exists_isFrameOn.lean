@@ -1,6 +1,5 @@
 import Definitions.Def_AlgebraicGeometry_FramedPolarisedAbelianScheme
 import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_exists_projPresentation_isSectionBasis_of_finite_sections_of_forall_exists_isFrameOn
 
 set_option autoImplicit false

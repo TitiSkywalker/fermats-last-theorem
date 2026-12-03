@@ -1,7 +1,7 @@
+import Mathlib.AlgebraicGeometry.Scheme
 import Mathlib
 import P2M.Sol.S_AdicCompletion_exists_linearMap_forall_val_apply_eq_mk_apply
 import P2M.Sol.S_AdicCompletion_bijective_of_forall_val_apply_eq_mk_apply
-import P2M.Util
 
 namespace P2MW.S_Module_Finite_existsUnique_forall_mkQ_comp_eq_of_forall_factor_comp_eq
 

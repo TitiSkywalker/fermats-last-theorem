@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_GoodReductionJacobian_BareDeformation
 import Definitions.Def_GoodReductionJacobian_IsRegluingBy
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
 import P2M.Util
 import P2M.Sol.S_GoodReductionJacobian_BareDeformation_exists_isRegluingBy_of_bareDeformation_bare
 

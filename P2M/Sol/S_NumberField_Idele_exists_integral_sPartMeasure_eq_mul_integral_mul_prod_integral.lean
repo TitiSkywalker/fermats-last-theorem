@@ -3,6 +3,7 @@ import Definitions.Def_M4aHerbrand_SIdeleClassGroup
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.MeasureTheory.Integral.Pi
 import P2M.Util
+import Lean
 namespace P2MW.S_NumberField_Idele_exists_integral_sPartMeasure_eq_mul_integral_mul_prod_integral
 
 set_option autoImplicit false

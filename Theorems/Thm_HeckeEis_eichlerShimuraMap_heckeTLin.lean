@@ -4,7 +4,6 @@ import Definitions.Def_Gamma0HeckeOperatorHom
 import Definitions.Def_Gamma0CoeffCohomology
 import Definitions.Def_HeckeEis_EichlerIntegral
 import Definitions.Def_ModularForm_HeckeOperatorForms
-import P2M.Util
 import P2M.Sol.S_HeckeEis_eichlerShimuraMap_heckeTLin
 
 set_option autoImplicit false

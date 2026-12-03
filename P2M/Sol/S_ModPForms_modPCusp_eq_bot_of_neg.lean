@@ -1,7 +1,13 @@
+import Mathlib.Algebra.Category.Ring.FilteredColimits
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
+import Mathlib.NumberTheory.ModularForms.NormTrace
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RingTheory.Bialgebra.Equiv
 import Mathlib
 import Definitions.Def_CuspForm_ModPForms
 import Theorems.Thm_CuspForm_qCoeffLinear_apply
-import P2M.Util
 namespace P2MW.S_ModPForms_modPCusp_eq_bot_of_neg
 
 set_option autoImplicit false

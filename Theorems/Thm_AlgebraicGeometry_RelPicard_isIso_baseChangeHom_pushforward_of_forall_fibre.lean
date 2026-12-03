@@ -8,7 +8,6 @@ import Definitions.Def_AlgebraicGeometry_RelPicardThetaBundle
 import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
 import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
 import Definitions.Def_AlgebraicGeometry_ModulesBaseChangeHom
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_RelPicard_isIso_baseChangeHom_pushforward_of_forall_fibre
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app TwoChartCech.Mumford.dK_apply TwoChartCech.Mumford.ι0_apply TwoChartCech.Mumford.ι1_apply TwoChartCech.KerCoprod.dK_apply TwoChartCech.KerCoprod.ι1_apply TwoChartCech.KerCoprod.ι0_apply
 

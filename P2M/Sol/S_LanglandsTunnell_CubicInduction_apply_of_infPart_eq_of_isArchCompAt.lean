@@ -9,6 +9,7 @@ import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
 import Definitions.Def_LanglandsTunnell_HeckeTate
 import Definitions.Def_NumberField_StandardGlobalAddCharRat
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_apply_of_infPart_eq_of_isArchCompAt
 
 set_option autoImplicit false

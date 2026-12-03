@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronTorsionSheafV4
-import Definitions.Def_GaloisRep_Flat
 
 namespace ModularCurve
 

@@ -1,4 +1,5 @@
 import Definitions.Def_AlgebraicGeometry_ThetaGroupAction
+import Mathlib.Algebra.Category.Semigrp.Basic
 import Definitions.Def_AlgebraicGeometry_ThetaGroup
 
 set_option autoImplicit false

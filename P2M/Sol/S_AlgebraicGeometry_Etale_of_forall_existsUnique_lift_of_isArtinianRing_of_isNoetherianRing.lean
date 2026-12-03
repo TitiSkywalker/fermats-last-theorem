@@ -1,7 +1,7 @@
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_Smooth_of_forall_exists_lift_of_isArtinianRing_of_isNoetherianRing
 import P2M.Sol.S_AlgebraicGeometry_formallyUnramified_of_forall_lift_unique_of_isArtinianRing
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Etale_of_forall_existsUnique_lift_of_isArtinianRing_of_isNoetherianRing
 

@@ -1,6 +1,5 @@
 import Mathlib
 import P2M.Sol.S_ZMod_prime_dvd_eq_three_or_mod_three_eq_one_of_sq_add_self_add_one_eq_zero
-import P2M.Util
 namespace P2MW.S_ZMod_not_exists_sq_add_self_add_one_eq_zero_of_not_three_dvd_of_exists_prime_dvd_mod_three_ne_one
 
 set_option autoImplicit false

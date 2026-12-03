@@ -1,7 +1,19 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.Ring.FilteredColimits
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.CategoryTheory.Category.Quiv
+import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.CategoryTheory.Preadditive.CommGrp_
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.GroupTheory.Nilpotent
+import Mathlib.RepresentationTheory.Coinduced
+import Mathlib.RepresentationTheory.Continuous.TopRep
 import Mathlib
 import Definitions.Def_GroupCohomology_Selmer
 import P2M.Sol.S_LinearMap_exact_dualMap_of_exact
-import P2M.Util
 namespace P2MW.S_Rep_exists_dualTwist_shortExact
 
 set_option autoImplicit false

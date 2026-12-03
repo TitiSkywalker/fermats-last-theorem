@@ -1,10 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
 import Definitions.Def_ModularCurve_ModularUnit
-import Definitions.Def_ModularCurve_CuspidalClass
-import P2M.Util
 import P2M.Sol.S_ModularCurve_PlaceSpecialization_ProlongationTuple_ord_residues_nonneg_of_forall_reduceFst_eq_ord_nonneg
 set_option Elab.async false
 set_option autoImplicit false

@@ -1,9 +1,16 @@
+import Mathlib.Algebra.GroupWithZero.Action.ConjAct
+import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
+import Mathlib.Analysis.LocallyConvex.WeakOperatorTopology
+import Mathlib.Analysis.Normed.Field.Instances
+import Mathlib.CategoryTheory.Galois.IsFundamentalgroup
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.NumberTheory.ModularForms.Bounds
+import Mathlib.Topology.UniformSpace.Uniformizable
 import Mathlib
 import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
 import P2M.Sol.S_Complex_integral_modularFundamentalDomain_eq_boundary_of_hasFDerivAt
 import P2M.Sol.S_ModularCurve_gammaFundamentalSet_boundary_sidePairing_of_slash_eq_add
 import Theorems.Thm_FLT_Gamma0FundamentalSet_integral_gammaFundamentalSet_eq_finsum_integral_fd
-import P2M.Util
 namespace P2MW.S_ModularCurve_integral_dbar_mul_cuspForm_gammaFundamentalSet_eq_sidePairing
 
 set_option linter.unusedSectionVars false

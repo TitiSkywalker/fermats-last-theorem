@@ -1,9 +1,6 @@
 import Definitions.Def_ModularCurve_X0
 import Definitions.Def_ModularCurve_PhiGen
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import Mathlib.Tactic.Linarith
 import P2M.Util
 namespace P2MW.S_ModularCurve_PhiGen_phiProd_conj_coeff_zero_lead
 

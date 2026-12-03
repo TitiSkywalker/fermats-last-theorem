@@ -4,7 +4,6 @@ import Definitions.Def_Dieudonne_ModpRealization
 import Definitions.Def_Dieudonne_WittVectorHom
 import Definitions.Def_Dieudonne_WittHomColimit
 import Theorems.Thm_Deformation_mem_wittHom_one_iff_coeff_mem_primitives
-import P2M.Util
 namespace P2MW.S_Deformation_DieudonneModule_nonempty_ker_verschiebung_addEquiv_primitives
 
 set_option autoImplicit false

@@ -1,3 +1,6 @@
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.PiTensorProduct
 import Mathlib
 import Definitions.Def_CuspForm_ModPForms
 import Definitions.Def_PowerSeries_FormalHeckeOperators
@@ -8,7 +11,6 @@ import Theorems.Thm_ModPForms_heckeV_mem_modPMod_mul
 import Theorems.Thm_ModPForms_modPMod_le_modPMod_of_dvd
 import Theorems.Thm_ModPForms_mul_mem_modPMod_add
 import P2M.Sol.S_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
-import P2M.Util
 namespace P2MW.S_ModPForms_thetaPS_add_smul_mul_mem_modPMod_add_two
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL FreyPackage.ModMCarrier.coe_rescaleLin_apply ModularForm.AtkinLehnerDatum.mk.injEq ModularForm.AtkinLehnerDatum.alGL_coe ModularForm.AtkinLehnerDatum.mk.sizeOf_spec ModularForm.AtkinLehnerDatum.sqUnitSL_coe ModularForm.AtkinLehnerDatum.det_sqUnit ModularForm.AtkinLehnerDatum.det_mat
 

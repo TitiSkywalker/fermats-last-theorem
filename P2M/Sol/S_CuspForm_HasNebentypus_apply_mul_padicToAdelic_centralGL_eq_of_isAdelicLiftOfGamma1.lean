@@ -1,9 +1,13 @@
 import Definitions.Def_CuspForm_AdelicLiftGamma1
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Data.Int.Star
+import Mathlib.Data.Rat.Star
+import Mathlib.Data.Seq.Defs
+import Mathlib.LinearAlgebra.SymplecticGroup
 import Definitions.Def_CuspForm_PrimitiveFormGamma1
 import Definitions.Def_LocalNewvector_ConductorDatum
-import Definitions.Def_AdelicDock_LocalEmbedding
 import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
-import P2M.Util
 namespace P2MW.S_CuspForm_HasNebentypus_apply_mul_padicToAdelic_centralGL_eq_of_isAdelicLiftOfGamma1
 
 set_option autoImplicit false

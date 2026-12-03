@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_ComponentGroupKirchhoff
 import Definitions.Def_ModularCurve_ModularUnit
-import P2M.Util
 import P2M.Sol.S_ModularCurve_natCard_componentGroup_eq_eisensteinNumerator
 
 open ModularCurve Finset

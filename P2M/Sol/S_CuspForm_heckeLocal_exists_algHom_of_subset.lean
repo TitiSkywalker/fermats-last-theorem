@@ -1,7 +1,6 @@
 import Definitions.Def_CuspForm_HeckeLocal
 import Theorems.Thm_CuspForm_heckeLocal_exists_factor_algHom
 import Theorems.Thm_CuspForm_heckeLocal_residue_pi
-import P2M.Util
 namespace P2MW.S_CuspForm_heckeLocal_exists_algHom_of_subset
 
 set_option autoImplicit false

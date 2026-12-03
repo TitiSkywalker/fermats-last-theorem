@@ -2,10 +2,6 @@ import Definitions.Def_ModularCurve_TateFormal
 import Definitions.Def_ModularCurve_PhiGen
 import Definitions.Def_WeierstrassCurve_Velu
 import Definitions.Def_ModularCurve_TateSlots
-import Mathlib.RingTheory.MvPowerSeries.Substitution
-import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
-import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import P2M.Util
 namespace P2MW.S_ModularCurve_veluQuotient_nonToricSlotSet
 

@@ -1,6 +1,7 @@
 import Definitions.Def_FLTPrelim_Ramification
 import Theorems.Thm_AlgebraicClosure_subgroup_eq_top_of_inertiaSubgroupIn_le
-import P2M.Util
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
 namespace P2MW.S_AlgebraicClosure_monoidHom_eq_one_of_inertiaSubgroupIn_le_ker
 
 theorem solution {Γ : Type*} [Group Γ]

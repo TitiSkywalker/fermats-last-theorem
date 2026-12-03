@@ -1,10 +1,6 @@
 import Definitions.Def_CuspForm_ModPForms
 import Theorems.Thm_ModularForm_exists_gamma0_qCoeff_intCast_and_dvd_sub_one_of_five_le
 import P2M.Sol.S_ModularForm_exists_gamma0_coe_eq_serreDerivative
-import Mathlib.NumberTheory.ModularForms.Derivative
-import Mathlib.Analysis.Complex.TaylorSeries
-import Mathlib.Analysis.Calculus.Deriv.Shift
-import P2M.Util
 namespace P2MW.S_ModPForms_thetaPS_mem_modPMod_add_of_mem
 set_option autoImplicit false
 

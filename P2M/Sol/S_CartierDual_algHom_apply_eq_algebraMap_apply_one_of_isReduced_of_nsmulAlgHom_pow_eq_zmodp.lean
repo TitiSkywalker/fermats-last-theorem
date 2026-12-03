@@ -1,11 +1,9 @@
+import Mathlib.RepresentationTheory.Continuous.TopRep
 import Mathlib
 import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualMap
-import Definitions.Def_HopfAlgebra_CartierDualInstances
 import Definitions.Def_PDivisibleGroup_Basic
 
 import Theorems.Thm_PDivisibleGroup_Hopf_exists_verschiebung_algHom_zmodp
-import P2M.Util
 namespace P2MW.S_CartierDual_algHom_apply_eq_algebraMap_apply_one_of_isReduced_of_nsmulAlgHom_pow_eq_zmodp
 
 set_option autoImplicit false

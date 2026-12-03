@@ -1,3 +1,5 @@
+import Mathlib.ModelTheory.Graph
+import Mathlib.RingTheory.HopfAlgebra.Quotient
 import Mathlib
 import Definitions.Def_HopfAlgebra_HopfKerHopf
 

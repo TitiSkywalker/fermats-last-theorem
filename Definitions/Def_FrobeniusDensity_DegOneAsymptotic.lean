@@ -2,7 +2,6 @@ import Definitions.Def_TaylorWiles_Primes
 import Mathlib.Analysis.Asymptotics.Defs
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.FieldTheory.Fixed
 
 set_option autoImplicit false
 

@@ -1,7 +1,5 @@
 import Mathlib.RingTheory.PrincipalIdealDomain
 import Mathlib.RingTheory.Int.Basic
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.Algebra.Module.Submodule.Ker
 import Mathlib.Algebra.Module.Rat
 import Definitions.Def_GaloisRep_Flat
 import P2M.Util

@@ -1,9 +1,17 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Homology.HomotopyCategory.Plus
+import Mathlib.AlgebraicGeometry.Sites.AffineEtale
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.CategoryTheory.Sites.Descent.DescentDataPrime
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.RingTheory.WittVector.Isocrystal
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import Definitions.Def_PresheafOfModules_InternalHom
 import Definitions.Def_SheafOfModules_MonoidalV2
 import Definitions.Def_AlgebraicGeometry_ModulesTensorPowV2
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
-import P2M.Util
+import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+import Definitions.Def_AlgebraicGeometry_ModulesTensorPow
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsFrameOn_tensorSections_monoidalV2
 
 set_option autoImplicit false

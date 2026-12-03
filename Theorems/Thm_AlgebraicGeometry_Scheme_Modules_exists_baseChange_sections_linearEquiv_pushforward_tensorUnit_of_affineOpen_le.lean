@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_SheafOfModules_Monoidal
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_exists_baseChange_sections_linearEquiv_pushforward_tensorUnit_of_affineOpen_le
 
 set_option autoImplicit false

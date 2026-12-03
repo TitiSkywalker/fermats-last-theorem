@@ -1,15 +1,27 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Analysis.InnerProductSpace.NormDet
+import Mathlib.Analysis.Quaternion
+import Mathlib.MeasureTheory.Category.MeasCat
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.PolarCoord
+import Mathlib.NumberTheory.NumberField.Completion.Ramification
+import Mathlib.NumberTheory.NumberField.DirichletDensity
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.RingTheory.WittVector.Isocrystal
+import Mathlib.Topology.Category.LightProfinite.Basic
+import Mathlib.Topology.Category.TopCat.Monoidal
 import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
 import Definitions.Def_NumberField_PrincipalLevel
+import Definitions.Def_Deformations_ContinuousSMulDiscrete
 import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
 import P2M.Sol.S_NumberField_InfiniteAdeleRing_exists_isHaarMeasure_lintegral_eq_setLIntegral_inv_abs_norm_mixedSpace
 import Theorems.Thm_AutomorphicForm_continuous_archFlowAt_and_continuous_archFlowAtComplex
 import P2M.Sol.S_MeasureTheory_exists_isOpen_injOn_forall_mul_lintegral_comp_le_lintegral_image_of_det_fderiv_ne_zero
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_exists_isHaarMeasure_lintegral_comp_glArch_flowChart_mul_le
 
 set_option autoImplicit false

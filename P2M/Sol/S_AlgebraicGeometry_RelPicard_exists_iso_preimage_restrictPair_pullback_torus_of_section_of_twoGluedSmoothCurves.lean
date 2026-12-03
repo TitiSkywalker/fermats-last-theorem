@@ -1,3 +1,5 @@
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
+import Mathlib.CategoryTheory.Monoidal.Cartesian.Normal
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
@@ -7,7 +9,6 @@ import Definitions.Def_AlgebraicGeometry_RelPicardPullback
 import Definitions.Def_AlgebraicGeometry_ModulesRigidify
 import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
 import Definitions.Def_AlgebraicGeometry_SplitTorusMu
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_RelPicard_exists_iso_preimage_restrictPair_pullback_torus_of_section_of_twoGluedSmoothCurves
 set_option autoImplicit false
 

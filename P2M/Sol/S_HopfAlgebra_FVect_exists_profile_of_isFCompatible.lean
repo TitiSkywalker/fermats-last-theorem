@@ -2,12 +2,10 @@ import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib.RingTheory.Bialgebra.Hom
 import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.LinearAlgebra.Dimension.Free
 import Mathlib.RingTheory.IntegralDomain
 import Mathlib.Data.Nat.Digits.Defs
-import Mathlib.Data.Fintype.Units
-import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 import P2M.Util
+import Mathlib.Data.Fintype.Order
 
 namespace P2MW.S_HopfAlgebra_FVect_exists_profile_of_isFCompatible
 

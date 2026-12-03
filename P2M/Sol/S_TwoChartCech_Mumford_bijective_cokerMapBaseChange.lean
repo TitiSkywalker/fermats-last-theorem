@@ -1,8 +1,7 @@
 import Definitions.Def_AlgebraicGeometry_MumfordTruncation
 import Definitions.Def_AlgebraicGeometry_TwoChartCech
-import Mathlib.RingTheory.Flat.Basic
+import Lean.Elab.Declaration
 import Mathlib.LinearAlgebra.TensorProduct.Prod
-import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 import P2M.Util
 namespace P2MW.S_TwoChartCech_Mumford_bijective_cokerMapBaseChange
 

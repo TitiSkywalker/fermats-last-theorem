@@ -1,7 +1,15 @@
 import Definitions.Def_ModularCurve_X1
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
 
 import Theorems.Thm_ModularCurve_pow_char_eq_qExpand_of_coeff_fixed
-import P2M.Util
 namespace P2MW.S_ModularCurve_qExpand_mem_qExpFunctionFieldC_of_charP
 
 set_option autoImplicit false

@@ -1,3 +1,4 @@
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_TwoChartCechLaurentChart
 import P2M.Util

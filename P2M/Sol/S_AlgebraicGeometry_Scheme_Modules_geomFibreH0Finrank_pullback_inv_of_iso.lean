@@ -1,7 +1,7 @@
+import Mathlib.CategoryTheory.Sites.Descent.DescentDataPrime
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_geomFibreH0Finrank_eq_of_isPullback
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_geomFibreH0Finrank_pullback_inv_of_iso
 
 set_option autoImplicit false

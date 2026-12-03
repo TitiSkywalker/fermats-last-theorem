@@ -1,3 +1,29 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.Normed.Field.Instances
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.CategoryTheory.Action.Continuous
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.Data.FinEnum
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.AdicCompletion.Topology
+import Mathlib.RingTheory.IdealFilter.Topology
+import Mathlib.RingTheory.MvPowerSeries.Rename
+import Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
+import Mathlib.Topology.Category.Compactum
+import Mathlib.Topology.Category.TopCommRingCat
+import Mathlib.Topology.EMetricSpace.Paracompact
+import Mathlib.Topology.ExtremallyDisconnected
+import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
+import Mathlib.Topology.Order.Priestley
+import Mathlib.Topology.Order.ScottTopology
+import Mathlib.Topology.Separation.AlexandrovDiscrete
+import Mathlib.Topology.Separation.Lemmas
+import Mathlib.Topology.Separation.LinearUpperLowerSetTopology
+import Mathlib.Topology.UniformSpace.Uniformizable
 import Mathlib
 import Definitions.Def_FormalGroup_NSeries
 import Definitions.Def_FormalGroup_DrinfeldBasis
@@ -5,7 +31,6 @@ import Definitions.Def_FormalGroup_PointTransport
 import P2M.Sol.S_MvPowerSeries_exists_C_add_sum_X_sub_C_mul_of_mem_radical_of_isAdicComplete
 import Theorems.Thm_FormalGroup_LawIso_exists_symm_subst_eq_X
 import Theorems.Thm_FormalGroup_LawHom_subst_nthSeries_series_eq
-import P2M.Util
 namespace P2MW.S_FormalGroup_IsDrinfeldBasisAdic_map_iso
 
 set_option autoImplicit false

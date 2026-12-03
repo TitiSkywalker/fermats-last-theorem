@@ -1,8 +1,18 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.ModelTheory.Graph
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
 import Theorems.Thm_Rep_nonempty_tate_addEquiv_elementwise
 import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import P2M.Util
 namespace P2MW.S_M4aHerbrand_nonempty_tate_addEquiv_ideleClass
 
 set_option autoImplicit false

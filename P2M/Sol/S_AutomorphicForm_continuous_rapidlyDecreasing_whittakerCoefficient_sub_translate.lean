@@ -1,6 +1,7 @@
 import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
 import Definitions.Def_AutomorphicForm_WhittakerCoefficient
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_continuous_rapidlyDecreasing_whittakerCoefficient_sub_translate
 
 set_option autoImplicit false

@@ -1,6 +1,5 @@
 import Definitions.Def_AlgebraicCurve_DivisorPushPull
 import Theorems.Thm_AlgebraicCurve_Divisor_pushforward_pullback_of_finite
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_Pic0_pushforwardHom_pullbackHom
 
 p2m_open "AlgebraicCurve P2MW.S_AlgebraicCurve_Pic0_pushforwardHom_pullbackHom.AlgebraicCurve"

@@ -1,13 +1,17 @@
 import Mathlib.Algebra.Polynomial.Taylor
-import Mathlib.Algebra.Polynomial.HasseDeriv
-import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.Algebra.Polynomial.Degree.Lemmas
-import Mathlib.Algebra.Polynomial.BigOperators
 import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Algebra.Polynomial.Eval.Degree
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
+import Mathlib.Algebra.Lie.Basic
+import Mathlib.Data.Matrix.Mul
+import Mathlib.Data.SetLike.Fintype
+import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Lean.Elab.Tactic.Omega
+import Lean.Meta.Tactic.NormCast
+import Mathlib.Algebra.Module.Rat
+import Mathlib.Data.Matrix.Diagonal
 import P2M.Util
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.SimpUtil
+import Mathlib.Data.Fintype.Order
 
 namespace P2MW.S_Polynomial_exists_approximants_at_infty
 

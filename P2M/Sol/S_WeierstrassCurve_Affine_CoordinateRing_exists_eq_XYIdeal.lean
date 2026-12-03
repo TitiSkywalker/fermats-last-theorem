@@ -1,6 +1,4 @@
 import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.RingTheory.Jacobson.Ring
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 import P2M.Util
 namespace P2MW.S_WeierstrassCurve_Affine_CoordinateRing_exists_eq_XYIdeal
 

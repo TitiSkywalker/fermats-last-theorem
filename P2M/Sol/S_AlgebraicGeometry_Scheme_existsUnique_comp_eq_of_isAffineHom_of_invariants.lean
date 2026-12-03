@@ -1,6 +1,5 @@
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_Scheme_exists_quotient_of_finite_of_forall_exists_isAffineOpen_invariant
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Scheme_existsUnique_comp_eq_of_isAffineHom_of_invariants
 

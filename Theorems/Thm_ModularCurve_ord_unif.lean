@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_SSCarrier
-import P2M.Util
 import P2M.Sol.S_ModularCurve_ord_unif
 
 set_option autoImplicit false

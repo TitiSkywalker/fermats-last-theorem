@@ -13,6 +13,7 @@ import Mathlib.Topology.Instances.Discrete
 import Mathlib.Algebra.Module.CharacterModule
 import Mathlib.Analysis.Real.Pi.Bounds
 import P2M.Util
+import Lean
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_Converse_exists_isJLTwist

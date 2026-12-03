@@ -2,6 +2,7 @@ import Definitions.Def_AutomorphicForm_TwistedOrbital
 import Mathlib.MeasureTheory.Group.Measure
 import Mathlib.Topology.Algebra.Group.Basic
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_isInvInvariant_of_coupled_of_isInvInvariant
 
 set_option autoImplicit false

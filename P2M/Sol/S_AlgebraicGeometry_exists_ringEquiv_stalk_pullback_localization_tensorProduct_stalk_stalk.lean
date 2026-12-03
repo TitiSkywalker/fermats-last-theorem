@@ -1,6 +1,9 @@
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.AlgebraicGeometry.PullbackCarrier
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_exists_ringEquiv_stalk_pullback_localization_tensorProduct_stalk_of_germ_snd
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_exists_ringEquiv_stalk_pullback_localization_tensorProduct_stalk_stalk
 

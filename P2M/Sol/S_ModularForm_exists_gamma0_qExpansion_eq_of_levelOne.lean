@@ -1,9 +1,28 @@
-import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import Mathlib.RingTheory.LaurentSeries
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.SpecialFunctions.Bernstein
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
+import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+import Mathlib.Data.List.ToFinsupp
+import Mathlib.Data.Nat.Factorial.DoubleFactorial
+import Mathlib.MeasureTheory.Integral.ExpDecay
+import Mathlib.NumberTheory.ArithmeticFunction.Moebius
+import Mathlib.NumberTheory.ModularForms.Basic
+import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
+import Mathlib.RingTheory.Polynomial.Bernstein
+import Mathlib.RingTheory.Spectrum.Prime.Basic
+import Mathlib.Topology.Algebra.NonUnitalStarAlgebra
+import Mathlib.Topology.Algebra.StarSubalgebra
+import Mathlib.Topology.ContinuousMap.Polynomial
+import Mathlib.Algebra.Category.Ring.Basic
+import Mathlib.NumberTheory.NumberField.Basic
+import Mathlib.RingTheory.FractionalIdeal.Basic
+import Mathlib.Algebra.Category.Grp.Basic
+import Mathlib.Algebra.CharZero.AddMonoidHom
+import Mathlib.RingTheory.DedekindDomain.IntegralClosure
+import Mathlib.RingTheory.Localization.Submodule
 import Theorems.Thm_ModularForm_exists_degeneracy_Gamma0
-import P2M.Util
 
 namespace P2MW.S_ModularForm_exists_gamma0_qExpansion_eq_of_levelOne
 

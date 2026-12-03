@@ -1,9 +1,17 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.Normed.Operator.Basic
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import Mathlib.Topology.Instances.Matrix
+import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+import Mathlib.Algebra.EuclideanDomain.Basic
+import Mathlib.Algebra.EuclideanDomain.Field
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.SetTheory.Ordinal.Arithmetic
+import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Algebra.EuclideanDomain.Defs
+import Mathlib.SetTheory.Ordinal.Basic
 import Mathlib.Analysis.ODE.Gronwall
 import P2M.Util
+import Mathlib.Data.Fintype.Order
+import Mathlib.Topology.Metrizable.CompletelyMetrizable
 
 namespace P2MW.S_RegularSingular_eq_zero_of_norm_le_mul_rpow_of_mul_lt
 

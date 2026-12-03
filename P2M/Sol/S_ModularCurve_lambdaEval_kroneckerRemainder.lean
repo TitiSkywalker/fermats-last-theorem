@@ -1,3 +1,6 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.AlgebraicGeometry.Properties
 import Mathlib
 import Definitions.Def_ModularCurve_LambdaNodeLocalized
 import Definitions.Def_ModularCurve_LambdaModularPolynomialData

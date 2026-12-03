@@ -1,6 +1,6 @@
 import Definitions.Def_CerednikDrinfeld_QMFineModuli
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_equiv_schemeHomOver_of_isPullback
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_WithFullLevel_forall_factorsThrough_imp_eq_one_imp_and_imp_of_isPullback
 
 set_option autoImplicit false

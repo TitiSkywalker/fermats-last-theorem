@@ -1,3 +1,5 @@
+import Mathlib.Data.Int.Star
+import Mathlib.RepresentationTheory.Coinduced
 import Mathlib
 import Definitions.Def_ExtEndgame_ProductionDatum
 import Theorems.Thm_IntermediateField_finiteDimensional_adjoin_padicEmbedding_image
@@ -8,7 +10,6 @@ import Theorems.Thm_groupCohomology_exists_level_ofChar_cycloChar_comp
 import Theorems.Thm_ExtCitation_exists_isFrobeniusAt_apply_primeLocalToGlobal
 import Theorems.Thm_ExtCitation_exists_tame_generator_at_level
 import Theorems.Thm_ExtCitation_exists_frobenius_pow_inv_mul_mem_inertia_sup_level
-import P2M.Util
 namespace P2MW.S_ExtCitation_tame_or_descent_of_isSimple
 attribute [-instance] instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete ExtCitation.levelSubgroup_normal ExtCitation.levelSubgroup_finiteIndex ExtCitation.inertiaPullback_normal
 

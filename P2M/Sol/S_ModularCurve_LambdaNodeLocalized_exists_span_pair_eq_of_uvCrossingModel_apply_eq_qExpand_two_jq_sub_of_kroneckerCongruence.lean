@@ -1,3 +1,8 @@
+import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.RingTheory.FormalGroup.Basic
+import Mathlib.RingTheory.PiTensorProduct
 import Mathlib
 import Definitions.Def_ModularCurve_LambdaNodeLocalized
 import Definitions.Def_ModularCurve_NodeDescent
@@ -11,7 +16,6 @@ import Theorems.Thm_ModularCurve_UVCrossingModel_isLocalRing_of_not_isUnit
 import Theorems.Thm_ValuationSubring_map_eq_zero_of_valuation_lt_one_of_charP
 import Theorems.Thm_ModularCurve_NodeLocalized_coeffSubring_eq_or_isDiscreteValuationRing
 import P2M.Sol.S_PowerSeries_quotient_span_X_sub_C_pow_of_irreducible
-import P2M.Util
 namespace P2MW.S_ModularCurve_LambdaNodeLocalized_exists_span_pair_eq_of_uvCrossingModel_apply_eq_qExpand_two_jq_sub_of_kroneckerCongruence
 
 set_option synthInstance.maxHeartbeats 1600000

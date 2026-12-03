@@ -1,8 +1,6 @@
 import Definitions.Def_CuspForm_PrimitiveFormGamma1
 import Definitions.Def_CuspForm_AdelicLiftGamma1
 import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
 import Definitions.Def_NumberField_AdelicTraceProducer
 import P2M.Util
 import P2M.Sol.S_CuspForm_IsAdelicLiftOfGamma1_contDiff_two_unipotentGL2_ratArchLine_mul

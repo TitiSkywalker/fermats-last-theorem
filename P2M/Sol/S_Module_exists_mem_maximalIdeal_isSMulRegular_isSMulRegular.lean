@@ -1,7 +1,6 @@
 import Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
 import Mathlib.RingTheory.Regular.IsSMulRegular
 import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-import Mathlib.RingTheory.Ideal.Prime
 import P2M.Util
 
 namespace P2MW.S_Module_exists_mem_maximalIdeal_isSMulRegular_isSMulRegular

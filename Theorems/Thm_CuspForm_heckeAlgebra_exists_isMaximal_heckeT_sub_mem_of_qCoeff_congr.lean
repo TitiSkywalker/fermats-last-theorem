@@ -1,5 +1,4 @@
 import Definitions.Def_CuspForm_HeckeAlgebra
-import P2M.Util
 import P2M.Sol.S_CuspForm_heckeAlgebra_exists_isMaximal_heckeT_sub_mem_of_qCoeff_congr
 set_option autoImplicit false
 open CuspForm ModularFormClass

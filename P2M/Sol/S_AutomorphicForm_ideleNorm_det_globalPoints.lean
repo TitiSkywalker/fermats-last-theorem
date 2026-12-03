@@ -1,6 +1,7 @@
 import Definitions.Def_AutomorphicForm_AdelicLsXi
 import Definitions.Def_NumberField_TateGlobalZeta
 import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
+import Lean
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_ideleNorm_det_globalPoints
 

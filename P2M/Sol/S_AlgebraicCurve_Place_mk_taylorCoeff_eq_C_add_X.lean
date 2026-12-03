@@ -1,10 +1,12 @@
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.RingTheory.PowerSeries.Basic
 import Mathlib
 import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
 import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
 import Definitions.Def_AlgebraicCurve_Repartitions
 import Theorems.Thm_AlgebraicCurve_Place_taylorCoeff_succ_eq_taylorCoeff_taylorRem_one
 import Theorems.Thm_AlgebraicCurve_Place_taylorCoeff_algebraMap
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_Place_mk_taylorCoeff_eq_C_add_X
 
 set_option autoImplicit false

@@ -3,10 +3,6 @@ import Definitions.Def_CohCarrier_Lower
 import Theorems.Thm_CohCarrier_jDeg_comp_iDegP_self
 import Theorems.Thm_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeT
 import Theorems.Thm_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeTlower
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
-import Mathlib.Algebra.BigOperators.Fin
-import P2M.Util
 namespace P2MW.S_IharaTower_exists_degeneracyDescent_iDegL_jDegL_two
 
 set_option autoImplicit false

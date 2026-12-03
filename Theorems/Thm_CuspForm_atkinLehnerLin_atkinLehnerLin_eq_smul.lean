@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_CuspForm_AtkinLehnerOperator
-import P2M.Util
 import P2M.Sol.S_CuspForm_atkinLehnerLin_atkinLehnerLin_eq_smul
 
 theorem CuspForm.atkinLehnerLin_atkinLehnerLin_eq_smul {M q : ℕ} [NeZero M]

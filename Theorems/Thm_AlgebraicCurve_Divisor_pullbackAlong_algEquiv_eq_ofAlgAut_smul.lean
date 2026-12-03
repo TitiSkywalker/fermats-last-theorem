@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
 import P2M.Util
 import P2M.Sol.S_AlgebraicCurve_Divisor_pullbackAlong_algEquiv_eq_ofAlgAut_smul
 

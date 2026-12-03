@@ -8,7 +8,9 @@ import Definitions.Def_AdelicDock_LocalEmbedding
 
 import Definitions.Def_AutomorphicForm_LocalOrbitalBase
 import Definitions.Def_LocalLanglands_HeckeCosetLocal
+import Definitions.Def_LocalLanglands_CartanDecomposition
 import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
+import Lean
 import P2M.Util
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_finWhittaker_unipotent_levelOne_hecke_centre_of_isIsotypicCuspFormAt

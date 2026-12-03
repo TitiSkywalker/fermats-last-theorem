@@ -1,3 +1,6 @@
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 import P2M.Util

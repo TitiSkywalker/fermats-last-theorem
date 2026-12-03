@@ -2,11 +2,6 @@ import Mathlib
 import Definitions.Def_TateCurve_XMultDistinctRouteB
 import Definitions.Def_TateCurve_KeystoneVocab
 import Theorems.Thm_TateCurve_ks17_A_exports
-import Theorems.Thm_TateCurve_pointX_inv
-import Theorems.Thm_TateCurve_pointX_zpow_mul
-import Theorems.Thm_TateCurve_pointY_inv
-import Theorems.Thm_TateCurve_pointY_zpow_mul
-import P2M.Util
 namespace P2MW.S_TateCurve_ks17_D2_exports
 
 set_option linter.unusedSectionVars false

@@ -1,7 +1,8 @@
+import Mathlib.Topology.Category.Compactum
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_DRModelPackage
 import Theorems.Thm_AlgebraicGeometry_GeometricallyReduced_of_isReduced_of_perfectField
-import P2M.Util
 namespace P2MW.S_ModularCurve_DRModelPackage_isOpenImmersion_restrict_compInf_compl_range_compZero
 
 set_option autoImplicit false

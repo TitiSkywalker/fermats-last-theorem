@@ -3,7 +3,6 @@ import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
 import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
 import Definitions.Def_SheafOfModules_Monoidal
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_RelPicard_finrank_H0_unit_fibreAt_eq_one_of_bijective_algebraMap
 
 set_option autoImplicit false

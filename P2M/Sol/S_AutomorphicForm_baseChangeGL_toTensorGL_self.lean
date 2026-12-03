@@ -1,5 +1,6 @@
 import Definitions.Def_AutomorphicForm_BaseChangePlaces
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_baseChangeGL_toTensorGL_self
 
 set_option autoImplicit false

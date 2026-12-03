@@ -1,6 +1,13 @@
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Theorems.Thm_Algebra_IsSmoothAt_of_isSmoothAt_of_smooth
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Smooth_of_comp_of_smooth_of_surjective_of_locallyOfFinitePresentation
 
 set_option autoImplicit false

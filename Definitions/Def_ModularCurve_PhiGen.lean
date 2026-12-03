@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_X0
 import Definitions.Def_ModularCurve_LaurentCoeff
-import Mathlib.Algebra.Polynomial.BigOperators
 
 set_option autoImplicit false
 

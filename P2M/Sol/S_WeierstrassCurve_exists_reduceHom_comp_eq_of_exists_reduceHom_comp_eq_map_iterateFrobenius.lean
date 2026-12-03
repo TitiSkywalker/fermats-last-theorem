@@ -1,3 +1,6 @@
+import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
+import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
+import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib
 import Definitions.Def_WeierstrassCurve_RationalEnd
 import Definitions.Def_WeierstrassCurve_ReduceHom
@@ -6,7 +9,6 @@ import Definitions.Def_WeierstrassCurve_RatPointHom
 import Definitions.Def_WeierstrassCurve_PointAddEquivOfEq
 import P2M.Sol.S_ValuationSubring_exists_algEquiv_smul_eq_and_residue_eq_of_ringEquiv_residueField
 import P2M.Sol.S_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_exists_reduceHom_comp_eq_of_exists_reduceHom_comp_eq_map_iterateFrobenius
 
 set_option autoImplicit false

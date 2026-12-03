@@ -1,4 +1,5 @@
 import Mathlib
+import Definitions.Def_M4aHerbrand_IdeleClassVocab
 import Definitions.Def_M4aHerbrand_SIdeleClassGroup
 import Definitions.Def_NumberField_PlaceDecompositionAction
 import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass

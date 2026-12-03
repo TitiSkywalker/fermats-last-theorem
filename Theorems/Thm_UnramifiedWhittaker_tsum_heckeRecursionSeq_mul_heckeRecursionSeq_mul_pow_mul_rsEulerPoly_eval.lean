@@ -1,5 +1,4 @@
 import Mathlib.Analysis.Complex.Basic
-import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
 import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
 import P2M.Util

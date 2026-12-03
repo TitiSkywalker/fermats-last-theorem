@@ -10,7 +10,6 @@ import Theorems.Thm_RingTheory_Sequence_isWeaklyRegular_of_free
 import Theorems.Thm_Module_depth_le_ringKrullDim
 import Theorems.Thm_Module_depth_quotSMulTop_succ_eq
 import P2M.Sol.S_Module_exists_mem_maximalIdeal_isSMulRegular_isSMulRegular
-import P2M.Util
 
 namespace P2MW.S_IsRegularRing_uniqueFactorizationMonoid_of_isLocalRing
 

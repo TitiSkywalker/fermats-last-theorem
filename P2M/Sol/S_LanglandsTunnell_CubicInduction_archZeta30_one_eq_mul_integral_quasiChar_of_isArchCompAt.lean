@@ -3,6 +3,7 @@ import Definitions.Def_M4aHerbrand_SIdeleClassGroup
 import Definitions.Def_RatIdele_Normalizer
 import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_archZeta30_one_eq_mul_integral_quasiChar_of_isArchCompAt
 
 set_option autoImplicit false

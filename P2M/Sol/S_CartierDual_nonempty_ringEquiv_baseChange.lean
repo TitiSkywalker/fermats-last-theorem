@@ -1,3 +1,5 @@
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
 import Mathlib
 import Definitions.Def_HopfAlgebra_CartierDual
 import P2M.Util

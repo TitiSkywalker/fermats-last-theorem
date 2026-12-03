@@ -1,7 +1,6 @@
 import Definitions.Def_CerednikDrinfeld_EquivariantUniformization
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_Mumford_EquivariantUniformization_exists_coeffMap_eq_and_eFull_eq_of_forall_inertia_gal_eq
-import Definitions.Def_Compat_Mathlib430
 
 set_option autoImplicit false
 

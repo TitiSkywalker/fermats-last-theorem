@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_SpecialisationVocab
-import Definitions.Def_ModularCurve_TatePoint
 import P2M.Util
 import P2M.Sol.S_ModularCurve_B3_nearCurve_eq_ofJNe0Or1728
 

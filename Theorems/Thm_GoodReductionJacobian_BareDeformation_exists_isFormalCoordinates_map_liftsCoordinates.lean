@@ -1,5 +1,4 @@
 import Definitions.Def_GoodReductionJacobian_BareDeformation
-import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
 import P2M.Util
 import P2M.Sol.S_GoodReductionJacobian_BareDeformation_exists_isFormalCoordinates_map_liftsCoordinates
 

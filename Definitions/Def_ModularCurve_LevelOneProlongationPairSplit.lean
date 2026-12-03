@@ -1,7 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_LevelOneProlongationPair
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_ModularCurve_SupersingularNodes
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
 

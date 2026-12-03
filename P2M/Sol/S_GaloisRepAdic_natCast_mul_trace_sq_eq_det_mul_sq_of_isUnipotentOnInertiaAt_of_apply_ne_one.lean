@@ -1,14 +1,6 @@
 import Definitions.Def_GaloisRep_LocalConditions
 
 import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_pow_eq_frobConj
-import Mathlib.RingTheory.Filtration
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.Charpoly.BaseChange
-import Mathlib.LinearAlgebra.TensorProduct.Basis
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.RingTheory.Localization.FractionRing
-import P2M.Util
 namespace P2MW.S_GaloisRepAdic_natCast_mul_trace_sq_eq_det_mul_sq_of_isUnipotentOnInertiaAt_of_apply_ne_one
 attribute [-instance] GaloisRep.DeformationRingData.instIsLocalHom GaloisRep.DeformationRingData.instCommRing GaloisRep.DeformationRingData.instIsLocalRing GaloisRep.DeformationRingData.instIsNoetherianRing GaloisRep.DeformationRingData.instIsAdicComplete GaloisRep.DeformationRingData.instAlgebra
 attribute [-simp] GaloisRep.DeformationRingData.mk.injEq GaloisRep.DeformationRingData.mk.sizeOf_spec

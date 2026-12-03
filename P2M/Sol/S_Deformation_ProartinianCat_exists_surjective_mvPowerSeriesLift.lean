@@ -1,3 +1,10 @@
+import Mathlib.Algebra.DualNumber
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.RingTheory.HopfAlgebra.Quotient
+import Mathlib.RingTheory.PiTensorProduct
 import Mathlib
 import Definitions.Def_Deformations_TangentSubmodule
 import Definitions.Def_Deformations_MvPowerSeriesObj

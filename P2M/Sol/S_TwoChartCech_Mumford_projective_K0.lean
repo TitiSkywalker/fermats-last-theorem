@@ -1,12 +1,7 @@
 import Definitions.Def_AlgebraicGeometry_MumfordTruncation
 import Theorems.Thm_TwoChartCech_Mumford_finite_K0
 import Theorems.Thm_TwoChartCech_Mumford_flat_K0
-import Mathlib.RingTheory.Flat.Basic
 import Mathlib.RingTheory.Flat.EquationalCriterion
-import Mathlib.RingTheory.Noetherian.Basic
-import Mathlib.Algebra.Module.Projective
-import Mathlib.Algebra.Module.FinitePresentation
-import P2M.Util
 namespace P2MW.S_TwoChartCech_Mumford_projective_K0
 
 set_option autoImplicit false

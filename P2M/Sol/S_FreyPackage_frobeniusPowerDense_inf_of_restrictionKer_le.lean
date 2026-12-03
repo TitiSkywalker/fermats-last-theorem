@@ -1,7 +1,7 @@
+import Mathlib.Order.SuccPred.Tree
 import Mathlib
 import Definitions.Def_GaloisRep_FrobeniusPowerDense
 import Theorems.Thm_FrobeniusDensity_frobeniusPowerDense_of_le_ker
-import P2M.Util
 namespace P2MW.S_FreyPackage_frobeniusPowerDense_inf_of_restrictionKer_le
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal FrobeniusDensity.liesOver_ratBelow AlgebraicClosure.Rat.isGalois
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec

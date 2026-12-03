@@ -1,5 +1,5 @@
 import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_HeckeEigensystemMap
+import Definitions.Def_AutomorphicForm_HeckeEigensystem
 import Definitions.Def_LocalLanglands_HeckeCosetSystem
 
 open IsDedekindDomain NumberField MeasureTheory Matrix

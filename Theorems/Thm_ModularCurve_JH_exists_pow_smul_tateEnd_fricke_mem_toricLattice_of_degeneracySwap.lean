@@ -2,9 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_XH
 import Definitions.Def_ModularCurve_XHOperators
 import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
 import P2M.Sol.S_ModularCurve_JH_exists_pow_smul_tateEnd_fricke_mem_toricLattice_of_degeneracySwap
 
 set_option autoImplicit false

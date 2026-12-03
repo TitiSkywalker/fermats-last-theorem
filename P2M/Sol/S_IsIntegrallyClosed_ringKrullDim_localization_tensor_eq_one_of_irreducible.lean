@@ -1,8 +1,17 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.HopfAlgebra.TensorProduct
+import Mathlib.RingTheory.Polynomial.IsIntegral
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Ring.Compact
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import P2M.Sol.S_Algebra_TensorProduct_nonempty_algEquiv_tensor_quotient_of_isScalarTower
 import P2M.Sol.S_ringKrullDim_localization_eq_one_of_isPrincipalIdealRing_of_flat
 import P2M.Sol.S_IsIntegrallyClosed_mem_span_singleton_of_mul_mem_of_isIntegral
-import P2M.Util
 
 namespace P2MW.S_IsIntegrallyClosed_ringKrullDim_localization_tensor_eq_one_of_irreducible
 

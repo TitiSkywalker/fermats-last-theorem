@@ -1,5 +1,4 @@
 import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.AdicCompletion.Basic
 import Mathlib.RingTheory.Polynomial.Dickson
 import Definitions.Def_GaloisRep_Adic
 import P2M.Util

@@ -1,3 +1,4 @@
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
 import Mathlib
 import Definitions.Def_Submodule_FiniteAdeleBox
 import Definitions.Def_QuaternionAlgebra_Order
@@ -5,11 +6,9 @@ import Definitions.Def_QuaternionAlgebra_ReducedNorm
 import Definitions.Def_QuaternionAlgebra_EichlerOrder
 import Definitions.Def_QuaternionAlgebra_ClassSetHecke
 import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
 import Theorems.Thm_Submodule_ofFiniteIdele_one
 import Theorems.Thm_QuaternionAlgebra_nrd_mul
 import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_int_trd_eq_and_nrd_eq
-import P2M.Util
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_exists_mem_primeHeckeSet_coe_eq_tmul_one_of_nrd_eq
 
 set_option autoImplicit false

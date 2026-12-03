@@ -3,6 +3,7 @@ import Definitions.Def_TwistedNormClasses
 import Definitions.Def_AutomorphicForm_AdelicLsXi
 import Definitions.Def_NumberField_AdelicHaar
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_exists_continuousMulEquiv_twistedCentralizer_centralizer_coupled_of_isNormRep
 
 set_option autoImplicit false

@@ -1,7 +1,7 @@
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import P2M.Sol.S_Module_End_exists_ne_zero_forall_apply_eq_smul_of_forall_sub_smul_mem
 import P2M.Sol.S_Module_End_exists_ne_zero_forall_apply_eq_smul_iff_exists_ne_zero_forall_dualMap_apply_eq_smul
-import P2M.Util
 
 namespace P2MW.S_Module_End_exists_eigenvector_or_exists_eigenvector_of_dualMap_comp_eq_smul
 

@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronObjectAtP_NeronExtension
-import P2M.Util
 namespace P2MW.S_ModularCurve_JZeroNeronObjectAtP_NeronExtension_mem_finPts_iff
 
 set_option autoImplicit false

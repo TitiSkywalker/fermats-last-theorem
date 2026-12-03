@@ -4,6 +4,7 @@ import Definitions.Def_CuspForm_IntegralStructure
 import Definitions.Def_CuspForm_QCoeffLinear
 import P2M.Util
 import P2M.Sol.S_CuspForm_exists_addMonoidHom_intLattice_qCoeff_saturated
+import Definitions.Def_ModularForm_HeckeOperator
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
 set_option autoImplicit false

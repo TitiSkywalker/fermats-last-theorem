@@ -1,6 +1,7 @@
 import Mathlib.RingTheory.MvPolynomial.Basic
 import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import Mathlib.FieldTheory.Finite.GaloisField
+import Mathlib.RingTheory.TwoSidedIdeal.Operations
 
 set_option autoImplicit false
 

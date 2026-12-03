@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodLattice
-import P2M.Util
 import P2M.Sol.S_ModularCurve_eq_zero_of_forall_re_period_eq_zero
 attribute [-simp] ModularCurve.Period.IsEquivariantPrimitive.periodHom_apply ModularCurve.Period.IsEquivariantPrimitive.period_one
 

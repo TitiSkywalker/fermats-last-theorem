@@ -1,6 +1,11 @@
+import Mathlib.Algebra.CharP.Pi
+import Mathlib.Analysis.SpecialFunctions.RegularizedHypergeometric
+import Mathlib.FieldTheory.PerfectClosure
+import Mathlib.GroupTheory.FiniteIndexNormalSubgroup
+import Mathlib.NumberTheory.PrimesCongruentOne
+import Mathlib.RingTheory.Polynomial.UniversalFactorizationRing
 import Mathlib
 import Theorems.Thm_NumberField_exists_prime_isArithFrobAt_of_isCyclotomicExtension
-import P2M.Util
 namespace P2MW.S_NumberField_exists_prime_isArithFrobAt_of_isGalois
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal Deep.NTSupply.instNormalRayClassSubgroup NumberField.NormResidueChar.fintype_G NumberField.NormResidueChar.finite_G
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec

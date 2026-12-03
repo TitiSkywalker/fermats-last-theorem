@@ -1,6 +1,7 @@
 import Definitions.Def_NumberField_TateGlobalZeta
 import Definitions.Def_AutomorphicForm_AdelicLsXi
 import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
+import Lean
 import P2M.Util
 namespace P2MW.S_NumberField_TateGlobal_setIntegral_mul_apply_ideleNorm_eq_zero_of_isIdeleClassChar_of_exists_ideleNorm_eq_one_ne
 

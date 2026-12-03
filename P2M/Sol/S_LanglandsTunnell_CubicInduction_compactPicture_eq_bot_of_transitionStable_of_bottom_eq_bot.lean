@@ -1,11 +1,8 @@
 import Mathlib.Algebra.MvPolynomial.PDeriv
 import Mathlib.Analysis.Complex.Basic
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.LinearAlgebra.Span.Defs
 import Mathlib.RingTheory.MvPolynomial.Homogeneous
 import P2M.Sol.S_LanglandsTunnell_CubicInduction_compactPicture_bottom_mem_of_transitionStable_degree_le_two
 import P2M.Sol.S_LanglandsTunnell_CubicInduction_compactPicture_eq_zero_of_lowering_eq_zero_of_three_le
-import P2M.Util
 
 namespace P2MW.S_LanglandsTunnell_CubicInduction_compactPicture_eq_bot_of_transitionStable_of_bottom_eq_bot
 

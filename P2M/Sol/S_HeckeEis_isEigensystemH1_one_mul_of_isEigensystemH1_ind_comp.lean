@@ -1,3 +1,14 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Lie.Derivation.Basic
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.Data.Seq.Defs
+import Mathlib.NumberTheory.ModularForms.Cusps
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.Coalgebra.CoassocSimps
+import Mathlib.Topology.Category.LightProfinite.Basic
+import Mathlib.Topology.Instances.ZMod
 import Mathlib
 import Definitions.Def_Gamma0HeckeOperatorHom
 import Definitions.Def_Gamma0CoeffCohomology
@@ -6,8 +17,6 @@ import Definitions.Def_CuspidalType_IsCuspidalOfType
 import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
 import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
 import Theorems.Thm_HeckeEis_exists_addMonoidHom_functional_cocycle_smul_heckeOperatorHom_mul_eq
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
 namespace P2MW.S_HeckeEis_isEigensystemH1_one_mul_of_isEigensystemH1_ind_comp
 
 set_option autoImplicit false

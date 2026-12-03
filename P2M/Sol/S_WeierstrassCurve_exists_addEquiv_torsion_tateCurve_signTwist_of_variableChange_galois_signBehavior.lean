@@ -1,8 +1,10 @@
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 import Mathlib
 import Definitions.Def_TateCurve_TateParameter
 import Definitions.Def_FLTPrelim_GaloisRep
 import Theorems.Thm_WeierstrassCurve_exists_addEquiv_point_tateCurve_signTwist_of_variableChange_galois_signBehavior
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_exists_addEquiv_torsion_tateCurve_signTwist_of_variableChange_galois_signBehavior
 
 open scoped NNReal WeierstrassCurve.Affine

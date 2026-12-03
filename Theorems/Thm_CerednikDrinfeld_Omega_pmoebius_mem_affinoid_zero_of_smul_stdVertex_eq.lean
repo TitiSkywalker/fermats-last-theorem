@@ -1,7 +1,6 @@
 import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+import Definitions.Def_CerednikDrinfeld_MumfordPeriod
 import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_Omega_pmoebius_mem_affinoid_zero_of_smul_stdVertex_eq
 

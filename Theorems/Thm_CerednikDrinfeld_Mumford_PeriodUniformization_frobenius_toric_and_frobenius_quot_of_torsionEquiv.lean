@@ -2,7 +2,6 @@ import Definitions.Def_CerednikDrinfeld_MumfordUniformization
 import Definitions.Def_CerednikDrinfeld_ToricUniformization
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_Mumford_PeriodUniformization_frobenius_toric_and_frobenius_quot_of_torsionEquiv
-import Definitions.Def_Compat_Mathlib430
 
 set_option autoImplicit false
 

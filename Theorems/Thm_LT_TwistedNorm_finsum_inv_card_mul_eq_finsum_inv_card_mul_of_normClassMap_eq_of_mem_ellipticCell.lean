@@ -1,7 +1,5 @@
 import Definitions.Def_TwistedNormClasses
 import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Mathlib.RingTheory.Norm.Basic
-import Mathlib.Algebra.BigOperators.Finprod
 import Mathlib.Data.Complex.Basic
 import P2M.Util
 import P2M.Sol.S_LT_TwistedNorm_finsum_inv_card_mul_eq_finsum_inv_card_mul_of_normClassMap_eq_of_mem_ellipticCell

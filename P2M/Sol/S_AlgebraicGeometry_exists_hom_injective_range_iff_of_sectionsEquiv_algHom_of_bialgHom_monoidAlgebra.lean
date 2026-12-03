@@ -1,13 +1,10 @@
 import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib.RingTheory.Bialgebra.Convolution
-import Mathlib.RingTheory.Bialgebra.Equiv
 import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
 import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
-import Mathlib.Algebra.MonoidAlgebra.Basic
 import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
 import Definitions.Def_AlgebraicGeometry_FppfKummerProp17
 import Theorems.Thm_AlgebraicGeometry_exists_sectionsEquiv_algHom_muP_apply_eq_of_bialgEquiv_monoidAlgebra
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_exists_hom_injective_range_iff_of_sectionsEquiv_algHom_of_bialgHom_monoidAlgebra
 
 set_option autoImplicit false

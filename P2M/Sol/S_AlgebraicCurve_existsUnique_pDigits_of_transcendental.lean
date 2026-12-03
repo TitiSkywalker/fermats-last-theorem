@@ -1,10 +1,9 @@
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import Mathlib.FieldTheory.Perfect
-import Mathlib.FieldTheory.KummerPolynomial
 import Mathlib.FieldTheory.Relrank
-import Mathlib.LinearAlgebra.Dimension.Free
 import Mathlib.Algebra.CharP.Algebra
 import P2M.Util
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 namespace P2MW.S_AlgebraicCurve_existsUnique_pDigits_of_transcendental
 

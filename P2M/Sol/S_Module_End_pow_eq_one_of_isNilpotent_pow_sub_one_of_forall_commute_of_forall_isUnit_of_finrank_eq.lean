@@ -1,6 +1,5 @@
 import Mathlib
 import P2M.Sol.S_Module_End_eq_zero_of_isNilpotent_of_forall_commute_of_forall_isUnit_of_finrank_eq
-import P2M.Util
 namespace P2MW.S_Module_End_pow_eq_one_of_isNilpotent_pow_sub_one_of_forall_commute_of_forall_isUnit_of_finrank_eq
 
 set_option autoImplicit false

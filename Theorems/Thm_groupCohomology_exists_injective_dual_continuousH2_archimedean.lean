@@ -1,8 +1,6 @@
 import Mathlib
 import Definitions.Def_ExtEndgame_ProductionDatum
 import Definitions.Def_GroupCohomology_ContinuousH2
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
 import P2M.Util
 import P2M.Sol.S_groupCohomology_exists_injective_dual_continuousH2_archimedean
 

@@ -1,8 +1,10 @@
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.FinEnum
+import Mathlib.ModelTheory.Basic
 import Mathlib
 import Definitions.Def_Deformations_TameDescent
 import Theorems.Thm_TaylorWiles_tameDescentChar_comp_eq
 import Theorems.Thm_MonoidHom_apply_eq_one_of_sub_one_mem_maximalIdeal_of_pow_eq_one
-import P2M.Util
 
 namespace P2MW.S_MonoidHom_exists_eq_comp_of_forall_val_sub_one_mem_maximalIdeal_of_coprime_card_ker
 

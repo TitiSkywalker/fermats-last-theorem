@@ -1,7 +1,14 @@
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+import Mathlib.CategoryTheory.GradedObject
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.Trace.Quotient
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_SchemeFibreEndo
 import P2M.Sol.S_AlgebraicGeometry_ker_fiberIota_stalkMap_eq_maximalIdeal_map
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_flat_stalkQuotient_of_forall_flat_schemeFibreEndo
 attribute [-instance] kmfloorsGlue_int_three_isPrime kmfloorsGlue_int_bot_isPrime
 

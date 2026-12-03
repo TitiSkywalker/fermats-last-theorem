@@ -1,3 +1,8 @@
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
 import Mathlib
 import Definitions.Def_AlgebraicCurve_RatFuncPlaces
 

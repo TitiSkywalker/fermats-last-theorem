@@ -1,6 +1,7 @@
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.FieldTheory.PerfectClosure
 import Mathlib
 import Theorems.Thm_AlgebraicGeometry_GeometricallyReduced_of_isReduced_of_perfectField
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_geometricallyReduced_pullback_snd_specMap_of_isReduced_of_charZero
 

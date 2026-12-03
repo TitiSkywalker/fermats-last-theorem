@@ -1,7 +1,27 @@
 import Definitions.Def_AutomorphicForm_LocalOrbitalBase
 import P2M.Sol.S_MeasureTheory_Measure_exists_haar_eq_smul_map_mul_prod_of_homeomorph
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.Normed.Field.Instances
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.MeasureTheory.Category.MeasCat
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Probability.Kernel.IonescuTulcea.Traj
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Category.Compactum
+import Mathlib.Topology.Category.LightProfinite.Basic
+import Mathlib.Topology.MetricSpace.Ultra.Pi
+import Mathlib.Topology.Order.Completion
 import P2M.Sol.S_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_integral_conj_affineChart_eq_zero_of_forall_isOrbitalIntegral_eq_zero
 
 set_option autoImplicit false

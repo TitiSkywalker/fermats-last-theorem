@@ -1,6 +1,7 @@
+import Mathlib.FieldTheory.Relrank
+import Mathlib.GroupTheory.Focal
 import Mathlib
 import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_ExtCitation_KummerBridge
 import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
 import Definitions.Def_GroupCohomology_LevelSubgroup
 import Definitions.Def_NumberField_SUnitsMax
@@ -9,7 +10,6 @@ import Definitions.Def_GroupCohomology_CorestrictionFin
 import Theorems.Thm_NumberField_LevelArith_sUnitsMaxStable_eq_sUnitsMax
 import Theorems.Thm_groupCohomology_Cores_exists_d_eq_corFin_resFin_sub_index_smul_three
 import Theorems.Thm_groupCohomology_Cores_corFin_d
-import P2M.Util
 namespace P2MW.S_NumberField_LevelArith_exists_level_d_two_three_eq_of_restrict_coboundary_of_not_dvd
 
 set_option autoImplicit false

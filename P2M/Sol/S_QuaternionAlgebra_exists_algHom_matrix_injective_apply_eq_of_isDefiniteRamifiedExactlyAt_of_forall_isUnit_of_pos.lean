@@ -1,7 +1,7 @@
+import Mathlib.Algebra.Module.StablyFree.Basic
 import Mathlib
 import Definitions.Def_QuaternionAlgebra_EichlerOrder
 import Theorems.Thm_QuaternionAlgebra_exists_isQuadraticDatum_of_sq_lt_four_mul_of_not_isSquare_padic
-import P2M.Util
 namespace P2MW.S_QuaternionAlgebra_exists_algHom_matrix_injective_apply_eq_of_isDefiniteRamifiedExactlyAt_of_forall_isUnit_of_pos
 
 set_option autoImplicit false

@@ -3,6 +3,7 @@ import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
 import Definitions.Def_ModularCurve_SmoothedFundamental
 import P2M.Util
 import P2M.Sol.S_FLT_Gamma0FundamentalSet_tendsto_integral_mul_smoothedFundamental
+import Definitions.Def_AutomorphicForm_TruncatedDomainPartition
 attribute [-instance] FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2
 attribute [-simp] FLT.TruncatedDomainPartition.unipotentDiagonalSum_zero
 

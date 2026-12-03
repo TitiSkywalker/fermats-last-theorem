@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Order.Quantale
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
 import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
@@ -8,7 +9,6 @@ import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechOrdered
 import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_od_oext
 import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_ores_oext
 import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_ores_ounitPullback_oext
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_Leray_exists_dTot_eq_single_biAug_unitPullback_sub_single_id
 
 set_option autoImplicit false

@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
 import Definitions.Def_AlgebraicCurve_IsCurveOver
 import P2M.Util
 import P2M.Sol.S_AlgebraicCurve_Pic0_exists_antisymmWeilPairing

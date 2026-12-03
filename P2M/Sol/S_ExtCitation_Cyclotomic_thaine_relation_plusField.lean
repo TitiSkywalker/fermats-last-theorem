@@ -1,9 +1,21 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Algebra.Ring.Subring.Order
+import Mathlib.AlgebraicTopology.SimplicialComplex.Basic
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.NumberTheory.RamificationInertia.Basic
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90
+import Mathlib.RingTheory.Etale.Finite
+import Mathlib.RingTheory.HopfAlgebra.Quotient
+import Mathlib.RingTheory.RootsOfUnity.Lemmas
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Category.Profinite.Nobeling.Span
 import Definitions.Def_ClassGroup_ModP
 import Definitions.Def_Stickelberger_Basic
 import Definitions.Def_ExtCitation_CyclotomicUnits
 import Theorems.Thm_ExtCitation_Cyclotomic_finrank_unitsOmegaEigenspace_two
 import Theorems.Thm_ExtCitation_Cyclotomic_omegaIdempotent_two_cycloUnitTwo_ne_zero
-import P2M.Util
 namespace P2MW.S_ExtCitation_Cyclotomic_thaine_relation_plusField
 
 set_option autoImplicit false

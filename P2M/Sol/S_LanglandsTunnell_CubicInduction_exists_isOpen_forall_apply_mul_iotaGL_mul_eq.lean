@@ -9,6 +9,7 @@ import Definitions.Def_M4aHerbrand_GenuineDescent
 import Definitions.Def_DedekindDomain_Completion_BaseChange
 import Definitions.Def_AutomorphicForm_SmoothingKernel
 import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
+import Lean
 import P2M.Util
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_isOpen_forall_apply_mul_iotaGL_mul_eq
 

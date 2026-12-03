@@ -1,3 +1,4 @@
+import Mathlib.RingTheory.PicardGroup
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RegularLocalRingQuotientNonZeroDivisorAscent
 

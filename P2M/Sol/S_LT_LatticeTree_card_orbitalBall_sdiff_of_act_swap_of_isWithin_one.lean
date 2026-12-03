@@ -1,6 +1,5 @@
 import Definitions.Def_LatticeTreeBaseChange
 import Theorems.Thm_LT_LatticeTree_card_twistedOrbitalBall_sdiff_of_twistedAct_swap_of_isWithin_one
-import P2M.Util
 namespace P2MW.S_LT_LatticeTree_card_orbitalBall_sdiff_of_act_swap_of_isWithin_one
 set_option autoImplicit false
 

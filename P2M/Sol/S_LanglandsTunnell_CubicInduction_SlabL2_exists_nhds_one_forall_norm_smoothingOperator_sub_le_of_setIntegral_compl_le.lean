@@ -1,6 +1,7 @@
 import Mathlib
 import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_SlabL2_exists_nhds_one_forall_norm_smoothingOperator_sub_le_of_setIntegral_compl_le
 
 set_option autoImplicit false

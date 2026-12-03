@@ -1,5 +1,4 @@
 import Definitions.Def_FLTPrelim_Modularity
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Formula
 import P2M.Util
 namespace P2MW.S_WeierstrassCurve_card_le_two_mul_add_one
 

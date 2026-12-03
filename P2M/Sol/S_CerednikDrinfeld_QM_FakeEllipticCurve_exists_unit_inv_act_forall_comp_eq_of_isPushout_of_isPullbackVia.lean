@@ -1,9 +1,13 @@
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Order.Category.OmegaCompletePartialOrder
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
+import Definitions.Def_CerednikDrinfeld_QMModuli
 import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
 import Definitions.Def_CerednikDrinfeld_ModuliPackageDeformation
 import P2M.Sol.S_AlgebraicGeometry_isPushout_specMap_of_isPullback_of_surjective_of_isNilpotent
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_unit_inv_act_forall_comp_eq_of_isPushout_of_isPullbackVia
 
 set_option autoImplicit false

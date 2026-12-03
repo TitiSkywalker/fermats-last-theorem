@@ -1,5 +1,7 @@
 import Definitions.Def_SheafOfModules_MonoidalV2
 import Definitions.Def_AlgebraicGeometry_ModulesRigidify
+import Lean
+import Mathlib
 
 set_option autoImplicit false
 

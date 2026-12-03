@@ -1,7 +1,7 @@
 import Definitions.Def_MvPolynomial_LogMahlerMeasure
 import P2M.Sol.S_Polynomial_log_norm_coeff_le_logMahlerMeasure_add
 import Theorems.Thm_MvPolynomial_ae_restrict_torusBox_eval_circleMap_ne_zero
-import P2M.Util
+import Mathlib.Algebra.Order.Star.Real
 namespace P2MW.S_MvPolynomial_integrableOn_log_norm_eval_circleMap
 
 open MeasureTheory Real

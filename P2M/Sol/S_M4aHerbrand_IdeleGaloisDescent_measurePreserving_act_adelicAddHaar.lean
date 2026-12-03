@@ -1,6 +1,10 @@
 import Definitions.Def_M4aHerbrand_IdeleClassVocab
 import Definitions.Def_NumberField_AdelicHaar
 import Definitions.Def_HaarMeasure_HaarChar_FiniteOrderAutomorphism
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.MeasureTheory.Category.MeasCat
+import Mathlib.RingTheory.Bialgebra.Hom
+import Mathlib.Topology.Category.LightProfinite.Basic
 import P2M.Util
 namespace P2MW.S_M4aHerbrand_IdeleGaloisDescent_measurePreserving_act_adelicAddHaar
 

@@ -1,6 +1,13 @@
+import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.ModelTheory.Graph
+import Mathlib.ModelTheory.Order
+import Mathlib.RingTheory.HopfAlgebra.Quotient
+import Mathlib.RingTheory.LocalRing.Subring
 import Mathlib
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
 import Definitions.Def_AlgebraicCurve_IsCurveOver
 import Definitions.Def_ModularCurve_CanonicalDivisor
 import Definitions.Def_ModularCurve_CanonicalDivisorUniformizer

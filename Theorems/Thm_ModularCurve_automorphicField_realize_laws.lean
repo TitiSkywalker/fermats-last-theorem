@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_AutomorphicField
-import Mathlib.Analysis.Meromorphic.Order
 import P2M.Util
 import P2M.Sol.S_ModularCurve_automorphicField_realize_laws
 

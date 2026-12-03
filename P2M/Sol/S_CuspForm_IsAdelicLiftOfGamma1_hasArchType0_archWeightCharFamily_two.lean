@@ -1,11 +1,10 @@
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.NumberTheory.NumberField.Completion.Ramification
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib
 import Definitions.Def_CuspForm_AdelicLiftGamma1
-import Definitions.Def_CuspForm_AdelicLift
 import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_FnTwist
-import Definitions.Def_AdelicDock_LocalEmbedding
 import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
-import P2M.Util
 namespace P2MW.S_CuspForm_IsAdelicLiftOfGamma1_hasArchType0_archWeightCharFamily_two
 
 set_option autoImplicit false

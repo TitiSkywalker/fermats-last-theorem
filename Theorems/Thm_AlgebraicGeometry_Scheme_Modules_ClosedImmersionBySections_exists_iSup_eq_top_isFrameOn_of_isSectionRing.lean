@@ -1,7 +1,6 @@
 import Definitions.Def_AlgebraicGeometry_GradedOAlgebraToProj
 import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_ClosedImmersionBySections_exists_iSup_eq_top_isFrameOn_of_isSectionRing
 
 set_option autoImplicit false

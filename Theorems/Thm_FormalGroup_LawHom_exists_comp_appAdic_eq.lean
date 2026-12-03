@@ -8,6 +8,7 @@ import Definitions.Def_FormalGroup_NSeries
 import Definitions.Def_FormalGroup_PointTransport
 import P2M.Util
 import P2M.Sol.S_FormalGroup_LawHom_exists_comp_appAdic_eq
+import Definitions.Def_FormalGroup_DrinfeldBasis
 attribute [-simp] FormalGroup.DrinfeldLevel.mk.sizeOf_spec FormalGroup.DrinfeldLevel.mk.injEq
 
 set_option autoImplicit false

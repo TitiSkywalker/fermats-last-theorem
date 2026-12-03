@@ -2,14 +2,9 @@ import Mathlib.RingTheory.MvPowerSeries.Equiv
 import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
 import Mathlib.RingTheory.Regular.RegularSequence
 import Mathlib.LinearAlgebra.Charpoly.Basic
-import Mathlib.Algebra.MvPolynomial.Equiv
 import Mathlib.RingTheory.AdjoinRoot
 import Mathlib.RingTheory.DiscreteValuationRing.Basic
 import Mathlib.RingTheory.AdicCompletion.Noetherian
-import Mathlib.RingTheory.Artinian.Module
-import Mathlib.RingTheory.SimpleModule.Basic
-import Mathlib.RingTheory.FiniteLength
-import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 import P2M.Sol.S_MvPowerSeries_exists_algEquiv_quotient_map_C
 import P2M.Sol.S_MvPowerSeries_maximalIdeal_eq_comap_constantCoeff
 import P2M.Sol.S_MvPowerSeries_maximalIdeal_eq_map_C_sup_span_X
@@ -20,11 +15,6 @@ import P2M.Sol.S_MvPowerSeries_isAdicComplete_maximalIdeal
 import P2M.Sol.S_Module_free_of_isWeaklyRegular_of_isRegular_ofList_eq_maximalIdeal
 import P2M.Sol.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span
 import P2M.Sol.S_Module_Finite_of_finite_quotient_map_maximalIdeal
-import P2M.Util
-import Definitions.Def_Algebra_PatchingDatum
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.LinearAlgebra.FreeModule.Basic
-import Mathlib.RingTheory.Finiteness.Defs
 
 namespace P2MW.S_MvPowerSeries_exists_coords_of_quotient_span_finite_free
 

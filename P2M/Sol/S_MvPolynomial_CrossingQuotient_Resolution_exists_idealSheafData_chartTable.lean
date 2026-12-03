@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_MvPolynomial_CrossingResolutionScheme
 import Theorems.Thm_MvPolynomial_CrossingQuotient_Resolution_comap_iota_vanishingIdeal_closure_lines
-import P2M.Util
 namespace P2MW.S_MvPolynomial_CrossingQuotient_Resolution_exists_idealSheafData_chartTable
 set_option autoImplicit false
 open CategoryTheory AlgebraicGeometry

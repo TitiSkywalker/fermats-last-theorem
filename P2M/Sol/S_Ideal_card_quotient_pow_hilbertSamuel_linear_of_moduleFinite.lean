@@ -1,6 +1,10 @@
+import Mathlib.GroupTheory.FiniteAbelian.Basic
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.Bialgebra.Equiv
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import Mathlib
 import P2M.Sol.S_Submodule_natCard_quotient_pow_smul_top_linear_of_finite_quotient
-import P2M.Util
 
 namespace P2MW.S_Ideal_card_quotient_pow_hilbertSamuel_linear_of_moduleFinite
 

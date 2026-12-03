@@ -1,3 +1,5 @@
+import Mathlib.Algebra.Category.Grp.Zero
+import Mathlib.Algebra.Order.Ring.Cone
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_IdealSheafModule
 import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
@@ -6,7 +8,6 @@ import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_exists_isFrameOn_mod
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_exists_isFrameOn_dual
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_tensorSections
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_map_tensorSections_eq_mul_smul_of_map_eq_smul
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_exists_isFrameOn_invModule_tensor_module_of_ideal_eq_span
 
 set_option autoImplicit false

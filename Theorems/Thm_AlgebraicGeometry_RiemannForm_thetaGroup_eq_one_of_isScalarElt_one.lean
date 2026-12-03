@@ -4,7 +4,6 @@ import Definitions.Def_JacJ1Iface
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Definitions.Def_SheafOfModules_MonoidalV2
 import Definitions.Def_AlgebraicGeometry_ThetaGroup
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_RiemannForm_thetaGroup_eq_one_of_isScalarElt_one
 
 set_option autoImplicit false

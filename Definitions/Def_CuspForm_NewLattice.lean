@@ -1,4 +1,5 @@
 import Definitions.Def_CuspForm_HeckeAlgebra
+import Mathlib.Algebra.Ring.CentroidHom
 import Definitions.Def_CuspForm_IntegralStructure
 import Definitions.Def_CuspForm_LevelLoweringTrace
 import Definitions.Def_CuspForm_AtkinLehnerOperator

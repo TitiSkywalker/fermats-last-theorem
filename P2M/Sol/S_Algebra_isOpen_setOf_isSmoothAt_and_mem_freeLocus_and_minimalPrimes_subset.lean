@@ -1,6 +1,8 @@
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import P2M.Sol.S_Algebra_isSmoothAt_of_mem_minimalPrimes_of_dense_of_formallySmooth_residueField
-import P2M.Util
 namespace P2MW.S_Algebra_isOpen_setOf_isSmoothAt_and_mem_freeLocus_and_minimalPrimes_subset
 
 set_option autoImplicit false

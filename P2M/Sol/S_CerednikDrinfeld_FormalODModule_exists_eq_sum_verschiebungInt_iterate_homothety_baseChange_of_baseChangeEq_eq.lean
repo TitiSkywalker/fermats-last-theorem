@@ -1,3 +1,5 @@
+import Mathlib.Algebra.DualNumber
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_CartierModule
@@ -10,7 +12,6 @@ import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
 import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
 import Theorems.Thm_CerednikDrinfeld_FormalODModule_existsUnique_eq_sum_verschiebung_iterate_homothety_add_of_mem_gradedPiece
 import Theorems.Thm_CerednikDrinfeld_FormalODModule_isCompl_lieZero_lieOne_map_and_eq_span_image
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_exists_eq_sum_verschiebungInt_iterate_homothety_baseChange_of_baseChangeEq_eq
 attribute [-simp] MvPowerSeries.blockPermEmbed_apply
 

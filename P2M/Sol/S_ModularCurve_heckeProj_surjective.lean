@@ -1,6 +1,8 @@
 import Definitions.Def_HeckeGalois_EichlerShimura
 import Definitions.Def_ModularCurve_HeckeProj
-import P2M.Util
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.RingTheory.Bialgebra.Equiv
 namespace P2MW.S_ModularCurve_heckeProj_surjective
 p2m_open "ModularCurve P2MW.S_ModularCurve_heckeProj_surjective.ModularCurve"
 

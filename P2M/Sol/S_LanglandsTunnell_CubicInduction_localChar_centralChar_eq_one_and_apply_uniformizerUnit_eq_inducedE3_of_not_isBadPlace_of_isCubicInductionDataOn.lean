@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
 import Definitions.Def_LanglandsTunnell_CubicInduction_DataOn
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_localChar_centralChar_eq_one_and_apply_uniformizerUnit_eq_inducedE3_of_not_isBadPlace_of_isCubicInductionDataOn
 
 set_option autoImplicit false

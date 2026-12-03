@@ -3,6 +3,7 @@ import Definitions.Def_NumberField_AdelicHaar
 import Definitions.Def_NumberField_AdelicLevel
 import Definitions.Def_AutomorphicForm_LocalOrbitalBase
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_isHaarMeasure_and_pos_of_forall_integral_adelicGLHaar_eq_mul_integral_mul_prod
 
 set_option autoImplicit false

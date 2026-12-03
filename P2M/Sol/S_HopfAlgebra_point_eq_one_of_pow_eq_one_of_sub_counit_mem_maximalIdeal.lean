@@ -1,11 +1,11 @@
 import Definitions.Def_GaloisRep_Flat
 import Mathlib.RingTheory.DiscreteValuationRing.Basic
 import Mathlib.RingTheory.Filtration
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.LinearCombination
 import P2M.Sol.S_HopfAlgebra_point_eq_one_of_pow_prime_pow_eq_one_of_sub_counit_mem_maximalIdeal
-import P2M.Util
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.ModelTheory.Order
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.RingTheory.SimpleRing.Principal
 
 namespace P2MW.S_HopfAlgebra_point_eq_one_of_pow_eq_one_of_sub_counit_mem_maximalIdeal
 

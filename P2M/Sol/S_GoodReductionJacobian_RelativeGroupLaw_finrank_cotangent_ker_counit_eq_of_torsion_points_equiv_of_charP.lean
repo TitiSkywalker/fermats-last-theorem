@@ -1,12 +1,18 @@
+import Mathlib.Algebra.BrauerGroup.Defs
+import Mathlib.Algebra.DualNumber
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Coalgebra.GroupLike
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
-import Definitions.Def_JacJ1Iface
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
 import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
 import Theorems.Thm_AlgebraicGeometry_Scheme_exists_tangentPoints_equiv_linearMap_cotangentSpace
 import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_nsmul_eq_one_of_sqZero_of_natCast_eq_zero
 import P2M.Sol.S_AlgebraicGeometry_finrank_cotangentSpace_eq_of_smoothOfRelativeDimension
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_finrank_cotangent_ker_counit_eq_of_torsion_points_equiv_of_charP
 
 set_option autoImplicit false

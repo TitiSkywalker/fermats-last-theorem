@@ -1,3 +1,6 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.WittVector.Teichmuller
 import Mathlib
 import Definitions.Def_Dieudonne_DatumAndHonda
 import Definitions.Def_Dieudonne_WittVectorHom
@@ -9,7 +12,6 @@ import Theorems.Thm_Deformation_DieudonneModule_exists_mem_fontaineHodge_frobeni
 import Theorems.Thm_Deformation_DieudonneModule_exists_mem_fontaineHodge_verschiebung_eq_of_frobenius_eq_zero
 import Theorems.Thm_Deformation_DieudonneModule_exists_mem_fontaineHodge_add_eq_of_smul_eq_zero
 import P2M.Sol.S_Deformation_HondaSystem_range_sup_eq_top_of_isArtinian_of_isNoetherian
-import P2M.Util
 namespace P2MW.S_Deformation_DieudonneModule_exists_hondaSystem_L_eq_fontaineHodge
 
 set_option autoImplicit false

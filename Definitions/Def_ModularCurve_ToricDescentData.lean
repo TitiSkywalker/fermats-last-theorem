@@ -1,7 +1,14 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.Data.FinEnum
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_MazurPrincipleCore
-import Definitions.Def_ModularCurve_DeligneRapoport
 import Definitions.Def_ModularCurve_HeckeOperator
+import Definitions.Def_ModularCurve_ArithmeticGalois
 import Definitions.Def_Isogeny_ConditionalCurrency
 
 set_option autoImplicit false

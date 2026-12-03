@@ -1,5 +1,4 @@
 import Theorems.Thm_Algebra_PatchingDatum_nonempty_of_exists_presentation_of_free
-import P2M.Util
 namespace P2MW.S_Algebra_PatchingDatum_exists_module_of_bijective_of_exists_presentation
 
 theorem solution

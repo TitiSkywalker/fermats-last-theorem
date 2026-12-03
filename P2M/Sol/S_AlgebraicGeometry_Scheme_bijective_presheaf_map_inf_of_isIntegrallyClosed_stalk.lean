@@ -1,6 +1,7 @@
+import Mathlib.AlgebraicGeometry.AffineSpace
+import Mathlib.ModelTheory.Graph
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_existsUnique_extension_to_affine_of_isIntegrallyClosed_stalk
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Scheme_bijective_presheaf_map_inf_of_isIntegrallyClosed_stalk
 

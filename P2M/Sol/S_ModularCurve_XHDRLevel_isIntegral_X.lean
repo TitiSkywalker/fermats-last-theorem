@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
 import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegral_pullback_toBase_of_isDomain_tensorProduct_chartAlg
-import P2M.Util
 namespace P2MW.S_ModularCurve_XHDRLevel_isIntegral_X
 
 set_option autoImplicit false

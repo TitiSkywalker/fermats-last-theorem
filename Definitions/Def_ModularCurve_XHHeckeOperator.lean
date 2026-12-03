@@ -1,5 +1,11 @@
 import Definitions.Def_AlgebraicCurve_Correspondence
 import Definitions.Def_ModularCurve_XH
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.NumberTheory.Padics.Complex
 
 set_option autoImplicit false
 

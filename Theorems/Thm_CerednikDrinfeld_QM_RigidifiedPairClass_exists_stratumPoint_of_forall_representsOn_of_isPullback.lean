@@ -1,7 +1,5 @@
 import Definitions.Def_CerednikDrinfeld_QMRigidification
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
 import Definitions.Def_CerednikDrinfeld_QMFineModuliT
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneCharts
 import Definitions.Def_CerednikDrinfeld_RigidifiedPairClassModel
 import Definitions.Def_CerednikDrinfeld_QMIsogenyPairRep
 import P2M.Util

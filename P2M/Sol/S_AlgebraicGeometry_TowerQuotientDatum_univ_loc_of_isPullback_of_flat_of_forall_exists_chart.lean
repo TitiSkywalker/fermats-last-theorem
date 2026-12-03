@@ -1,8 +1,14 @@
 import Definitions.Def_AlgebraicGeometry_TowerQuotientDatum
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
+import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
+import Mathlib.AlgebraicGeometry.Sites.Fpqc
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.RingTheory.AdicCompletion.RingHom
 import P2M.Sol.S_AlgebraicGeometry_epi_morphismRestrict_of_isPullback_of_flat
 import P2M.Sol.S_AlgebraicGeometry_isAffineOpen_of_isAffineOpen_preimage_of_isPullback_of_flat
 import P2M.Sol.S_AlgebraicGeometry_flat_specMap_quotientMap_pow_of_flat
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_TowerQuotientDatum_univ_loc_of_isPullback_of_flat_of_forall_exists_chart
 
 set_option autoImplicit false

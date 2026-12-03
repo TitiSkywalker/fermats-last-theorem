@@ -1,8 +1,9 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib
 import Definitions.Def_MvFormalGroup_EndRingV2
 import Definitions.Def_MvFormalGroup_TwoCocycle
 import P2M.Sol.S_MvPowerSeries_finite_flat_exists_basis_substAlgHom_of_finite_quotient
-import P2M.Util
 namespace P2MW.S_MvFormalGroup_eq_zero_of_addCoboundary_eq_zero_of_finrank_quotient_span_nthSeries_eq_pow
 attribute [-instance] instTopologicallyFGOfFiniteType
 

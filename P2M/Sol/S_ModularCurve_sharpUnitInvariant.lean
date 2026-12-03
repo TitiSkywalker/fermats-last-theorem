@@ -1,10 +1,7 @@
 import Definitions.Def_ModularCurve_EtaQuotient
 import Definitions.Def_NumberTheory_DedekindSum
-import Mathlib.NumberTheory.Modular
 import Theorems.Thm_ModularForm_eta_specialLinearGroup_smul
-import P2M.Sol.S_ModularForm_eta_add_intCast
 import Theorems.Thm_rademacher_phi_level_congruence
-import P2M.Util
 namespace P2MW.S_ModularCurve_sharpUnitInvariant
 
 set_option autoImplicit false

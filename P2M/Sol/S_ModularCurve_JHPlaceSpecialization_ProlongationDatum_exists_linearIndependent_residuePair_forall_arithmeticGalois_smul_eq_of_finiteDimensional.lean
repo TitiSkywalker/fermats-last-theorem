@@ -1,9 +1,16 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.StructureSheaf
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.GroupTheory.MonoidLocalization.Order
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.Category.Semilat
+import Mathlib.RingTheory.WittVector.Isocrystal
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
+import Definitions.Def_FieldTheory_RatAlgClosureGalois
 import Definitions.Def_ModularCurve_JHNeronObjectAtP
 import Definitions.Def_ModularCurve_JHPlaceSpecialization
 import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import P2M.Util
 namespace P2MW.S_ModularCurve_JHPlaceSpecialization_ProlongationDatum_exists_linearIndependent_residuePair_forall_arithmeticGalois_smul_eq_of_finiteDimensional
 
 set_option autoImplicit false

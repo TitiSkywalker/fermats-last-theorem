@@ -1,8 +1,8 @@
+import Mathlib.Topology.Instances.ZMod
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_QMModuliProps
 import Theorems.Thm_QuaternionAlgebra_exists_linearMap_matrix_zmod_of_isMaximalOrder_of_ne
 import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_natCard_properLine_eq_and_inf_eq
-import P2M.Util
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_lineImage_classification
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 

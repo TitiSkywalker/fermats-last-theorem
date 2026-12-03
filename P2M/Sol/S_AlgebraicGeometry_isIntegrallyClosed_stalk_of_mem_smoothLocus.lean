@@ -1,6 +1,5 @@
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_Smooth_isDomain_and_isIntegrallyClosed_stalk
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_isIntegrallyClosed_stalk_of_mem_smoothLocus
 

@@ -1,8 +1,17 @@
 import Definitions.Def_AutomorphicForm_ConstantTerm
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.Order.Category.FinBddDistLat
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Topology.Category.Compactum
 import Definitions.Def_AutomorphicForm_LocalOrbitalBase
 import Definitions.Def_AdelicDock_LocalEmbedding
 import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import P2M.Util
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_measure_setOf_mem_localLevelOne_top_pos_and_lt_top
 
 set_option autoImplicit false

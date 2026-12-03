@@ -1,9 +1,30 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.IntegralClosure.IntegralRestrict
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_GroupCohomology_ContinuousDuality
-import Definitions.Def_DualSelmer_ExtConditions
+import Definitions.Def_ExtEndgame_ProductionDatum
+import Definitions.Def_GroupCohomology_ContinuousH2
+import Definitions.Def_GroupCohomology_Selmer
+import Definitions.Def_ClassGroup_ModP
+import Definitions.Def_ExtEndgame_ChainAdm
+import Definitions.Def_GaloisRep_CompletionBridge
+import Definitions.Def_GaloisRep_ComplexConjugation
 import Theorems.Thm_ExtCitation_cycloChar_complexConjugation_eq_neg_one
-import P2M.Util
 namespace P2MW.S_groupCohomology_finrank_invariants_archimedean_add_dualTwist_add_H1_eq
 
 set_option autoImplicit false

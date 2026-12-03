@@ -1,5 +1,6 @@
 import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
 import P2M.Util
+import Lean
 import P2M.Sol.S_LanglandsTunnell_CubicInduction_isGL3PsiWhittakerFn_and_hasWhittakerMultOne_of_eq_mul_det
 attribute [-simp] LanglandsTunnell.CubicInduction.fnTwist3_apply
 

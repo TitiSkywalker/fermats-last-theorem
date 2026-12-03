@@ -1,7 +1,8 @@
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.NumberTheory.LocalField.Basic
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_QMModuli
 import Theorems.Thm_AlgebraicGeometry_exists_sum_appLE_mul_appLE_ne_zero_and_forall_eq_zero_of_ne_of_isSeparated
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_exists_finset_forall_norm_appLE_sub_lt_imp_false_of_ne_of_isSeparated
 
 set_option autoImplicit false

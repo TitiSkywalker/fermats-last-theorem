@@ -1,3 +1,9 @@
+import Mathlib.CategoryTheory.DifferentialObject
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.CategoryTheory.Groupoid.Grpd.Basic
+import Mathlib.CategoryTheory.Groupoid.VertexGroup
+import Mathlib.CategoryTheory.Limits.SmallComplete
+import Mathlib.CategoryTheory.Monoidal.Cartesian.Normal
 import Mathlib
 import Definitions.Def_ModularCurve_XHOperators
 import Definitions.Def_ModularCurve_XHDRModelAtP
@@ -5,14 +11,10 @@ import Definitions.Def_ModularCurve_JHNeronObjectAtP
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
 import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
 import Definitions.Def_PDivisibleGroup_Basic
 import Definitions.Def_PDivisibleGroup_Points
 import Definitions.Def_PDivisibleGroup_BaseChange
-import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_bialgEquiv_baseChange_decompositionRing_finitePart_jHNeronObjectAtP
 
 set_option autoImplicit false

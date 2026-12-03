@@ -1,7 +1,19 @@
 import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
 import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Algebra.Ring.WithZero
+import Mathlib.Analysis.Normed.Unbundled.AlgebraNorm
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.LinearAlgebra.SymplecticGroup
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.LaurentSeries
+import Mathlib.Tactic.ENatToNat
 import Theorems.Thm_UnramifiedWhittaker_apply_mul_placeEmbed_diagZ_eq_mul_torusFactor
-import P2M.Util
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_UnramifiedWhittaker_exists_apply_diagOne_mul_ne_zero_of_apply_ne_zero
 

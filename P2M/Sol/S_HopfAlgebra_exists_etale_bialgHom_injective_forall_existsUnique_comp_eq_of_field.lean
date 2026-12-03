@@ -1,7 +1,8 @@
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
 import Definitions.Def_HopfAlgebra_HopfTower
 import P2M.Sol.S_Algebra_exists_subalgebra_etale_forall_le_forall_baseChange_le_forall_tensorProduct_le
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_exists_etale_bialgHom_injective_forall_existsUnique_comp_eq_of_field
 

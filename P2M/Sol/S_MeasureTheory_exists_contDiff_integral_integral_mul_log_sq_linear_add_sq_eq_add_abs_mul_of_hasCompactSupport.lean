@@ -1,7 +1,12 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Analysis.Calculus.Deriv.Abs
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Geometry.Manifold.PartitionOfUnity
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.Geometry.Manifold.VectorField.Pullback
+import Mathlib.Order.SuccPred.Tree
 import Mathlib
 import P2M.Sol.S_MeasureTheory_exists_contDiff_integral_mul_log_sq_add_sq_eq_add_abs_mul_of_hasCompactSupport
-import P2M.Sol.S_MeasureTheory_contDiff_integral_smul_comp_of_contDiff_of_hasCompactSupport
-import P2M.Util
 
 namespace P2MW.S_MeasureTheory_exists_contDiff_integral_integral_mul_log_sq_linear_add_sq_eq_add_abs_mul_of_hasCompactSupport
 

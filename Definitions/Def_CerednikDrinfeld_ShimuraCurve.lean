@@ -1,9 +1,29 @@
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
+import Definitions.Def_QuaternionAlgebra_Order
+import Definitions.Def_Submodule_LocalBox
+import Mathlib.Algebra.Lie.Derivation.Basic
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.CategoryTheory.Limits.Shapes.ConcreteCategory
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.FinEnum
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.Data.Multiset.Functor
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.ModelTheory.Basic
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
+import Definitions.Def_QuaternionAlgebra_Order_FiniteIdele
 import Definitions.Def_QuaternionAlgebra_ReducedNorm
 import Definitions.Def_ModularCurve_UniformizedHeckeCurve
 import Definitions.Def_AlgebraicCurve_BaseChangeGalois
 import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_CerednikDrinfeld_TwoPlaceTorsionDatum
+import Definitions.Def_HeckeGalois_EichlerShimura
+import Definitions.Def_EllipticCurve_FrobeniusTrace
 import Definitions.Def_Compat_Mathlib430
 
 set_option autoImplicit false

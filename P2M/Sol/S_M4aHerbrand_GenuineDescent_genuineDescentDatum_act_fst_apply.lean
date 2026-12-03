@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_NumberField_InfinitePlaceTransport
 import Definitions.Def_M4aHerbrand_GenuineDescent
 import Theorems.Thm_NumberField_InfinitePlaceTransport_transport_algebraMap_completion
-import P2M.Util
 namespace P2MW.S_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_fst_apply
 
 set_option autoImplicit false

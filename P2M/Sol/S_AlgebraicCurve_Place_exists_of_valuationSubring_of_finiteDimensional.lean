@@ -1,7 +1,6 @@
 import Mathlib
 import P2M.Sol.S_ValuationSubring_isPrincipalIdealRing_of_finiteDimensional_adjoin
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_Place_exists_of_valuationSubring_of_finiteDimensional
 set_option autoImplicit false
 

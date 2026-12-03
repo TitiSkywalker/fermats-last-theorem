@@ -1,8 +1,7 @@
+import Mathlib.Computability.TuringMachine.Computable
 import Mathlib
 import Definitions.Def_ModularCurve_LevelOneProlongationPair
 import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_ModularCurve_SpecializeModuli
-import Definitions.Def_ModularCurve_SupersingularModuli
 import Definitions.Def_ModularCurve_SupersingularNodePlaces
 
 set_option autoImplicit false

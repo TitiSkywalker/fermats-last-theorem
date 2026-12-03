@@ -1,9 +1,14 @@
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.Category.Semilat
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
 import Definitions.Def_LocalNewvector_CharConductor
 import Definitions.Def_LocalLanglands_IntegralSubgroupCompact
 import Theorems.Thm_LocalGL2_iwasawa_decomposition
 import Theorems.Thm_LocalNewvector_indicator_borelCell_mem_of_integralBorelInvariant_of_rightTranslate_stable
-import P2M.Util
 
 namespace P2MW.S_LocalNewvector_mem_of_isLocallyConstant_of_borelInvariant_of_rightTranslate_stable
 

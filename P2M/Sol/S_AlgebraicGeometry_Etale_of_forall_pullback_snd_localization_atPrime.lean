@@ -1,7 +1,8 @@
+import Mathlib.CategoryTheory.GradedObject
+import Mathlib.CategoryTheory.Groupoid.Discrete
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_FormallyUnramified_of_forall_pullback_snd_localization_atPrime
 import P2M.Sol.S_AlgebraicGeometry_Flat_of_forall_pullback_snd_localization_atPrime
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Etale_of_forall_pullback_snd_localization_atPrime
 

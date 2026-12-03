@@ -1,6 +1,6 @@
 import Definitions.Def_NumberField_AdelicHeight
+import Mathlib.Algebra.Order.Group.Cone
 import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_AdelicLsXi
 import P2M.Util
 namespace P2MW.S_NumberField_AdelicHeight_adelicHeight_unipotentGL2_mul_and_centralScalar_mul
 

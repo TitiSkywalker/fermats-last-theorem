@@ -1,6 +1,7 @@
 import Definitions.Def_AutomorphicForm_TwistedOrbital
 import Definitions.Def_TwistedNormClasses
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_exists_mem_centralizer_normString_eq_toTensorGL_of_isNormOf_of_prime
 
 set_option autoImplicit false

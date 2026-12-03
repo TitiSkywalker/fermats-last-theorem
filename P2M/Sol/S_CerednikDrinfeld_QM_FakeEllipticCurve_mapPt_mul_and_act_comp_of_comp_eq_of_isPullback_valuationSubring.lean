@@ -1,6 +1,8 @@
-import Definitions.Def_CerednikDrinfeld_FakeEllipticFrobenius
+import Definitions.Def_CerednikDrinfeld_QMModuli
+import Mathlib.Algebra.Order.Ring.Cone
+import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+import Definitions.Def_JacJ1Iface
 import P2M.Sol.S_AlgebraicGeometry_eq_of_forall_specMap_comp_eq_of_smooth_of_isSeparated
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_mapPt_mul_and_act_comp_of_comp_eq_of_isPullback_valuationSubring
 
 set_option autoImplicit false

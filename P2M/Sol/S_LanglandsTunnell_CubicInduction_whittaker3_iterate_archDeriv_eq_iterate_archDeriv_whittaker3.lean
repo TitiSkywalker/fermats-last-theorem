@@ -8,6 +8,7 @@ import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
 import Definitions.Def_NumberField_AdelicFourier
 import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_whittaker3_iterate_archDeriv_eq_iterate_archDeriv_whittaker3
 
 set_option autoImplicit false

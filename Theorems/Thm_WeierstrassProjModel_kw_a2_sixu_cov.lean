@@ -2,6 +2,8 @@ import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
 import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
 import P2M.Util
 import P2M.Sol.S_WeierstrassProjModel_kw_a2_sixu_cov
+import Lean
+import Mathlib
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra WeierstrassProjModel
 

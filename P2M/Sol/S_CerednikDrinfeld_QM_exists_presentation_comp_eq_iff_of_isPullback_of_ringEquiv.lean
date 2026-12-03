@@ -1,4 +1,9 @@
 import Definitions.Def_CerednikDrinfeld_QMModuli
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.Category.OmegaCompletePartialOrder
+import Mathlib.Tactic.Polynomial.Basic
 import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_exists_presentation_comp_eq_iff_of_isPullback_of_ringEquiv
 

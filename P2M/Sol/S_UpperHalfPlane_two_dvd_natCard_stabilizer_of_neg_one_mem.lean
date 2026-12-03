@@ -1,6 +1,8 @@
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import P2M.Sol.S_UpperHalfPlane_finite_stabilizer_and_isCyclic_of_det_eq_one
-import P2M.Util
 
 namespace P2MW.S_UpperHalfPlane_two_dvd_natCard_stabilizer_of_neg_one_mem
 

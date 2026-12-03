@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_ModularCurve_ComponentGroup
 import Definitions.Def_ModularCurve_NodeDepth
 import Definitions.Def_AlgebraicCurve_SemistableCharts
 

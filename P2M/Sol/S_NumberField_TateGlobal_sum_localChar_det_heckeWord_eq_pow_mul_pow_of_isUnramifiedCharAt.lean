@@ -2,9 +2,11 @@ import Mathlib
 import Definitions.Def_AutomorphicForm_TwistedOrbital
 import Definitions.Def_NumberField_TateGlobalZeta
 import Definitions.Def_LocalLanglands_HeckeCosetLocal
+import Definitions.Def_LocalLanglands_CartanDecomposition
 import Definitions.Def_LocalLanglands_HeckeCosetSystem
 import Definitions.Def_AutomorphicForm_HeckeEigenfunction
 import P2M.Util
+import Lean
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_NumberField_TateGlobal_sum_localChar_det_heckeWord_eq_pow_mul_pow_of_isUnramifiedCharAt
 

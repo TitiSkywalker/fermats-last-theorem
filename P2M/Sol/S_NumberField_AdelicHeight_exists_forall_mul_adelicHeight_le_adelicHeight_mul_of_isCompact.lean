@@ -5,6 +5,7 @@ import Definitions.Def_NumberField_TateGlobalZeta
 import Definitions.Def_NumberField_AdelicFourier
 import Definitions.Def_NumberField_AdelicHeight
 import P2M.Util
+import Lean
 namespace P2MW.S_NumberField_AdelicHeight_exists_forall_mul_adelicHeight_le_adelicHeight_mul_of_isCompact
 
 set_option autoImplicit false

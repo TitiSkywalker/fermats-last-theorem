@@ -1,6 +1,9 @@
 import Mathlib.FieldTheory.Perfect
 import Definitions.Def_ModularCurve_SupersingularModuli
-import Mathlib
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
 import P2M.Util
 namespace P2MW.S_ModularCurve_pow_mem_ssJSet_iff_of_perfectField
 

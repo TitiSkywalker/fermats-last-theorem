@@ -1,7 +1,6 @@
 import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Basic
 import Mathlib.RingTheory.MvPolynomial.Homogeneous
-import Mathlib.Algebra.MvPolynomial.Rename
-import Mathlib.RingTheory.Ideal.Span
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
 
 set_option Elab.async false
 

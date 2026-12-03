@@ -1,5 +1,24 @@
-import Mathlib.Algebra.Module.LocalizedModule.Basic
-import Mathlib.LinearAlgebra.Prod
+import Mathlib.Algebra.Algebra.Defs
+import Mathlib.Algebra.Order.GroupWithZero.Canonical
+import Mathlib.Algebra.Ring.Pi
+import Mathlib.Data.Finset.Attr
+import Mathlib.Tactic.Ring.RingNF
+import Mathlib.Tactic.SetLike
+import Mathlib.Algebra.Group.Pi.Lemmas
+import Mathlib.Algebra.Group.WithOne.Map
+import Mathlib.Algebra.GroupWithZero.Pi
+import Mathlib.Algebra.GroupWithZero.Regular
+import Mathlib.Algebra.GroupWithZero.WithZero
+import Mathlib.Algebra.Module.LinearMap.Defs
+import Mathlib.Algebra.Order.AddGroupWithTop
+import Mathlib.Algebra.Order.Group.Defs
+import Mathlib.Algebra.Order.Group.Int
+import Mathlib.Algebra.Order.Group.Units
+import Mathlib.Algebra.Order.Monoid.OrderDual
+import Mathlib.Algebra.Order.Monoid.TypeTags
+import Mathlib.Tactic.Ring.Basic
+import Mathlib.Tactic.TryThis
+import Mathlib.Util.AtomM.Recurse
 import P2M.Util
 
 namespace P2MW.S_IharaLemma_resInj_of_reduction

@@ -1,8 +1,8 @@
 import Mathlib
+import Definitions.Def_AlgebraicGeometry_PolarisationRosati
 import Definitions.Def_CerednikDrinfeld_QMStructureOnPolarised
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLawEndDegree
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawTranslate
-import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_QM_act_add_mul_zsmul_neg_pointCommGroup
 
 set_option autoImplicit false

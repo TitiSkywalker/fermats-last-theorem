@@ -1,3 +1,4 @@
+import Mathlib.RingTheory.Regular.Free
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_CartierModule
@@ -5,7 +6,6 @@ import Definitions.Def_MvFormalGroup_CartierModuleHomothety
 import Definitions.Def_MvFormalGroup_CartierModuleWittAction
 import Theorems.Thm_MvFormalGroup_CartierModule_nonempty_basis_span_frobenius_of_finite_quotient
 import Theorems.Thm_MvFormalGroup_CartierModule_exists_add_eq_and_nonempty_basis_quotient_span_frobenius_of_finrank_eq_pow
-import P2M.Util
 namespace P2MW.S_MvFormalGroup_CartierModule_nonempty_basis_quotient_smul_top_of_finrank_eq_pow
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] MvPowerSeries.blockPermEmbed_apply

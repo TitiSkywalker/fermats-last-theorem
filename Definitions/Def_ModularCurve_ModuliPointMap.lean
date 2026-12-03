@@ -1,3 +1,4 @@
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
 import Mathlib
 import Definitions.Def_ModularCurve_ModuliPoint
 import Definitions.Def_WeierstrassCurve_MapPoint

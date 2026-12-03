@@ -1,5 +1,6 @@
 import Definitions.Def_CuspForm_HeckeGaloisRepDatum
 import Definitions.Def_CuspForm_Newforms
+import Definitions.Def_FreyPackage_LevelRaising
 import Definitions.Def_HeckeGalois_EichlerShimura
 import Definitions.Def_ModularCurve_EichlerShimuraData
 import Definitions.Def_ModularCurve_HeckeModule
@@ -10,6 +11,7 @@ import Mathlib.LinearAlgebra.TensorProduct.Basis
 import Mathlib.RingTheory.TensorProduct.Finite
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Theorems.Thm_CuspForm_IsNewform_killedOffLevel_cyclotomicDet_of_eigenPlane_tateModule_jZero
+import Definitions.Def_ModularCurve_HeckeSeam
 import Theorems.Thm_ModularCurve_goodEigensystemOccursAt_of_divisible
 import Theorems.Thm_ModularCurve_heckeOperatorsCommuteBar
 import Theorems.Thm_ModularCurve_heckeInputsAll

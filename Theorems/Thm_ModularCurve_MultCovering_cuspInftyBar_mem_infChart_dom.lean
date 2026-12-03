@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_MultCoveringCharts
-import P2M.Util
 import P2M.Sol.S_ModularCurve_MultCovering_cuspInftyBar_mem_infChart_dom
 
 set_option autoImplicit false

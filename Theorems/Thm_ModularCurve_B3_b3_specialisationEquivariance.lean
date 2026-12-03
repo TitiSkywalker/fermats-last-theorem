@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_SpecialisationBridge
-import P2M.Util
 import P2M.Sol.S_ModularCurve_B3_b3_specialisationEquivariance
 
 open ModularCurve ModularCurve.TatePoint ModularCurve.B3

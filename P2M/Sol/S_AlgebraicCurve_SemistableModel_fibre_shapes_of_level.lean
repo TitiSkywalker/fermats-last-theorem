@@ -1,9 +1,6 @@
 import P2M.Sol.S_AlgebraicGeometry_exists_iso_pullback_residue_of_iso_pullback
 import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_Repartitions
 import Definitions.Def_AlgebraicCurve_SemistableModel
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_SemistableModel_fibre_shapes_of_level
 
 set_option autoImplicit false

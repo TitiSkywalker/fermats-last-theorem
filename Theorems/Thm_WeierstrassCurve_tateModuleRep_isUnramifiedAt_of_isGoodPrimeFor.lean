@@ -1,5 +1,4 @@
 import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_FLTPrelim_Modularity
 import P2M.Util
 import P2M.Sol.S_WeierstrassCurve_tateModuleRep_isUnramifiedAt_of_isGoodPrimeFor
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly

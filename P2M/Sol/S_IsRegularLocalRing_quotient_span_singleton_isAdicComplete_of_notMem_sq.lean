@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_Mathlib_RingTheory_RegularLocalRingQuotientRegular
 import P2M.Sol.S_IsRegularLocalRing_isPrime_span_singleton_and_isDiscreteValuationRing_localization_of_notMem_sq
-import P2M.Util
 
 namespace P2MW.S_IsRegularLocalRing_quotient_span_singleton_isAdicComplete_of_notMem_sq
 attribute [-instance] instTopologicallyFGOfFiniteType

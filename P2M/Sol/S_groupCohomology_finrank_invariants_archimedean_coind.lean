@@ -1,12 +1,14 @@
+import Mathlib.FieldTheory.Galois.Profinite
+import Mathlib.RingTheory.IntegralClosure.IntegralRestrict
+import Mathlib.Topology.Category.Compactum
 import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
+import Definitions.Def_ExtEndgame_ProductionDatum
+import Definitions.Def_ClassGroup_ModP
+import Definitions.Def_ExtEndgame_ChainAdm
+import Definitions.Def_GaloisRep_CompletionBridge
+import Definitions.Def_GaloisRep_ComplexConjugation
 import P2M.Sol.S_Rep_finrank_invariants_res_coind_eq_finsum
 import P2M.Sol.S_Rep_invariants_res_eq_invariants_res_range
-import P2M.Util
 namespace P2MW.S_groupCohomology_finrank_invariants_archimedean_coind
 
 set_option autoImplicit false

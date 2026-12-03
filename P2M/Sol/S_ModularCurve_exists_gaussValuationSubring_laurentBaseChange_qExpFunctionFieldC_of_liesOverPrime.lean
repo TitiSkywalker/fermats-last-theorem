@@ -1,9 +1,10 @@
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.CategoryTheory.MarkovCategory.Positive
 import Mathlib
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_AlgebraicCurve_RegularProlongation
 import Theorems.Thm_ModularCurve_exists_regularProlongation_laurentBaseChange_qExpFunctionFieldC
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_gaussValuationSubring_laurentBaseChange_qExpFunctionFieldC_of_liesOverPrime
 
 set_option autoImplicit false

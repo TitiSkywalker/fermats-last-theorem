@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
-import P2M.Util
 import P2M.Sol.S_ModularCurve_XHDRModelAtP_exists_schemeHomOver_comp_dia_pointEquivPlace_eq_smul_placeOfPoint_eq_smul
 
 set_option autoImplicit false

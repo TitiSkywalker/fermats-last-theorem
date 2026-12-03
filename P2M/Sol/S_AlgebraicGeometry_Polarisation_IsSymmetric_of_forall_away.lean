@@ -1,6 +1,6 @@
-import Definitions.Def_CerednikDrinfeld_QMCanonicalPol
+import Mathlib.Topology.Category.Compactum
+import Definitions.Def_AlgebraicGeometry_PolarisationRosati
 import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_equivalence
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Polarisation_IsSymmetric_of_forall_away
 
 set_option autoImplicit false

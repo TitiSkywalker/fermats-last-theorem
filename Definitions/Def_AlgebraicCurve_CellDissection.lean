@@ -1,3 +1,7 @@
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Topology.Category.Compactum
 import Definitions.Def_AlgebraicCurve_PlaceEvaluation
 import Definitions.Def_AlgebraicCurve_ComplexLineIntegral
 

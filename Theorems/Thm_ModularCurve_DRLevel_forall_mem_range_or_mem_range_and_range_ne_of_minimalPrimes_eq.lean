@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_DRModelPackageLevel
-import P2M.Util
 import P2M.Sol.S_ModularCurve_DRLevel_forall_mem_range_or_mem_range_and_range_ne_of_minimalPrimes_eq
 set_option autoImplicit false
 set_option maxHeartbeats 800000

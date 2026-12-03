@@ -1,3 +1,4 @@
+import Mathlib.RingTheory.Perfection
 import Definitions.Def_ModularForm_KatzLevelOne
 import Definitions.Def_ModularCurve_LaurentCoeff
 import Theorems.Thm_ModularCurve_map_coeffMap_tateLaurent
@@ -5,7 +6,6 @@ import Theorems.Thm_KatzModularForm_toFun_eq_zero_of_weight_two_of_isUnit_six
 import Theorems.Thm_KatzModularForm_toFun_eq_zero_of_weight_two_int
 import Theorems.Thm_KatzModularForm_exists_toFun_eq_mul_b2_of_weight_two_zmod_two_pow
 import Theorems.Thm_KatzModularForm_exists_toFun_eq_mul_b2_of_weight_two_zmod_three_pow
-import P2M.Util
 namespace P2MW.S_KatzModularForm_exists_twelve_mul_eq_zero_and_toFun_eq_mul_b2_of_weight_two
 
 set_option autoImplicit false

@@ -1,7 +1,8 @@
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_NumberField_AdelicBox
 import P2M.Sol.S_NumberField_AdeleRing_secondCountableTopology
-import P2M.Util
 
 namespace P2MW.S_IsDedekindDomain_FiniteAdeleRing_exists_map_restrict_integralOutside_eq_smul_pi_of_isAddHaarMeasure
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions

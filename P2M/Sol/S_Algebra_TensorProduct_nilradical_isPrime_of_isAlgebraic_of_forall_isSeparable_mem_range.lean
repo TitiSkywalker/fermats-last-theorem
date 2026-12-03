@@ -1,6 +1,12 @@
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.LittleWedderburn
+import Mathlib.RingTheory.Nilpotent.GeometricallyReduced
 import Mathlib
 import P2M.Sol.S_Algebra_TensorProduct_isField_of_isSeparable_of_forall_isSeparable_mem_range
-import P2M.Util
 namespace P2MW.S_Algebra_TensorProduct_nilradical_isPrime_of_isAlgebraic_of_forall_isSeparable_mem_range
 
 set_option autoImplicit false

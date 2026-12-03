@@ -1,9 +1,6 @@
 import Definitions.Def_WeierstrassCurve_ProjModel
 import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
 import Theorems.Thm_WeierstrassProjModel_kw_a2_checks
-import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Point
-import P2M.Util
 namespace P2MW.S_WeierstrassProjModel_kw_a2_productMap_sixU_inl_eq_neg_add
 
 set_option autoImplicit false

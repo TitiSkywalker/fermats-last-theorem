@@ -1,7 +1,8 @@
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import P2M.Sol.S_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType
 import P2M.Sol.S_Algebra_ringKrullDim_eq_toENat_trdeg_of_finiteType
-import P2M.Util
 
 namespace P2MW.S_Ideal_height_eq_one_of_ne_bot_of_forall_aeval_mem_imp_eq_zero_of_ringKrullDim_eq
 

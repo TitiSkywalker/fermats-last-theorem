@@ -1,5 +1,6 @@
 import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_finiteDimensional_span_range_of_isArchFactorBiFinite
 
 set_option autoImplicit false

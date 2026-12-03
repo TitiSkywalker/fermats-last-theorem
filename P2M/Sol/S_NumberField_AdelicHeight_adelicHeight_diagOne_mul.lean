@@ -5,6 +5,7 @@ import Definitions.Def_NumberField_TateGlobalZeta
 import Definitions.Def_NumberField_AdelicFourier
 import Definitions.Def_NumberField_AdelicHeight
 import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
+import Lean
 import P2M.Util
 namespace P2MW.S_NumberField_AdelicHeight_adelicHeight_diagOne_mul
 attribute [-instance] instCountableOfNumberField_definitions

@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_DRModelPackageLevelCrossingFrame
-import P2M.Util
+import Definitions.Def_ModularCurve_DRModelPackageCrossingFrame
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_eq_comap_or_eq_comap_of_mem_minimalPrimes_natCast_of_specializes
 
 set_option autoImplicit false

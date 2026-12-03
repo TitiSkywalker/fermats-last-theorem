@@ -1,8 +1,4 @@
 import Definitions.Def_NumberField_AdelicBox
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.MeasureTheory.Group.Measure
 import P2M.Util
 namespace P2MW.S_NumberField_AdelicBox_exists_eq_sum_indicator_image_integralFiniteAdeles
 

@@ -1,7 +1,6 @@
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
 import Mathlib.AlgebraicGeometry.Properties
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.LinearAlgebra.Dimension.Finrank
 import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_finrank_ker_cechDiff_baseChange_eq_one
 

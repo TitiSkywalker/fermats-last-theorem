@@ -1,6 +1,19 @@
+import Mathlib.Algebra.DirectSum.Internal
+import Mathlib.Algebra.Field.Action.ConjAct
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.FinEnum
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import P2M.Sol.S_IsLocalizedModule_existsUnique_forall_comp_eq_of_span_eq_top
-import P2M.Util
 
 namespace P2MW.S_LinearMap_exists_forall_localizedModule_mk_eq_of_forall_exists_chart
 

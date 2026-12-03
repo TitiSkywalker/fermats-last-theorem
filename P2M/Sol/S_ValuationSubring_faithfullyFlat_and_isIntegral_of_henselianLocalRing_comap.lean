@@ -1,7 +1,10 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.RingTheory.GradedAlgebra.Noetherian
+import Mathlib.RingTheory.Valuation.LocalSubring
 import Mathlib
 import P2M.Sol.S_HenselianLocalRing_isLocalRing_of_isDomain_of_moduleFinite
 import P2M.Sol.S_Subalgebra_isNoetherianRing_and_dimensionLEOne_of_isFractionRing_of_finite
-import P2M.Util
 
 namespace P2MW.S_ValuationSubring_faithfullyFlat_and_isIntegral_of_henselianLocalRing_comap
 

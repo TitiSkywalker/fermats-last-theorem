@@ -1,5 +1,9 @@
 import Definitions.Def_GaloisRep_Adic
 import Definitions.Def_CuspForm_HeckeAlgebra
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
 
 open Polynomial
 

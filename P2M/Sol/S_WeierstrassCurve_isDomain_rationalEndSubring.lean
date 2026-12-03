@@ -1,10 +1,15 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
 import Definitions.Def_WeierstrassCurve_RationalEnd
 import Theorems.Thm_WeierstrassCurve_add_mem_rationalHomSet
 import Theorems.Thm_WeierstrassCurve_comp_mem_rationalHomSet
 import Theorems.Thm_WeierstrassCurve_surjective_of_mem_rationalHomSet
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_isDomain_rationalEndSubring
 
 set_option autoImplicit false

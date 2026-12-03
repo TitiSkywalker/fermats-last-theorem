@@ -5,6 +5,7 @@ import Definitions.Def_NumberField_TateGlobalZeta
 import Definitions.Def_NumberField_AdelicFourier
 import Definitions.Def_NumberField_AdelicHeight
 import P2M.Util
+import Lean
 namespace P2MW.S_NumberField_AdelicHeight_adelicHeight_globalPoints_mul_of_apply_one_zero_eq_zero
 
 set_option autoImplicit false

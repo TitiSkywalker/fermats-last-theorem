@@ -1,7 +1,5 @@
 import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
 import Theorems.Thm_CerednikDrinfeld_Omega_pow_le_v_phi_of_mem_affinoid_of_v_det_lt
-import Mathlib
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Omega_v_phi_eq_one_of_mem_affinoid_zero_of_v_det_lt_one
 
 set_option autoImplicit false

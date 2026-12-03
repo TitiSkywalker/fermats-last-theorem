@@ -12,6 +12,7 @@ import Mathlib.Topology.Instances.Discrete
 import Mathlib.Algebra.Module.CharacterModule
 import Mathlib.Analysis.Real.Pi.Bounds
 import P2M.Util
+import Lean
 namespace P2MW.S_NumberField_TateGlobal_forall_ne_one_exists_continuous_monoidHom_normOneIdeleClass_apply_ne_one
 
 set_option autoImplicit false

@@ -1,7 +1,7 @@
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
 import Mathlib
 import Definitions.Def_AlgebraicCurve_SemistableModel
 import Theorems.Thm_AlgebraicGeometry_exists_root_fromNormalization_kummer_existsUnique_lift
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_exists_section_closedFibre_fromNormalization_kummer_of_henselianLocalRing
 
 set_option autoImplicit false

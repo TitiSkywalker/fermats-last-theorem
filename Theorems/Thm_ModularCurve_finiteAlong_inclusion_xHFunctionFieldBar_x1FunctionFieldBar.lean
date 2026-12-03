@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_AlgebraicCurve_Correspondence
 import P2M.Util
 import P2M.Sol.S_ModularCurve_finiteAlong_inclusion_xHFunctionFieldBar_x1FunctionFieldBar
 

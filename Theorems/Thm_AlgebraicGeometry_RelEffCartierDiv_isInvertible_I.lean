@@ -1,5 +1,4 @@
 import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
 import Definitions.Def_AlgebraicCurve_RelCartier
 import P2M.Util

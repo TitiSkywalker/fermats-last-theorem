@@ -2,6 +2,8 @@ import Mathlib
 import Definitions.Def_JacJ1Iface
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Definitions.Def_ModularCurve_ReductionModL
+import Lean
+import Theorems.Thm_ModularCurve_coeff_jqModC_pow_self
 import Definitions.Def_ModularCurve_ReductionOfPointsAgreesModL
 import Definitions.Def_ModularCurve_ArithmeticGalois
 import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
@@ -11,6 +13,7 @@ import Definitions.Def_AlgebraicCurve_CurveModel
 import Definitions.Def_AlgebraicCurve_IsCurveOver
 import Definitions.Def_ModularCurve_FibreModel
 import Definitions.Def_ModularCurve_SpecializationMap
+import Definitions.Def_ModularCurve_FibrePoly
 import Definitions.Def_ModularCurve_FibreModelCuspChart
 import Definitions.Def_AlgebraicCurve_RatFuncPlaces
 import Definitions.Def_ModularCurve_X0ModL

@@ -1,6 +1,7 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import P2M.Util
 namespace P2MW.S_ModularCurve_JZeroNeronObjectAtP_mem_finPts_iff
 
 set_option autoImplicit false

@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_WeierstrassCurve_ProjModel
 import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSum
-import Definitions.Def_ModularCurve_WeierstrassLevelComponents
 
 set_option autoImplicit false
 

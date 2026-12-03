@@ -1,10 +1,12 @@
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Mathlib.AlgebraicGeometry.Morphisms.Proper
+import Mathlib.Logic.Equiv.PartialEquiv
+import Mathlib.RingTheory.DedekindDomain.Basic
 import Mathlib.AlgebraicGeometry.ValuativeCriterion
 import Mathlib.AlgebraicGeometry.Noetherian
-import Mathlib.RingTheory.Valuation.ValuationRing
 import Mathlib.Algebra.GCDMonoid.IntegrallyClosed
 import P2M.Util
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.SimpUtil
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_isProper_toBase
 
 set_option autoImplicit false

@@ -3,7 +3,6 @@ import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 import Definitions.Def_JacJ1Iface
 import Definitions.Def_AlgebraicCurve_CurveModel
 import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_AlgebraicCurve_ConstantReduction
 import P2M.Util

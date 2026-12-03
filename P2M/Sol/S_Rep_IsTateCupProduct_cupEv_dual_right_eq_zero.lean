@@ -1,3 +1,11 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Azumaya.Defs
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
 import Definitions.Def_GroupCohomology_TateSeam
@@ -9,7 +17,6 @@ import Theorems.Thm_Rep_isZero_tateCohomology_of_bijective_card_nsmul
 import Theorems.Thm_Rep_bijective_tateDelta_of_isZero
 import Theorems.Thm_Rep_tateDelta_naturality
 import Theorems.Thm_Rep_IsTateCupProduct_cupEv_characterDual_eq_zero
-import P2M.Util
 namespace P2MW.S_Rep_IsTateCupProduct_cupEv_dual_right_eq_zero
 
 set_option autoImplicit false

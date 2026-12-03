@@ -1,6 +1,5 @@
 import Definitions.Def_AutomorphicForm_TwistedOrbital
 import Definitions.Def_AutomorphicForm_TwistedCuspKernel
-import Definitions.Def_NumberField_AdelicLevel
 import P2M.Util
 import P2M.Sol.S_AutomorphicForm_TwistedBruhat_continuous_and_hasCompactSupport_and_contDiff_integral_archWord
 

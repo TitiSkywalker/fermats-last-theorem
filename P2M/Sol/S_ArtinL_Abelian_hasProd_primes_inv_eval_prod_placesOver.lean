@@ -1,8 +1,13 @@
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.Ideal.Int
 import Mathlib
 import Definitions.Def_ArtinL_EulerFactor
 import Definitions.Def_ArtinL_Abelian
 import Theorems.Thm_ArtinL_Abelian_lSeriesSummable_and_lSeries_ne_zero_and_hasProd
-import P2M.Util
 namespace P2MW.S_ArtinL_Abelian_hasProd_primes_inv_eval_prod_placesOver
 
 set_option autoImplicit false

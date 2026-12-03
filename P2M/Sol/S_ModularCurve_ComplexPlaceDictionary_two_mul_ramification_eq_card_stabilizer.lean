@@ -1,3 +1,12 @@
+import Mathlib.Algebra.GroupWithZero.Action.ConjAct
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.CategoryTheory.Bicategory.Product
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.ModelTheory.Order
+import Mathlib.Probability.Kernel.Defs
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib
 import Definitions.Def_ModularCurve_ComplexPlaceDictionary
 import Definitions.Def_ModularForm_HeckeOperator
@@ -7,7 +16,6 @@ import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
 import Theorems.Thm_ModularCurve_coeffMap_qExpand
 import P2M.Sol.S_UpperHalfPlane_natCard_stabilizer_dvd_two_mul_of_meromorphicOrderAt_eq
 import P2M.Sol.S_ModularCurve_meromorphicOrderAt_E4_cube_div_discriminant_sub_eq_card_stabilizer_div_two
-import P2M.Util
 namespace P2MW.S_ModularCurve_ComplexPlaceDictionary_two_mul_ramification_eq_card_stabilizer
 attribute [-simp] PeriodPair.weierstrassCurve_a₆ PeriodPair.weierstrassCurve_a₃ PeriodPair.weierstrassCurve_a₁ PeriodPair.ofTau_ω₂ PeriodPair.scale_ω₂ PeriodPair.ofTau_ω₁ PeriodPair.toPoint_zero PeriodPair.toPoint_of_mem PeriodPair.weierstrassCurve_a₂ PeriodPair.ofTau_lattice PeriodPair.scale_ω₁ PeriodPair.weierstrassCurve_a₄
 

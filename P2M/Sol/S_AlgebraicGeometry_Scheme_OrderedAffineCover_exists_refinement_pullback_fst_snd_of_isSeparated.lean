@@ -1,7 +1,9 @@
+import Mathlib.AlgebraicGeometry.Morphisms.Finite
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
 import Theorems.Thm_AlgebraicGeometry_Scheme_Pullback_isAffineOpen_and_exists_algEquiv_tensor_sections_fst_preimage_inf_snd_preimage
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_OrderedAffineCover_exists_refinement_pullback_fst_snd_of_isSeparated
 
 set_option autoImplicit false

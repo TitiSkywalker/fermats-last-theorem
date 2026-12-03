@@ -1,5 +1,4 @@
 import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
 import P2M.Util
 
 namespace P2MW.S_ModularForm_eta_modular_S_smul

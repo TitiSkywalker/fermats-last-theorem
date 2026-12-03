@@ -1,7 +1,5 @@
 import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.Data.ZMod.Units
-import Mathlib.RingTheory.Int.Basic
-import Mathlib.Tactic.Group
+import Mathlib.Data.Nat.Prime.Int
 import P2M.Util
 
 namespace P2MW.S_CongruenceSubgroup_Gamma0_le_closure_T_union_setOf_dvd

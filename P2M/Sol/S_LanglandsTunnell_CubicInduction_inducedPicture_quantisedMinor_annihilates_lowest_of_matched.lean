@@ -1,6 +1,5 @@
 import Mathlib.Algebra.MvPolynomial.PDeriv
 import Mathlib.Analysis.Complex.Basic
-import Mathlib.LinearAlgebra.Matrix.Notation
 import P2M.Util
 
 namespace P2MW.S_LanglandsTunnell_CubicInduction_inducedPicture_quantisedMinor_annihilates_lowest_of_matched

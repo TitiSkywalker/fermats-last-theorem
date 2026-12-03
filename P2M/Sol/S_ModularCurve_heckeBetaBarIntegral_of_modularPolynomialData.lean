@@ -2,7 +2,6 @@ import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 import Definitions.Def_ModularCurve_HeckeOperator
 import Definitions.Def_ModularCurve_PhiGen
 import Theorems.Thm_ModularCurve_finiteAlong_heckeBetaBar_of_modularPolynomialData
-import P2M.Util
 namespace P2MW.S_ModularCurve_heckeBetaBarIntegral_of_modularPolynomialData
 attribute [-simp] ModularCurve.jqNModC_one
 

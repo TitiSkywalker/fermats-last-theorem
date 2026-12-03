@@ -1,3 +1,5 @@
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.RingTheory.PiTensorProduct
 import Mathlib
 import Definitions.Def_FiniteFlat_ClosureHopf
 

@@ -1,13 +1,12 @@
 import Definitions.Def_ModularCurve_EtaQuotient
 import Definitions.Def_NumberTheory_DedekindSum
-import Mathlib.Data.Int.ModEq
 import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
 import Theorems.Thm_rademacher_phi_level_congruence
 import Theorems.Thm_ModularCurve_eisensteinNumerator_dvd_mul_of_witness
 import Theorems.Thm_dedekindSum_jacobiSym_mod_eight
 import Theorems.Thm_rademacher_phi_level_witness_mod_oneTwenty_eq_one
 import Theorems.Thm_rademacher_phi_level_witness_mod_oneTwenty_eq_fortyNine
-import P2M.Util
+import Mathlib.Tactic.ENatToNat
 namespace P2MW.S_ModularCurve_sharpUnitNecessary_of_mod_oneTwenty_eq_one_or_fortyNine
 
 set_option autoImplicit false

@@ -1,7 +1,6 @@
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_jacobsonSpace_of_locallyOfFiniteType
 import P2M.Sol.S_AlgebraicGeometry_exists_over_hom_base_closedPoint_eq_of_isClosed_singleton
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_eq_of_isClosed_of_forall_rationalPoint_mem_iff
 

@@ -1,9 +1,23 @@
 import Definitions.Def_FreyPackage_GaloisRep
-import Definitions.Def_FLTPrelim_Ramification
-import Mathlib.NumberTheory.Cyclotomic.CyclotomicCharacter
-import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
-import Mathlib.LinearAlgebra.Determinant
-import Definitions.Def_ExtCitation_AdmissibleExtension
+import Lean.Elab.Declaration
+import Mathlib.Combinatorics.Matroid.Init
+import Lean.Elab.MutualDef
+import Lean.Elab.MutualInductive
+import Mathlib.Analysis.Normed.Field.Lemmas
+import Mathlib.RingTheory.UniqueFactorizationDomain.Nat
+import Mathlib.Algebra.Category.Grp.Basic
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.NumberTheory.ArithmeticFunction.Misc
+import Mathlib.Algebra.Category.MonCat.Basic
+import Mathlib.Algebra.Field.NegOnePow
+import Mathlib.Algebra.Field.Periodic
+import Mathlib.Algebra.QuadraticDiscriminant
+import Mathlib.Analysis.Normed.Module.RCLike.Real
+import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.CategoryTheory.Endomorphism
+import Mathlib.Data.Nat.Factorization.PrimePow
+import Mathlib.NumberTheory.ArithmeticFunction.Zeta
 
 set_option autoImplicit false
 

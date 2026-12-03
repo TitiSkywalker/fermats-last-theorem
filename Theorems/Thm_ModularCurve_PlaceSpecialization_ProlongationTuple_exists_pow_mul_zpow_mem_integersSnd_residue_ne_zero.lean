@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_ProlongationTuple
-import P2M.Util
 import P2M.Sol.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_pow_mul_zpow_mem_integersSnd_residue_ne_zero
 set_option Elab.async false
 set_option synthInstance.maxHeartbeats 400000

@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_NodeDescent
 import Definitions.Def_ModularCurve_ArithmeticGalois
 import Theorems.Thm_ModularCurve_exists_numberField_presentation
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_finiteDimensional_mem_fieldOver_and_redRestrict_eq
 
 set_option autoImplicit false

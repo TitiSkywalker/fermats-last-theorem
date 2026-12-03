@@ -1,8 +1,8 @@
+import Mathlib.Analysis.Quaternion
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodOf
 import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitiveOf
 import Theorems.Thm_ModularCurve_periodOf_apply_eq_sub_of_hasEquivariantPrimitiveOf
-import P2M.Util
 namespace P2MW.S_ModularCurve_periodAlongOf_smul_sub_periodAlongOf_eq_periodOf
 
 set_option autoImplicit false

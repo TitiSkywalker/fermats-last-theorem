@@ -1,7 +1,7 @@
 import Mathlib.RingTheory.Ideal.Operations
-import Mathlib.Algebra.Algebra.Basic
 import Definitions.Def_IharaLemma_IdempotentSplitting
 import P2M.Util
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
 
 namespace P2MW.S_IharaLemma_exists_isCompl_orthogonal_of_isIdempotentElem_of_selfAdjoint
 

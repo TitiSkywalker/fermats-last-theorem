@@ -1,3 +1,6 @@
+import Mathlib.ModelTheory.Graph
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
 import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
@@ -7,7 +10,6 @@ import Definitions.Def_AlgebraicGeometry_ModulesGlueOfCocycle
 import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_hom_app_pullbackLocalSection
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_of_forall_pullback_iso_of_isOpenImmersion
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_exists_isInvertible_transition_eq_of_inf_cocycle
 
 set_option autoImplicit false

@@ -1,7 +1,9 @@
+import Mathlib.NumberTheory.DirichletCharacter.Orthogonality
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.Probability.Kernel.Defs
 import Mathlib
 import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
 import Theorems.Thm_ModularForm_exists_weightOne_eisenstein_qCoeff_eq_of_isPrimitive_of_odd
-import P2M.Util
 namespace P2MW.S_ModularCurve_nonempty_integralWeightOneForm
 
 set_option autoImplicit false

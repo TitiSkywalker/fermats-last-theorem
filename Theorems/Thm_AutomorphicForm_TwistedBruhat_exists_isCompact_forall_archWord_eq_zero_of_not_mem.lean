@@ -1,5 +1,4 @@
 import Definitions.Def_AutomorphicForm_TwistedCuspKernel
-import Definitions.Def_NumberField_AdelicLevel
 import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
 import P2M.Util
 import P2M.Sol.S_AutomorphicForm_TwistedBruhat_exists_isCompact_forall_archWord_eq_zero_of_not_mem

@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_QExpansionDiff
 import Mathlib.RingTheory.Etale.Field
-import Mathlib.RingTheory.Etale.Kaehler
 import P2M.Util
 namespace P2MW.S_ModularCurve_qExpansionDiffAlong_smul_map_D
 

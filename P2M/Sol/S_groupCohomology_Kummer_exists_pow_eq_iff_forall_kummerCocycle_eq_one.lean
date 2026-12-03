@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_GroupCohomology_Kummer
 import Theorems.Thm_groupCohomology_Kummer_exists_pow_eq_iff_of_fixingSubgroup
-import P2M.Util
 namespace P2MW.S_groupCohomology_Kummer_exists_pow_eq_iff_forall_kummerCocycle_eq_one
 
 set_option autoImplicit false

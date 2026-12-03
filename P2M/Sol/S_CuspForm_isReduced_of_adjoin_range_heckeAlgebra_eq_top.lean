@@ -1,8 +1,11 @@
+import Mathlib.FieldTheory.PerfectClosure
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.ModelTheory.Order
+import Mathlib.Topology.Algebra.Localization
 import Mathlib
 import Definitions.Def_CuspForm_HeckeAlgebra
 import Theorems.Thm_CuspForm_isReduced_heckeAlgebra_of_primeFactors_subset
 import Theorems.Thm_CuspForm_moduleFinite_heckeAlgebra_two
-import P2M.Util
 namespace P2MW.S_CuspForm_isReduced_of_adjoin_range_heckeAlgebra_eq_top
 attribute [-simp] PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU
 

@@ -1,10 +1,20 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.AlgebraicGeometry.IdealSheaf.IrreducibleComponent
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.Category.Semilat
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_ModularCurve_HeckeDifferential
 import Definitions.Def_GaloisRep_Flat
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
 import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_formallySmooth_cover_A0
-import P2M.Util
 namespace P2MW.S_ModularCurve_kaehlerH0_res_injective_of_injective_chartMap_of_neZero
 
 set_option autoImplicit false

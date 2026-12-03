@@ -1,3 +1,5 @@
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_WeierstrassCurve_ProjModel
 import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal

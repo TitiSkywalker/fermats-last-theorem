@@ -1,7 +1,8 @@
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
 import Mathlib
 import Definitions.Def_GroupCohomology_LocallyConstantClasses
 import P2M.Sol.S_groupCohomology_finrank_H1_eq_finrank_invariants_of_norm_eq_zero
-import P2M.Util
 namespace P2MW.S_groupCohomology_finrank_inflationImage_eq_finrank_invariants_of_norm_eq_zero
 
 open CategoryTheory Module groupCohomology

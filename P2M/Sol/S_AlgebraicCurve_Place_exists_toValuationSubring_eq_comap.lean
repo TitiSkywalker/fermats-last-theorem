@@ -1,6 +1,4 @@
 import Mathlib.RingTheory.Valuation.LocalSubring
-import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
-import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import P2M.Util
 namespace P2MW.S_AlgebraicCurve_Place_exists_toValuationSubring_eq_comap

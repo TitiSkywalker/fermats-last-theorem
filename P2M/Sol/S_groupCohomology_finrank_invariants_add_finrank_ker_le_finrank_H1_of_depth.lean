@@ -1,3 +1,4 @@
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib
 import Definitions.Def_GroupCohomology_LocallyConstantClasses
 import Definitions.Def_GroupCohomology_TateTwist
@@ -6,7 +7,6 @@ import P2M.Sol.S_groupCohomology_finiteDimensional_H1_of_finite
 import Theorems.Thm_groupCohomology_finrank_H1_eq_finrank_inflationImage_add_finrank_range_res
 import Theorems.Thm_groupCohomology_finrank_range_res_eq_finrank_range_evalAtGen
 import Theorems.Thm_groupCohomology_finrank_inflationImage_eq_finrank_invariants
-import P2M.Util
 namespace P2MW.S_groupCohomology_finrank_invariants_add_finrank_ker_le_finrank_H1_of_depth
 
 set_option autoImplicit false

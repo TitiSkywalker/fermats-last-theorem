@@ -1,8 +1,6 @@
 import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Theorems.Thm_CerednikDrinfeld_Omega_finite_setOf_apply_eq_zero_of_mem_holOn_affinoid
 import Theorems.Thm_CerednikDrinfeld_Omega_affinoid_nonempty_of_exists_finset_cover
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Omega_eq_zero_of_forall_finite_forall_apply_eq_zero
 
 set_option autoImplicit false

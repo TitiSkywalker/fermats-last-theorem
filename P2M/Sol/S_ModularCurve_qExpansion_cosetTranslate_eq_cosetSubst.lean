@@ -1,10 +1,22 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.Analysis.Quaternion
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import Definitions.Def_ModularCurve_X0
 import Definitions.Def_ModularCurve_JqCoeff
 import Definitions.Def_ModularCurve_PrimCosetReps
 import Theorems.Thm_ModularCurve_hasSum_cosetSubst_coeff_mul_qParam_pow
 import P2M.Sol.S_ModularCurve_laurent_qParam_coeff_unique
-import P2M.Util
 namespace P2MW.S_ModularCurve_qExpansion_cosetTranslate_eq_cosetSubst
 
 set_option autoImplicit false

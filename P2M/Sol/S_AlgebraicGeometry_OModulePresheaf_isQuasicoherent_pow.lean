@@ -1,7 +1,8 @@
 import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import Mathlib.AlgebraicGeometry.Noetherian
-import Mathlib.RingTheory.Localization.Away.Basic
 import Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.CategoryTheory.Preadditive.Mat
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_pow
 

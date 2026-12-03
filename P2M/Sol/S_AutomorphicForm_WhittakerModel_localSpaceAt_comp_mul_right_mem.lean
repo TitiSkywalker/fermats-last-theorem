@@ -3,6 +3,7 @@ import Definitions.Def_AutomorphicForm_WhittakerModelMultiplicityOne
 import Definitions.Def_AutomorphicForm_CuspidalConstituent
 import Definitions.Def_NumberField_StandardGlobalAddCharRat
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_WhittakerModel_localSpaceAt_comp_mul_right_mem
 
 set_option autoImplicit false

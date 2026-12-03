@@ -1,4 +1,5 @@
 import Definitions.Def_ModularCurve_MultCoveringCharts
+import Definitions.Def_ModularCurve_JZeroHeightForm
 
 set_option maxHeartbeats 200000
 set_option synthInstance.maxHeartbeats 20000

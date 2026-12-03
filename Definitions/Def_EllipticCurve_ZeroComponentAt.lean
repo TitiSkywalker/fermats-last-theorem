@@ -1,8 +1,8 @@
 import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Definitions.Def_FLTPrelim_GaloisRep
+import Mathlib.Data.Rat.Floor
+import Mathlib.Algebra.Order.Round
 
 set_option autoImplicit false
 

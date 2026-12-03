@@ -1,4 +1,8 @@
 import Definitions.Def_AutomorphicForm_CarrierPins
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.Ring.FilteredColimits
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
 import Definitions.Def_AutomorphicForm_ConstantTerm
 
 set_option autoImplicit false

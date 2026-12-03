@@ -1,7 +1,5 @@
 import Definitions.Def_NumberField_AdelicBox
-import Mathlib.MeasureTheory.Measure.Haar.Unique
 import P2M.Sol.S_NumberField_AdeleRing_measurePreserving_mul_algebraMap
-import P2M.Util
 namespace P2MW.S_NumberField_AdelicHaar_measurePreserving_mul_algebraMap_adelicAddHaar
 
 set_option autoImplicit false

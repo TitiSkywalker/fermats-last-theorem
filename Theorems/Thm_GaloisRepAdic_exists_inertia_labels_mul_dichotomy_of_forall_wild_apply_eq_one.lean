@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_GaloisRep_Adic
 import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_FLTPrelim_Ramification
 import P2M.Util
 import P2M.Sol.S_GaloisRepAdic_exists_inertia_labels_mul_dichotomy_of_forall_wild_apply_eq_one
 

@@ -1,7 +1,9 @@
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.NumberTheory.NumberField.CMField
 import Mathlib
 import Definitions.Def_HopfAlgebra_HopfKer
 import Theorems.Thm_HopfAlgebra_exists_retraction_hopfKer_and_rankAtStalk_mul_finrank_of_surjective
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_exists_bialgHom_comp_eq_of_injective_baseChange_of_finrank_eq_of_comp_eq_counit
 

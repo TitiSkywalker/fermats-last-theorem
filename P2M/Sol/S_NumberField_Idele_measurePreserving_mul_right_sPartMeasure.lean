@@ -2,6 +2,7 @@ import Definitions.Def_NumberField_IdeleProductMeasure
 import Mathlib.MeasureTheory.Measure.Haar.DistribChar
 import Mathlib
 import P2M.Util
+import Lean
 namespace P2MW.S_NumberField_Idele_measurePreserving_mul_right_sPartMeasure
 
 set_option autoImplicit false

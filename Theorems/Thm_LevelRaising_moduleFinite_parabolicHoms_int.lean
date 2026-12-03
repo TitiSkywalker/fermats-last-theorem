@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_PeriodMap
 import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.RingTheory.Finiteness.Defs
 import P2M.Util
 import P2M.Sol.S_LevelRaising_moduleFinite_parabolicHoms_int
 

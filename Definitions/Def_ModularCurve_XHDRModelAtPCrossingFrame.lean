@@ -1,6 +1,7 @@
+import Mathlib.AlgebraicGeometry.IdealSheaf.IrreducibleComponent
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_DRModelPackageCrossingFrame
 
 set_option autoImplicit false
 

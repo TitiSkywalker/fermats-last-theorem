@@ -1,3 +1,11 @@
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.ModelTheory.Order
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_QMCanonicalPol
 import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
@@ -5,7 +13,6 @@ import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_pullback_of_comp
 import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_equivalence
 import Theorems.Thm_AlgebraicGeometry_Polarisation_KernelTrivial_pullback_of_isPullback
 import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_forall_mul_comp_eq_of_isPullback
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_IsCanonicalPolData_exists_isAlgClosed_forall_isPullback_exists_kernelTrivial_locIsoOnBase_pair
 
 set_option autoImplicit false

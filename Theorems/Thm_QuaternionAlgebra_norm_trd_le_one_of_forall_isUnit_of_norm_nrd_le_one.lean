@@ -1,5 +1,4 @@
 import Mathlib
-import Definitions.Def_QuaternionAlgebra_Order
 import Definitions.Def_QuaternionAlgebra_ReducedNorm
 import P2M.Util
 import P2M.Sol.S_QuaternionAlgebra_norm_trd_le_one_of_forall_isUnit_of_norm_nrd_le_one

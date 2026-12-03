@@ -1,12 +1,10 @@
 import Definitions.Def_ModularCurve_JqCoeff
 import Definitions.Def_ModularCurve_LaurentCoeff
-import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+import Mathlib.NumberTheory.ModularForms.Discriminant
 import Theorems.Thm_ModularCurve_hasSum_jq_qParam
 import P2M.Sol.S_ModularCurve_hasSum_qParam_mul_laurent
 import P2M.Sol.S_ModularCurve_laurent_qParam_coeff_unique
 import Theorems.Thm_ModularCurve_coeffEmb_jq
-import P2M.Util
 namespace P2MW.S_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
 
 open UpperHalfPlane

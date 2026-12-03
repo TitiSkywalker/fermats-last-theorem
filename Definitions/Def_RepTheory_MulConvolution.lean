@@ -1,7 +1,7 @@
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
+import Mathlib.MeasureTheory.Function.L1Space.Integrable
+import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Topology.LocallyConstant.Basic
-import Mathlib.Analysis.Complex.Basic
 
 set_option autoImplicit false
 

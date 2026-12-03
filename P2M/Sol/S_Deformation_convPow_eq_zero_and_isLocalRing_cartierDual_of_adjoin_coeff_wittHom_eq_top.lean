@@ -1,9 +1,15 @@
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import Definitions.Def_Dieudonne_DatumAndHonda
 import Definitions.Def_Dieudonne_WittVectorHom
 import Definitions.Def_HopfAlgebra_CartierDual
 import Theorems.Thm_Deformation_convPow_prime_apply_coeff_of_mem_wittHom
-import P2M.Util
 namespace P2MW.S_Deformation_convPow_eq_zero_and_isLocalRing_cartierDual_of_adjoin_coeff_wittHom_eq_top
 
 set_option autoImplicit false

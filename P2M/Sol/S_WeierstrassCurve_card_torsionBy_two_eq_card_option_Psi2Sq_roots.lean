@@ -1,9 +1,8 @@
 import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 import Mathlib.Algebra.Module.Torsion.Basic
 import P2M.Sol.S_WeierstrassCurve_Affine_Point_two_nsmul_eq_zero_iff_Y_eq_negY
 import P2M.Sol.S_WeierstrassCurve_eval_Psi2Sq_of_two_nsmul_eq_zero
-import P2M.Util
+import Mathlib.LinearAlgebra.Dual.Lemmas
 
 namespace P2MW.S_WeierstrassCurve_card_torsionBy_two_eq_card_option_Psi2Sq_roots
 

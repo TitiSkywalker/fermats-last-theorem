@@ -1,5 +1,7 @@
 import Definitions.Def_ArithFrobResidue
 import P2M.Util
+import Lean
+import Mathlib.NumberTheory.RamificationInertia.Galois
 namespace P2MW.S_ArithFrobResidue_orderOf_arithFrob_eq_finrank_of_inertia_eq_bot
 open scoped Pointwise
 attribute [local instance] Ideal.Quotient.field

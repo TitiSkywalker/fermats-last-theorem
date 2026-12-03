@@ -1,6 +1,4 @@
 import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_GaloisRep_ResidualEquiv
 import P2M.Util
 import P2M.Sol.S_WeierstrassCurve_tateModuleRep_baseChangeAlong_residual_isEquiv
 

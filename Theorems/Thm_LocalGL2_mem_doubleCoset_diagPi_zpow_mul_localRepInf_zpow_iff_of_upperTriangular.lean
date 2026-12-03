@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_LocalLanglands_CartanDecomposition
 import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckePair
 import P2M.Util
 import P2M.Sol.S_LocalGL2_mem_doubleCoset_diagPi_zpow_mul_localRepInf_zpow_iff_of_upperTriangular
 

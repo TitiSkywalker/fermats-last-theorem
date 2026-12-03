@@ -1,6 +1,4 @@
 import Definitions.Def_CohCarrier_Level
-import Mathlib.Algebra.Module.Hom
-import Mathlib.RingTheory.Noetherian.Basic
 import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
 import Mathlib.GroupTheory.Schreier
 import P2M.Util

@@ -1,6 +1,7 @@
 import Definitions.Def_AutomorphicForm_TwistedOrbital
 import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_detBand_eq_inf_twistedCentralizer_detBand_and_pos_and_lt_top_of_coupled
 
 set_option autoImplicit false

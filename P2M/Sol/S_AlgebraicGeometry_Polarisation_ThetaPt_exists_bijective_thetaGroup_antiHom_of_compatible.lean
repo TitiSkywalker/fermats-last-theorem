@@ -1,9 +1,12 @@
+import Mathlib.Algebra.Lie.SemiDirect
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ThetaGroupLaw
-import Definitions.Def_AlgebraicGeometry_ThetaGroup
 import Theorems.Thm_AlgebraicGeometry_Polarisation_ThetaPt_mul_act
 import Theorems.Thm_AlgebraicGeometry_Polarisation_ThetaPt_act_add_and_act_baseScalar_smul
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Polarisation_ThetaPt_exists_bijective_thetaGroup_antiHom_of_compatible
 
 set_option autoImplicit false

@@ -1,3 +1,8 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Order.Sub.Prod
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_WeierstrassCurve_ProjModel
 import P2M.Util

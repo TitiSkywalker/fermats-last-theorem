@@ -1,7 +1,6 @@
 import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
 import Definitions.Def_NumberField_PrincipalLevel
 import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
 import P2M.Util
 import P2M.Sol.S_AutomorphicForm_hasDerivAt_apply_mul_archRealGLAt_inv_mul_archFlowMatrix_mul
 

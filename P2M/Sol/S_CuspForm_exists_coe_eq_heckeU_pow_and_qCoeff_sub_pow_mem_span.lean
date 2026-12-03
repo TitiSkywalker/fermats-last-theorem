@@ -1,11 +1,26 @@
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_ModularForm_HeckeOperator
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Complex.UnitDisc.Basic
+import Mathlib.NumberTheory.Pell
+import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.PowerSeries.Trunc
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 import Definitions.Def_PowerSeries_FormalHeckeOperators
 import Theorems.Thm_ModularForm_mdifferentiable_heckeU
 import Theorems.Thm_CuspFormClass_isZeroAt_heckeU
 import Theorems.Thm_ModularFormClass_qExpansion_heckeU_eq_heckeU
 import Theorems.Thm_ModularForm_heckeU_slash_eq_self_of_mem_Gamma0_div
-import P2M.Util
 namespace P2MW.S_CuspForm_exists_coe_eq_heckeU_pow_and_qCoeff_sub_pow_mem_span
 
 set_option autoImplicit false

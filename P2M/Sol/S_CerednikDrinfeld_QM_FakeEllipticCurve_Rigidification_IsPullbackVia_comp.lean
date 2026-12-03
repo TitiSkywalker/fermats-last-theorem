@@ -1,6 +1,5 @@
 import Definitions.Def_CerednikDrinfeld_QMRigidification
 import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_IsPullbackVia_comp
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_IsPullbackVia_comp
 
 set_option autoImplicit false

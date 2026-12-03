@@ -1,7 +1,6 @@
 import Mathlib
 import P2M.Sol.S_Algebra_Etale_of_etale_adicCompletion_tensorProduct
 import P2M.Sol.S_IsLocalRing_etale_adicCompletion_tensorProduct_of_finite_of_finrank_eq_finrank_residueField
-import P2M.Util
 
 namespace P2MW.S_IsLocalRing_etale_of_finite_of_finrank_eq_finrank_residueField
 

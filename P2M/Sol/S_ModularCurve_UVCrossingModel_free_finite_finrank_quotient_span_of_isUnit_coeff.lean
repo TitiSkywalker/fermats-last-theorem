@@ -1,14 +1,30 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Azumaya.Defs
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.Data.PNat.Factors
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.NumberTheory.SumTwoSquares
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.FormalGroup.Basic
+import Mathlib.RingTheory.HopfAlgebra.Quotient
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.PowerSeries.WeierstrassPreparation
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
 import Definitions.Def_ModularCurve_UVCrossingModel
 import Definitions.Def_ModularCurve_UVCrossingGaussOrder
 import Definitions.Def_ModularCurve_UVCrossingDominantIndices
 import Definitions.Def_ModularCurve_UVCrossingChart
 import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow_of_isAdicComplete
-import Theorems.Thm_ModularCurve_UVCrossingModel_range_chartHom_eq_fixedSubring
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_mem_fixedSubring_eq_add_mul_U
-import Theorems.Thm_ModularCurve_UVCrossingModel_chartHom_C
-import Theorems.Thm_ModularCurve_UVCrossingModel_isNoetherianRing
-import P2M.Util
 namespace P2MW.S_ModularCurve_UVCrossingModel_free_finite_finrank_quotient_span_of_isUnit_coeff
 
 set_option maxHeartbeats 800000

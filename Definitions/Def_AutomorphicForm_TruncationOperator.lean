@@ -1,4 +1,9 @@
 import Definitions.Def_AutomorphicForm_ConstantTerm
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.Order.Category.PartOrdEmb
+import Std.Tactic.BVDecide.Normalize.Prop
 
 set_option autoImplicit false
 

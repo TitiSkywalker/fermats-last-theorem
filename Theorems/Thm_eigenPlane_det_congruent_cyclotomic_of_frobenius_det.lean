@@ -1,8 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_EichlerShimuraData
 import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_GaloisRep_Adic
 import P2M.Util
 import P2M.Sol.S_eigenPlane_det_congruent_cyclotomic_of_frobenius_det

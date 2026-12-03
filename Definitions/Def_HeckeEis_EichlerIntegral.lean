@@ -1,3 +1,15 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Analysis.Complex.UnitDisc.Basic
+import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.NumberTheory.Pell
+import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Topology.Category.Compactum
+import Std.Sat.CNF.Basic
 import Mathlib
 import Definitions.Def_HeckeEis_BinaryFormRep
 import Definitions.Def_Gamma0CoeffCohomology

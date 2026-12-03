@@ -1,7 +1,12 @@
 import Definitions.Def_AutomorphicForm_LocalOrbitalBase
 import P2M.Sol.S_AutomorphicForm_exists_forall_integral_affineChart_eq_add_mul_apply_one_of_not_isSquare
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.Topology.MetricSpace.Ultra.Pi
 import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
 
 namespace P2MW.S_AutomorphicForm_exists_forall_sq_mul_eq_norm_mul_and_forall_integral_affineChart_eq_add_mul_apply_one_of_not_isSquare
 set_option maxHeartbeats 4000000

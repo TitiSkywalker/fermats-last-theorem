@@ -3,7 +3,6 @@ import Definitions.Def_RepTheory_GL2CongruenceSubgroup
 import Definitions.Def_LocalLanglands_LocalHeckeInstance
 import Definitions.Def_LocalLanglands_IntegralSubgroupOpen
 import Theorems.Thm_FLT_SmoothVectors_gl2CongruenceSubgroup_zero_eq_integralSubgroup
-import P2M.Util
 namespace P2MW.S_FLT_SmoothVectors_gl2CongruenceSubgroup_le_integralSubgroup
 
 open FLT.SmoothVectors

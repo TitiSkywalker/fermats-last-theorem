@@ -1,5 +1,7 @@
 import Mathlib
-import Definitions.Def_ModularCurve_LambdaNodeLocalized
+import Definitions.Def_ModularCurve_LambdaSeries
+import Definitions.Def_ModularCurve_KroneckerTransport
+import Definitions.Def_ModularCurve_NodeLocalized
 import Definitions.Def_ModularCurve_NodeDescent
 
 set_option autoImplicit false

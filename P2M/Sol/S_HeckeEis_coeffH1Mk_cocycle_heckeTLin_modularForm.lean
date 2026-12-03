@@ -1,3 +1,13 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Data.Seq.Defs
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_HeckeEis_BinaryFormRep
 import Definitions.Def_Gamma0HeckeOperatorHom
@@ -9,7 +19,6 @@ import Definitions.Def_ModularForm_HeckeOperatorForms
 import Theorems.Thm_HeckeEis_IsEichlerIntegral_binarySubst_adjugate_comp_smul
 import Theorems.Thm_HeckeEis_IsEichlerIntegral_exists_sub_eq_const
 import Theorems.Thm_HeckeEis_IsEquivariantPrimitiveWith_cocycle_sub_cocycle_mem_coeffCoboundaries
-import P2M.Util
 namespace P2MW.S_HeckeEis_coeffH1Mk_cocycle_heckeTLin_modularForm
 
 set_option autoImplicit false

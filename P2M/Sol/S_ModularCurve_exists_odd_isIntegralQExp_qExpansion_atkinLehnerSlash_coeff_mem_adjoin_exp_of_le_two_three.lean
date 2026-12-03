@@ -1,3 +1,5 @@
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Algebra.Ring.CentroidHom
 import Mathlib
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularForm_HeckeOperator
@@ -5,7 +7,6 @@ import Definitions.Def_ModularForm_EisensteinChiNegThree
 import Theorems.Thm_EisensteinWeightOne_e1Chi3IsModular
 import P2M.Sol.S_HexagonalLattice_summable_thetaTerm_and_tsum_neg_inv_three_mul
 import Theorems.Thm_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_odd_isIntegralQExp_qExpansion_atkinLehnerSlash_coeff_mem_adjoin_exp_of_le_two_three
 
 set_option autoImplicit false

@@ -1,6 +1,5 @@
 import Mathlib
 import P2M.Sol.S_ValuationSubring_exists_aeval_div_eq_aeval_div_add_aeval_inv_div
-import P2M.Util
 namespace P2MW.S_ValuationSubring_exists_aeval_div_eq_aeval_div_add_inv_pow_mul_add_aeval_inv
 
 open Polynomial

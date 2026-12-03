@@ -1,4 +1,11 @@
-import Definitions.Def_ModularCurve_JqCoeff
+import Mathlib.RingTheory.LaurentSeries
+import Mathlib.Data.Int.Interval
+import Mathlib.FieldTheory.RatFunc.AsPolynomial
+import Mathlib.RingTheory.Binomial
+import Mathlib.RingTheory.HahnSeries.PowerSeries
+import Mathlib.RingTheory.HahnSeries.Summable
+import Mathlib.RingTheory.PowerSeries.Inverse
+import Mathlib.RingTheory.PowerSeries.Trunc
 import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
 
 set_option autoImplicit false

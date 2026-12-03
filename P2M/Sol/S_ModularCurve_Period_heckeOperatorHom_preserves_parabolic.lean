@@ -1,7 +1,5 @@
 import Definitions.Def_Gamma0HeckeOperatorHom
 import Definitions.Def_ModularCurve_PeriodMap
-import Mathlib.Data.ZMod.QuotientGroup
-import Mathlib.GroupTheory.GroupAction.Quotient
 import P2M.Util
 namespace P2MW.S_ModularCurve_Period_heckeOperatorHom_preserves_parabolic
 

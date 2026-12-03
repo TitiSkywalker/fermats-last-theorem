@@ -1,10 +1,7 @@
+import Mathlib.Order.Category.OmegaCompletePartialOrder
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_ModularCurve_JZeroNeronAtPData
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
 import Theorems.Thm_ModularCurve_JZeroNeronObjectAtP_mem_finPts_iff
-import P2M.Util
 namespace P2MW.S_ModularCurve_JZeroNeronObjectAtP_natCard_finPts_eq_natCard_sections_schemeKer
 
 set_option autoImplicit false

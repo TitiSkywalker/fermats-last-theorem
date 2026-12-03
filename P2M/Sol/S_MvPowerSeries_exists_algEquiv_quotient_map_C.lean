@@ -1,10 +1,26 @@
 import Mathlib.RingTheory.MvPowerSeries.Basic
 import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.RingTheory.Ideal.Operations
 import Mathlib.RingTheory.Finiteness.Defs
 import P2M.Util
-import Mathlib.RingTheory.MvPowerSeries.Inverse
-import Mathlib.RingTheory.AdicCompletion.Noetherian
+import Mathlib.Algebra.Star.StarAlgHom
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Rat.Floor
+import Mathlib.RingTheory.TwoSidedIdeal.Operations
+import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Tactic.Positivity.Finset
+import Mathlib.Topology.Sets.Compacts
+import Mathlib.Algebra.Algebra.Pi
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
+import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+import Mathlib.Algebra.Order.Round
+import Mathlib.Algebra.Star.StarRingHom
+import Mathlib.Data.Finset.Density
+import Mathlib.Data.Nat.Cast.Field
+import Mathlib.Data.Nat.Factorization.Basic
+import Mathlib.Data.Nat.Factorization.Induction
+import Mathlib.Data.Nat.Periodic
+import Mathlib.Topology.QuasiSeparated
 
 namespace P2MW.S_MvPowerSeries_exists_algEquiv_quotient_map_C
 

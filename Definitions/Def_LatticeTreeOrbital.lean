@@ -1,11 +1,12 @@
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.Localization.FractionRing
 import Mathlib.NumberTheory.Padics.PadicIntegers
-import Mathlib.LinearAlgebra.Projectivization.Cardinality
-import Mathlib.RingTheory.Ideal.Quotient.Defs
-import Mathlib.Data.Complex.Basic
+import Mathlib.LinearAlgebra.Projectivization.Basic
+import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 
 set_option autoImplicit false
 

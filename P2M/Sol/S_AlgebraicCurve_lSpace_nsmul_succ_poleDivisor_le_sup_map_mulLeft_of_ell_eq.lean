@@ -1,7 +1,9 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.Order.Category.PartOrdEmb
 import Mathlib
 import Definitions.Def_AlgebraicCurve_AdelicIndex
 import Theorems.Thm_AlgebraicCurve_mul_mem_lSpace_nsmul_succ_and_reflects_of_poleDivisor
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_lSpace_nsmul_succ_poleDivisor_le_sup_map_mulLeft_of_ell_eq
 
 set_option autoImplicit false

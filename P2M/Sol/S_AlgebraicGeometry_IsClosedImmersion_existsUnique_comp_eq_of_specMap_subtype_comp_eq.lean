@@ -1,6 +1,11 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.DirectSum.Internal
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_IsClosedImmersion_existsUnique_comp_eq_of_denseRange_of_comp_eq
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_IsClosedImmersion_existsUnique_comp_eq_of_specMap_subtype_comp_eq
 
 set_option autoImplicit false

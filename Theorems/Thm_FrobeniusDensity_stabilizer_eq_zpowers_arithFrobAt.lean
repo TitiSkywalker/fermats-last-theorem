@@ -1,6 +1,4 @@
 import Definitions.Def_TaylorWiles_Primes
-import Mathlib.NumberTheory.RamificationInertia.Galois
-import Mathlib.GroupTheory.GroupAction.Basic
 import P2M.Util
 import P2M.Sol.S_FrobeniusDensity_stabilizer_eq_zpowers_arithFrobAt
 

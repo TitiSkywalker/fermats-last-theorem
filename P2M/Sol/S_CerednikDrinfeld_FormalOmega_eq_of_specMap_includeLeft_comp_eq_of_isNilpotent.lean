@@ -1,7 +1,9 @@
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import P2M.Sol.S_CerednikDrinfeld_FormalOmega_existsUnique_tmul_one_eq_of_map_frobenius_eq
-import P2M.Util
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
 
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_eq_of_specMap_includeLeft_comp_eq_of_isNilpotent
 

@@ -1,7 +1,6 @@
 import Definitions.Def_FLTPrelim_GaloisRep
 import Theorems.Thm_WeierstrassCurve_exists_linearEquiv_torsionBy_of_variableChange_eq
 import Theorems.Thm_WeierstrassCurve_Affine_Point_galoisRepIsIrreducible_iff_of_linearEquiv
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_galoisRepIsIrreducible_iff_of_variableChange_eq
 
 set_option autoImplicit false

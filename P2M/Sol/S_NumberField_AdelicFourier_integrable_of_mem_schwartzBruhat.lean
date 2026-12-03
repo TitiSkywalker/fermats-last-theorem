@@ -1,8 +1,9 @@
 import Definitions.Def_NumberField_AdelicFourier
 import Definitions.Def_NumberField_AdelicBox
 import Mathlib.Algebra.Module.ZLattice.Summable
-import Mathlib.MeasureTheory.Integral.Bochner.Set
 import P2M.Util
+import Mathlib.Algebra.Order.Star.Real
+import Mathlib.Analysis.Normed.Algebra.Spectrum
 namespace P2MW.S_NumberField_AdelicFourier_integrable_of_mem_schwartzBruhat
 
 set_option autoImplicit false

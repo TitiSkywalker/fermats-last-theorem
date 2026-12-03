@@ -1,3 +1,8 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Data.Seq.Defs
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.HahnSeries.Multiplication
 import Mathlib
 import Definitions.Def_Gamma0HeckeOperatorHom
 import Definitions.Def_Gamma0CoeffCohomology
@@ -5,7 +10,6 @@ import Definitions.Def_Gamma0CoeffCohomologyEigen
 import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
 import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
 import Theorems.Thm_ModularCurve_index_heckeUpper
-import P2M.Util
 namespace P2MW.S_HeckeEis_isEigensystemH1_or_of_isEigensystemH1_of_injective
 
 set_option autoImplicit false

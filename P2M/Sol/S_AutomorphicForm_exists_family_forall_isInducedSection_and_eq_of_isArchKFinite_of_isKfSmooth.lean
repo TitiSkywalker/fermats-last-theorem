@@ -1,13 +1,17 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
 import Mathlib
 import Definitions.Def_AutomorphicForm_InducedSection
 import Definitions.Def_AutomorphicForm_EtaFamily
 import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
 import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_NumberField_AdelicHaar
 import Definitions.Def_NumberField_AdelicHeight
 import Theorems.Thm_AutomorphicForm_isInducedSection_adelicHeight_cpow
 import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_exists_family_forall_isInducedSection_and_eq_of_isArchKFinite_of_isKfSmooth
 attribute [-instance] instCountableOfNumberField_definitions
 

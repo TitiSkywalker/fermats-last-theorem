@@ -1,5 +1,4 @@
 import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_GaloisRep_ResidualEquiv
 import P2M.Util
 import P2M.Sol.S_GaloisRepAdic_not_isOrdinaryAt_ofResidualGaloisRep_of_isEquiv_baseChangeAlong
 

@@ -1,6 +1,5 @@
 import Definitions.Def_CuspForm_HeckeGaloisRepDatum
 import Definitions.Def_GaloisRep_LocalConditions
-import P2M.Util
 import P2M.Sol.S_CuspForm_HeckeGaloisRepDatum_false_of_isOrdinaryAt_of_forall_decompositionStable_eq_bot_or_top
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal AlgebraicClosure.Rat.isGalois FrobeniusDensity.liesOver_ratBelow
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec

@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
+import Definitions.Def_MvFormalGroup_CartierModuleWittAction
 import P2M.Util
 import P2M.Sol.S_MvFormalGroup_CartierModule_curve_injective_of_algebra_padicInt
 attribute [-instance] MvFormalGroup.instIsCommMapRingHom

@@ -2,6 +2,7 @@ import Definitions.Def_LanglandsTunnell_RSGlobalIntegral
 import Definitions.Def_LanglandsTunnell_HonestLDatum
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_rsGlobalIntegral_eq_rsGlobalIntegral_transposeInvN_dualForm_and_isFundamentalDomain_preimage
 
 set_option autoImplicit false

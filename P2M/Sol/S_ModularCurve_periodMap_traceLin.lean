@@ -1,10 +1,18 @@
 import Definitions.Def_ModularCurve_PeriodTransfer
 import Definitions.Def_CuspForm_LevelLoweringTrace
-import Definitions.Def_Gamma0HeckeOperatorHom
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Analysis.Complex.UnitDisc.Basic
+import Mathlib.Data.FinEnum
+import Mathlib.Data.Seq.Defs
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.NumberTheory.Pell
+import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 import Theorems.Thm_ModularCurve_periodMap_eq_periodHom
-import Theorems.Thm_ModularCurve_Period_CuspForm_exists_equivariantPrimitive_gamma0
 import Theorems.Thm_ModularCurve_Period_traceSum_period_eq
-import P2M.Util
 namespace P2MW.S_ModularCurve_periodMap_traceLin
 
 set_option autoImplicit false

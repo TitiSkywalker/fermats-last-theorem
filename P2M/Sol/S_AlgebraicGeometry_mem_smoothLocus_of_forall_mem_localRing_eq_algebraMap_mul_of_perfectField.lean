@@ -1,6 +1,8 @@
 import Mathlib
 import Definitions.Def_AlgebraicCurve_SemistableModel
 import P2M.Util
+import Definitions.Def_FreyPackage_GaloisRep
+import Lean
 namespace P2MW.S_AlgebraicGeometry_mem_smoothLocus_of_forall_mem_localRing_eq_algebraMap_mul_of_perfectField
 
 set_option autoImplicit false

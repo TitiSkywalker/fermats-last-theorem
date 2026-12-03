@@ -1,8 +1,14 @@
+import Mathlib.AlgebraicGeometry.Fiber
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
+import Mathlib.CategoryTheory.Groupoid.Grpd.Basic
+import Mathlib.CategoryTheory.Groupoid.VertexGroup
+import Mathlib.CategoryTheory.Limits.SmallComplete
+import Mathlib.CategoryTheory.Monoidal.Cartesian.Normal
+import Mathlib.SetTheory.ZFC.PSet
 import Mathlib
-import Definitions.Def_NeronModelInfra_WeakNeronModel
+import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 import P2M.Sol.S_AlgebraicGeometry_isIntegral_of_smooth_of_preconnectedSpace
 import P2M.Sol.S_AlgebraicGeometry_isOpen_irreducibleComponent_of_isDomain_stalk
-import P2M.Util
 
 namespace P2MW.S_NeronModelInfra_finite_maximal_specialFibre_and_existsUnique_specializes_and_exists_opens
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply

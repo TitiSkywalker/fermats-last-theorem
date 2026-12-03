@@ -1,7 +1,13 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
 import Definitions.Def_GroupCohomology_TateSeam
-import Definitions.Def_GroupCohomology_TateDimensionShift
 import Definitions.Def_GroupCohomology_TateShiftMaps
 import P2M.Util
 namespace P2MW.S_Rep_tateDelta_comp_tateDelta_eq_neg_of_hom

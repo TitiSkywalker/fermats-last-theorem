@@ -1,3 +1,9 @@
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.MvPowerSeries.Inverse
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import Definitions.Def_Dieudonne_DatumAndHonda
 import Definitions.Def_Dieudonne_WittVectorHom

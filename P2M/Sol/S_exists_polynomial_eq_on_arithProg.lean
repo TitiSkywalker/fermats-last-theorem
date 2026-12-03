@@ -3,10 +3,9 @@ import Mathlib.Algebra.Group.ForwardDiff
 import Mathlib.RingTheory.Polynomial.Pochhammer
 import Mathlib.Algebra.Polynomial.BigOperators
 import Mathlib.Analysis.Complex.Basic
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
+import Mathlib.SetTheory.Ordinal.Arithmetic
+import Mathlib.SetTheory.Ordinal.Basic
 import P2M.Util
-import Mathlib.Algebra.Polynomial.Eval.Degree
 
 namespace P2MW.S_exists_polynomial_eq_on_arithProg
 

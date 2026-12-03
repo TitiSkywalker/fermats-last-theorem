@@ -3,7 +3,8 @@ import Mathlib.RingTheory.PowerSeries.Order
 import P2M.Sol.S_Subgroup_IsArithmetic_exists_nat_mem_strictPeriods_conj
 import P2M.Sol.S_ModularForm_eq_zero_of_lt_order_qExpansion_of_isArithmetic
 import P2M.Sol.S_UpperHalfPlane_qExpansion_coeff_nat_mul
-import P2M.Util
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.SimpUtil
 
 namespace P2MW.S_ModularForm_sturm_bound_of_isArithmetic
 

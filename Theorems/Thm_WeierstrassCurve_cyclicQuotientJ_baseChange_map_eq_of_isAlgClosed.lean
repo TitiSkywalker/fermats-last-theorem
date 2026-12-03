@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_WeierstrassCurve_CyclicQuotientJ
 import P2M.Util
 import P2M.Sol.S_WeierstrassCurve_cyclicQuotientJ_baseChange_map_eq_of_isAlgClosed
+import Definitions.Def_WeierstrassCurve_VeluBundledMap
 attribute [-simp] WeierstrassCurve.map_veluU WeierstrassCurve.map_veluT WeierstrassCurve.map_veluW WeierstrassCurve.map_veluGy WeierstrassCurve.map_veluGx WeierstrassCurve.map_veluWSum_singleton WeierstrassCurve.map_veluTSum_singleton WeierstrassCurve.veluPointMap3_zero WeierstrassCurve.veluY_empty WeierstrassCurve.veluX_empty
 
 open WeierstrassCurve

@@ -1,6 +1,5 @@
 import Definitions.Def_FLTPrelim_ModularRep
 import Theorems.Thm_WeierstrassCurve_galoisRepIsIrreducible_iff_of_variableChange_eq
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_IsIntegralModelOf_modRepIsIrreducible_iff
 
 set_option autoImplicit false

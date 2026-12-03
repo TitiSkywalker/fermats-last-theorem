@@ -1,7 +1,11 @@
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.Smooth.Fiber
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import P2M.Sol.S_HopfAlgebra_ker_counit_eq_sq_of_pow_eq_one_of_isUnit
 import P2M.Sol.S_HopfAlgebra_formallyUnramified_of_ker_counit_eq_sq
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_etale_of_pow_eq_one_of_isUnit_of_finite
 

@@ -1,6 +1,7 @@
+import Mathlib.CategoryTheory.Sites.Descent.DescentDataPrime
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
-import P2M.Util
 namespace P2MW.S_ModularCurve_XHDRModelAtP_forall_exists_spec_hom_fibre_comp_snd_eq_id_and_base_closedPoint_eq_comp_fst
 
 set_option autoImplicit false

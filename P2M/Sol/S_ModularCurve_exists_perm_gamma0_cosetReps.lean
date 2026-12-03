@@ -1,6 +1,5 @@
 import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 import Mathlib.Algebra.Field.ZMod
-import Mathlib.Tactic.Group
 import P2M.Util
 
 namespace P2MW.S_ModularCurve_exists_perm_gamma0_cosetReps

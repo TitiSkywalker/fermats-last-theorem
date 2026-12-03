@@ -1,9 +1,10 @@
+import Mathlib.Algebra.Order.Sub.Prod
+import Mathlib.RingTheory.FormalGroup.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_UVCrossingModel
 import P2M.Sol.S_MvPowerSeries_exists_algEquiv_apply_X_eq
 import P2M.Sol.S_MvPowerSeries_ringKrullDim_fin_eq_of_isDiscreteValuationRing
 import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow_of_isAdicComplete
-import P2M.Util
 namespace P2MW.S_IsLocalRing_exists_ringEquiv_adicCompletion_uvCrossingModel_of_mul_eq_pow_mul_unit
 attribute [-instance] instTopologicallyFGOfFiniteType
 set_option autoImplicit false

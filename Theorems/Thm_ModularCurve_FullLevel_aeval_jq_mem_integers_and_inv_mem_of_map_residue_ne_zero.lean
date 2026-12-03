@@ -1,9 +1,6 @@
 import Definitions.Def_ModularCurve_FullLevelSemistableCovering
 import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
 import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
 import P2M.Sol.S_ModularCurve_FullLevel_aeval_jq_mem_integers_and_inv_mem_of_map_residue_ne_zero
 attribute [-simp] ModularCurve.qExpandAlgHomC_apply
 

@@ -1,8 +1,10 @@
-import Mathlib.RingTheory.Adjoin.Basic
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.Algebra.Module.Submodule.Basic
-import Mathlib.Data.Fintype.Basic
+import Mathlib.Algebra.Algebra.Subalgebra.Lattice
+import Mathlib.Algebra.Algebra.Operations
+import Mathlib.Algebra.Algebra.Subalgebra.Basic
+import Mathlib.Algebra.Order.Group.Nat
 import P2M.Util
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
+import Mathlib.Tactic.Ring.RingNF
 
 namespace P2MW.S_Module_End_exists_mem_adjoin_apply_eq_self_and_apply_eq_zero_of_forall_ne_exists_ne
 

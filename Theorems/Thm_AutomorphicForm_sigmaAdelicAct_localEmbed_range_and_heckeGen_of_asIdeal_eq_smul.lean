@@ -1,6 +1,5 @@
 import Definitions.Def_AutomorphicForm_SigmaAdelicAction
 import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_AdelicLevel
 import P2M.Util
 import P2M.Sol.S_AutomorphicForm_sigmaAdelicAct_localEmbed_range_and_heckeGen_of_asIdeal_eq_smul
 

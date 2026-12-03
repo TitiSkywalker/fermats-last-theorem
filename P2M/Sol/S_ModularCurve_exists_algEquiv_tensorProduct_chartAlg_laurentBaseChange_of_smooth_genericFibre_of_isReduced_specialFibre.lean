@@ -1,3 +1,13 @@
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.NumberTheory.FunctionField
+import Mathlib.RingTheory.GradedAlgebra.Noetherian
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import Mathlib
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 import Definitions.Def_ModularCurve_LaurentCoeff
@@ -13,7 +23,6 @@ import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isFractionRing_chartAlg
 import P2M.Sol.S_Algebra_Smooth_isIntegrallyClosed_of_isDomain
 import P2M.Sol.S_Algebra_TensorProduct_isDomain_and_isIntegrallyClosed_of_isReduced_fibre
 import P2M.Sol.S_Algebra_isReduced_tensorProduct_of_perfectField
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_algEquiv_tensorProduct_chartAlg_laurentBaseChange_of_smooth_genericFibre_of_isReduced_specialFibre
 
 set_option autoImplicit false

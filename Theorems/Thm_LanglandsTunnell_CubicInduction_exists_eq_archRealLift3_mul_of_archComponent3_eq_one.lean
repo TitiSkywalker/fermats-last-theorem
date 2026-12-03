@@ -1,6 +1,5 @@
 import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
 import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
 import P2M.Util
 import P2M.Sol.S_LanglandsTunnell_CubicInduction_exists_eq_archRealLift3_mul_of_archComponent3_eq_one
 

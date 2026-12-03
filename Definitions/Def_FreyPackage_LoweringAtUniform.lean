@@ -5,11 +5,20 @@ import Definitions.Def_FLTPrelim_ModularRep
 import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_FreyPackage_LevelRaising
 import Definitions.Def_RibetLevelLowering_CharacterGroupApparatusV2
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.Algebra.Ring.BooleanRing
+import Mathlib.CategoryTheory.Abelian.Basic
+import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.Basic
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.CategoryTheory.Preadditive.CommGrp_
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.RingTheory.LittleWedderburn
 import Definitions.Def_GaloisRep_GlobalUnramifiedAt
 import Definitions.Def_FreyPackage_GaloisRep
 import Definitions.Def_FreyPackage_ExchangeCase
-import Definitions.Def_FreyPackage_LoweringAt
-import Definitions.Def_FreyPackage_AtPNewLowering
+import Definitions.Def_ModularCurve_AtPPackage
 import Definitions.Def_WeierstrassCurve_PeuRamifiee
 import Definitions.Def_WeierstrassCurve_Semistability
 

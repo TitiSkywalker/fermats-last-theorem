@@ -1,6 +1,4 @@
 import P2M.Sol.S_NumberField_hasProd_and_tendsto_sub_one_mul_dedekindZeta_two_mul_mul_dedekindZeta_two_mul_sub_one_nhdsGT
-import P2M.Util
-import Mathlib
 
 namespace P2MW.S_NumberField_tendsto_prod_sdiff_inv_one_sub_absNorm_rpow_atTop_and_tendsto_sub_one_mul_re_dedekindZeta_two_mul_nhdsGT
 

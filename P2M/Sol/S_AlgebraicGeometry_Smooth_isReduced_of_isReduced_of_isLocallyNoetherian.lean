@@ -1,6 +1,9 @@
+import Mathlib.AlgebraicGeometry.Geometrically.Reduced
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
+import Mathlib.CategoryTheory.GradedObject
+import Mathlib.CategoryTheory.Groupoid.Discrete
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_isReduced_of_smooth_of_field
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
 

@@ -1,7 +1,7 @@
+import Mathlib.Order.Category.HeytAlg
 import Mathlib
 import P2M.Sol.S_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_map_ker_counit
 import P2M.Sol.S_HopfAlgebra_exists_algEquiv_mvPolynomial_quotient_X_pow_of_isNilpotent
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_finrank_quotient_span_pow_prime_ker_counit_eq_pow_finrank_cotangent
 attribute [-instance] HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra HopfAlgebra.IsHopfTower.refl

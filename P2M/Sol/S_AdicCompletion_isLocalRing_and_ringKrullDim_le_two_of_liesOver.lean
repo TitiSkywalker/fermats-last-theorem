@@ -1,9 +1,12 @@
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.ModelTheory.Graph
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_AdicCompletionGaloisAction
-import Definitions.Def_AdicCompletionRingFunctoriality
 import Definitions.Def_AdicCompletionLocalRing
 import P2M.Sol.S_IsLocalRing_ringKrullDim_adicCompletion_maximalIdeal_eq
-import P2M.Util
 
 namespace P2MW.S_AdicCompletion_isLocalRing_and_ringKrullDim_le_two_of_liesOver
 

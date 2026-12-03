@@ -1,3 +1,5 @@
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.RingTheory.HopfAlgebra.TensorProduct
 import Mathlib
 import Definitions.Def_AdicCompletionGaloisAction
 import Definitions.Def_InvariantBaseChange
@@ -6,7 +8,6 @@ import P2M.Sol.S_AlgebraicGeometry_exists_adicCompletion_stalk_ringEquiv_powerSe
 import P2M.Sol.S_PowerSeries_nonempty_algEquiv_of_forall_mem_iff_forall_apply_eq
 import P2M.Sol.S_AdicCompletion_exists_ringEquiv_of_isLocalization_atPrime_of_isMaximal
 import P2M.Sol.S_Algebra_IsInvariant_moduleFinite_and_finiteType_of_finiteType
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_exists_adicCompletion_atPrime_ringEquiv_powerSeries_of_isInvariant_of_smoothOfRelativeDimension_one
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal

@@ -4,6 +4,7 @@ import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
 import Definitions.Def_AutomorphicForm_FactorizableTestFn
 import Definitions.Def_AutomorphicForm_RightConvolution
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_archCasimirAtComplex_rightTranslate_rowIsometryInclAt_of_ne
 
 set_option autoImplicit false

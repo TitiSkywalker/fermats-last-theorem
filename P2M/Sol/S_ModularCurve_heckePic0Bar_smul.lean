@@ -2,7 +2,6 @@ import Definitions.Def_ModularCurve_HeckeOperator
 import Theorems.Thm_AlgebraicCurve_SemilinearAut_pic0_correspondence_smul
 import Theorems.Thm_ModularCurve_arithmeticGalois_smul_heckeAlphaBar
 import Theorems.Thm_ModularCurve_arithmeticGalois_smul_heckeBetaBar
-import P2M.Util
 namespace P2MW.S_ModularCurve_heckePic0Bar_smul
 
 open ModularCurve AlgebraicCurve AlgebraicCurve.SemilinearAut

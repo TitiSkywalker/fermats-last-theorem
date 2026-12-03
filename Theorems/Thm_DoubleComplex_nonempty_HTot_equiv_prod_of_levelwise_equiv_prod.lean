@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_DoubleComplex
-import Definitions.Def_AlgebraicGeometry_BoundedCochainTensor
 import P2M.Util
 import P2M.Sol.S_DoubleComplex_nonempty_HTot_equiv_prod_of_levelwise_equiv_prod
 

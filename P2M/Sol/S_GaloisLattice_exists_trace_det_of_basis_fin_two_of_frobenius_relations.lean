@@ -1,8 +1,13 @@
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.Algebra.Lie.Derivation.Basic
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.NumberTheory.Padics.PadicIntegers
+import Mathlib.RingTheory.HopfAlgebra.TensorProduct
 import Mathlib
 import Definitions.Def_CohCarrier_Inst
 import Definitions.Def_EllipticCurve_FrobeniusTrace
 import Theorems.Thm_FrobeniusDensity_exists_isFrobeniusAt_conj_mem_of_le_ker
-import P2M.Util
 namespace P2MW.S_GaloisLattice_exists_trace_det_of_basis_fin_two_of_frobenius_relations
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal Deep.NTSupply.instNormalRayClassSubgroup NumberField.NormResidueChar.fintype_G NumberField.NormResidueChar.finite_G
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec

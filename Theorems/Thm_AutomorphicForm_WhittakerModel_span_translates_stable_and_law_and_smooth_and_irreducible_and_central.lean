@@ -1,6 +1,5 @@
 import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
 import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_NumberField_AdelicLevel
 import P2M.Util
 import P2M.Sol.S_AutomorphicForm_WhittakerModel_span_translates_stable_and_law_and_smooth_and_irreducible_and_central
 

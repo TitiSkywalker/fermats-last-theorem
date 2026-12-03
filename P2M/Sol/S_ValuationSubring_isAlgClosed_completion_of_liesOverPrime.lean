@@ -1,8 +1,8 @@
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
 import Mathlib
 import Definitions.Def_FLTPrelim_Ramification
 import P2M.Sol.S_ValuationSubring_mulArchimedean_valueGroup_of_isAlgebraic_of_valuation_natCast_lt_one
 import P2M.Sol.S_ValuationSubring_isAlgClosed_completion_of_mulArchimedean_valueGroup
-import P2M.Util
 namespace P2MW.S_ValuationSubring_isAlgClosed_completion_of_liesOverPrime
 
 theorem solution

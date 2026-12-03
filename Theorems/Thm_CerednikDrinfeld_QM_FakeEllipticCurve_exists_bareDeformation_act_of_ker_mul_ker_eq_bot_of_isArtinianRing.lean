@@ -1,4 +1,4 @@
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
+import Definitions.Def_CerednikDrinfeld_QMModuli
 import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
 import Definitions.Def_GoodReductionJacobian_BareDeformation
 import P2M.Util

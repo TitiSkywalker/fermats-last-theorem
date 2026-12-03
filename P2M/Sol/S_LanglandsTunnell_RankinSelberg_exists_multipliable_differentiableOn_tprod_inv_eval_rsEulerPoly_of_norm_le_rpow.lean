@@ -1,7 +1,8 @@
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
 import Mathlib
 import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
 import P2M.Sol.S_NumberField_multipliable_differentiableOn_tprod_ne_zero_eulerProduct_of_norm_le_one
-import P2M.Util
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_multipliable_differentiableOn_tprod_inv_eval_rsEulerPoly_of_norm_le_rpow
 
 set_option autoImplicit false

@@ -1,5 +1,4 @@
 import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_QuaternionAlgebra_Order
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_QM_FakeEllipticCurve_forall_act_comp_eq_imp_eq_of_isPullback_prod_of_injective
 

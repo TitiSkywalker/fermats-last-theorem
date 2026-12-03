@@ -1,7 +1,14 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.AlgebraicGeometry.Morphisms.Finite
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import P2M.Sol.S_Ideal_height_eq_height_under_of_finiteType_of_isIntegral
 import P2M.Sol.S_AlgHom_injective_of_finite_of_isFractionRing
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_ringKrullDim_stalk_eq_of_isFinite_endomorphism
 

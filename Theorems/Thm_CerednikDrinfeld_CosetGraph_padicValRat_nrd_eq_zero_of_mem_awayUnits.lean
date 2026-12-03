@@ -1,6 +1,4 @@
 import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_Submodule_LocalBox
-import Definitions.Def_QuaternionAlgebra_Order
 import Definitions.Def_QuaternionAlgebra_ReducedNorm
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_CosetGraph_padicValRat_nrd_eq_zero_of_mem_awayUnits

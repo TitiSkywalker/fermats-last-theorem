@@ -1,3 +1,6 @@
+import Mathlib.Data.Int.Star
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
 import Definitions.Def_GroupCohomology_TateSeam
@@ -32,7 +35,6 @@ import Theorems.Thm_Rep_shortExact_map_tensorLeft_indBot
 import Theorems.Thm_Rep_shortExact_map_tensorRight_dimShiftDownObj
 import Theorems.Thm_Rep_shortExact_map_tensorLeft_dimShiftDownObj
 import Theorems.Thm_groupCohomology_IsGradedCupProduct_unique
-import P2M.Util
 namespace P2MW.S_Rep_exists_isTateCupProduct
 
 set_option autoImplicit false

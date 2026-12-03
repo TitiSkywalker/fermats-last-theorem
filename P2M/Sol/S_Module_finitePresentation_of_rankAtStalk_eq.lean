@@ -1,5 +1,6 @@
 import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
 import P2M.Util
+import Mathlib.Data.Fintype.Order
 
 namespace P2MW.S_Module_finitePresentation_of_rankAtStalk_eq
 

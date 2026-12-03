@@ -1,7 +1,15 @@
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Topology.Algebra.Localization
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
 import P2M.Sol.S_LinearMap_exists_forall_localizedModule_mk_eq_of_forall_exists_chart
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_DrinfeldDatum_IsQuadrupleOf_isIsomorphic_of_N_eq
 
 set_option autoImplicit false

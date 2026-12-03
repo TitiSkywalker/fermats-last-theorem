@@ -1,6 +1,11 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Field.Action.ConjAct
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.Unramified.LocalStructure
 import Mathlib
 import Theorems.Thm_Algebra_injective_liftBaseChange_h1CotangentMap_of_span_eq_top_of_forall_exists_isWeaklyRegular
-import P2M.Util
 namespace P2MW.S_Algebra_H1Cotangent_liftBaseChange_map_injective_of_etale
 
 set_option autoImplicit false

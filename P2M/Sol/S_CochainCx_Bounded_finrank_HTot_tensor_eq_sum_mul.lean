@@ -1,11 +1,24 @@
 import Theorems.Thm_DoubleComplex_nonempty_HTot_equiv_prod_of_levelwise_equiv_prod
+import Mathlib.Algebra.Azumaya.Defs
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.ModelTheory.Order
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.RingTheory.WittVector.Isocrystal
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Theorems.Thm_DoubleComplex_subsingleton_HTot_of_rowContraction
 import Theorems.Thm_DoubleComplex_subsingleton_HTot_of_colContraction
 import Theorems.Thm_CochainCx_Bounded_exists_contractible_levelwise_equiv_prod
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_DoubleComplex
-import Definitions.Def_AlgebraicGeometry_BoundedCochainTensor
-import P2M.Util
 namespace P2MW.S_CochainCx_Bounded_finrank_HTot_tensor_eq_sum_mul
 
 set_option autoImplicit false

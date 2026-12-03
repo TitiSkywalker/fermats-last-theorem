@@ -2,25 +2,12 @@ import Definitions.Def_FLTPrelim_Ramification
 import Mathlib.FieldTheory.KummerExtension
 import Mathlib.RingTheory.DedekindDomain.SelmerGroup
 import Mathlib.RingTheory.DedekindDomain.Factorization
-import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.FieldTheory.Normal.Closure
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
-import Mathlib.NumberTheory.NumberField.Basic
 import Mathlib.RingTheory.Ideal.NatInt
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.GroupTheory.Index
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
-import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.Algebra.NoZeroSMulDivisors.Basic
 import Mathlib.NumberTheory.NumberField.ClassNumber
 import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
 import P2M.Sol.S_IsDedekindDomain_selmerGroup_finite_of_finite_classGroup_of_fg_units
 import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_fixing_ne_of_not_dvd_valuation
-import P2M.Util
 namespace P2MW.S_AlgebraicClosure_exists_uniform_level_of_characters_unramified_outside
 
 set_option autoImplicit false

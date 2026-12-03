@@ -1,11 +1,18 @@
 import Definitions.Def_CohCarrier_Level
 import Definitions.Def_ModularCurve_PeriodMapBundled
 import Definitions.Def_FreyPackage_ModMCarrier_Rescale
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.Analysis.Complex.UnitDisc.Basic
+import Mathlib.Data.Seq.Defs
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.NumberTheory.Pell
+import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.Topology.Category.Compactum
 import Theorems.Thm_ModularCurve_periodMap_eq_periodHom
-import Theorems.Thm_ModularCurve_Period_CuspForm_exists_equivariantPrimitive_gamma0
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import P2M.Util
 namespace P2MW.S_ModularCurve_periodMap_rescaleLin_apply
 
 set_option autoImplicit false

@@ -1,5 +1,4 @@
 import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
 import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_QM_IsFineModuli_exists_isFineModuli_finite_etale_of_forall_local_via

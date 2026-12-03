@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_DRModelPackageLevel
 import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
-import P2M.Util
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_isIntegral_fibre_of_charZero
 set_option autoImplicit false
 set_option maxHeartbeats 3200000

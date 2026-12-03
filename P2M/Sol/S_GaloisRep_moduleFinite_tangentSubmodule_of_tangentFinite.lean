@@ -1,3 +1,6 @@
+import Mathlib.Combinatorics.SimpleGraph.Extremal.Turan
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
 import Mathlib
 import Definitions.Def_GaloisRep_DeformationCondition
 import Definitions.Def_GaloisRep_ConditionLifts
@@ -7,7 +10,6 @@ import Definitions.Def_Representation_AbsolutelyIrreducible
 import Definitions.Def_Deformations_MatrixRepresentation
 import Definitions.Def_Deformations_DualNumbers
 import Theorems.Thm_GaloisRepAdic_galoisActionIsAdicContinuous_toLin_of_continuous
-import P2M.Util
 namespace P2MW.S_GaloisRep_moduleFinite_tangentSubmodule_of_tangentFinite
 
 set_option autoImplicit false

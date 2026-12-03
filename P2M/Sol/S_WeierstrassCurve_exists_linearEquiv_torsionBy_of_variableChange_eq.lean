@@ -1,7 +1,6 @@
 import Definitions.Def_FLTPrelim_GaloisRep
 import Theorems.Thm_WeierstrassCurve_exists_addEquiv_point_of_variableChange_eq
 import Theorems.Thm_WeierstrassCurve_Affine_Point_exists_linearEquiv_torsionBy_of_addEquiv
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_exists_linearEquiv_torsionBy_of_variableChange_eq
 
 set_option autoImplicit false

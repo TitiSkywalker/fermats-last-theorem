@@ -1,6 +1,20 @@
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Data.Finset.Functor
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.Topology.Algebra.Ring.Compact
+import Mathlib.Topology.ContinuousMap.CompactlySupported
+import Mathlib.Topology.Hom.Open
+import Mathlib.Topology.Order.Hom.Esakia
 import Mathlib
-import Definitions.Def_ModularCurve_ReductionModL
-import Definitions.Def_EllipticCurve_FrobeniusTrace
+import Definitions.Def_ModularCurve_ArithmeticGalois
+import Definitions.Def_ModularCurve_X0ModL
+import Definitions.Def_FLTPrelim_Ramification
+import Definitions.Def_FLTPrelim_FreyPackage
+import Definitions.Def_FLTPrelim_GaloisRep
 import Definitions.Def_AlgebraicCurve_RegularProlongation
 import Definitions.Def_ModularCurve_CuspidalClass
 import Theorems.Thm_ModularCurve_transcendental_jqModC
@@ -10,7 +24,6 @@ import Theorems.Thm_ModularCurve_exists_isFrickeAutFull_of_neZero
 import Theorems.Thm_ModularCurve_frickeInvolutionBar_coeffEmb_qExpand
 import Theorems.Thm_ModularCurve_frickeInvolutionBar_frickeInvolutionBar
 import Theorems.Thm_ModularCurve_frobenius_identity_geom_unconditional
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_regularProlongation_modularFunctionFieldBar_self
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL

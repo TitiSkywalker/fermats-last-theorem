@@ -1,4 +1,10 @@
 import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.PiTensorProduct
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_exists_orthonormal_maximalCompactHaar_basis_of_finiteDimensional
 

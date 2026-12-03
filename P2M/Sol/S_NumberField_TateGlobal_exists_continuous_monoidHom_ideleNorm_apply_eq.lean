@@ -3,6 +3,7 @@ import Definitions.Def_LanglandsTunnell_TateLocalZeta
 import Definitions.Def_NumberField_AdelicLevel
 import Definitions.Def_M4aHerbrand_IdeleClassVocab
 import P2M.Util
+import Lean
 namespace P2MW.S_NumberField_TateGlobal_exists_continuous_monoidHom_ideleNorm_apply_eq
 
 set_option autoImplicit false

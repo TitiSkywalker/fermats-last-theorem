@@ -1,7 +1,11 @@
 import Definitions.Def_ModularCurve_X1HeckeOperator
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.Algebra.Lie.Derivation.Basic
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.ModelTheory.Basic
 import Definitions.Def_ModularCurve_X1Diamond
 import Definitions.Def_ModularCurve_JZeroTateModule
-import Mathlib.Algebra.MvPolynomial.CommRing
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_AdelicBox
+import Mathlib.NumberTheory.NumberField.AdeleRing
+import Definitions.Def_NumberField_AdelicHaar
+import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
+import Mathlib.Topology.Algebra.Valued.LocallyCompact
 import P2M.Util
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Topology.Compactness.Paracompact
 
 namespace P2MW.S_NumberField_AdelicFourier_isLocallyConstant_and_hasCompactSupport_prod_mul_ite_forall_mem_adicCompletionIntegers
 

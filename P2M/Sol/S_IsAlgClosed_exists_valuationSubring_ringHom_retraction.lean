@@ -1,6 +1,5 @@
 import Mathlib
 import P2M.Sol.S_ValuationSubring_exists_ringHom_extend_of_isAlgClosed
-import P2M.Util
 
 namespace P2MW.S_IsAlgClosed_exists_valuationSubring_ringHom_retraction
 

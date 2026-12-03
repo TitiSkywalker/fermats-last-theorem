@@ -1,9 +1,19 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Azumaya.Defs
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Algebra.Module.ZLattice.Basic
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Definitions.Def_CuspForm_HeckeAlgebra
 import Definitions.Def_CuspForm_IntegralStructure
 import Theorems.Thm_CuspForm_intLattice_fg
 import Theorems.Thm_CuspForm_mem_intLattice_of_mem_heckeAlgebra
 import Theorems.Thm_CuspForm_HasIntegralStructure_eq_zero_of_forall_mem_intLattice
-import P2M.Util
 namespace P2MW.S_CuspForm_HasIntegralStructure_moduleFinite_heckeAlgebra
 
 noncomputable section

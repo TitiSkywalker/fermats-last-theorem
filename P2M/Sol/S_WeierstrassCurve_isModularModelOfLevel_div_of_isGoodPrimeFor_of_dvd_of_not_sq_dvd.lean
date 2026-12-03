@@ -14,6 +14,7 @@ import Definitions.Def_EllipticCurve_FrobeniusTrace
 import Definitions.Def_GaloisRep_Adic
 import P2M.Sol.S_exists_ringHom_completeDVR_residue_eq_of_moduleFinite_int
 import Theorems.Thm_CuspForm_moduleFinite_heckeAlgebra
+import Definitions.Def_CuspForm_ModPForms
 import P2M.Sol.S_WeierstrassCurve_card_torsion_of_isAlgClosed_light
 import Theorems.Thm_WeierstrassCurve_tateModuleRep_charpoly_frobenius
 import P2M.Util

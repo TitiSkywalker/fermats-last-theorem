@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_CuspForm_HeckeAlgebra
 import Definitions.Def_CuspForm_IntegralStructure
-import P2M.Util
 import P2M.Sol.S_CuspForm_exists_isNormalizedEigenform_congruent_of_isMaximal
 attribute [-instance] instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv
 attribute [-simp] FreyPackage.mk.sizeOf_spec FreyPackage.mk.injEq

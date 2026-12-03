@@ -1,4 +1,5 @@
 import Definitions.Def_ModularCurve_NodeLocalizedPlaces
+import Mathlib.CategoryTheory.Preadditive.Mat
 set_option autoImplicit false
 
 noncomputable section

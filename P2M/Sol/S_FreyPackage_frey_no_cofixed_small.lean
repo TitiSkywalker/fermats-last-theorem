@@ -4,7 +4,6 @@ import P2M.Sol.S_fermatLastTheoremThirteen
 import Definitions.Def_FLTPrelim_FreyPackage
 import Definitions.Def_FLTPrelim_GaloisRep
 import Definitions.Def_FLTPrelim_CofixedLine
-import P2M.Util
 namespace P2MW.S_FreyPackage_frey_no_cofixed_small
 
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point

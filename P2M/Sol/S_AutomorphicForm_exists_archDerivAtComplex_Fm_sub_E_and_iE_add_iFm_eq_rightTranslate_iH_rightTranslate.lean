@@ -7,6 +7,7 @@ import Definitions.Def_NumberField_AdelicHaar
 import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
 import Mathlib
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_exists_archDerivAtComplex_Fm_sub_E_and_iE_add_iFm_eq_rightTranslate_iH_rightTranslate
 
 set_option autoImplicit false

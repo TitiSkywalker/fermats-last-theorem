@@ -1,6 +1,9 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.LinearAlgebra.RootSystem.Defs
 import Mathlib
 import Definitions.Def_ModularCurve_AbelFibreSumOf
-import P2M.Util
 namespace P2MW.S_ModularCurve_abelFibreSumOf_inv
 
 set_option autoImplicit false

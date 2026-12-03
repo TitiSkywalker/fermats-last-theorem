@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
-import P2M.Util
 namespace P2MW.S_ModularCurve_XHDRModelAtP_w_preimage_smoothLocus_eq_and_isSeparated_toBase
 
 set_option autoImplicit false

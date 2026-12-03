@@ -7,7 +7,6 @@ import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
 import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
 import Definitions.Def_CerednikDrinfeld_CartierModuleModel
 import Definitions.Def_CerednikDrinfeld_CartierQuadruple
-import Definitions.Def_CerednikDrinfeld_PeriodMapSpec
 
 set_option autoImplicit false
 

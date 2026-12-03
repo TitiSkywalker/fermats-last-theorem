@@ -1,9 +1,6 @@
 import Definitions.Def_AlgebraicGeometry_SmoothProperCurveFiniteMapData
 import Theorems.Thm_TwoChartCech_Sections_finite_H1_of_chartFinite
 import Theorems.Thm_TwoChartCech_Sections_finite_H0_of_chartFinite
-import Mathlib.RingTheory.Noetherian.Basic
-import Mathlib.RingTheory.Adjoin.Polynomial.Basic
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_SmoothProperCurve_FiniteMapData_finite_H0_H1_lineBundle
 
 set_option autoImplicit false

@@ -1,7 +1,17 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Ring.BooleanRing
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.FinEnum
+import Mathlib.ModelTheory.Bundled
+import Mathlib.RepresentationTheory.Character
+import Mathlib.RingTheory.LittleWedderburn
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_CuspidalType_IsCuspidalOfType
 import Theorems.Thm_CuspidalType_exists_conj_torus_eq_torus_pow
-import P2M.Util
 namespace P2MW.S_CuspidalType_finsupp_apply_pow_eq_of_forall_character_torus_eq_sum
 
 set_option autoImplicit false

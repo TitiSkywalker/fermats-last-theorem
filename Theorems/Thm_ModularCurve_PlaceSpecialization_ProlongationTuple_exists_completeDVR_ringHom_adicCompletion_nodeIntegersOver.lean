@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import P2M.Util
 import P2M.Sol.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_completeDVR_ringHom_adicCompletion_nodeIntegersOver
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000

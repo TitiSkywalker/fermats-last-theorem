@@ -1,7 +1,13 @@
+import Mathlib.Algebra.BrauerGroup.Defs
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.GradedAlgebra.Noetherian
 import Mathlib
 import P2M.Sol.S_IsDiscreteValuationRing_forall_valuationSubring_eq_and_forall_exists_sub_mem_nonunits_of_primesOver_integralClosure_eq_singleton
 import P2M.Sol.S_existsUnique_valuationSubring_of_pow_eq_mul
-import P2M.Util
 
 namespace P2MW.S_ValuationSubring_exists_eq_mul_pow_finrank_and_adjoin_simple_eq_of_forall_valuationSubring_eq
 

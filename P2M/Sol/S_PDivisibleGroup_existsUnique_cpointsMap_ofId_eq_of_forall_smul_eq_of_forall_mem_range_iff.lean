@@ -1,10 +1,20 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.NumberTheory.Padics.ValuativeRel
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.Topology.Algebra.Nonarchimedean.Completion
+import Mathlib.Topology.Algebra.ProperAction.Basic
+import Mathlib.Topology.Order.ScottTopology
+import Mathlib.Topology.Order.WithTop
 import Mathlib
 import Definitions.Def_PadicComplex_GaloisAction
 import Definitions.Def_PDivisibleGroup_CompletedPoints
 import Definitions.Def_PadicAlgCl_RingOfIntegers
 import P2M.Sol.S_PadicComplex_forall_smul_eq_self_iff_mem_closure
 import P2M.Sol.S_PadicAlgCl_isIntegral_padicInt_iff_norm_le_one
-import P2M.Util
 namespace P2MW.S_PDivisibleGroup_existsUnique_cpointsMap_ofId_eq_of_forall_smul_eq_of_forall_mem_range_iff
 
 set_option autoImplicit false

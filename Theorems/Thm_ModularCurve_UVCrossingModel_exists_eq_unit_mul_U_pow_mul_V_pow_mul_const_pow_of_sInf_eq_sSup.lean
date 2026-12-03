@@ -1,5 +1,5 @@
 import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingInitialForm
+import Definitions.Def_ModularCurve_UVCrossingDominantIndices
 import P2M.Util
 import P2M.Sol.S_ModularCurve_UVCrossingModel_exists_eq_unit_mul_U_pow_mul_V_pow_mul_const_pow_of_sInf_eq_sSup
 

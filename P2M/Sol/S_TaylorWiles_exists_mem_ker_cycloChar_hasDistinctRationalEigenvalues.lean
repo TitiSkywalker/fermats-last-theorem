@@ -1,7 +1,7 @@
+import Mathlib.RingTheory.ZMod.UnitsCyclic
 import Mathlib
 import Definitions.Def_TaylorWiles_CyclotomicChar
 import P2M.Sol.S_MonoidHom_exists_mem_trace_sq_ne_four_mul_det_of_isCyclic_quotient
-import P2M.Util
 namespace P2MW.S_TaylorWiles_exists_mem_ker_cycloChar_hasDistinctRationalEigenvalues
 
 open NumberField

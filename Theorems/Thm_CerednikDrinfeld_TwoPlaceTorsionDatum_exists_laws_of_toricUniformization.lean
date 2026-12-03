@@ -2,7 +2,6 @@ import Definitions.Def_CerednikDrinfeld_ToricUniformization
 import Definitions.Def_CerednikDrinfeld_TwoPlaceTorsionDatum
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_TwoPlaceTorsionDatum_exists_laws_of_toricUniformization
-import Definitions.Def_Compat_Mathlib430
 
 set_option autoImplicit false
 

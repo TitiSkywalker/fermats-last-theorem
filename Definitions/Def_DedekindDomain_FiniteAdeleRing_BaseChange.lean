@@ -1,4 +1,6 @@
 import Definitions.Def_DedekindDomain_Completion_BaseChange
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.RingTheory.DedekindDomain.FiniteAdeleRing
 import Definitions.Def_DedekindDomain_FiniteAdeleRing_TensorRestrictedProduct
 import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
 

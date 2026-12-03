@@ -1,7 +1,7 @@
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
 import Mathlib
 import Definitions.Def_ModularCurve_ModPFormFn
 import Definitions.Def_ModularCurve_LaurentCoeff
-import P2M.Util
 namespace P2MW.S_ModularCurve_IsModPFormFn_of_coeffMap_algebraMap
 
 set_option autoImplicit false

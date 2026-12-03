@@ -1,20 +1,11 @@
 import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
-import Mathlib.RingTheory.Ideal.Quotient.Basic
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Tactic.Cases
-import Mathlib.Tactic.FinCases
 import Mathlib.NumberTheory.NumberField.Basic
 import Mathlib.RingTheory.DedekindDomain.AdicValuation
 import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 import Mathlib.RingTheory.Henselian
 import Mathlib.RingTheory.AdicCompletion.Noetherian
-import Mathlib.Analysis.SpecificLimits.Basic
 import P2M.Util
 
 namespace P2MW.S_LT_LatticeTree_exists_conj_eq_zpow_smul_of_not_isSquare_discr

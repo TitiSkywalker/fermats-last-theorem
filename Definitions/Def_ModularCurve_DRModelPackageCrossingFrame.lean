@@ -1,3 +1,5 @@
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
 

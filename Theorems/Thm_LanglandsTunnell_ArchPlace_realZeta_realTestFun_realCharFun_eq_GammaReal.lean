@@ -1,8 +1,8 @@
 import Definitions.Def_LanglandsTunnell_ArchPlace
 import Definitions.Def_LanglandsTunnell_ArchParam
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
 import P2M.Util
 import P2M.Sol.S_LanglandsTunnell_ArchPlace_realZeta_realTestFun_realCharFun_eq_GammaReal
+import Definitions.Def_LanglandsTunnell_ArchEpsilon
 attribute [-simp] LanglandsTunnell.signEpsilon_one LanglandsTunnell.RealArchParam.epsilonFactor_principal LanglandsTunnell.RealArchParam.epsilonFactor_discrete LanglandsTunnell.signEpsilon_zero
 
 set_option autoImplicit false

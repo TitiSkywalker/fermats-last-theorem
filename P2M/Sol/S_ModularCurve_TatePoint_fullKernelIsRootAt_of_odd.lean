@@ -1,7 +1,6 @@
 import Definitions.Def_WeierstrassCurve_FullKernelQuotient
 import Definitions.Def_ModularCurve_CycSubRootBridgeOdd
 import Definitions.Def_ModularCurve_CycSubRootBridgeN
-import P2M.Util
 namespace P2MW.S_ModularCurve_TatePoint_fullKernelIsRootAt_of_odd
 
 set_option autoImplicit false

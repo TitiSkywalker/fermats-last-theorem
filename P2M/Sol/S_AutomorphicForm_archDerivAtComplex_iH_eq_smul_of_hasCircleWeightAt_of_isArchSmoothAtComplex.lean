@@ -7,6 +7,7 @@ import Definitions.Def_NumberField_AdelicHaar
 import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
 import Mathlib
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_archDerivAtComplex_iH_eq_smul_of_hasCircleWeightAt_of_isArchSmoothAtComplex
 
 set_option autoImplicit false

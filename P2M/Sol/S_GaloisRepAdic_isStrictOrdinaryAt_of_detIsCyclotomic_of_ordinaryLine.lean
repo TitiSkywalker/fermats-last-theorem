@@ -1,9 +1,10 @@
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.NumberTheory.Padics.Complex
 import Mathlib
 import Definitions.Def_GaloisRep_StrictOrdinary
-import Definitions.Def_EllipticCurve_FrobeniusTrace
 import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime
 import Theorems.Thm_ModularCurve_exists_frobeniusAt_pow_mul_inertia_fixing_of_mem_decompositionSubgroup
-import P2M.Util
 namespace P2MW.S_GaloisRepAdic_isStrictOrdinaryAt_of_detIsCyclotomic_of_ordinaryLine
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 

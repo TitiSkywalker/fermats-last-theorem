@@ -1,7 +1,7 @@
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
 import Mathlib
 import P2M.Sol.S_WeierstrassCurve_Psi2Sq_mul_wronskian_sq
 import P2M.Sol.S_WeierstrassCurve_isCoprime_Phi_PsiSq
-import P2M.Util
 
 namespace P2MW.S_WeierstrassCurve_exists_prePsi_eq_expand
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly

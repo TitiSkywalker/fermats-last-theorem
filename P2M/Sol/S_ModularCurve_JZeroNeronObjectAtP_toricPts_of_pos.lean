@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import P2M.Util
 namespace P2MW.S_ModularCurve_JZeroNeronObjectAtP_toricPts_of_pos
 
 set_option autoImplicit false

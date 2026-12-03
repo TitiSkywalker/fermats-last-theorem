@@ -1,7 +1,5 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
 import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
 import P2M.Util

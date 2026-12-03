@@ -1,9 +1,7 @@
 import Mathlib
 import Definitions.Def_ModularCurve_IgusaScheme
 import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_GaloisRep_Flat
 import Definitions.Def_AlgebraicCurve_CurveModelConstruction
-import P2M.Util
 import P2M.Sol.S_ModularCurve_IgusaScheme_exists_iso_glued_pullback_igusaTo_of_algEquiv_chartAlg_chartRing
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry ModularCurve AlgebraicCurve ModularCurve.IgusaScheme

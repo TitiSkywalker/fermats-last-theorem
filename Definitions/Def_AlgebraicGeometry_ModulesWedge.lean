@@ -1,3 +1,5 @@
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.RingTheory.PiTensorProduct
 import Mathlib
 import Definitions.Def_PresheafOfModules_ExteriorPower
 import Definitions.Def_AlgebraicGeometry_ModulesDet

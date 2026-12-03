@@ -1,7 +1,12 @@
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.HopfAlgebra.Convolution
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import P2M.Sol.S_Algebra_Etale_eq_of_forall_algHom_apply_eq
 import P2M.Sol.S_Algebra_Etale_natCard_algHom_eq_finrank_of_isAlgClosed
-import P2M.Util
 
 namespace P2MW.S_Algebra_Etale_finite_and_bijective_lift_pi_algHom_algebraicClosure
 

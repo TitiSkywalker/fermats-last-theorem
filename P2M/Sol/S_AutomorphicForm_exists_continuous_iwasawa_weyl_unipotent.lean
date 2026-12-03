@@ -1,12 +1,11 @@
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
 import Mathlib
 import Definitions.Def_AutomorphicForm_InducedSection
 import Definitions.Def_AutomorphicForm_EtaFamily
 import Definitions.Def_AutomorphicForm_WeylIntertwining
 import Definitions.Def_AutomorphicForm_RowIsometryInvariance
 import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_NumberField_AdelicLevel
 import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
-import P2M.Util
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_AutomorphicForm_exists_continuous_iwasawa_weyl_unipotent

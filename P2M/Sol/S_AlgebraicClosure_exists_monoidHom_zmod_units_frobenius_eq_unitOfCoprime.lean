@@ -1,7 +1,8 @@
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.NumberTheory.Cyclotomic.CyclotomicCharacter
 import Mathlib
 import Definitions.Def_EllipticCurve_FrobeniusTrace
 import Theorems.Thm_ValuationSubring_cycloChar_eq_unitOfCoprime_of_isFrobeniusAt
-import P2M.Util
 namespace P2MW.S_AlgebraicClosure_exists_monoidHom_zmod_units_frobenius_eq_unitOfCoprime
 
 set_option autoImplicit false

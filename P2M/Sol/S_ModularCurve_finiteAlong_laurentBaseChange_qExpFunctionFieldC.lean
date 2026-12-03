@@ -1,8 +1,9 @@
+import Mathlib.LinearAlgebra.SymmetricAlgebra.Basis
+import Mathlib.LinearAlgebra.TensorAlgebra.Basis
 import Mathlib
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_AlgebraicCurve_Correspondence
 import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
-import P2M.Util
 namespace P2MW.S_ModularCurve_finiteAlong_laurentBaseChange_qExpFunctionFieldC
 
 set_option autoImplicit false

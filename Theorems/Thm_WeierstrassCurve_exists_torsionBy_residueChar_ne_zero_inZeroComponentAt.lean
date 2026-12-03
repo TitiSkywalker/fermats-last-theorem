@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_FLTPrelim_FreyPackage
 import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_EllipticCurve_ZeroComponentAt
 import P2M.Util

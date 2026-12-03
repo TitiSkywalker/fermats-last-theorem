@@ -1,9 +1,9 @@
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90
 import Mathlib
 import Definitions.Def_ExtCitation_LocalLevelResidues
 import Theorems.Thm_ExtCitation_LocalLevel_exists_valuation_units_Kw
 import Theorems.Thm_ExtCitation_LocalLevel_exists_subgroup_units_forall_isMulCocycle
 import P2M.Sol.S_groupCohomology_natCard_H2_ofMulDistribMulAction_eq_of_valuation
-import P2M.Util
 
 namespace P2MW.S_ExtCitation_LocalLevel_natCard_H2_units_eq_natCard_of_isCyclic
 

@@ -1,10 +1,14 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 import Definitions.Def_ModularCurve_LaurentCoeff
 import Definitions.Def_GaloisRep_Flat
 import Definitions.Def_JacJ1_ChartAlgebra
 import Theorems.Thm_ModularCurve_chartRing_laurentBaseChange_le_span_coeffEmb_chartAlg
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_algEquiv_tensor_chartAlg_chartRing_laurentBaseChange
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
 attribute [-simp] ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul

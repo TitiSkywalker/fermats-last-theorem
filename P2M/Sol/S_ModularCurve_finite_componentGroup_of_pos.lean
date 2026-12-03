@@ -1,7 +1,9 @@
 import Definitions.Def_ModularCurve_ComponentGroup
 import Theorems.Thm_ModularCurve_natCard_componentGroup_eq_kirchhoffCount
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.FinEnum
+import Mathlib.GroupTheory.IsPerfect
 import Theorems.Thm_ModularCurve_componentGroup_subsingleton
-import P2M.Util
 namespace P2MW.S_ModularCurve_finite_componentGroup_of_pos
 
 set_option autoImplicit false

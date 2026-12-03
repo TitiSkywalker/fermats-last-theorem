@@ -1,5 +1,6 @@
 import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 import P2M.Util
+import Lean
 namespace P2MW.S_WeierstrassCurve_Affine_CoordinateRing_XYIdeal_isMaximal
 
 open Polynomial WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.CoordinateRing

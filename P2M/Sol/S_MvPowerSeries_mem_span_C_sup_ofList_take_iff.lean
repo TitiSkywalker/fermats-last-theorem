@@ -1,6 +1,5 @@
 import Mathlib.RingTheory.Regular.RegularSequence
 import Mathlib.RingTheory.MvPowerSeries.Basic
-import Mathlib.Data.Finsupp.Order
 import P2M.Util
 
 namespace P2MW.S_MvPowerSeries_mem_span_C_sup_ofList_take_iff

@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_IgusaScheme
-import Definitions.Def_GaloisRep_Flat
 import Definitions.Def_ModularCurve_AtkinLehnerPartial
 import P2M.Util
 import P2M.Sol.S_ModularCurve_IgusaScheme_retraction_one_tmul_iota_eq_pow_of_not_dvd

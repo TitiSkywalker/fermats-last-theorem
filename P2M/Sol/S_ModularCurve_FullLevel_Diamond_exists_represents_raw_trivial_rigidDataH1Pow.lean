@@ -1,6 +1,7 @@
+import Mathlib.ModelTheory.Graph
+import Mathlib.RingTheory.Etale.StandardEtale
 import Mathlib
 import Definitions.Def_ModularCurve_LevelModuliPackage
-import Definitions.Def_ModularCurve_LevelModuliPackageAbs
 import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
 import Definitions.Def_ModularCurve_WeierstrassLevelComponents
 import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
@@ -8,7 +9,6 @@ import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
 import Definitions.Def_ModularCurve_WeierstrassH1Pow
 import P2M.Sol.S_WeierstrassCurve_exists_finiteType_universal_of_isUnit_discr
 import Theorems.Thm_ModularCurve_IsGamma0PowAt_exists_moduleFinite_represents_tuple
-import P2M.Util
 namespace P2MW.S_ModularCurve_FullLevel_Diamond_exists_represents_raw_trivial_rigidDataH1Pow
 
 set_option autoImplicit false

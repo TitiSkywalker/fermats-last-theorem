@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_X0
 import Definitions.Def_ModularCurve_X1Diamond
 import P2M.Util
 import P2M.Sol.S_ModularCurve_diamondAutBar_apply_coeffEmb_modularFunctionFieldFull_eq

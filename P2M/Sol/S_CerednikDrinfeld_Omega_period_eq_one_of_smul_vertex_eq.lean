@@ -1,3 +1,5 @@
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Contractible
 import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
 import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
 import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
@@ -9,14 +11,7 @@ import Theorems.Thm_CerednikDrinfeld_Omega_eq_zero_of_mem_holOn_affinoid_of_fora
 import Theorems.Thm_CerednikDrinfeld_Omega_isDomain_holRing
 import Theorems.Thm_CerednikDrinfeld_Omega_isDiscrete_of_finite_stabilizer_stdVertex
 import Theorems.Thm_CerednikDrinfeld_Omega_thetaMultipliable_of_isDiscrete_of_isExhausted
-import Theorems.Thm_CerednikDrinfeld_Omega_finite_setOf_pmoebius_mem_affinoid
 import Theorems.Thm_CerednikDrinfeld_Omega_smul_stdVertex_eq_of_mem_affinoid_zero
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.Ideal.Quotient.Basic
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Omega_period_eq_one_of_smul_vertex_eq
 attribute [-simp] LT.LatticeTree.IntegralHom.mk.sizeOf_spec LT.LatticeTree.Vertex.baseChange_mk LT.LatticeTree.vecMap_apply LT.LatticeTree.vecMap_refl LT.LatticeTree.IntegralHom.mk.injEq LocalGL2.swapUnit_val
 

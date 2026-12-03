@@ -1,6 +1,18 @@
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.NumberTheory.LSeries.Convolution
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RepresentationTheory.Invariants
+import Mathlib.RingTheory.PowerSeries.Inverse
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.ProperAction.Basic
 import Mathlib
 import P2M.Sol.S_DeligneSerre_eq_of_finite_eulerProduct_functionalEquation_of_norm_coeff_two_eq_one
-import P2M.Util
 namespace P2MW.S_DeligneSerre_eq_of_eulerProduct_completedLSeries_functionalEquation
 
 set_option autoImplicit false

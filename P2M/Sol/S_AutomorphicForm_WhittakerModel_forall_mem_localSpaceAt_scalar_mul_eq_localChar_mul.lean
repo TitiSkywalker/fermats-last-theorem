@@ -15,6 +15,7 @@ import Definitions.Def_AdelicDock_LocalEmbedding
 
 import Definitions.Def_NumberField_TateGlobalZeta
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_WhittakerModel_forall_mem_localSpaceAt_scalar_mul_eq_localChar_mul
 
 set_option autoImplicit false

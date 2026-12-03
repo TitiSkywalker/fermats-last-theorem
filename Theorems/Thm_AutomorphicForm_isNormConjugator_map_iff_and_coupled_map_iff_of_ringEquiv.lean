@@ -1,5 +1,6 @@
 import Definitions.Def_AutomorphicForm_TwistedOrbital
 import P2M.Util
+import Lean
 import P2M.Sol.S_AutomorphicForm_isNormConjugator_map_iff_and_coupled_map_iff_of_ringEquiv
 
 set_option autoImplicit false

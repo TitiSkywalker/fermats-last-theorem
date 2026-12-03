@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_DRModelPackageLevelCrossingFrame
-import P2M.Util
 import P2M.Sol.S_ModularCurve_DRModelPackageLevel_injective_crossingPt_of_exists_section
 
 set_option autoImplicit false

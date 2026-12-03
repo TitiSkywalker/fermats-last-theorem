@@ -1,5 +1,4 @@
 import Mathlib.AlgebraicGeometry.Modules.Sheaf
-import Mathlib.CategoryTheory.Adjunction.Mates
 
 set_option autoImplicit false
 

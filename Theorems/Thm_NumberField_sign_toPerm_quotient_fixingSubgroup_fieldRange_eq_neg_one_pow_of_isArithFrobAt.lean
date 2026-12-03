@@ -1,7 +1,5 @@
 import Mathlib.NumberTheory.RamificationInertia.HilbertTheory
 import Mathlib.RingTheory.Frobenius
-import Mathlib.FieldTheory.Normal.Closure
-import Mathlib.GroupTheory.Perm.Sign
 import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
 import P2M.Util
 import P2M.Sol.S_NumberField_sign_toPerm_quotient_fixingSubgroup_fieldRange_eq_neg_one_pow_of_isArithFrobAt

@@ -1,10 +1,10 @@
 import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Mathlib.Probability.ConditionalProbability
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Tactic.ENatToNat
 import Definitions.Def_AutomorphicForm_WhittakerCoefficient
 import Definitions.Def_NumberField_AdelicBox
 import Definitions.Def_NumberField_AdelicLevel
 import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_whittakerCoefficient_finset_sum_mul_unipotentGL2_diagOne_mul
 
 set_option autoImplicit false

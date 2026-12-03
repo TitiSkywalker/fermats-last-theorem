@@ -1,9 +1,15 @@
 import Mathlib.RingTheory.PowerSeries.Ideal
 import Mathlib.RingTheory.MvPowerSeries.Rename
-import Mathlib.Data.Finsupp.Option
 import P2M.Util
-import Mathlib.RingTheory.MvPowerSeries.Inverse
-import Mathlib.RingTheory.AdicCompletion.Noetherian
+import Mathlib.Data.Nat.Totient
+import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Tactic.Positivity.Finset
+import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+import Mathlib.Data.Finset.Density
+import Mathlib.Data.Nat.Cast.Field
+import Mathlib.Data.Nat.Factorization.Basic
+import Mathlib.Data.Nat.Factorization.Induction
+import Mathlib.Data.Nat.Periodic
 
 namespace P2MW.S_MvPowerSeries_isNoetherianRing_of_finite
 

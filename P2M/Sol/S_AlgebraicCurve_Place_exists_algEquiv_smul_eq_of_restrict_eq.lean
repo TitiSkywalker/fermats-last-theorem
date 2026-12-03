@@ -1,8 +1,8 @@
 import Definitions.Def_AlgebraicCurve_PlacesOverDVR
 import Definitions.Def_AlgebraicCurve_BaseChangeGalois
 import Mathlib.NumberTheory.RamificationInertia.Galois
-import Mathlib.RingTheory.Invariant.Basic
 import P2M.Util
+import Mathlib.Algebra.Ring.Action.ConjAct
 namespace P2MW.S_AlgebraicCurve_Place_exists_algEquiv_smul_eq_of_restrict_eq
 
 set_option autoImplicit false

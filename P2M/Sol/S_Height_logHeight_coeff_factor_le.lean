@@ -1,8 +1,8 @@
 import Mathlib.NumberTheory.Height.NumberField
 import Mathlib.Analysis.Polynomial.MahlerMeasure
-import Mathlib.RingTheory.Polynomial.GaussNorm
-import Mathlib.Data.Nat.Choose.Bounds
 import P2M.Util
+import Mathlib.Algebra.FiniteSupport.Basic
+import Mathlib.Analysis.CStarAlgebra.Classes
 
 namespace P2MW.S_Height_logHeight_coeff_factor_le
 

@@ -1,9 +1,14 @@
+import Mathlib.Algebra.BrauerGroup.Defs
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.ModelTheory.Bundled
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.Category.Semilat
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_GroupCohomology_Kummer
 import P2M.Sol.S_KummerTheory_isGalois_and_commute_and_pow_eq_one_of_isSplittingField_prod_X_pow_sub_C
 import Theorems.Thm_KummerTheory_natCard_algEquiv_eq_natCard_powerSubgroup_quotient
 import P2M.Sol.S_KummerTheory_algEquiv_eq_one_of_forall_apply_eq_of_isSplittingField
-import P2M.Util
 namespace P2MW.S_KummerTheory_powerSubgroup_eq_closure_sup_range_of_isSplittingField
 
 set_option autoImplicit false

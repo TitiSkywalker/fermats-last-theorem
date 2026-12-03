@@ -1,3 +1,15 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.Data.FinEnum
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
+import Mathlib.Topology.Category.Compactum
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_PDivisibleGroup_Basic
 import Definitions.Def_MvFormalGroup_BasicV2
@@ -5,7 +17,6 @@ import Definitions.Def_MvFormalGroup_EndRingV2
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_PointsV2
 import P2M.Sol.S_IsAdicComplete_of_module_finite_free_span_natCast
-import P2M.Util
 namespace P2MW.S_MvFormalGroup_exists_powerDefect_map_comul_eq_adicEval_of_cocycle
 
 set_option autoImplicit false

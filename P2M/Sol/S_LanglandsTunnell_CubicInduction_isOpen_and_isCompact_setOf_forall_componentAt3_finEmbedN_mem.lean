@@ -3,6 +3,7 @@ import Definitions.Def_NumberField_AdelicBox
 import Definitions.Def_NumberField_AdelicLevel
 import Definitions.Def_NumberField_AdelicHaar
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_isOpen_and_isCompact_setOf_forall_componentAt3_finEmbedN_mem
 
 set_option autoImplicit false

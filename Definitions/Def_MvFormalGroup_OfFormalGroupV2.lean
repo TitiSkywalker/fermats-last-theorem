@@ -1,7 +1,7 @@
 import Definitions.Def_MvFormalGroup_BasicV2
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
 import Definitions.Def_FormalGroup_NSeries
 import Definitions.Def_FormalGroup_PointTransport
-import Mathlib.RingTheory.FormalGroup.Basic
 import Mathlib.RingTheory.MvPowerSeries.Rename
 
 set_option autoImplicit false

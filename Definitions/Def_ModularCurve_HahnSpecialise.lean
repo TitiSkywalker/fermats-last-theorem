@@ -1,8 +1,15 @@
 import Definitions.Def_WeierstrassCurve_ReduceHom
 import Definitions.Def_ModularCurve_SpecialisationVocab
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.GroupTheory.OrderOfElement
+import Definitions.Def_ModularCurve_EMD
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.Normed.Field.UnitBall
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.Rat.Star
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 
 set_option autoImplicit false
 

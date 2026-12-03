@@ -1,3 +1,11 @@
+import Mathlib.Algebra.Lie.Derivation.Basic
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.Data.FinEnum
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.ModelTheory.Basic
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.HahnSeries.Multiplication
+import Mathlib.RingTheory.SimpleRing.Principal
 import Definitions.Def_ModularForm_HeckeOperatorForms
 import Theorems.Thm_CuspForm_heckeTLin_comm
 import Theorems.Thm_CuspForm_heckeTLin_heckeULin_comm

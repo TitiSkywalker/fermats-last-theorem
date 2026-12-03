@@ -1,3 +1,11 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.AlgebraicGeometry.Morphisms.FormallyUnramified
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.Category.Semilat
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_GaloisRep_Residual
 import Definitions.Def_TaylorWiles_Primes
@@ -8,7 +16,6 @@ import Theorems.Thm_ResidualGaloisRep_exists_taylorWilesPrime_notMem_of_seed
 import Theorems.Thm_TaylorWiles_exists_mem_ker_cycloChar_hasDistinctRationalEigenvalues
 import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_iff_span_eq_top
 import Theorems.Thm_GlobalGaloisRep_exists_finset_forall_isUnramifiedAt_of_isOpen_ker
-import P2M.Util
 namespace P2MW.S_ResidualGaloisRep_exists_taylorWilesPrime_notMem_of_isAbsolutelyIrreducible
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow AlgebraicClosure.Rat.isGalois
 

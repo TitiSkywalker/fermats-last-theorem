@@ -1,5 +1,4 @@
 import Mathlib.FieldTheory.PurelyInseparable.Basic
-import Mathlib.FieldTheory.SeparableClosure
 import P2M.Util
 
 namespace P2MW.S_Algebra_IsSeparable_of_coprime_finrank_expChar

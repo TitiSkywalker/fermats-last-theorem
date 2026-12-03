@@ -1,6 +1,5 @@
 import Definitions.Def_LatticeTreeBaseChange
 import Theorems.Thm_LT_LatticeTree_nonempty_twistedFixedVertexSet_or_exists_swap_of_iterate_twistedAct
-import P2M.Util
 namespace P2MW.S_LT_LatticeTree_nonempty_fixedVertexSet_or_exists_swap_of_iterate_act
 set_option autoImplicit false
 

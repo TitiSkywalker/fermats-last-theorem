@@ -1,11 +1,20 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.FinEnum
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_LanglandsTunnell_QuatH
 import Definitions.Def_LanglandsTunnell_LiftTraceSeed
-import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
-import Definitions.Def_AutomorphicForm_FormalBaseChange
 import Theorems.Thm_LanglandsTunnell_ExplicitLift_exists_mem_closure_map_red_eq_of_det_ne_zero
 import Theorems.Thm_LanglandsTunnell_ExplicitLift_map_red_injOn_closure
-import P2M.Util
 namespace P2MW.S_LanglandsTunnell_exists_finset_liftTraceSeed_quatH_a_eq_zero_of_orderOf_eq_eight
 
 set_option autoImplicit false

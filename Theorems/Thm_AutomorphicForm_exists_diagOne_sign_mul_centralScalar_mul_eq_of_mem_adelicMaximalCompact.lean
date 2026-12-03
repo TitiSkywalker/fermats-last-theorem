@@ -1,5 +1,4 @@
 import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_AdelicLsXi
 import P2M.Util
 import P2M.Sol.S_AutomorphicForm_exists_diagOne_sign_mul_centralScalar_mul_eq_of_mem_adelicMaximalCompact
 

@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodOf
-import P2M.Util
 import P2M.Sol.S_ModularCurve_sum_periodAlongOf_mem_periodLatticeOf_of_boundary_eq_zero
 
 open UpperHalfPlane

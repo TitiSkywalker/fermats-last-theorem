@@ -1,10 +1,10 @@
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import Definitions.Def_ModularCurve_ModuliPoint
 import Definitions.Def_WeierstrassCurve_CyclicQuotientJ
 import Theorems.Thm_ModularCurve_ModuliPoint_mk_eq_mk_iff_step
 import Theorems.Thm_WeierstrassCurve_cyclicQuotientJ_variableChange_eq
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import P2M.Util
 namespace P2MW.S_ModularCurve_Gamma0Pair_cyclicQuotientJ_zmultiples_smul_gen_eq_of_mk_eq_mk
 
 set_option autoImplicit false

@@ -1,12 +1,11 @@
+import Mathlib.Algebra.Group.Submonoid.Saturation
 import Mathlib
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularCurve_TateSlots
 import Theorems.Thm_ModularCurve_exists_gamma1_isIntegralQExp_fourier_and_toricPoint_eq_sum
-import Theorems.Thm_ModularCurve_qExpansion_E4_eq_map_eisenstein4
 import P2M.Sol.S_ModularCurve_qExpansion_E6_eq_map_mk
 import Theorems.Thm_ModularCurve_c4_tatePowerSeries
 import Theorems.Thm_ModularCurve_c6_tatePowerSeries
-import P2M.Util
 namespace P2MW.S_ModularCurve_c4_mul_toricPoint_fst_div_c6_mem_qExpFunctionFieldC_gamma1
 
 set_option autoImplicit false

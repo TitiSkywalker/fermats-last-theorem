@@ -3,6 +3,7 @@ import Definitions.Def_AutomorphicForm_FormalBaseChange
 import Definitions.Def_LanglandsTunnell_QuatH
 import Definitions.Def_LanglandsTunnell_LiftTraceSeed
 import Theorems.Thm_AutomorphicForm_satakePow_add_pow
+import Lean
 import P2M.Util
 namespace P2MW.S_LanglandsTunnell_exists_forall_norm_a_le_of_formalBaseChange_agrees_liftTraceSeed
 

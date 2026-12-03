@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Definitions.Def_AlgebraicGeometry_ProjSpace
 import P2M.Util
 import P2M.Sol.S_GoodReductionJacobian_RelativeGroupLaw_mul_comp_eq_mul_of_isPullback_of_one_comp_eq

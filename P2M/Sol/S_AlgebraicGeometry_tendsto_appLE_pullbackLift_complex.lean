@@ -1,8 +1,11 @@
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.NumberTheory.Padics.Complex
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_QMModuli
 import Theorems.Thm_AlgebraicGeometry_tendsto_appLE_of_tendsto_appLE_of_isAffineOpen_complex
 import Theorems.Thm_AlgebraicGeometry_Scheme_Pullback_isAffineOpen_and_exists_algEquiv_tensor_sections_fst_preimage_inf_snd_preimage
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_tendsto_appLE_pullbackLift_complex
 
 set_option autoImplicit false

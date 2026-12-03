@@ -1,10 +1,11 @@
+import Mathlib.Algebra.Ring.WithZero
+import Mathlib.Order.SuccPred.Tree
 import Mathlib
 import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
 import Definitions.Def_AutomorphicForm_ConstantTerm
 import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
 import Definitions.Def_LocalLanglands_HeckeCosetLocal
 import Theorems.Thm_LocalGL2_iwasawa_decomposition
-import P2M.Util
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_localLevelOne_bump_of_forall_apply_diagZ_mul_scalarPi_zpow_eq_ite
 
 set_option autoImplicit false

@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_ModularUnit
 import Definitions.Def_ModularCurve_AtkinLehnerPartial
 import Definitions.Def_ModularCurve_X1Diamond
 import P2M.Util

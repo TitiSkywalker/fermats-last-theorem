@@ -2,6 +2,7 @@ import Definitions.Def_AutomorphicForm_PeterssonIntegral
 import Definitions.Def_AutomorphicForm_RightConvolution
 import Mathlib.MeasureTheory.Integral.Prod
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_peterssonIntegral_rightConv_eq_integral_mul_peterssonIntegral_translate
 
 set_option autoImplicit false

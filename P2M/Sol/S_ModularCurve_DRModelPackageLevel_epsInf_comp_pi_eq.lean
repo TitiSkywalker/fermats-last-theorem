@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_DRModelPackageLevel
-import P2M.Util
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_epsInf_comp_pi_eq
 set_option autoImplicit false
 set_option maxHeartbeats 3200000

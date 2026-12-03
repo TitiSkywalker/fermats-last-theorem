@@ -1,3 +1,11 @@
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas
+import Mathlib.NumberTheory.ModularForms.NormTrace
+import Mathlib.NumberTheory.SumTwoSquares
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.Probability.Kernel.Defs
 import Mathlib
 import P2M.Sol.S_PowerSeries_coeff_mem_subring_of_coeff_mul_mem
 import P2M.Sol.S_ModularForm_exists_levelOne_qExpansion_eq_map_int_constantCoeff_one
@@ -7,7 +15,6 @@ import P2M.Sol.S_UpperHalfPlane_qExpansion_coeff_eq_zero_of_isBigO_exp_neg
 import P2M.Sol.S_ModularForm_exists_levelOne_coe_eq_sum_slash
 import P2M.Sol.S_CongruenceSubgroup_exists_finset_transversal_adapted_T_S
 import P2M.Sol.S_ModularForm_levelOne_qExpansion_coeff_mem_of_coeff_le_mem
-import P2M.Util
 
 namespace P2MW.S_ModularForm_qExpansion_slash_coeff_mem_of_peaked_auxiliary
 attribute [-simp] ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ

@@ -1,12 +1,14 @@
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.CategoryTheory.Bicategory.Product
+import Mathlib.Data.Finset.Functor
+import Mathlib.RingTheory.PiTensorProduct
 import Definitions.Def_AutomorphicForm_InducedSection
 import Definitions.Def_AutomorphicForm_EtaFamily
 import Definitions.Def_AutomorphicForm_WeylIntertwining
 import Definitions.Def_NumberField_AdelicHaar
 import Definitions.Def_NumberField_AdelicBox
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
 import Definitions.Def_Mathlib_LinearAlgebra_Countable
 import Theorems.Thm_AutomorphicForm_weylIntertwiningIntegrand_integrable_of_re_gt_half
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_constantTerm_bruhatEisenstein_eq_section_add_weylIntertwiningIntegral
 
 set_option Elab.async false

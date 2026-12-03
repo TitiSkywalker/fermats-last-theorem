@@ -1,6 +1,7 @@
 import Mathlib
 import Definitions.Def_AutomorphicForm_DihedralWeightOneLift
 import Definitions.Def_LocalNewvector_ConductorDatum
+import Definitions.Def_LocalLanglands_CartanDecomposition
 import Definitions.Def_LocalNewvector_AdelicSpanCarrier
 import Definitions.Def_CuspForm_PrimitiveFormGamma1
 import Definitions.Def_AdelicDock_LocalEmbedding
@@ -12,6 +13,7 @@ import Definitions.Def_LocalLanglands_LocalHeckeInstance
 import Definitions.Def_LocalLanglands_IntegralSubgroupCompact
 import Definitions.Def_NumberField_AdelicLevel
 import P2M.Util
+import Lean
 namespace P2MW.S_LocalNewvector_AdelicSpan_exists_mem_span_fixed_padicK1_of_fixedSubmodule_padicK1_ne_bot_of_apply_mul_finEmbed_eq
 
 set_option autoImplicit false

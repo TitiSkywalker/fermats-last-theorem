@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Mathlib.NumberTheory.NumberField.Completion.Ramification
+import Definitions.Def_M4aHerbrand_ArchSemilocal
+import Definitions.Def_Mathlib_Algebra_Algebra_Hom
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.Topology.ContinuousMap.CompactlySupported
+import Mathlib.Topology.Hom.Open
+import Mathlib.Topology.Order.Hom.Esakia
+import Definitions.Def_NumberField_Extension
 import P2M.Util
 
 namespace P2MW.S_NumberField_InfinitePlace_nonempty_algHom_completion_of_isUnramified

@@ -1,8 +1,8 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_WeierstrassH1Pow
 import P2M.Sol.S_WeierstrassCurve_eval_PsiSq_variableChange
 import P2M.Sol.S_WeierstrassCurve_eval_Phi_variableChange
-import P2M.Util
 namespace P2MW.S_ModularCurve_kernelVariableChangeDeg_dvd_inLineMulPoly_variableChange
 
 set_option autoImplicit false

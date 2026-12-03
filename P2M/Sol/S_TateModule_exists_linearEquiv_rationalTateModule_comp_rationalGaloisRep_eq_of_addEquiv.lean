@@ -1,7 +1,16 @@
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Definitions.Def_ModularCurve_JZeroTateModule
 import Theorems.Thm_TateModule_exists_linearMap_apply_eq_of_addMonoidHom
-import P2M.Util
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.CategoryTheory.Abelian.Basic
+import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.CategoryTheory.Preadditive.CommGrp_
+import Mathlib.GroupTheory.Nilpotent
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 namespace P2MW.S_TateModule_exists_linearEquiv_rationalTateModule_comp_rationalGaloisRep_eq_of_addEquiv
 
 set_option autoImplicit false

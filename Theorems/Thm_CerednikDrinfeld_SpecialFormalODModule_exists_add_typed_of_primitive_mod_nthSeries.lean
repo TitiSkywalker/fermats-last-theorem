@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_TwoCocycle
-import Definitions.Def_MvFormalGroup_EndRingV2
 import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_SpecialFormalODModule_exists_add_typed_of_primitive_mod_nthSeries

@@ -1,6 +1,5 @@
 import Definitions.Def_GaloisRep_LocalConditions
 import Theorems.Thm_GaloisRepAdic_charpoly_baseChangeAlong
-import P2M.Util
 namespace P2MW.S_GaloisRepAdic_isUnipotentOnInertiaAt_of_jointly_injective
 
 namespace LCMazur

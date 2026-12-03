@@ -1,3 +1,7 @@
+import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+import Mathlib.CategoryTheory.Triangulated.HomologicalFunctor
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_GroupCohomology_RelationModule
 import Definitions.Def_GroupCohomology_RelationModuleRes

@@ -1,7 +1,5 @@
 import Definitions.Def_CohCarrier_Inst
 import Definitions.Def_ModularCurve_PeriodMap
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.RingTheory.TensorProduct.Basic
 import P2M.Util
 import P2M.Sol.S_CohCarrier_exists_linearMap_baseChange_parabolicHoms_top_comp_eq_comp_heckeTL_restrict_baseChange
 attribute [-instance] CohCarrier.GammaHLower_finiteIndex

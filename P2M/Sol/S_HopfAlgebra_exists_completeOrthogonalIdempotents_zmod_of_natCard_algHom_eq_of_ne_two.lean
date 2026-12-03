@@ -1,3 +1,6 @@
+import Mathlib.Data.Int.Star
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.Topology.Order.Hom.Esakia
 import Mathlib
 import Definitions.Def_GaloisRep_Flat
 import Theorems.Thm_GaloisRep_mem_ratLocalizedAt_iff
@@ -7,7 +10,6 @@ import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
 import Theorems.Thm_HopfAlgebra_rational_separating_dense_algHom_algebraicClosure_of_forall_ringEquiv_apply_eq
 import Theorems.Thm_HopfAlgebra_ringHom_ratLocalizedAt_eq_of_forall_sub_mem_span_of_natCard_algHom_eq_of_ne_two
 import P2M.Sol.S_RingHom_existsUnique_apply_eq_of_completeOrthogonalIdempotents_of_corner_denominators
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_exists_completeOrthogonalIdempotents_zmod_of_natCard_algHom_eq_of_ne_two
 
 open scoped TensorProduct

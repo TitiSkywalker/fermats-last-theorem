@@ -1,10 +1,11 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.RingTheory.Ideal.AssociatedPrime.Localization
 import Mathlib
 import Definitions.Def_Patching_CohenMacaulayOfDim
 import Theorems.Thm_Module_depth_le_ringKrullDim_quotient_of_mem_associatedPrimes
 import Theorems.Thm_Module_depth_quotSMulTop_succ_eq
 import Theorems.Thm_Module_depth_quotient_eq_depth
 import P2M.Sol.S_Ideal_height_map_quotientMk_span_singleton_add_one
-import P2M.Util
 namespace P2MW.S_IsLocalRing_IsCohenMacaulayOfDim_ringKrullDim_quotient_add_height
 
 set_option autoImplicit false

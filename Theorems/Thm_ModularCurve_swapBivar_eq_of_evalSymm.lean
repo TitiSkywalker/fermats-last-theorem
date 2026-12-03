@@ -1,4 +1,4 @@
-import Definitions.Def_ModularCurve_JqCoeff
+import Definitions.Def_ModularCurve_X0
 import Definitions.Def_ModularCurve_PhiGen
 import P2M.Util
 import P2M.Sol.S_ModularCurve_swapBivar_eq_of_evalSymm

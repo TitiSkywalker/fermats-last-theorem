@@ -1,7 +1,11 @@
+import Mathlib.Algebra.Divisibility.Finite
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Data.Finset.Functor
+import Mathlib.Order.Category.FinBddDistLat
+import Mathlib.Topology.Order.Hom.Esakia
 import Mathlib
 import Definitions.Def_NumberField_PrimeNormSums
 import P2M.Sol.S_NumberField_exists_completedDedekindZeta_package
-import P2M.Util
 
 namespace P2MW.S_NumberField_exists_meromorphicOn_mul_tprod_one_sub_absNorm_cpow_neg_eq_one_and_tendsto_sub_one_mul
 

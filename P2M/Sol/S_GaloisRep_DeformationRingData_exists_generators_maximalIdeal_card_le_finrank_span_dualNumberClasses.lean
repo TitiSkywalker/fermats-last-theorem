@@ -1,3 +1,15 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Analysis.Normed.Algebra.TrivSqZeroExt
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
+import Mathlib.Order.Category.Semilat
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import Mathlib
 import Definitions.Def_GaloisRep_DeformationRingData
 import Definitions.Def_GaloisRep_LocalConditions
@@ -8,7 +20,6 @@ import Theorems.Thm_GaloisRepAdic_detIsCyclotomic_baseChangeAlong
 import Theorems.Thm_GaloisRepAdic_detIsCyclotomic_iff_forall_trace_dualLiftToCochain_eq_zero
 import Theorems.Thm_ResidualGaloisRep_H1Pi_adZero_eq_iff_exists_dualNumber_conj
 import Theorems.Thm_GaloisRep_DeformationRingData_algHom_eq_of_isEquiv
-import P2M.Util
 namespace P2MW.S_GaloisRep_DeformationRingData_exists_generators_maximalIdeal_card_le_finrank_span_dualNumberClasses
 
 set_option autoImplicit false

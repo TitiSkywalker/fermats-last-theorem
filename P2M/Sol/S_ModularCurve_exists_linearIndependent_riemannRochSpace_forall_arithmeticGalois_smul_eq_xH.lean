@@ -1,8 +1,19 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.FieldTheory.PerfectClosure
+import Mathlib.NumberTheory.FunctionField
+import Mathlib.Order.Category.Semilat
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_ModularCurve_XH
-import Definitions.Def_AlgebraicCurve_AdelicIndex
+import Definitions.Def_AlgebraicCurve_Repartitions
 import P2M.Sol.S_Module_exists_basis_forall_semilinear_apply_eq_of_isGalois
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_linearIndependent_riemannRochSpace_forall_arithmeticGalois_smul_eq_xH
 
 set_option autoImplicit false

@@ -1,8 +1,6 @@
 import Mathlib.NumberTheory.ModularForms.QExpansion
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 import Mathlib.RingTheory.PowerSeries.Order
 import P2M.Sol.S_ModularForm_sturm_bound_of_isArithmetic
-import P2M.Util
 
 namespace P2MW.S_ModularForm_sturm_bound_Gamma0
 

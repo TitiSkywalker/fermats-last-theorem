@@ -1,11 +1,15 @@
 import Definitions.Def_CohCarrier_HeckeDiamondRing
 import Definitions.Def_CuspForm_TWLevelHeckeRing
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
+import Mathlib.ModelTheory.Graph
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import Theorems.Thm_CohCarrier_H1_moduleFinite
 import Theorems.Thm_CohCarrier_heckeT_comp_coeff
 import Theorems.Thm_CohCarrier_heckeT_diamondRaw_comm
 import P2M.Sol.S_DeligneSerre_OperatorAlgebra_exists_eigenvector_baseChange_of_algHom
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import P2M.Util
 namespace P2MW.S_CohCarrier_heckeDiamondRing_exists_ringHom_ker_eq_eigenvector
 attribute [-instance] CohCarrier.GammaHLower_finiteIndex
 attribute [-simp] CohCarrier.uMat_apply_10 CohCarrier.rightQuotEquivOfDvd_apply CohCarrier.uMat_apply_11 CohCarrier.uMat_apply_01 CohCarrier.uMat_apply_00 CohCarrier.coe_uElt

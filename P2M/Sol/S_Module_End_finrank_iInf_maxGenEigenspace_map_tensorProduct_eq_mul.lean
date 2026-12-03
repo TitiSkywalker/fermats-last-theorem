@@ -1,9 +1,10 @@
 import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Mathlib.LinearAlgebra.TensorProduct.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.RingTheory.TensorProduct.Finite
+import Mathlib.RingTheory.TensorProduct.Basic
+import Mathlib.Algebra.Star.TensorProduct
+import Mathlib.RingTheory.Adjoin.Basic
 import P2M.Util
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
+import Mathlib.Data.Fintype.Order
 
 namespace P2MW.S_Module_End_finrank_iInf_maxGenEigenspace_map_tensorProduct_eq_mul
 

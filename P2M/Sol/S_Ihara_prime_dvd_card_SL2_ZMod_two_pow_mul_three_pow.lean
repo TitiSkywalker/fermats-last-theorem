@@ -1,10 +1,6 @@
 import Definitions.Def_SchurMultiplierTrivial
-import Mathlib.GroupTheory.NoncommCoprod
 import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.Data.ZMod.Basic
 import Mathlib.NumberTheory.Basic
-import Mathlib.GroupTheory.Perm.Cycle.Type
-import Mathlib.Data.Nat.Factorization.Induction
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Tactic.LinearCombination
 import P2M.Util

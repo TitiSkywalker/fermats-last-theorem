@@ -2,7 +2,6 @@ import Mathlib.FieldTheory.KrullTopology
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import Definitions.Def_FieldTheory_RatAlgClosureGalois
 import P2M.Util
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 
 namespace P2MW.S_MonoidHom_isOpen_ker_of_cycloCharSpec
 

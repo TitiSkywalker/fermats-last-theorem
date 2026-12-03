@@ -1,6 +1,4 @@
 import Mathlib.NumberTheory.LSeries.Convergence
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 import P2M.Util
 
 namespace P2MW.S_LSeries_exists_nonneg_hasSum_tsum_mul_cpow_eq_lseries_of_le_mul_pow

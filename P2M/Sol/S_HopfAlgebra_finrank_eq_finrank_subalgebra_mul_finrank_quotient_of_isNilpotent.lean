@@ -1,9 +1,10 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 import Mathlib
 import Definitions.Def_HopfAlgebra_HopfKer
 import Definitions.Def_HopfAlgebra_HopfKerHopf
 import Definitions.Def_HopfAlgebra_HopfTower
 import P2M.Sol.S_HopfAlgebra_faithfullyFlat_subalgebra_of_comul_mem_span_of_antipode_mem
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_finrank_eq_finrank_subalgebra_mul_finrank_quotient_of_isNilpotent
 

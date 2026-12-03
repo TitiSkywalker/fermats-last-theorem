@@ -9,6 +9,7 @@ import Definitions.Def_AutomorphicForm_SmoothingKernel
 import Definitions.Def_AdelicDock_LocalEmbedding
 import Definitions.Def_AutomorphicForm_LocalOrbitalBase
 import P2M.Util
+import Lean
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_forall_apply_iotaGL_torus_eq_zero_of_mem_span_radical_of_isGL3PsiWhittakerFn
 

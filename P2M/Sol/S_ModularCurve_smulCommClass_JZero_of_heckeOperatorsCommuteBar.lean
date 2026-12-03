@@ -1,7 +1,6 @@
 import Definitions.Def_ModularCurve_HeckeModule
 import Theorems.Thm_ModularCurve_heckeAlg_smul_comm_of_forall_gen
 import Theorems.Thm_ModularCurve_heckePic0Bar_smul
-import P2M.Util
 namespace P2MW.S_ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar
 
 open ModularCurve AlgebraicCurve

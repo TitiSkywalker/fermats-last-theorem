@@ -1,6 +1,9 @@
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.RingTheory.RootsOfUnity.Lemmas
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import P2M.Sol.S_IsDiscreteValuationRing_maximalIdeal_eq_span_one_sub_of_isPrimitiveRoot
-import P2M.Util
 
 namespace P2MW.S_IsCyclotomicExtension_exists_isUnit_natCast_eq_mul_uniformizer_pow_sub_one
 

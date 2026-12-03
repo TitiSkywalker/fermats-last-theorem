@@ -1,10 +1,19 @@
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Data.FinEnum
+import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.Category.CompleteLat
+import Mathlib.RingTheory.Nullstellensatz
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import P2M.Sol.S_MvPowerSeries_exists_bijective_compr2_mul_of_finite
-import P2M.Sol.S_MvPowerSeries_quotient_mk_det_mem_of_ne_bot
 import P2M.Sol.S_MvPolynomial_exists_algEquiv_localization_atPrime_mvPowerSeries_quotient_apply_mk
 import P2M.Sol.S_IsArtinianRing_nonempty_quotient_pow_algEquiv_localization_atPrime
 import P2M.Sol.S_Algebra_tmul_one_mul_bezoutian_eq_one_tmul_mul
-import P2M.Util
 
 namespace P2MW.S_Algebra_bijective_rTensor_dual_bezoutian_of_isAlgClosed
 

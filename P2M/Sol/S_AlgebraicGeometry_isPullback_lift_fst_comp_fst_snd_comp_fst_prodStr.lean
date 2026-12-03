@@ -1,8 +1,7 @@
 import Mathlib
 import Definitions.Def_JacJ1Iface
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
 import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_isPullback_lift_fst_comp_fst_snd_comp_fst_prodStr
 

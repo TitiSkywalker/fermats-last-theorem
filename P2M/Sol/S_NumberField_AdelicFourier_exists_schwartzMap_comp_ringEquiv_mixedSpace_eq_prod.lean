@@ -1,5 +1,18 @@
-import Definitions.Def_NumberField_AdelicFourier
+import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+import Mathlib.NumberTheory.NumberField.InfiniteAdeleRing
+import Mathlib.Topology.Algebra.Valued.ValuationTopology
+import Mathlib.Algebra.Group.Pi.Units
+import Mathlib.Analysis.Distribution.TemperateGrowth
+import Mathlib.Analysis.Normed.Group.ZeroAtInfty
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
+import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
+import Mathlib.RingTheory.Valuation.ValuationSubring
+import Mathlib.Topology.Algebra.Nonarchimedean.Bases
+import Mathlib.Topology.Algebra.UniformFilterBasis
 import P2M.Util
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 
 namespace P2MW.S_NumberField_AdelicFourier_exists_schwartzMap_comp_ringEquiv_mixedSpace_eq_prod
 

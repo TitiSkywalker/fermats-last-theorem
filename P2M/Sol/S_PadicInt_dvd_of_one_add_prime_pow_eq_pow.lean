@@ -1,6 +1,6 @@
+import Mathlib.Data.Num.Lemmas
 import Mathlib
 import P2M.Sol.S_PadicInt_toZModPow_two_pow_eq_one_of_toZMod_eq_one
-import P2M.Util
 namespace P2MW.S_PadicInt_dvd_of_one_add_prime_pow_eq_pow
 
 open Polynomial

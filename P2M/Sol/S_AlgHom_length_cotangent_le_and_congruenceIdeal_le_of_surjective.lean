@@ -1,13 +1,9 @@
 import Mathlib.RingTheory.Ideal.Cotangent
 import Mathlib.RingTheory.Length
 import P2M.Util
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.MvPowerSeries.Basic
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Defs
-import Mathlib.RingTheory.TensorProduct.Basic
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+import Mathlib.RingTheory.Valuation.Basic
+import Mathlib.Algebra.Order.GroupWithZero.Range
+import Mathlib.Algebra.Ring.Torsion
 
 namespace P2MW.S_AlgHom_length_cotangent_le_and_congruenceIdeal_le_of_surjective
 

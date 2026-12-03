@@ -1,6 +1,5 @@
 import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Hom_finrank_comp_of_finrank_eq_const
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_isFinite_flat_and_finrank_pullback_fst_comp_eq_mul_of_finrank_eq_const
 

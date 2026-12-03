@@ -1,6 +1,6 @@
+import Mathlib.Algebra.Order.Ring.Cone
 import Definitions.Def_CerednikDrinfeld_QMModuli
 import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_pushPt_act_natCast_eq_nsmulPt
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_pushPt_act_eq_pushPt_act_of_sub_eq_smul_of_nsmulPt_eq_one
 
 set_option autoImplicit false

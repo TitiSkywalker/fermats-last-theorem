@@ -1,21 +1,9 @@
 import Definitions.Def_LanglandsTunnell_ArchParam
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import Theorems.Thm_LanglandsTunnell_mellin_mulConvGaussian_eq_archFactor_principal
 import Theorems.Thm_LanglandsTunnell_principal_profile_solves_whittaker_ode
 import Theorems.Thm_LanglandsTunnell_principal_profile_exists_ne_zero
 import Theorems.Thm_LanglandsTunnell_norm_mulConvGaussian_le_rpow_max_mul_exp
 import P2M.Sol.S_LanglandsTunnell_linearDependent_of_whittaker_ode_of_moderateGrowth_complexParam
-import P2M.Util
 namespace P2MW.S_LanglandsTunnell_mellin_whittakerProfile_eq_archFactor_of_whittaker_ode_weightZero
 
 set_option autoImplicit false

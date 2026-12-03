@@ -12,6 +12,7 @@ import Definitions.Def_AdelicDock_LocalEmbedding
 import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
 import Mathlib.MeasureTheory.Measure.Haar.DistribChar
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_RankinSelberg_section_diagOne_mul_eq_ideleNorm_cpow_mul_of_isInducedSection_etaFst_etaSnd
 
 set_option autoImplicit false

@@ -1,7 +1,5 @@
 import Definitions.Def_NumberField_AdelicBox
-import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Theorems.Thm_NumberField_AdelicBox_isAddFundamentalDomain_preimage_mul_algebraMap_adelicBox
-import P2M.Util
 
 namespace P2MW.S_NumberField_AdeleRing_measurePreserving_mul_algebraMap
 

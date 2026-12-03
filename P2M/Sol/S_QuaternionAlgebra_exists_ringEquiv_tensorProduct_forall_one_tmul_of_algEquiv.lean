@@ -1,3 +1,5 @@
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import Definitions.Def_QuaternionAlgebra_BaseChange
 import P2M.Util

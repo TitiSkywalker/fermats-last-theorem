@@ -1,9 +1,9 @@
+import Mathlib.RepresentationTheory.Continuous.TopRep
 import Mathlib
 import Definitions.Def_ModularCurve_LegendreJ
 import Definitions.Def_ModularCurve_JWidth
 import Theorems.Thm_ModularCurve_legendreJ_eq_zero_iff
 import Theorems.Thm_ModularCurve_legendreJ_eq_ofNat_iff
-import P2M.Util
 namespace P2MW.S_ModularCurve_card_orbit_mul_jWidth
 
 set_option autoImplicit false

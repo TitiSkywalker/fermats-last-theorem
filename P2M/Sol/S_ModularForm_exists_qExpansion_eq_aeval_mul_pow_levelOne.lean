@@ -1,6 +1,7 @@
 import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
 import Mathlib.RingTheory.LaurentSeries
 import P2M.Util
+import Mathlib.Analysis.Normed.Algebra.Spectrum
 
 namespace P2MW.S_ModularForm_exists_qExpansion_eq_aeval_mul_pow_levelOne
 

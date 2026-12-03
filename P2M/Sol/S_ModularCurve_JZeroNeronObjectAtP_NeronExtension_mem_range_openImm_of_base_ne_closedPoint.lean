@@ -1,8 +1,8 @@
+import Mathlib.AlgebraicGeometry.AlgClosed.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronObjectAtP_NeronExtension
 
 import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_comap_fixedField_inertiaSubgroupIn
-import P2M.Util
 namespace P2MW.S_ModularCurve_JZeroNeronObjectAtP_NeronExtension_mem_range_openImm_of_base_ne_closedPoint
 
 set_option autoImplicit false

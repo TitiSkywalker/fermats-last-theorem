@@ -1,4 +1,6 @@
 import Definitions.Def_AlgebraicCurve_ResidueDiscs
+import Definitions.Def_AlgebraicCurve_SemistableCharts
+import Mathlib.Computability.TuringMachine.Computable
 import P2M.Util
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_exists_componentChart_of_discFamily
 

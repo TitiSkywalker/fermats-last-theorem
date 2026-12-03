@@ -1,5 +1,4 @@
 import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_GaloisRep_Residual
 import P2M.Util
 import P2M.Sol.S_GaloisRepAdic_ordinaryLine_eq_and_frobeniusScalar_eq_of_exists_inertia_ne_one
 

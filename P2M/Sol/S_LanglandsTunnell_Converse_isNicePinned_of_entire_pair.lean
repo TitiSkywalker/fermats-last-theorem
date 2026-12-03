@@ -1,5 +1,6 @@
 import Definitions.Def_LanglandsTunnell_ConverseData
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_Converse_isNicePinned_of_entire_pair
 
 set_option autoImplicit false

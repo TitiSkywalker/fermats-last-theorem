@@ -1,7 +1,8 @@
 import Mathlib.Analysis.Fourier.FourierTransformDeriv
 import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import P2M.Util
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.RingTheory.Nilpotent.Defs
 
 namespace P2MW.S_LanglandsTunnell_integral_ofReal_pow_mul_exp_neg_pi_mul_sq_mul_cexp_eq_iteratedDeriv
 

@@ -1,6 +1,7 @@
 import Mathlib.RingTheory.MvPowerSeries.Inverse
 import Mathlib.RingTheory.Regular.RegularSequence
 import P2M.Util
+import Mathlib.Data.Fintype.Order
 
 namespace P2MW.S_MvPowerSeries_ofList_C_cons_X_eq_maximalIdeal
 

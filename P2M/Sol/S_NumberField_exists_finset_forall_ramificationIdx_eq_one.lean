@@ -1,6 +1,9 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Data.FinEnum
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 import Mathlib
 import P2M.Sol.S_IsDedekindDomain_exists_ne_zero_forall_isUnramifiedAt_of_notMem
-import P2M.Util
 
 namespace P2MW.S_NumberField_exists_finset_forall_ramificationIdx_eq_one
 

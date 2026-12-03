@@ -1,9 +1,10 @@
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib
 import Definitions.Def_AlgebraicCurve_RegularProlongation
 import P2M.Sol.S_ValuationSubring_mem_of_forall_mem_iff_of_subset
 import Theorems.Thm_AlgebraicCurve_RegularProlongation_transcendental_of_residue_transcendental
 import P2M.Sol.S_Subalgebra_isIntegrallyClosed_adjoin_singleton_of_transcendental
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_coe_minpoly_adjoin_coeff_mem_integers
 
 set_option autoImplicit false

@@ -1,10 +1,16 @@
 import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckePair
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Data.Int.Star
+import Mathlib.ModelTheory.Graph
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.Interval.Finset.Box
 import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_LocalLanglands_CartanDecomposition
 import Theorems.Thm_LocalGL2_exists_cartanRel_cartanDiag
 import Theorems.Thm_LocalGL2_cartanDiag_cartanRel_iff
-import P2M.Util
 namespace P2MW.S_LocalGL2_existsUnique_algHom_heckeIndicator_eq
 
 set_option autoImplicit false

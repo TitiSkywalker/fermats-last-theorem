@@ -1,3 +1,7 @@
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Topology.Category.Locale
 import Mathlib
 
 import Definitions.Def_AlgebraicGeometry_OModulePresheafHom

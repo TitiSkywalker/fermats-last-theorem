@@ -3,7 +3,6 @@ import Definitions.Def_ModularCurve_LaurentCoeff
 import Definitions.Def_ModularCurve_XHOperators
 import Definitions.Def_ModularCurve_FrobeniusModL
 import Definitions.Def_ModularCurve_PhiGen
-import P2M.Util
 import P2M.Sol.S_ModularCurve_coeffMap_residue_eq_C_mul_coeffMap_frobenius_of_qExpand_eq_C_mul_prod_qTwist
 
 set_option autoImplicit false

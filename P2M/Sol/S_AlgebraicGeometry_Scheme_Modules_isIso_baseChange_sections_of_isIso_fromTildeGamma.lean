@@ -1,8 +1,6 @@
 import Mathlib.AlgebraicGeometry.Modules.Tilde
-import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 import Definitions.Def_AlgebraicGeometry_ModulesTildePullback
 import Theorems.Thm_AlgebraicGeometry_tilde_pullbackSpecIso_unit
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_isIso_baseChange_sections_of_isIso_fromTildeGamma
 
 set_option autoImplicit false

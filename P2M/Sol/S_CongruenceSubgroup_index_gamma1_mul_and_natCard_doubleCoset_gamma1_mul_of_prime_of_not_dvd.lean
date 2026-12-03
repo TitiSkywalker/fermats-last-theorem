@@ -1,3 +1,4 @@
+import Mathlib.AlgebraicGeometry.Scheme
 import Mathlib
 import P2M.Sol.S_ModularCurve_surjective_specialLinearGroup_map_zmod
 import P2M.Sol.S_CongruenceSubgroup_index_gamma1_mul_eq_of_prime_of_not_dvd
@@ -6,7 +7,6 @@ import P2M.Sol.S_DoubleCoset_natCard_quotient_eq_natCard_quotient_map_of_surject
 import P2M.Sol.S_CongruenceSubgroup_natCard_doubleCoset_gamma1_map_T_eq_two_mul_of_five_le
 import P2M.Sol.S_CongruenceSubgroup_natCard_doubleCoset_gamma1_map_T_mul_of_coprime
 import P2M.Sol.S_CongruenceSubgroup_natCard_doubleCoset_gamma1_map_T_of_prime
-import P2M.Util
 
 namespace P2MW.S_CongruenceSubgroup_index_gamma1_mul_and_natCard_doubleCoset_gamma1_mul_of_prime_of_not_dvd
 

@@ -4,7 +4,6 @@ import Definitions.Def_HopfAlgebra_HopfKerHopf
 import P2M.Sol.S_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
 import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_mul_of_surjective
 import Theorems.Thm_HopfAlgebra_finite_free_hopfKer_of_isPrincipalIdealRing
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_finrank_hopfKer_mul_finrank_of_surjective
 
 set_option synthInstance.maxHeartbeats 1600000

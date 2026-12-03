@@ -1,6 +1,5 @@
 import Mathlib
 import P2M.Sol.S_ValuationSubring_ringKrullDim_le_toENat_trdeg_rat_add_one
-import P2M.Util
 
 namespace P2MW.S_ValuationSubring_krullDimLE_one_of_isAlgebraic_rat
 

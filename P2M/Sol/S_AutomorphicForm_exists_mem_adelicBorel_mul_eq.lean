@@ -1,9 +1,18 @@
 import Definitions.Def_AutomorphicForm_BorelSubgroup
 import Definitions.Def_NumberField_AdelicLevel
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Algebra.Field
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.PiTensorProduct
 import Definitions.Def_AutomorphicForm_RowIsometryInvariance
 import Theorems.Thm_LocalGL2_iwasawa_decomposition
 import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_exists_mem_adelicBorel_mul_eq
 
 noncomputable section

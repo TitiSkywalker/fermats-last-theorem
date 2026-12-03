@@ -1,6 +1,5 @@
 import Mathlib
 import P2M.Sol.S_Padic_index_range_powMonoidHom_units_of_ne_two
-import P2M.Util
 namespace P2MW.S_Padic_natCard_units_quot_range_powMonoidHom_of_ne_two
 
 open Polynomial

@@ -1,8 +1,11 @@
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 import Mathlib
 import Definitions.Def_ModularCurve_HeckeModule
 import Definitions.Def_GaloisRep_Flat
 import Theorems.Thm_HopfAlgebra_tensorProduct_eq_of_forall_lift_apply_eq_of_flat_ratLocalizedAt
-import P2M.Util
 namespace P2MW.S_ModularCurve_finiteFlatModel_comul_comp_heckeEndo
 
 set_option autoImplicit false

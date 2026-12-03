@@ -1,9 +1,27 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.CategoryTheory.Galois.IsFundamentalgroup
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.RingTheory.IdealFilter.Topology
+import Mathlib.RingTheory.MvPowerSeries.Expand
+import Mathlib.RingTheory.MvPowerSeries.Rename
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
+import Mathlib.Topology.Category.Compactum
+import Mathlib.Topology.Category.TopCommRingCat
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.ExtremallyDisconnected
+import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
+import Mathlib.Topology.Order.Priestley
+import Mathlib.Topology.Order.UpperLowerSetTopology
+import Mathlib.Topology.Separation.Lemmas
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_TwoCocycle
 import Definitions.Def_FormalGroup_NSeries
 import P2M.Sol.S_MvPowerSeries_coeff_sumElim_single_subst_add_sum_X_mul_eq
-import P2M.Util
 namespace P2MW.S_MvFormalGroup_exists_eq_subst_X_pow_of_linearPart_eq_zero
 
 set_option autoImplicit false

@@ -1,6 +1,7 @@
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.Order.Category.PartOrdEmb
 import Mathlib
 import P2M.Sol.S_integralClosure_moduleFinite_of_isReduced_of_charZero
-import P2M.Util
 namespace P2MW.S_Subalgebra_exists_forall_le_eq_of_monotone_of_le_integralClosure
 
 set_option autoImplicit false

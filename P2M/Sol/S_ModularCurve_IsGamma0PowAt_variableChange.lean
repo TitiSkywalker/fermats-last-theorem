@@ -5,7 +5,6 @@ import Definitions.Def_ModularCurve_WeierstrassGamma0Sqf
 import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
 import Theorems.Thm_WeierstrassCurve_IsCyclicGenKernel_variableChange
 import Theorems.Thm_WeierstrassCurve_IsTwoKernel_variableChange
-import P2M.Util
 namespace P2MW.S_ModularCurve_IsGamma0PowAt_variableChange
 
 set_option autoImplicit false

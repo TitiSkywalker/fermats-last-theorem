@@ -1,6 +1,7 @@
 import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
 import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_comp_mul_mem_archCutSubmodule_of_mem_adelicMaximalCompact_of_det_archComponent_eq_one
 
 set_option autoImplicit false

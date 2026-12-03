@@ -1,7 +1,7 @@
+import Mathlib.Topology.Category.Compactum
 import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
 import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
 import Theorems.Thm_CerednikDrinfeld_Omega_pow_le_v_phi_of_mem_affinoid_of_v_det_lt
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Omega_finite_setOf_pmoebius_mem_affinoid
 
 set_option autoImplicit false

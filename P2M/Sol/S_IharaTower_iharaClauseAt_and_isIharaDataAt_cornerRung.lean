@@ -1,12 +1,8 @@
 import Definitions.Def_HeckeModule_IharaDataAt
 import Theorems.Thm_IharaTower_RungAssembly_iharaClauseAt_rungDatumOfLegs
 import Theorems.Thm_IharaLemma_map_codRestrict_eq_of_residual
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.Dimension.Localization
 import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
-import P2M.Util
 namespace P2MW.S_IharaTower_iharaClauseAt_and_isIharaDataAt_cornerRung
 
 set_option autoImplicit false

@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_MultCoveringLink
-import P2M.Util
 import P2M.Sol.S_ModularCurve_MultCovering_exists_linkBudget
 set_option autoImplicit false
 

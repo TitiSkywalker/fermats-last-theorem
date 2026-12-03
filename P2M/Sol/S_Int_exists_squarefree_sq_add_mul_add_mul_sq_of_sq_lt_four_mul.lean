@@ -1,6 +1,6 @@
+import Mathlib.Order.Interval.Finset.Box
 import Mathlib
 import P2M.Sol.S_Nat_exists_squarefree_sq_add
-import P2M.Util
 namespace P2MW.S_Int_exists_squarefree_sq_add_mul_add_mul_sq_of_sq_lt_four_mul
 
 set_option autoImplicit false

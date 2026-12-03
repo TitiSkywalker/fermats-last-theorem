@@ -1,8 +1,9 @@
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.Topology.Order.Completion
 import Mathlib
 import Definitions.Def_ModularCurve_AbelFibreSum
 import Theorems.Thm_ModularCurve_eventually_abelFibreSum_sub_mem_periodLattice
-import Theorems.Thm_ModularCurve_periodAlong_smul_sub_periodAlong_eq_period
-import P2M.Util
 namespace P2MW.S_ModularCurve_abelJacobi_mem_periodLattice_of_meromorphicOrderAt_eq_card_stabilizer
 attribute [-simp] ModularCurve.Period.IsEquivariantPrimitive.periodHom_apply ModularCurve.Period.IsEquivariantPrimitive.period_one
 

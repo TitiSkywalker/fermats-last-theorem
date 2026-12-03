@@ -1,8 +1,13 @@
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.CategoryTheory.Bicategory.Product
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.MeasureTheory.Integral.Gamma
+import Mathlib.Probability.Kernel.IonescuTulcea.Traj
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Separation.CompletelyRegular
 import P2M.Sol.S_Complex_integrableOn_and_integral_Ioi_cpow_mul_one_add_cpow_neg_eq_Gamma_mul_Gamma_div
 import P2M.Sol.S_Complex_integral_Ioi_integral_Ioi_cpow_mul_one_add_cpow_neg_mul_one_add_add_cpow_neg_of_balance
-import Mathlib
-import P2M.Util
-import Mathlib.Analysis.MellinTransform
 import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
 
 namespace P2MW.S_LanglandsTunnell_integral_mulConvGaussian_torusGauss_eq_GammaR_prod_div_of_balance

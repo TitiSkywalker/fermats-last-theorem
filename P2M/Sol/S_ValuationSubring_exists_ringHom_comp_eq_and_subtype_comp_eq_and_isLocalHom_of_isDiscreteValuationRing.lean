@@ -1,6 +1,9 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
 import Mathlib
 import P2M.Sol.S_ValuationSubring_exists_algHom_forall_apply_mem_iff_of_isAlgebraic
-import P2M.Util
 namespace P2MW.S_ValuationSubring_exists_ringHom_comp_eq_and_subtype_comp_eq_and_isLocalHom_of_isDiscreteValuationRing
 
 set_option autoImplicit false

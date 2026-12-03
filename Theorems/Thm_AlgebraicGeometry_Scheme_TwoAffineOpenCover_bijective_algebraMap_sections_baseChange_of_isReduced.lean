@@ -1,7 +1,5 @@
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
 import Mathlib.AlgebraicGeometry.Morphisms.Flat
-import Mathlib.RingTheory.Nilpotent.Defs
-import Mathlib.LinearAlgebra.Dimension.Finrank
 import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_bijective_algebraMap_sections_baseChange_of_isReduced
 

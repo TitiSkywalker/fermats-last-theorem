@@ -1,7 +1,23 @@
-import Definitions.Def_ModularCurve_PeriodMapBundled
+import Definitions.Def_ModularCurve_PeriodMap
+import Mathlib.Algebra.GradedMonoid
+import Mathlib.Analysis.BoxIntegral.Box.Basic
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Combinatorics.Matroid.Init
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.Analysis.Calculus.Deriv.AffineMap
+import Mathlib.Analysis.Calculus.Deriv.Comp
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Slope
+import Mathlib.Analysis.Complex.Convex
+import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Analysis.InnerProductSpace.Defs
+import Mathlib.Analysis.Normed.Group.AddTorsor
+import Mathlib.LinearAlgebra.SesquilinearForm.Basic
+import Mathlib.MeasureTheory.Integral.Bochner.L1
+import Mathlib.Topology.LocallyConstant.Basic
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
-import Mathlib.Tactic.LinearCombination
 import P2M.Util
 namespace P2MW.S_ModularCurve_Period_IsEquivariantPrimitive_periodHom_eq_of_hasDerivAt
 

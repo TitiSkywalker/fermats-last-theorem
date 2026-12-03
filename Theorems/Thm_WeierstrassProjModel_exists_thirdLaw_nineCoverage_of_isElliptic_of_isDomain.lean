@@ -1,5 +1,4 @@
 import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Mathlib.RingTheory.Noetherian.Defs
 import P2M.Util
 import P2M.Sol.S_WeierstrassProjModel_exists_thirdLaw_nineCoverage_of_isElliptic_of_isDomain
 attribute [-simp] WeierstrassProjModel.kw_lrThird_substHom_X

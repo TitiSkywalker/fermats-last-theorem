@@ -1,4 +1,5 @@
 import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmooth3
+import Mathlib.Algebra.Category.GrpWithZero
 import P2M.Util
 namespace P2MW.S_LanglandsTunnell_CubicInduction_archRealLift3_mul_eq_mul_archRealLift3_conj
 

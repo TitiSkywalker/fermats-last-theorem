@@ -2,7 +2,6 @@ import Definitions.Def_ModularCurve_HeckeOperator
 import Definitions.Def_ModularCurve_CuspidalClass
 import Theorems.Thm_AlgebraicCurve_Divisor_correspondence_single
 import Theorems.Thm_AlgebraicCurve_Divisor_correspondence_single_of_forall_restrictAlong_eq
-import P2M.Util
 namespace P2MW.S_ModularCurve_heckeDivBar_cuspidalDivisor_self_of_sum
 
 open AlgebraicCurve ModularCurve

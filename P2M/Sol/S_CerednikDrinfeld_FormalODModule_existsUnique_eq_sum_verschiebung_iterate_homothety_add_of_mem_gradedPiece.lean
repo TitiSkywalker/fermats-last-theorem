@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Order.Ring.Cone
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_CartierModule
@@ -10,7 +11,6 @@ import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
 import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
 import Theorems.Thm_CerednikDrinfeld_FormalODModule_isCompl_gradedPiece_zero_one_of_isCompl_lieZero_lieOne
 import Theorems.Thm_MvFormalGroup_CartierModule_existsUnique_eq_sum_verschiebung_homothety_add
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_existsUnique_eq_sum_verschiebung_iterate_homothety_add_of_mem_gradedPiece
 attribute [-simp] MvPowerSeries.blockPermEmbed_apply
 

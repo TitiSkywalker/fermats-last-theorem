@@ -2,6 +2,7 @@ import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
 import Definitions.Def_AutomorphicForm_FactorizableTestFn
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_isArchTestFactor_and_isArchFactorBiFinite_ofChar_integral_of_isArchTestFactor
 
 set_option autoImplicit false

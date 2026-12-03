@@ -1,9 +1,10 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.BrauerGroup.Defs
 import Mathlib
 import Definitions.Def_ModularCurve_XHOperators
 import Definitions.Def_CohCarrier_Fricke
 import P2M.Sol.S_ModularCurve_exists_qExpansion_slash_fricke_eq_and_conj_eq_slash_gamma0
 import Theorems.Thm_ModularCurve_exists_slash_fricke_eq_sum_smul_of_ratCast_qExpansion
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_algEquiv_xHFunctionFieldBar_slash_fricke_and_galois_smul
 
 set_option autoImplicit false

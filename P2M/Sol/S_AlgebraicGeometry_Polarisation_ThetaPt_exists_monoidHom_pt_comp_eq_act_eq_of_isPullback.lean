@@ -1,6 +1,8 @@
 import Definitions.Def_AlgebraicGeometry_ThetaGroupLaw
+import Mathlib.Order.Category.OmegaCompletePartialOrder
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_hom_app_pullbackLocalSection
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Polarisation_ThetaPt_exists_monoidHom_pt_comp_eq_act_eq_of_isPullback
 
 set_option autoImplicit false

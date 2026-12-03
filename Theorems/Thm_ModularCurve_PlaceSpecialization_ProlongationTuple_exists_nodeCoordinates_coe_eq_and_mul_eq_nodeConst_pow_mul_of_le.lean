@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import P2M.Util
 import P2M.Sol.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_nodeCoordinates_coe_eq_and_mul_eq_nodeConst_pow_mul_of_le
 
 set_option autoImplicit false

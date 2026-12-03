@@ -1,7 +1,8 @@
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
+import Mathlib.Algebra.Divisibility.Finite
+import Mathlib.AlgebraicTopology.SimplicialComplex.Basic
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
 import Theorems.Thm_LT_LatticeTree_exists_eq_latticeMap_scalarGL_mul_triangular_stdLattice
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_exists_act_stdFullLattice_eq_and_act_act_eq_of_lt_of_lt
 
 set_option autoImplicit false

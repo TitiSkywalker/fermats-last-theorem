@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_SheafOfModules_Monoidal
 import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
 import Definitions.Def_AlgebraicGeometry_ModulesIhomSections
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsFrameOn_dual_eq_of_ihomEval_eq
 
 set_option autoImplicit false

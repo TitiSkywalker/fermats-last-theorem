@@ -1,5 +1,7 @@
 import Definitions.Def_ModularCurve_KroneckerTransport
 import P2M.Util
+import Lean
+import Mathlib
 namespace P2MW.S_ModularCurve_ModularPolynomialData_eval_int_eq_zero
 
 open PowerSeries HahnSeries IntermediateField ModularCurve

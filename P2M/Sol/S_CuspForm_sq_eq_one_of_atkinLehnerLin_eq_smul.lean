@@ -1,7 +1,8 @@
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.FinEnum
 import Mathlib
 import Definitions.Def_CuspForm_AtkinLehnerOperator
 import Theorems.Thm_CuspForm_atkinLehnerLin_atkinLehnerLin
-import P2M.Util
 namespace P2MW.S_CuspForm_sq_eq_one_of_atkinLehnerLin_eq_smul
 
 open ModularForm

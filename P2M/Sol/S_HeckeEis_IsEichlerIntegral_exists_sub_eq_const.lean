@@ -1,3 +1,5 @@
+import Mathlib.NumberTheory.ModularForms.SlashActions
+import Mathlib.Topology.Algebra.ProperAction.Basic
 import Mathlib
 import Definitions.Def_HeckeEis_BinaryFormRep
 import Definitions.Def_Gamma0CoeffCohomology

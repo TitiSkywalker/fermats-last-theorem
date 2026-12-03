@@ -1,5 +1,4 @@
 import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Omega_RatPair_exists_forall_valuation_evalAt_le_of_isPoleFreeOn_affinoid
 

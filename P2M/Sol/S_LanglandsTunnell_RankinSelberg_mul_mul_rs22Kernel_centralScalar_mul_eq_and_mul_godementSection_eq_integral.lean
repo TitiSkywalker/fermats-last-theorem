@@ -2,6 +2,7 @@ import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
 import Definitions.Def_AutomorphicForm_RationalCentreUnipotentQuotient
 import Mathlib.MeasureTheory.Group.FundamentalDomain
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_mul_mul_rs22Kernel_centralScalar_mul_eq_and_mul_godementSection_eq_integral
 
 set_option autoImplicit false

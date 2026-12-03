@@ -1,7 +1,9 @@
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroHeightForm
 import P2M.Sol.S_Height_inv_finrank_mul_logHeight_inclusion
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_pairHt_comm
 
 set_option autoImplicit false

@@ -1,11 +1,7 @@
 import Definitions.Def_RepTheory_TestFunctionAction
 import Definitions.Def_LanglandsTunnell_SchwartzBruhatSpace
 import Definitions.Def_RepTheory_SmoothAdmissibleSchurCommutant
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.Algebra.GroupWithZero.Action.End
-import Mathlib.Algebra.Module.LinearMap.End
-import Mathlib.Data.Complex.Basic
-import Mathlib.LinearAlgebra.Complex.Module
+import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 
 set_option autoImplicit false
 

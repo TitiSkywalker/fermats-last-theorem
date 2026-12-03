@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_UVCrossingModel
 import Definitions.Def_ModularCurve_SupersingularModuli
 import P2M.Util
 import P2M.Sol.S_ModularCurve_XOneGammaZeroP_mem_of_coe_mem_nonunits_of_mem_ssJSet_twoChartIntegralModel_x1x0_gamma0

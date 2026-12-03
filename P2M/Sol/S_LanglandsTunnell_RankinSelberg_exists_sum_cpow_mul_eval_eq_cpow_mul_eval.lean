@@ -1,6 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import P2M.Util
 
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_sum_cpow_mul_eval_eq_cpow_mul_eval

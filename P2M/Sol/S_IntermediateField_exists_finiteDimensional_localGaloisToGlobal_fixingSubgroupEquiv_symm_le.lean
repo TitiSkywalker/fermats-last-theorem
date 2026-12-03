@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_GaloisRep_CompletionBridge
 import Theorems.Thm_exists_finiteDimensional_comap_localGaloisToGlobal_iff
-import P2M.Util
 namespace P2MW.S_IntermediateField_exists_finiteDimensional_localGaloisToGlobal_fixingSubgroupEquiv_symm_le
 
 set_option autoImplicit false

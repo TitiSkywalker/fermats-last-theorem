@@ -1,6 +1,5 @@
 import Definitions.Def_CohCarrier_Lower
 import Theorems.Thm_CohCarrier_coresAdd_comp_inclusion
-import P2M.Util
 namespace P2MW.S_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeTlower
 
 set_option autoImplicit false

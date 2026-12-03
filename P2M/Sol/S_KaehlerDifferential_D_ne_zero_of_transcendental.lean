@@ -1,13 +1,7 @@
 import Mathlib.RingTheory.Etale.Kaehler
 import Mathlib.RingTheory.Etale.Field
-import Mathlib.RingTheory.Kaehler.Polynomial
 import Mathlib.FieldTheory.RatFunc.AsPolynomial
-import Mathlib.LinearAlgebra.TensorProduct.Basis
 import P2M.Util
-import Mathlib.RingTheory.Kaehler.Basic
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.FieldTheory.Separable
-import Mathlib.RingTheory.Algebraic.Defs
 
 namespace P2MW.S_KaehlerDifferential_D_ne_zero_of_transcendental
 

@@ -1,8 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JHNeronObjectAtP
 import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_AlgebraicCurve_Correspondence
-import P2M.Util
 namespace P2MW.S_ModularCurve_JHPlaceSpecialization_ProlongationDatum_integers_comap_eq_integers_comap_of_residue_eq_qExpFrobeniusModL
 
 set_option autoImplicit false

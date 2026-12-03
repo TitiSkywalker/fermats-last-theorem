@@ -1,7 +1,10 @@
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.AdicCompletion.Completeness
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import P2M.Sol.S_Module_Finite_of_isAdicComplete_of_isHausdorff_of_quotient
 import P2M.Sol.S_Module_Flat_of_finite_of_isLocalHom_of_isRegularLocalRing_of_ringKrullDim_eq
-import P2M.Util
 
 namespace P2MW.S_MvPowerSeries_finite_flat_exists_basis_substAlgHom_of_finite_quotient
 

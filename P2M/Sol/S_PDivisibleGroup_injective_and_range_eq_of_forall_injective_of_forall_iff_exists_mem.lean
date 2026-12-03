@@ -1,7 +1,7 @@
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_PDivisibleGroup_Points
 import Theorems.Thm_PDivisibleGroup_nonempty_basis_tateModule_points
-import P2M.Util
 namespace P2MW.S_PDivisibleGroup_injective_and_range_eq_of_forall_injective_of_forall_iff_exists_mem
 
 set_option autoImplicit false

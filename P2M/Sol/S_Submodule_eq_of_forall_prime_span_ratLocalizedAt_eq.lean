@@ -1,12 +1,9 @@
 import Mathlib.RingTheory.PrincipalIdealDomain
 import Mathlib.RingTheory.Int.Basic
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.Algebra.Module.Submodule.Ker
 import Mathlib.Algebra.Module.Rat
 import Definitions.Def_GaloisRep_Flat
 import P2M.Sol.S_Submodule_mem_of_forall_prime_exists_smul_mem
 import Theorems.Thm_Submodule_mem_span_ratLocalizedAt_iff
-import P2M.Util
 namespace P2MW.S_Submodule_eq_of_forall_prime_span_ratLocalizedAt_eq
 
 set_option autoImplicit false

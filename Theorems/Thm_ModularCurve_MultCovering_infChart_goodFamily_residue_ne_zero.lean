@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_MultCoveringFamily
-import P2M.Util
 import P2M.Sol.S_ModularCurve_MultCovering_infChart_goodFamily_residue_ne_zero
 attribute [-simp] AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring
 

@@ -1,7 +1,6 @@
 import Definitions.Def_CerednikDrinfeld_MumfordGlue
 import Definitions.Def_CerednikDrinfeld_MumfordTower
 import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_CerednikDrinfeld_MumfordVertexType
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_FormalOmega_MumfordGlue_existsUnique_quotientFamily_of_chartLaw
 

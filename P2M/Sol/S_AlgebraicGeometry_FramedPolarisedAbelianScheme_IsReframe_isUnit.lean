@@ -1,6 +1,11 @@
 import Definitions.Def_AlgebraicGeometry_ThetaReframe
 import Definitions.Def_AlgebraicGeometry_ProjSpace
 import P2M.Util
+import Definitions.Def_AlgebraicGeometry_PolarisedAbelianSchemeOfType
+import Definitions.Def_AlgebraicGeometry_ThetaAdaptedFrame
+import Definitions.Def_SheafOfModules_MonoidalV2
+import Lean
+import Mathlib
 namespace P2MW.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_IsReframe_isUnit
 
 set_option autoImplicit false

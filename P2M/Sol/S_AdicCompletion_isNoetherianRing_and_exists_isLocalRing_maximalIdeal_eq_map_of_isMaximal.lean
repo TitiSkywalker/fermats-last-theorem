@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_AdicCompletionLocalRing
 import P2M.Sol.S_AdicCompletion_isNoetherianRing_of_isNoetherianRing
-import P2M.Util
 
 namespace P2MW.S_AdicCompletion_isNoetherianRing_and_exists_isLocalRing_maximalIdeal_eq_map_of_isMaximal
 

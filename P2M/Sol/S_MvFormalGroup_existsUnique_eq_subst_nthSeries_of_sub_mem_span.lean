@@ -1,8 +1,13 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.NumberTheory.NumberField.CMField
 import Mathlib
 import Definitions.Def_MvFormalGroup_EndRingV2
 import Definitions.Def_MvFormalGroup_NegV2
 import P2M.Sol.S_MvPowerSeries_finite_flat_exists_basis_substAlgHom_of_finite_quotient
-import P2M.Util
 namespace P2MW.S_MvFormalGroup_existsUnique_eq_subst_nthSeries_of_sub_mem_span
 attribute [-instance] instTopologicallyFGOfFiniteType
 

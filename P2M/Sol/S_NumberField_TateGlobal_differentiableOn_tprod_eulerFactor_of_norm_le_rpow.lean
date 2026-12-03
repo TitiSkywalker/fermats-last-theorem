@@ -1,7 +1,10 @@
 import Mathlib
 import Definitions.Def_NumberField_TateGlobalZeta
 import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+import Definitions.Def_AbstractHeckeOperator
+import Definitions.Def_AutomorphicForm_HeckeEigensystem
 import P2M.Sol.S_NumberField_multipliable_differentiableOn_tprod_ne_zero_eulerProduct_of_norm_le_one
+import Lean
 import P2M.Util
 namespace P2MW.S_NumberField_TateGlobal_differentiableOn_tprod_eulerFactor_of_norm_le_rpow
 

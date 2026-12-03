@@ -14,7 +14,6 @@ import Theorems.Thm_Rep_finite_tateCohomology_of_moduleFinite
 import Theorems.Thm_Rep_natCard_tateCohomology_zero_trivial_int
 import P2M.Sol.S_CharacterModule_natCard_eq_of_finite
 import Theorems.Thm_Rep_IsTateCupProduct_bijective_cupEv_dual_left
-import P2M.Util
 namespace P2MW.S_Rep_IsTateCupProduct_exists_cupEv_dual_right_eq
 
 set_option autoImplicit false

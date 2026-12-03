@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicCurve_WeilOfKaehler
 import Theorems.Thm_AlgebraicCurve_weilOfKaehler_mem_omegaSpace_of_residueTheorem
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_weilKaehlerAgree_of_residueTheorem
 
 set_option autoImplicit false

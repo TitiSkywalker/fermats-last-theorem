@@ -1,3 +1,6 @@
+import Mathlib.NumberTheory.ModularForms.Cusps
+import Mathlib.Order.Category.Semilat
+import Mathlib.Order.SuccPred.Tree
 import Mathlib
 import Definitions.Def_CohCarrier_Tower
 import Definitions.Def_CohCarrier_Lower
@@ -10,7 +13,6 @@ import Theorems.Thm_Ihara_exists_coprime_forall_mem_Gamma_apply_eq_zero
 import Theorems.Thm_CohCarrier_heckeT_eq_smul_of_forall_mem_Gamma_apply_eq_zero
 
 import Theorems.Thm_Ihara_hasTrivialSchurMultiplier_SL2_ZMod_of_prime
-import P2M.Util
 namespace P2MW.S_CohCarrier_isEis_kernel_pair_of_prime
 attribute [-instance] Ihara.instGroupIharaAmalgam Ihara.instNormalSpecialLinearGroupFinOfNatNatZAwayPrincipalCongruenceAway
 attribute [-simp] Ihara.wConj_coe Ihara.wConj_symm_coe Ihara.zAwayToZMod_algebraMap Ihara.gamma0AwayUnitsChar_coe Ihara.gamma0UnitsHom_coe Ihara.gamma0UnitsChar_apply Ihara.coe_amalgamToGamma0Away Ihara.coe_vertexZero Ihara.coe_slToAway Ihara.iharaEdge_one Ihara.pairFamily_zero Ihara.iharaEdge_zero Ihara.pairFamily_one Ihara.mennickeA_coe Ihara.mennickeU_coe Ihara.gamma0FinUnitsChar_coe Ihara.gamma0FinMap_apply

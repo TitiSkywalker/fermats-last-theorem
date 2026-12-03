@@ -1,7 +1,5 @@
 import Mathlib
 import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_Submodule_LocalBox
 import P2M.Util
 import P2M.Sol.S_Submodule_localBox_inf
 

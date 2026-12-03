@@ -1,8 +1,6 @@
 import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib.RingTheory.Bialgebra.Convolution
-import Mathlib.RingTheory.Bialgebra.Equiv
 import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
-import Mathlib.Algebra.MonoidAlgebra.Basic
 import Definitions.Def_AlgebraicGeometry_FppfKummerProp17
 import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_exists_sectionsEquiv_algHom_muP_of_bialgEquiv_monoidAlgebra_two

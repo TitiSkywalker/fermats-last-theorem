@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_DRModelPackageLevelCrossingFrame
-import P2M.Util
 import P2M.Sol.S_ModularCurve_DRModelPackageLevel_isRadical_span_natCast_sections_XO
 
 set_option autoImplicit false

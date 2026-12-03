@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
 import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
 import Definitions.Def_GroupCohomology_TateSeam
@@ -14,12 +15,8 @@ import Theorems.Thm_Rep_isZero_tateCohomology_indBot_tensor
 import Theorems.Thm_Rep_isZero_tateCohomology_tensor_indBot
 import Theorems.Thm_Rep_shortExact_dimShiftDown_map_tensorRight
 import Theorems.Thm_Rep_shortExact_dimShiftDown_map_tensorLeft
-import P2M.Sol.S_Rep_shortExact_map_tensorRight_of_splitting
-import P2M.Sol.S_Rep_shortExact_map_tensorLeft_of_splitting
-import Theorems.Thm_Rep_indBotr_indBotIota
 import Theorems.Thm_Rep_tateDelta_naturality
 import Theorems.Thm_Rep_IsTateCupProduct_cup_mk_mk
-import P2M.Util
 namespace P2MW.S_Rep_IsTateCupProduct_cup_comm
 
 set_option autoImplicit false

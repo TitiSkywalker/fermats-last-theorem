@@ -1,6 +1,13 @@
+import Mathlib.AlgebraicGeometry.Morphisms.Etale
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_smoothOfRelativeDimension_of_irreducibleSpace
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_smoothOfRelativeDimension_of_finrank_cotangentSpace_eq
 

@@ -1,7 +1,8 @@
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.RingTheory.HopfAlgebra.TensorProduct
 import Mathlib
 import P2M.Sol.S_Algebra_exists_subalgebra_etale_forall_le_forall_exists_pow_expChar_pow_sub_isNilpotent
 import P2M.Sol.S_Algebra_le_of_etale_of_forall_exists_pow_expChar_pow_sub_isNilpotent
-import P2M.Util
 
 namespace P2MW.S_Algebra_exists_subalgebra_etale_forall_le_forall_baseChange_le_forall_tensorProduct_le
 

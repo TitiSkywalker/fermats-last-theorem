@@ -1,6 +1,5 @@
 import Definitions.Def_AutomorphicForm_FactorizableTestFn
 import P2M.Sol.S_IsLocallyConstant_exists_nhds_one_forall_apply_mul_mul_eq_of_hasCompactSupport
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_isFinTestFactor_integral_mul_of_isFinTestFactor_of_hasCompactSupport
 
 set_option autoImplicit false

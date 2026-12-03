@@ -1,3 +1,6 @@
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Data.Int.Star
+import Mathlib.ModelTheory.Bundled
 import Mathlib
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularCurve_JqCoeff
@@ -7,7 +10,6 @@ import Definitions.Def_CohCarrier_Level
 import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_iso_of_algEquiv_apply_eq
 import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegral
 import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_iso_twoChartIntegralModel_qExpFunctionFieldC_gammaH_diamond
 
 set_option autoImplicit false

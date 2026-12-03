@@ -1,5 +1,4 @@
 import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_NumberField_AdelicLevel
 import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
 import P2M.Util
 import P2M.Sol.S_AutomorphicForm_exists_depth_forall_apply_mul_lowerUnipotentGL2_eq_of_sum_translate

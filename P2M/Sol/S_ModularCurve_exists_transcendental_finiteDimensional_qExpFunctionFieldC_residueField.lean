@@ -1,3 +1,13 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Data.Finset.Functor
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.NumberTheory.FunctionField
+import Mathlib.NumberTheory.SumTwoSquares
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import Mathlib
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularCurve_JqCoeff
@@ -5,7 +15,6 @@ import Definitions.Def_ModularCurve_X0ModL
 import Theorems.Thm_ModularCurve_transcendental_jqModC
 import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
 import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_transcendental_finiteDimensional_qExpFunctionFieldC_residueField
 
 set_option linter.unusedSectionVars false

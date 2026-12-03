@@ -1,8 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_XH
 import Definitions.Def_AlgebraicCurve_RegularProlongation
-import P2M.Util
 import P2M.Sol.S_ModularCurve_forall_mem_integers_and_coe_residue_eq_of_tmul_of_forall_coe_eq_coeffMap
 
 set_option autoImplicit false

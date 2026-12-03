@@ -1,5 +1,6 @@
 import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
 import Definitions.Def_AdicCompletionRingFunctoriality
+import Mathlib.Algebra.GradedMonoid
 import Definitions.Def_AdicCompletionRestrictScalars
 
 universe u₁ u₂

@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_LaurentCoeff
 import Definitions.Def_ModularCurve_QExpansionDiff
 import Definitions.Def_AlgebraicCurve_RegularDifferentials
 import Definitions.Def_FLTPrelim_Modularity

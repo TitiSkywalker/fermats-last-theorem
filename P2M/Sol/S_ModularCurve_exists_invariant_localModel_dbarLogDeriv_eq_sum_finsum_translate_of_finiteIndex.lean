@@ -1,7 +1,23 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Analysis.Complex.RemovableSingularity
+import Mathlib.Analysis.Complex.UpperHalfPlane.Manifold
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.Finset.Functor
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.Data.Int.Star
+import Mathlib.Data.Seq.Defs
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.NumberTheory.ModularForms.ProperlyDiscontinuous
+import Mathlib.NumberTheory.ModularForms.SlashActions
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 import Mathlib
-import Definitions.Def_ModularCurve_SmoothedFundamental
 import P2M.Sol.S_UpperHalfPlane_exists_localModel_pair_integral_mul_dbarLogDeriv_eq
-import P2M.Util
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.SimpUtil
 
 namespace P2MW.S_ModularCurve_exists_invariant_localModel_dbarLogDeriv_eq_sum_finsum_translate_of_finiteIndex
 

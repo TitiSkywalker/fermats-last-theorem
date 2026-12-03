@@ -1,8 +1,10 @@
 import Definitions.Def_HaarQuotient
 import Theorems.Thm_HaarQuotient_lintegral_indicator_coe_mul_coe_withDensity_density_eq_div_and_lt_top
 import Theorems.Thm_HaarQuotient_exists_forall_integrable_comp_mul_right_iff_and_integral_eq_smul
-import Mathlib
-import P2M.Util
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.CategoryTheory.Limits.Shapes.ConcreteCategory
+import Mathlib.Data.FinEnum
 namespace P2MW.S_HaarQuotient_withDensity_density_coe_mul_lt_top_of_isCompact
 
 set_option autoImplicit false

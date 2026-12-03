@@ -1,8 +1,6 @@
 import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
 import Theorems.Thm_WeierstrassProjModel_kw_bc_awayIsPushout_Y
 import Theorems.Thm_WeierstrassProjModel_kw_bc_awayIsPushout_Z
-import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Functor
-import P2M.Util
 namespace P2MW.S_WeierstrassProjModel_kw_bc_awayIsPushoutAll
 
 set_option autoImplicit false

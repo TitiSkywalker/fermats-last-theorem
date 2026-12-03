@@ -2,9 +2,6 @@ import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
 import Definitions.Def_AlgebraicGeometry_RelSubPicGroup
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_flat_mul_fst_snd
 
 set_option autoImplicit false

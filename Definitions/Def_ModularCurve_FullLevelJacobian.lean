@@ -1,4 +1,12 @@
 import Definitions.Def_ModularCurve_XHOperators
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.ModelTheory.Basic
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.Tactic.Polynomial.Basic
 import Definitions.Def_CuspidalType_IsCuspidalOfType
 import Definitions.Def_HeckeGalois_EichlerShimura
 

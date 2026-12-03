@@ -1,10 +1,9 @@
 import Mathlib.AlgebraicGeometry.Morphisms.Finite
-import Mathlib.AlgebraicGeometry.Pullbacks
-import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib.RingTheory.Bialgebra.Convolution
 import Mathlib.Algebra.Category.CommBialgCat
 import P2M.Util
+import Mathlib.RingTheory.Coalgebra.CoassocSimps
 
 namespace P2MW.S_AlgebraicGeometry_exists_hopfAlgebra_of_grpObj_over_spec
 

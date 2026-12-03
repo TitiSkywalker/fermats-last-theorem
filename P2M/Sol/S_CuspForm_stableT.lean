@@ -3,7 +3,6 @@ import Theorems.Thm_ModularForm_heckeU_add_slash_slash_eq_self_of_mem_GammaH
 import Theorems.Thm_ModularForm_mdifferentiable_heckeU
 import Theorems.Thm_CuspFormClass_isZeroAt_heckeU
 import Theorems.Thm_CuspFormClass_isZeroAt_slash_slash_heckeDiagMatrix_of_mem_Gamma0
-import P2M.Util
 namespace P2MW.S_CuspForm_stableT
 
 set_option autoImplicit false

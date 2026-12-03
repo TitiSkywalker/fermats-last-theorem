@@ -1,9 +1,20 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.Ring.FilteredColimits
+import Mathlib.Algebra.Ring.BooleanRing
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.NumberTheory.Padics.PadicNumbers
+import Mathlib.RingTheory.LittleWedderburn
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_GaloisRep_Residual
+import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_FLTPrelim_GaloisRep
 import Theorems.Thm_WeierstrassCurve_exists_addEquiv_point_baseChange_variableChange_smul_algEquiv
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_exists_addEquiv_torsionBy_padicAlgClosure_of_isIntegralModelOf
 
 open scoped NNReal

@@ -27,6 +27,7 @@ import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
 
 import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
 import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+import Lean
 import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
 import P2M.Util
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext

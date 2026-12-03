@@ -1,6 +1,14 @@
+import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib
 import P2M.Sol.S_CharacterModule_natCard_eq_of_finite
-import P2M.Util
 
 namespace P2MW.S_CharacterModule_natCard_quotient_ideal_smul_top_eq_natCard_torsionBySet
 

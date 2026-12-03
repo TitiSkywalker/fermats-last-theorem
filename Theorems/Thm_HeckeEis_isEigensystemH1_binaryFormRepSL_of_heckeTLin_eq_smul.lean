@@ -3,7 +3,6 @@ import Definitions.Def_ModularForm_HeckeOperatorForms
 import Definitions.Def_Gamma0CoeffCohomology
 import Definitions.Def_HeckeEis_BinaryFormRep
 import Definitions.Def_Gamma0CoeffCohomologyEigen
-import P2M.Util
 import P2M.Sol.S_HeckeEis_isEigensystemH1_binaryFormRepSL_of_heckeTLin_eq_smul
 attribute [-simp] HeckeEis.coe_linePow
 

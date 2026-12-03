@@ -1,6 +1,5 @@
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.Algebra.Field.GeomSum
-import Mathlib.Data.Nat.Factorization.Basic
 import P2M.Util
 
 namespace P2MW.S_AlgEquiv_apply_eq_inv_of_pow_eq_one

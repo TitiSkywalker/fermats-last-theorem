@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_TateCurve_DefectLines
-import P2M.Util
 import P2M.Sol.S_TateCurve_lineCoeff_eq_zero
 
 open TateCurve

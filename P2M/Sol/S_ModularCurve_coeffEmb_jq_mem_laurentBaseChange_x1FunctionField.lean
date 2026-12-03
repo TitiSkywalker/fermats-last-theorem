@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularCurve_JqCoeff
 import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import P2M.Util
 namespace P2MW.S_ModularCurve_coeffEmb_jq_mem_laurentBaseChange_x1FunctionField
 
 set_option autoImplicit false

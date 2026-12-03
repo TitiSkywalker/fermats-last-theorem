@@ -1,9 +1,8 @@
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.RingTheory.WittVector.DiscreteValuationRing
 import Mathlib
 import P2M.Sol.S_MonoidHom_index_range_powMonoidHom_eq_mul_of_exact
 import P2M.Sol.S_NumberField_natCard_units_adicCompletionIntegers_quotient_range_powMonoidHom
-import P2M.Sol.S_IsDedekindDomain_HeightOneSpectrum_finite_residueField_adicCompletionIntegers
-import P2M.Sol.S_IsDiscreteValuationRing_natCard_quotient_maximalIdeal_pow
-import P2M.Util
 
 namespace P2MW.S_NumberField_natCard_units_adicCompletion_quotient_range_powMonoidHom
 attribute [-simp] IsLocalRing.principalUnits_zero

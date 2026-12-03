@@ -1,5 +1,4 @@
 import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Mathlib.Data.ZMod.Basic
 import P2M.Util
 import P2M.Sol.S_ValuationSubring_inertiaCharacter_eq_one_of_cyclotomic_eq_one
 

@@ -1,5 +1,4 @@
 import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_FLTPrelim_Modularity
 import P2M.Util
 import P2M.Sol.S_WeierstrassCurve_prime_dvd_discr_and_not_sq_dvd_of_localType
 

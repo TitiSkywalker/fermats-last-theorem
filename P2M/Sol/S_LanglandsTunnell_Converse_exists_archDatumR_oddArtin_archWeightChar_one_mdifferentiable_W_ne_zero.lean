@@ -2,6 +2,7 @@ import Definitions.Def_LanglandsTunnell_JLConverse
 import Definitions.Def_AutomorphicForm_ArchWeightChar
 import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_Converse_exists_archDatumR_oddArtin_archWeightChar_one_mdifferentiable_W_ne_zero
 
 set_option autoImplicit false

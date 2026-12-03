@@ -1,6 +1,8 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Topology.Category.Compactum
 import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
-import P2M.Util
+import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+import Definitions.Def_AlgebraicGeometry_ModulesTensorPow
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_isIso_of_isFrameOn_of_iSup_eq_top_monoidalV2
 
 set_option autoImplicit false

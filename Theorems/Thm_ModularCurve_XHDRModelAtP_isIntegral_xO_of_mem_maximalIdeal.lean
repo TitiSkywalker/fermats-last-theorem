@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
-import P2M.Util
 import P2M.Sol.S_ModularCurve_XHDRModelAtP_isIntegral_xO_of_mem_maximalIdeal
 
 set_option autoImplicit false

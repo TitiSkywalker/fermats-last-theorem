@@ -1,6 +1,6 @@
+import Mathlib.Algebra.Quaternion
 import Mathlib
 import Definitions.Def_ModularCurve_X0ModL
-import P2M.Util
 namespace P2MW.S_ModularCurve_laurentBaseChange_modularFunctionFieldFull_eq_modularFunctionFieldFullC
 
 set_option autoImplicit false

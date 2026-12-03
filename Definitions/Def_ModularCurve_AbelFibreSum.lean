@@ -1,3 +1,4 @@
+import Mathlib.Order.Interval.Finset.Box
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodLattice
 

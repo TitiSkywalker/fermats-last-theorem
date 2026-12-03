@@ -1,8 +1,8 @@
+import Mathlib.AlgebraicGeometry.Properties
 import Mathlib
 import Definitions.Def_FormalGroup_NSeries
 import Theorems.Thm_FormalGroup_coeff_one_nthSeries
 import Theorems.Thm_FormalGroup_exists_nthSeries_eq_qfold_of_isUnit
-import P2M.Util
 namespace P2MW.S_FormalGroup_exists_nthSeries_eq_mul_X_pow_iff_eval_zero_eq_zero
 
 set_option autoImplicit false

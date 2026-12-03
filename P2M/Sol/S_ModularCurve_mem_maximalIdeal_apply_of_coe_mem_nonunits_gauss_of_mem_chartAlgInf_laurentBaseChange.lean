@@ -1,9 +1,12 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.RingTheory.Valuation.LocalSubring
 import Mathlib
 import Definitions.Def_ModularCurve_TwoChartModel
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularCurve_JqCoeff
 import Theorems.Thm_ModularCurve_exists_coeffMap_eq_coe_of_mem_chartAlg_twoChartModel_laurentBaseChange
-import P2M.Util
 namespace P2MW.S_ModularCurve_mem_maximalIdeal_apply_of_coe_mem_nonunits_gauss_of_mem_chartAlgInf_laurentBaseChange
 
 set_option autoImplicit false

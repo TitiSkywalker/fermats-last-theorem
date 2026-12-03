@@ -1,5 +1,6 @@
 import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_exists_isArchBiFinite_rightConv_comp_inv
 
 set_option autoImplicit false

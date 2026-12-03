@@ -1,6 +1,5 @@
 import Definitions.Def_AlgebraicCurve_PlaceEvaluation
 import Theorems.Thm_AlgebraicCurve_Divisor_evalFun_add
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_Divisor_evalFun_single_sub_single
 
 open AlgebraicCurve AlgebraicCurve.Divisor

@@ -1,11 +1,20 @@
+import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Order.Category.FinBddDistLat
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RepresentationTheory.Maschke
+import Mathlib.RingTheory.GradedAlgebra.Noetherian
+import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringNaturality
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
+import Definitions.Def_DrinfeldCurve_FunctionField
+import Definitions.Def_GaloisRep_TameCharacter
+import Definitions.Def_ModularCurve_FullLevelJacobian
+import P2M.Util
 import Definitions.Def_DrinfeldCurve_TateRep
 import Definitions.Def_ModularCurve_FullLevelCuspidalSpecialization
 import Theorems.Thm_ModularCurve_FullLevel_tateGal_mul_tateGL2_comm
 import Theorems.Thm_ModularCurve_FullLevel_Idx_smul_eq_pow_of_tameCharacter_eq_of_algebraMap_eq_pow_succ
-import P2M.Util
 namespace P2MW.S_ModularCurve_FullLevel_ratCoord_mem_iInf_ker_sub_one_of_forall_sum_unipotent_eq_zero
 
 set_option autoImplicit false

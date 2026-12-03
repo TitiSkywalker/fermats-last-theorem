@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_FullLevelSemistableCovering
 import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_FLTPrelim_Ramification
 import P2M.Util
 import P2M.Sol.S_ModularCurve_FullLevel_exists_regularProlongation_fieldBar_integers_eq
 

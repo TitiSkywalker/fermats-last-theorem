@@ -1,8 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_UVCrossingModel
 import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow_of_isAdicComplete
-import Theorems.Thm_ModularCurve_UVCrossingModel_isNoetherianRing
-import P2M.Util
 namespace P2MW.S_ModularCurve_UVCrossingModel_ringKrullDim_le_two
 
 set_option maxHeartbeats 800000

@@ -1,5 +1,5 @@
 import Definitions.Def_ModelTransfer_ClearedData
-import Mathlib.Tactic.IntervalCases
+import Definitions.Def_FLTPrelim_Modularity
 import P2M.Util
 namespace P2MW.S_FLT_ModelTransfer_exists_clearedData_not_dvd_odd
 

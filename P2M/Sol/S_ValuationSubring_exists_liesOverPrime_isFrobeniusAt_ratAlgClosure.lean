@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_EllipticCurve_FrobeniusTrace
 import Theorems.Thm_ValuationSubring_exists_liesOverPrime_algebraicClosure_rat
 import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime_algebraicClosure_rat
-import P2M.Util
 namespace P2MW.S_ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure
 
 open scoped MatrixGroups

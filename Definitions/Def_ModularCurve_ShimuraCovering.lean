@@ -1,4 +1,10 @@
-import Definitions.Def_ModularCurve_ShimuraSubgroup
+import Definitions.Def_ModularCurve_ArithmeticGalois
+import Definitions.Def_ModularCurve_HeckeOperator
+import Definitions.Def_ModularCurve_ModularUnit
+import Mathlib.Algebra.Field.ZMod
+import Definitions.Def_AlgebraicCurve_Correspondence
+import Definitions.Def_ModularCurve_LaurentCoeff
+import Definitions.Def_ModularCurve_X0
 
 set_option autoImplicit false
 

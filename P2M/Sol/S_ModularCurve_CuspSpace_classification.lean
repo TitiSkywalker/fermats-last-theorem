@@ -3,7 +3,6 @@ import Definitions.Def_ModularCurve_CuspSpace
 import Definitions.Def_ModularCurve_GenusNumerics
 import Theorems.Thm_ModularCurve_CuspSpace_exists_normalForm
 import Theorems.Thm_ModularCurve_CuspSpace_normalFormCriterion
-import P2M.Util
 namespace P2MW.S_ModularCurve_CuspSpace_classification
 
 set_option autoImplicit false

@@ -1,7 +1,6 @@
+import Mathlib.GroupTheory.MonoidLocalization.Order
 import Mathlib
 import P2M.Sol.S_MvPowerSeries_exists_basis_subst_of_finite_quotient_of_isLocalRing
-import P2M.Sol.S_MvPowerSeries_exists_algEquiv_tensorProduct_quotient_span_map_of_X_pow_mem
-import P2M.Util
 
 namespace P2MW.S_MvPowerSeries_subst_injective_of_finite_projective_quotient_of_X_pow_mem_span
 attribute [-instance] instTopologicallyFGOfFiniteType

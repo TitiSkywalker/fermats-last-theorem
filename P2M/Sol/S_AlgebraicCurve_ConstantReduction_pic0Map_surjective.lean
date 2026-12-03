@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicCurve_ConstantReduction
 import Theorems.Thm_AlgebraicCurve_ConstantReduction_placeMap_surjective
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_ConstantReduction_pic0Map_surjective
 
 set_option autoImplicit false

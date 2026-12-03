@@ -1,6 +1,4 @@
 import Definitions.Def_ModularCurve_LevelOneGlueData
-import Definitions.Def_ModularCurve_SupersingularNodes
-import P2M.Util
 namespace P2MW.S_ModularCurve_PlaceSpecialization_isStrictTypeOne_or_isStrictTypeTwo
 set_option synthInstance.maxHeartbeats 1600000
 

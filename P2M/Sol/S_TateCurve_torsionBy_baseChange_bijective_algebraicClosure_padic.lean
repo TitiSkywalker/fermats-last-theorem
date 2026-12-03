@@ -1,8 +1,18 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.ModelTheory.Order
+import Mathlib.NumberTheory.Padics.PadicNumbers
 import Mathlib
-import Definitions.Def_TateCurve_TorsionParametrization
-import Definitions.Def_FLTPrelim_GaloisRep
+import Definitions.Def_TateCurve_TateParameter
+import P2M.Sol.S_TateCurve_sOne_eq_tsum_xfun
+import Definitions.Def_WeierstrassCurve_EDSEngine
+import Theorems.Thm_TateCurve_hasSum_xfun
 import P2M.Sol.S_WeierstrassCurve_Affine_Point_isIntegral_of_smul_eq_zero
-import P2M.Util
 namespace P2MW.S_TateCurve_torsionBy_baseChange_bijective_algebraicClosure_padic
 attribute [-simp] WeierstrassCurve.Universal.halveX_zero WeierstrassCurve.Universal.specialize_X_one WeierstrassCurve.Universal.coeff_halve WeierstrassCurve.Universal.specialize_X_two WeierstrassCurve.Universal.halveCoeff_zero WeierstrassCurve.Universal.specialize_X_four WeierstrassCurve.Universal.coeff_halveX WeierstrassCurve.Universal.specialize_X_three WeierstrassCurve.Universal.specialize_X_zero
 

@@ -1,6 +1,12 @@
+import Mathlib.AlgebraicGeometry.Morphisms.Descent
+import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import P2M.Sol.S_RingHom_QuasiFinite_codescendsAlong_faithfullyFlat
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_LocallyQuasiFinite_descendsAlong_surjective_inf_flat_inf_quasiCompact
 
 set_option autoImplicit false

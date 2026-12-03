@@ -1,7 +1,9 @@
 import Definitions.Def_AlgebraicGeometry_AffineLimit
 import Definitions.Def_AlgebraicGeometry_FGSubalgebra
+import Mathlib.AlgebraicGeometry.AffineTransitionLimit
+import Mathlib.AlgebraicGeometry.Morphisms.Proper
+import Mathlib.CategoryTheory.GradedObject
 import Theorems.Thm_AlgebraicGeometry_FGSubalgebra_nonempty_isLimit_specCone
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_AffineLimit_homIsLFP_of_locallyOfFinitePresentation
 
 set_option autoImplicit false

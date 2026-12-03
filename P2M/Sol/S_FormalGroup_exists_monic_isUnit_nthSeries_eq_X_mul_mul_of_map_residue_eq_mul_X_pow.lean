@@ -1,7 +1,11 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.RingTheory.PowerSeries.WeierstrassPreparation
 import Mathlib
 import Definitions.Def_FormalGroup_NSeries
 import Theorems.Thm_FormalGroup_coeff_one_nthSeries
-import P2M.Util
 namespace P2MW.S_FormalGroup_exists_monic_isUnit_nthSeries_eq_X_mul_mul_of_map_residue_eq_mul_X_pow
 
 set_option autoImplicit false

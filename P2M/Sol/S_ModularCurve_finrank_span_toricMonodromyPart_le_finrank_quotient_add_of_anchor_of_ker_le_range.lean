@@ -1,9 +1,23 @@
 import Definitions.Def_ModularCurve_HeckeModule
 import Definitions.Def_ModularCurve_ToricMonodromyPart
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Field.Action.ConjAct
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Algebra.Module.ZLattice.Basic
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Definitions.Def_ModularCurve_ComponentGroupHecke
 import Theorems.Thm_RibetLevelLowering_finrank_span_torsion_eq_finrank_quotient_of_characterDuality
 import P2M.Sol.S_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
-import P2M.Util
 namespace P2MW.S_ModularCurve_finrank_span_toricMonodromyPart_le_finrank_quotient_add_of_anchor_of_ker_le_range
 set_option autoImplicit false
 set_option Elab.async false

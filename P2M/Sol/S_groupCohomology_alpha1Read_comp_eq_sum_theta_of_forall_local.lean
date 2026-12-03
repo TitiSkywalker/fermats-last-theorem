@@ -1,10 +1,13 @@
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
+import Mathlib.Topology.Order.UpperLowerSetTopology
+import Mathlib.Topology.Separation.AlexandrovDiscrete
 import Mathlib
 import Definitions.Def_GroupCohomology_RepPi
 import Definitions.Def_GroupCohomology_RelationModule
 import Definitions.Def_GroupCohomology_ContinuousUnramified
 import P2M.Sol.S_groupCohomology_exists_corestriction_map_map_res_eq_map_norm
 import P2M.Sol.S_groupCohomology_map_delta_eq_delta_map
-import P2M.Util
 namespace P2MW.S_groupCohomology_alpha1Read_comp_eq_sum_theta_of_forall_local
 
 set_option autoImplicit false

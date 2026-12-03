@@ -1,9 +1,11 @@
-import Mathlib.RingTheory.MvPowerSeries.Inverse
+import Mathlib.Data.Finsupp.WellFounded
+import Mathlib.RingTheory.LocalRing.Basic
+import Mathlib.RingTheory.MvPowerSeries.Order
 import Mathlib.RingTheory.AdicCompletion.Noetherian
 import Mathlib.RingTheory.AdicCompletion.RingHom
 import Mathlib.RingTheory.AdicCompletion.Completeness
-import Mathlib.RingTheory.MvPowerSeries.Equiv
 import P2M.Util
+import Mathlib.RingTheory.DiscreteValuationRing.Basic
 
 namespace P2MW.S_MvPowerSeries_algHom_surjective_of_apply_X_eq
 

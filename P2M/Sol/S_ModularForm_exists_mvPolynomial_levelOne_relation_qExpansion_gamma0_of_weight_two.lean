@@ -1,3 +1,21 @@
+import Mathlib.Algebra.CharP.Pi
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Algebra.Quandle
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Analysis.Complex.UnitDisc.Basic
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.ModelTheory.Order
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.NumberTheory.Pell
+import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.MvPolynomial.Symmetric.NewtonIdentities
+import Mathlib.RingTheory.PowerSeries.Expand
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_ModularForm_HeckeOperator
 import Definitions.Def_FLTPrelim_Modularity
@@ -7,7 +25,6 @@ import Theorems.Thm_ModularForm_heckeU_add_slash_fricke_eq_zero
 import Theorems.Thm_ModularFormClass_qCoeff_heckeU
 import Theorems.Thm_ModularForm_exists_levelOne_coe_eq_zpow_smul_add_heckeU_slash_fricke
 import P2M.Sol.S_ModularForm_exists_isWeightedHomogeneous_aeval_eq_of_map_eq_qExpansion_levelOne
-import P2M.Util
 namespace P2MW.S_ModularForm_exists_mvPolynomial_levelOne_relation_qExpansion_gamma0_of_weight_two
 
 set_option autoImplicit false

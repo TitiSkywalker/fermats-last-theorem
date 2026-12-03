@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
-import P2M.Util
 import P2M.Sol.S_ModularCurve_XHDRModelAtP_exists_ord_placeOfPoint_sum_smul_ffEquiv_symm_germToFunctionField_app_iotaInf_eq_one_of_mem_preimage_iotaInf
 
 set_option autoImplicit false

@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodOf
-import P2M.Util
 import P2M.Sol.S_ModularCurve_exists_hasEquivariantPrimitiveOf
 
 set_option autoImplicit false

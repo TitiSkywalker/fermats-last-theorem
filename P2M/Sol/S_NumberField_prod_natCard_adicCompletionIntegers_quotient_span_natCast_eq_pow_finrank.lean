@@ -1,7 +1,26 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Azumaya.Defs
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.NumberTheory.RamificationInertia.Basic
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.Ideal.Int
+import Mathlib.RingTheory.LaurentSeries
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.RingTheory.WittVector.DiscreteValuationRing
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_DedekindDomain_AdicValuation_InlineSpecific
 import P2M.Sol.S_IsDiscreteValuationRing_natCard_quotient_maximalIdeal_pow
-import P2M.Util
 
 namespace P2MW.S_NumberField_prod_natCard_adicCompletionIntegers_quotient_span_natCast_eq_pow_finrank
 

@@ -1,9 +1,18 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Algebra.Subalgebra.Order
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Ring.Subring.Order
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import Definitions.Def_HopfAlgebra_HopfKer
 import Definitions.Def_HopfAlgebra_HopfKerHopf
 import Theorems.Thm_HopfAlgebra_toConv_comp_hopfKer_val_mul_and_eq_iff_existsUnique
 import Theorems.Thm_HopfAlgebra_exists_algHom_comp_hopfKer_val_eq_of_surjective_of_isAlgClosed
 import Theorems.Thm_HopfAlgebra_hopfKer_baseChange_toSubmodule_eq_range_baseChange
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_exists_restriction_points_hopfKer_mul_and_eq_one_iff_and_surjective_of_isAlgClosed
 
 set_option autoImplicit false

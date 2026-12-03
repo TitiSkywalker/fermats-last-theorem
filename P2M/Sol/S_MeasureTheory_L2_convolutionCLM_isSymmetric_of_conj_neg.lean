@@ -1,13 +1,10 @@
 import Mathlib.Analysis.Convolution
 import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Measure.Haar.Basic
 import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Function.ContinuousMapDense
-import Mathlib.MeasureTheory.Group.MeasurableEquiv
-import Mathlib.Analysis.InnerProductSpace.Symmetric
-import Mathlib.Analysis.Normed.Operator.Mul
 import P2M.Util
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Topology.Algebra.UniformField
 
 namespace P2MW.S_MeasureTheory_L2_convolutionCLM_isSymmetric_of_conj_neg
 

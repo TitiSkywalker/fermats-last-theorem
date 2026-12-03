@@ -1,6 +1,9 @@
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import P2M.Sol.S_groupCohomology_natCard_H1_eq_natCard_H2_of_shortExact_of_subsingleton_of_finite
-import P2M.Util
 
 namespace P2MW.S_groupCohomology_natCard_H1_eq_natCard_H2_ofMulDistribMulAction_of_subgroup
 

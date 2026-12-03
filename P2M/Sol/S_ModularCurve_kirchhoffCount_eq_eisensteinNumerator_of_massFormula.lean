@@ -1,6 +1,9 @@
 import Definitions.Def_ModularCurve_ComponentGroupKirchhoff
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Data.FinEnum
+import Mathlib.Data.Rat.Star
 import Definitions.Def_ModularCurve_ModularUnit
-import P2M.Util
 namespace P2MW.S_ModularCurve_kirchhoffCount_eq_eisensteinNumerator_of_massFormula
 
 open ModularCurve Finset

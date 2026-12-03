@@ -1,7 +1,21 @@
 import Definitions.Def_LanglandsTunnell_ArchBessel
 import Theorems.Thm_LanglandsTunnell_ArchBessel_mellin_besselKernel_mul_besselKernel_eq
-import Mathlib
-import P2M.Util
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.Analysis.Quaternion
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.Data.Int.Star
+import Mathlib.MeasureTheory.Measure.Typeclasses.ZeroOne
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Probability.Distributions.Gaussian.Basic
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.Bialgebra.Equiv
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_entire_apply_zero_eq_zero_mul_Gamma_mul_mellin_besselProfile_eq_one
 
 set_option autoImplicit false

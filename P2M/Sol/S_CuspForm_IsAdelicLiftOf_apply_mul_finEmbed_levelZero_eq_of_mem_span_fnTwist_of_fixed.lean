@@ -1,3 +1,8 @@
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.LinearAlgebra.SymplecticGroup
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import Definitions.Def_CuspForm_AdelicLift
 import Definitions.Def_LocalNewvector_AdelicSpanCarrier
 import Definitions.Def_AutomorphicForm_FnTwist
@@ -5,7 +10,6 @@ import Definitions.Def_HeckeCharacter_FiniteOrder
 import Definitions.Def_LocalNewvector_ConductorDatum
 import Definitions.Def_AutomorphicForm_HeckeEigenfunction
 import Theorems.Thm_CuspForm_IsAdelicLiftOf_levelZero_inv
-import P2M.Util
 namespace P2MW.S_CuspForm_IsAdelicLiftOf_apply_mul_finEmbed_levelZero_eq_of_mem_span_fnTwist_of_fixed
 
 set_option autoImplicit false

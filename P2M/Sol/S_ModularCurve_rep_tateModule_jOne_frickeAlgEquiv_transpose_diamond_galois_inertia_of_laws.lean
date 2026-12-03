@@ -1,11 +1,9 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import Mathlib
 import Definitions.Def_ModularCurve_X1HeckeModule
-import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_FrobeniusTrace
 import Definitions.Def_ModularCurve_X1PrimitiveSpecializationAtP
 import Theorems.Thm_ValuationSubring_smul_eq_self_of_mem_inertiaSubgroupIn_of_pow_eq_one
-import P2M.Util
 namespace P2MW.S_ModularCurve_rep_tateModule_jOne_frickeAlgEquiv_transpose_diamond_galois_inertia_of_laws
 
 set_option autoImplicit false

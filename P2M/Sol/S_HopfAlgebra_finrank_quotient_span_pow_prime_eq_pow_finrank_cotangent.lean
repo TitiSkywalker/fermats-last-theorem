@@ -1,6 +1,12 @@
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Data.FinEnum
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
+import Mathlib.RingTheory.HopfAlgebra.Quotient
 import Mathlib
 import P2M.Sol.S_HopfAlgebra_finrank_eq_pow_finrank_cotangent_of_forall_pow_prime_eq_zero
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_finrank_quotient_span_pow_prime_eq_pow_finrank_cotangent
 

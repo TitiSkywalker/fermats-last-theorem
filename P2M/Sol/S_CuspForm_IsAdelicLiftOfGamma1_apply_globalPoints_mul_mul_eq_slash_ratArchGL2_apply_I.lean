@@ -2,8 +2,10 @@ import Definitions.Def_CuspForm_PrimitiveFormGamma1
 import Definitions.Def_CuspForm_AdelicLiftGamma1
 import Definitions.Def_CuspForm_AdelicLift
 import Definitions.Def_CuspForm_Newforms
+import Definitions.Def_FreyPackage_LevelRaising
 import Definitions.Def_AutomorphicForm_CuspidalConstituent
 import P2M.Util
+import Lean
 namespace P2MW.S_CuspForm_IsAdelicLiftOfGamma1_apply_globalPoints_mul_mul_eq_slash_ratArchGL2_apply_I
 
 set_option autoImplicit false

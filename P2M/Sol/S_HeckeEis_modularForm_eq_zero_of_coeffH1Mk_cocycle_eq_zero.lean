@@ -1,3 +1,7 @@
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.NumberTheory.ModularForms.NormTrace
+import Mathlib.Probability.Kernel.Defs
 import Mathlib
 import Definitions.Def_HeckeEis_BinaryFormRep
 import Definitions.Def_Gamma0CoeffCohomology
@@ -6,7 +10,6 @@ import Definitions.Def_HeckeEis_EichlerIntegral
 import Theorems.Thm_HeckeEis_IsEichlerIntegral_slash
 import Theorems.Thm_HeckeEis_IsEichlerIntegral_isBoundedAtImInfty_eval
 import Theorems.Thm_HeckeEis_IsEichlerIntegral_eq_zero_of_eval_eq_const
-import P2M.Util
 namespace P2MW.S_HeckeEis_modularForm_eq_zero_of_coeffH1Mk_cocycle_eq_zero
 
 set_option autoImplicit false

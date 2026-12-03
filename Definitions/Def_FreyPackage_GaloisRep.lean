@@ -1,7 +1,6 @@
 import Definitions.Def_FLTPrelim_FreyPackage
 import Definitions.Def_FLTPrelim_GaloisRep
 import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
 set_option autoImplicit false
 

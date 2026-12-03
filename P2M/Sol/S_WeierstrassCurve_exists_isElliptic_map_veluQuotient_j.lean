@@ -1,6 +1,15 @@
 import Definitions.Def_WeierstrassCurve_VeluQuotientMap
+import Mathlib.Algebra.Category.Ring.FilteredColimits
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.Bialgebra.Equiv
 import Theorems.Thm_WeierstrassCurve_map_veluQuotient_image
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_exists_isElliptic_map_veluQuotient_j
 
 namespace WeierstrassCurve

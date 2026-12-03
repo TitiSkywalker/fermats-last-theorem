@@ -1,3 +1,4 @@
+import Mathlib.RingTheory.Spectrum.Prime.IsOpenComapC
 import Mathlib
 import Definitions.Def_WeierstrassCurve_ProjModel
 import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal

@@ -1,6 +1,7 @@
+import Mathlib.Order.Category.Semilat
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib
 import P2M.Sol.S_Algebra_Smooth_isIntegrallyClosed_of_isDomain
-import P2M.Util
 
 namespace P2MW.S_Algebra_Smooth_fg_and_isIntegral_mem_and_minimalPrimes_and_formallySmooth_localizationAtPrime
 

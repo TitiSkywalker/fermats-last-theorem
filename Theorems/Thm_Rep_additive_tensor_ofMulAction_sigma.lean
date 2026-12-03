@@ -1,7 +1,6 @@
 import Mathlib
 import P2M.Util
 import P2M.Sol.S_Rep_additive_tensor_ofMulAction_sigma
-import Definitions.Def_Compat_Mathlib430
 
 set_option autoImplicit false
 

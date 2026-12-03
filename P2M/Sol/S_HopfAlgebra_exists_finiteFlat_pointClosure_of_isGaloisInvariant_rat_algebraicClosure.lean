@@ -1,8 +1,10 @@
+import Mathlib.ModelTheory.Graph
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.Order.Category.CompleteLat
 import Mathlib
 import P2M.Sol.S_HopfAlgebra_exists_quotientFlag_of_galoisStableChain
 import P2M.Sol.S_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
 import P2M.Sol.S_HopfAlgebra_isUnit_withConv_algHom
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_exists_finiteFlat_pointClosure_of_isGaloisInvariant_rat_algebraicClosure
 

@@ -1,3 +1,5 @@
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Order.Category.Semilat
 import Mathlib
 import Definitions.Def_AlgebraicCurve_SemistableModel
 import Definitions.Def_AlgebraicCurve_RegularProlongation
@@ -10,7 +12,6 @@ import P2M.Sol.S_ValuationSubring_isAlgClosed_residueField
 import P2M.Sol.S_Algebra_IsStandardSmoothOfRelativeDimension_isDiscreteValuationRing_localization_atPrime
 import P2M.Sol.S_AlgebraicGeometry_Smooth_exists_smoothOfRelativeDimension_of_preconnectedSpace
 import Theorems.Thm_AlgebraicCurve_SemistableModel_finrank_kaehlerDifferential_eq_of_smoothOfRelativeDimension
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_existsUnique_place_residue_localRing_surjective_of_mem_smoothLocus
 
 set_option autoImplicit false

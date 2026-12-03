@@ -1,8 +1,15 @@
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_WeierstrassCurve_Velu
 import Definitions.Def_WeierstrassCurve_VeluOrderTwo
 import Theorems.Thm_WeierstrassCurve_isElliptic_veluQuotient2_of_isElliptic
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_exists_enum_twoTorsion_veluQuotient2_discriminant_ne_zero
 
 set_option autoImplicit false

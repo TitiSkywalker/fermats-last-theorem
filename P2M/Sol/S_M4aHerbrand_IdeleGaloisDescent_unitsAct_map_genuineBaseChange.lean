@@ -3,7 +3,6 @@ import Definitions.Def_M4aHerbrand_IdeleClassVocab
 import Definitions.Def_M4aHerbrand_GenuineDescent
 import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
 import Theorems.Thm_M4aHerbrand_Bridge_genuineBeta_comp_of_tower
-import P2M.Util
 namespace P2MW.S_M4aHerbrand_IdeleGaloisDescent_unitsAct_map_genuineBaseChange
 
 set_option autoImplicit false

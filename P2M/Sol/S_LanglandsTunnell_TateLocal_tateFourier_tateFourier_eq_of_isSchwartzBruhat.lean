@@ -1,9 +1,16 @@
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Algebra.Ring.WithZero
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.Data.Analysis.Topology
+import Mathlib.Order.Category.Semilat
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.Probability.Kernel.IonescuTulcea.Traj
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_LanglandsTunnell_TateLocalZeta
 import Definitions.Def_NumberField_AdelicLevel
 import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
 import Theorems.Thm_LanglandsTunnell_TateLocal_tateFourier_indicator_setOf_valued_sub_le
-import P2M.Util
 namespace P2MW.S_LanglandsTunnell_TateLocal_tateFourier_tateFourier_eq_of_isSchwartzBruhat
 
 set_option autoImplicit false

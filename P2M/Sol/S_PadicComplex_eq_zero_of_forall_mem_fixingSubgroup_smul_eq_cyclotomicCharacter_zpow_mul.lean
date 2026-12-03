@@ -1,9 +1,8 @@
+import Mathlib.Algebra.Order.Floor.Div
 import Mathlib
 import Definitions.Def_PadicComplex_GaloisAction
-import Definitions.Def_GaloisRep_CompletionBridge
 import Theorems.Thm_PadicComplex_eq_zero_of_forall_smul_eq_cyclotomicCharacter_zpow_mul
 import Theorems.Thm_cyclotomicCharacter_localGaloisToGlobal
-import P2M.Util
 
 namespace P2MW.S_PadicComplex_eq_zero_of_forall_mem_fixingSubgroup_smul_eq_cyclotomicCharacter_zpow_mul
 

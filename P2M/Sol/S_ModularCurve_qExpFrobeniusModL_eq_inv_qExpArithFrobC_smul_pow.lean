@@ -2,8 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_QExpFrobeniusModL
 import Definitions.Def_ModularCurve_QExpCoeffSemilinearAut
 import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Definitions.Def_AlgebraicCurve_Correspondence
-import P2M.Util
 namespace P2MW.S_ModularCurve_qExpFrobeniusModL_eq_inv_qExpArithFrobC_smul_pow
 
 set_option autoImplicit false

@@ -3,12 +3,17 @@ import Mathlib.RingTheory.DiscreteValuationRing.Basic
 import Mathlib.RingTheory.Filtration
 import Mathlib.RingTheory.Localization.AtPrime.Basic
 import Mathlib.RingTheory.Localization.Submodule
-import Mathlib.RingTheory.Polynomial.UniqueFactorization
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Definitions.Def_ModularCurve_JqCoeff
 import Definitions.Def_ModularCurve_PhiGen
 import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
-import P2M.Util
+import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas
+import Mathlib.GroupTheory.MonoidLocalization.Order
+import Mathlib.NumberTheory.SumTwoSquares
+import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Subsemiring
 namespace P2MW.S_ModularCurve_CharPModel_place_eq_of_ord_pos_of_derivative_swapBivar_evalEval_ne_zero
 
 set_option autoImplicit false

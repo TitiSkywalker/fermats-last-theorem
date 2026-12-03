@@ -1,3 +1,6 @@
+import Mathlib.Algebra.Category.CoalgCat.Basic
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKerPair
@@ -7,7 +10,6 @@ import Theorems.Thm_AlgebraicGeometry_isFinite_schemeKerStr_and_finrank_le_of_is
 import Theorems.Thm_AlgebraicGeometry_isOpenImmersion_of_isClosedImmersion_of_isReduced_of_finite_index
 import P2M.Sol.S_AlgebraicGeometry_ext_of_forall_geometricPoint_comp_eq_of_flat
 import P2M.Sol.S_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
-import P2M.Util
 namespace P2MW.S_ModularCurve_JZeroNeronObjectAtP_isFinite_schemeKerStr_kerPairLaw_special_and_finrank_le
 
 set_option autoImplicit false

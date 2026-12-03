@@ -1,9 +1,9 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.RingTheory.WittVector.DiscreteValuationRing
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
 import Theorems.Thm_QuaternionAlgebra_IsOrder_star_mem_and_exists_int_trd_nrd
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_IsOrderCoord_fst_mem_span_natCast_of_mul_star_eq_intCast_mul
 
 set_option autoImplicit false

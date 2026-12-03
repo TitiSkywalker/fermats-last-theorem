@@ -1,3 +1,4 @@
+import Mathlib.Algebra.MvPolynomial.Comap
 import Mathlib
 import Definitions.Def_MvPolynomial_CrossingResolutionScheme
 import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
@@ -8,7 +9,6 @@ import Definitions.Def_AlgebraicCurve_RelCartier
 import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_of_forall_comap_openCover
 import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_isInvertible_ofIdealTop_span_singleton
 import Theorems.Thm_MvPolynomial_CrossingQuotient_one_sub_algebraMap_mul_U_mem_nonZeroDivisors_and_V
-import P2M.Util
 namespace P2MW.S_MvPolynomial_CrossingQuotient_Resolution_isInvertible_ker_section
 
 set_option autoImplicit false

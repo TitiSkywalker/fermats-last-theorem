@@ -1,3 +1,10 @@
+import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.RepresentationTheory.Invariants
+import Mathlib.RingTheory.HahnSeries.Multiplication
+import Mathlib.RingTheory.HopfAlgebra.Quotient
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_PDivisibleGroup_Basic
 import Definitions.Def_PDivisibleGroup_Points
@@ -7,7 +14,6 @@ import Definitions.Def_PadicAlgCl_RingOfIntegers
 import P2M.Sol.S_Module_span_det_submatrix_eq_of_ker_eq_span_range
 import P2M.Sol.S_KaehlerDifferential_exists_linearMap_pi_surjective_ker_eq_span_pderiv_of_surjective
 import P2M.Sol.S_HopfAlgebra_nonempty_kaehlerDifferential_linearEquiv_tensorProduct_cotangent
-import P2M.Util
 namespace P2MW.S_PDivisibleGroup_associated_jacobianDet_pow_of_hasDimension_of_ringOfIntegers
 
 set_option autoImplicit false

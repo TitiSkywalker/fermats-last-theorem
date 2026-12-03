@@ -1,3 +1,5 @@
+import Mathlib.CategoryTheory.Functor.Functorial
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
 import Mathlib
 import Definitions.Def_GroupCohomology_ContinuousH2
 import Definitions.Def_GroupCohomology_ContinuousH2Map
@@ -12,7 +14,6 @@ import Theorems.Thm_groupCohomology_exists_coind_mem_levelCocycles2_eval_one_eq
 import P2M.Sol.S_Rep_exists_level_coind_apply_eq_self
 import Theorems.Thm_groupCohomology_cupCochain_coind_apply_one
 import Theorems.Thm_groupCohomology_cup_mem_levelCocycles2
-import P2M.Util
 namespace P2MW.S_groupCohomology_bijective_theta_coind
 
 set_option autoImplicit false

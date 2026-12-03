@@ -1,8 +1,7 @@
+import Mathlib.Topology.Category.UniformSpace
 import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Theorems.Thm_CerednikDrinfeld_Omega_RatPair_identityPrinciple_disc
 import Theorems.Thm_CerednikDrinfeld_Omega_RatPair_identityPrinciple_annulus
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Omega_eq_zero_of_mem_holOn_affinoid_of_forall_v_sub_lt_imp_eq_zero
 
 set_option autoImplicit false

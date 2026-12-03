@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_ModPFormFn
 import Definitions.Def_ModularCurve_LaurentCoeff
-import P2M.Util
 namespace P2MW.S_ModularCurve_IsModPFormFn_coeffMap
 
 set_option autoImplicit false

@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_JLinePlaces
 import Definitions.Def_AlgebraicCurve_DivisorPushPull
 import Definitions.Def_ModularCurve_GenusNumerics
-import P2M.Util
 import P2M.Sol.S_ModularCurve_deg_jLinePlace1728
 
 open IntermediateField AlgebraicCurve

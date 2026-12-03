@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_PicDualNumberDeformationClassSpec
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_RelPicard_map01_oneAddEpsMul
 
 set_option autoImplicit false

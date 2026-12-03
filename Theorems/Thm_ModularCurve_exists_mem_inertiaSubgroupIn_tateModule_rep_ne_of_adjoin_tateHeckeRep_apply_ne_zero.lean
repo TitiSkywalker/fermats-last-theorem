@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_JZeroNeronTorsionSheafV4
 import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_ModularCurve_JZeroTateModule
 import P2M.Util
 import P2M.Sol.S_ModularCurve_exists_mem_inertiaSubgroupIn_tateModule_rep_ne_of_adjoin_tateHeckeRep_apply_ne_zero

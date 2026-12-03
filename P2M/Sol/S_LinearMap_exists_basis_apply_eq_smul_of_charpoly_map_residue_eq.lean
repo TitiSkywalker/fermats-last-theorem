@@ -1,9 +1,14 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.Data.FinEnum
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import P2M.Sol.S_Matrix_exists_eigenvalues_of_henselianLocalRing
 import Theorems.Thm_TaylorWiles_exists_isEigenIdempotent_of_isUnit
 import Theorems.Thm_Matrix_exists_mulVec_eq_and_isUnit_det_of_isIdempotentElem_of_trace_eq_one
-import Definitions.Def_Deformations_LocalSplitting
-import P2M.Util
 
 namespace P2MW.S_LinearMap_exists_basis_apply_eq_smul_of_charpoly_map_residue_eq
 

@@ -1,5 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Mathlib.RingTheory.TensorProduct.MvPolynomial
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_ProjSpace_isPullback_map
 

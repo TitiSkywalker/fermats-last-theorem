@@ -1,5 +1,6 @@
 import Definitions.Def_EllipticCurve_ZeroComponentAt
 import Definitions.Def_FLTPrelim_Ramification
+import Mathlib.Tactic.ModCases
 
 set_option autoImplicit false
 

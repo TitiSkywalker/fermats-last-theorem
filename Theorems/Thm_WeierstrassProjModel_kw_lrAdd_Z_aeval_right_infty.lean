@@ -1,5 +1,4 @@
 import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
 import P2M.Util
 import P2M.Sol.S_WeierstrassProjModel_kw_lrAdd_Z_aeval_right_infty
 

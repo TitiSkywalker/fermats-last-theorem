@@ -1,3 +1,11 @@
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
+import Mathlib.ModelTheory.Bundled
+import Mathlib.Order.Category.Semilat
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RepresentationTheory.Invariants
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
 import Mathlib
 import Definitions.Def_LocalRing_PrincipalUnits
 import Theorems.Thm_IsDiscreteValuationRing_exists_mem_principalUnits_pow_eq
@@ -5,7 +13,6 @@ import Theorems.Thm_IsDiscreteValuationRing_eq_one_of_pow_eq_one_of_mem_principa
 import Theorems.Thm_IsDiscreteValuationRing_relIndex_principalUnits_add
 import P2M.Sol.S_IsDiscreteValuationRing_natCard_quotient_maximalIdeal_pow
 import Theorems.Thm_IsLocalRing_index_principalUnits_one
-import P2M.Util
 
 namespace P2MW.S_IsDiscreteValuationRing_index_range_powMonoidHom_units_eq
 

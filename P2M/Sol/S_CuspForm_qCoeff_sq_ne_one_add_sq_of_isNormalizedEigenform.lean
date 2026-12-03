@@ -1,5 +1,6 @@
 import Mathlib
 import Definitions.Def_CuspForm_Newforms
+import Definitions.Def_FreyPackage_LevelRaising
 import Definitions.Def_ModularForm_HeckeOperatorForms
 import Definitions.Def_ModularCurve_JZeroTateModule
 import Definitions.Def_ModularCurve_HeckeModule

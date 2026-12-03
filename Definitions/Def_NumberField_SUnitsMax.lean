@@ -1,3 +1,7 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Order.SuccPred.Tree
 import Mathlib
 import Definitions.Def_GroupCohomology_ContinuousUnramified
 

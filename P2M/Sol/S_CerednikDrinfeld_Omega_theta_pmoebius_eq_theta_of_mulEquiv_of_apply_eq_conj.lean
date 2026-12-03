@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_DrinfeldUpperHalfPlane
 import Theorems.Thm_CerednikDrinfeld_Omega_crossRatio_pmoebius
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Omega_theta_pmoebius_eq_theta_of_mulEquiv_of_apply_eq_conj
 
 set_option autoImplicit false

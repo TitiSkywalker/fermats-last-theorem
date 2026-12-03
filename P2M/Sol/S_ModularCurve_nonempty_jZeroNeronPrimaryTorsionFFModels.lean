@@ -1,10 +1,12 @@
 import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionSheaf
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.CharP.Subring
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.RingTheory.GradedAlgebra.TensorProduct
 import Definitions.Def_GaloisRep_RatLocalizedAtResidue
 import Theorems.Thm_HopfAlgebra_isCocomm_of_isReduced_baseChange_of_withConv_equiv
 import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
 import P2M.Sol.S_AlgHom_liftEquiv_symm_withConv_mul
-import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
-import P2M.Util
 namespace P2MW.S_ModularCurve_nonempty_jZeroNeronPrimaryTorsionFFModels
 
 set_option autoImplicit false

@@ -1,5 +1,5 @@
-import Mathlib.AlgebraicGeometry.Sites.Representability
-import Mathlib.CategoryTheory.Limits.Types.Pullbacks
+import Mathlib.CategoryTheory.MorphismProperty.Representable
+import Mathlib.AlgebraicGeometry.PullbackCarrier
 import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSupportedIn
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_RelEffCartierDiv_isOpenImmersion_presheaf_supportedIn_incl

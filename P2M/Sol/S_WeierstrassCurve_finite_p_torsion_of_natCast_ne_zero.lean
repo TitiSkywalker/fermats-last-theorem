@@ -1,6 +1,8 @@
+import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
+import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_WeierstrassCurve_DivPolyMulFormula
-import P2M.Util
 
 namespace P2MW.S_WeierstrassCurve_finite_p_torsion_of_natCast_ne_zero
 

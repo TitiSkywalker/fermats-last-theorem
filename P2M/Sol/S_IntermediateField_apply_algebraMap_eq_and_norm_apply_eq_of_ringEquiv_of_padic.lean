@@ -1,5 +1,25 @@
+import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
+import Mathlib.Algebra.Homology.HomotopyCategory.HomComplex
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Normed.Field.UnitBall
+import Mathlib.Analysis.Quaternion
+import Mathlib.Analysis.SpecialFunctions.RegularizedHypergeometric
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Int.Star
+import Mathlib.NumberTheory.Padics.Hensel
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Topology.MetricSpace.Ultra.Pi
+import Mathlib.Topology.Order.UpperLowerSetTopology
+import Mathlib.Topology.Separation.AlexandrovDiscrete
 import Mathlib
 import Definitions.Def_ExtCitation_LocalLevelResidues
+import Definitions.Def_ClassGroup_ModP
+import Definitions.Def_EllipticCurve_FrobeniusTrace
+import Definitions.Def_ExtEndgame_ProductionDatum
+import Definitions.Def_GroupCohomology_SelmerAdm
+import Definitions.Def_Stickelberger_Basic
 import P2M.Util
 
 namespace P2MW.S_IntermediateField_apply_algebraMap_eq_and_norm_apply_eq_of_ringEquiv_of_padic

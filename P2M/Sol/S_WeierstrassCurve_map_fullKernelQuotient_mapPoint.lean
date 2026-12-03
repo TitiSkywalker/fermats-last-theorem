@@ -1,4 +1,10 @@
 import Definitions.Def_WeierstrassCurve_FullKernelQuotient
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.NumberTheory.Padics.Complex
 import Definitions.Def_WeierstrassCurve_MapPoint
 import P2M.Util
 namespace P2MW.S_WeierstrassCurve_map_fullKernelQuotient_mapPoint

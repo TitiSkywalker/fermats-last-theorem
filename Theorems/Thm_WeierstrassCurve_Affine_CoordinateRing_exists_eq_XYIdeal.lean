@@ -2,6 +2,7 @@ import Mathlib
 import P2M.Util
 import P2M.Sol.S_WeierstrassCurve_Affine_CoordinateRing_exists_eq_XYIdeal
 import Definitions.Def_EllipticCurve_FunctionFieldPullback
+import Lean
 
 open Polynomial WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.CoordinateRing
 open scoped Polynomial.Bivariate

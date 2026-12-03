@@ -1,5 +1,6 @@
 import Definitions.Def_CuspForm_HeckeLocal
 import Definitions.Def_CuspForm_Newforms
+import Definitions.Def_FreyPackage_LevelRaising
 import Definitions.Def_GaloisRep_LocalConditions
 import Definitions.Def_GaloisRep_Residual
 import Definitions.Def_GaloisRep_ResidualEquiv

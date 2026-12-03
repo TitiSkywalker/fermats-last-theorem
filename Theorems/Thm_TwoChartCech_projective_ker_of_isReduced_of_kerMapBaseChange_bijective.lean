@@ -1,7 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_TwoChartCech
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.Algebra.Module.Projective
-import Mathlib.RingTheory.Nilpotent.Defs
 import P2M.Util
 import P2M.Sol.S_TwoChartCech_projective_ker_of_isReduced_of_kerMapBaseChange_bijective
 

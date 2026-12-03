@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_FreyPackage_ModMCarrier_Rescale
 import Definitions.Def_FreyPackage_ModMCarrier_OldSublattice
 import Theorems.Thm_CuspForm_eq_zero_of_coe_add_slash_heckeDiagMatrix_eq_zero
-import P2M.Util
 namespace P2MW.S_FreyPackage_ModMCarrier_levelInclusionLin_add_rescaleLin_eq_zero
 attribute [-instance] Ihara.instGroupIharaAmalgam
 attribute [-simp] Ihara.wConj_coe Ihara.wConj_symm_coe Ihara.coe_iota1 Ihara.coe_iota1SL Ihara.iota1Mat_apply_one_zero Ihara.iota1Mat_apply_zero_zero Ihara.iota1Mat_apply_zero_one Ihara.iota1Mat_apply_one_one Ihara.coe_iota0 Ihara.iharaEdge_one Ihara.pairFamily_zero Ihara.iharaEdge_zero Ihara.pairFamily_one Ihara.coe_amalgamToGamma0Away Ihara.coe_vertexZero Ihara.coe_slToAway

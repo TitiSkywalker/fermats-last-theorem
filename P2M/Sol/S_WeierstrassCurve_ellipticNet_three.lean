@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+import Lean
 namespace P2MW.S_WeierstrassCurve_ellipticNet_three
 
 set_option autoImplicit false

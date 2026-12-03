@@ -1,5 +1,5 @@
 import Definitions.Def_ModularCurve_NodeDepth
-import P2M.Util
+import Mathlib.Algebra.CharP.Subring
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_valuation_pow_crossingExponent_eq
 set_option synthInstance.maxHeartbeats 1600000
 set_option autoImplicit false

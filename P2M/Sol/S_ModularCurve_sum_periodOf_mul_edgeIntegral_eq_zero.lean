@@ -1,11 +1,15 @@
+import Mathlib.Algebra.Order.Group.End
+import Mathlib.Analysis.Normed.Field.Instances
+import Mathlib.NumberTheory.ModularForms.Bounds
+import Mathlib.Topology.UniformSpace.Uniformizable
 import Mathlib
+import Definitions.Def_ModularCurve_PeriodMapBundled
 import Definitions.Def_ModularCurve_PeriodOf
 import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
 import P2M.Sol.S_Complex_integral_modularFundamentalDomain_eq_boundary_of_hasFDerivAt
 import P2M.Sol.S_ModularCurve_gammaFundamentalSet_boundary_sidePairing_of_slash_eq_add
 import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitiveOf
 import Theorems.Thm_ModularCurve_periodOf_apply_eq_sub_of_hasEquivariantPrimitiveOf
-import P2M.Util
 namespace P2MW.S_ModularCurve_sum_periodOf_mul_edgeIntegral_eq_zero
 
 set_option autoImplicit false

@@ -1,5 +1,4 @@
 import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.Algebra.Group.Subgroup.Lattice
 import P2M.Util
 
 namespace P2MW.S_Matrix_SpecialLinearGroup_closure_diagonal_unipotent_weyl_eq_top

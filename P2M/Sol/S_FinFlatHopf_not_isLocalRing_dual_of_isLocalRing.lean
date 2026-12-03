@@ -1,21 +1,13 @@
 import Mathlib.RingTheory.HopfAlgebra.Basic
-import Mathlib.LinearAlgebra.Basis.Defs
-import Mathlib.LinearAlgebra.Basis.Basic
 import Mathlib.LinearAlgebra.FreeModule.Basic
 import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
-import Mathlib.LinearAlgebra.InvariantBasisNumber
-import Mathlib.LinearAlgebra.Dual.Defs
 import Mathlib.LinearAlgebra.Dual.Basis
-import Mathlib.RingTheory.OrzechProperty
 import Mathlib.RingTheory.FiniteType
-import Mathlib.RingTheory.Coalgebra.Convolution
 import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 import Mathlib.RingTheory.LocalRing.ResidueField.Defs
-import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.LinearAlgebra.Dimension.Free
 import P2M.Sol.S_FinFlatHopf_exists_left_integral_frobenius
-import P2M.Util
 namespace P2MW.S_FinFlatHopf_not_isLocalRing_dual_of_isLocalRing
 
 set_option Elab.async false

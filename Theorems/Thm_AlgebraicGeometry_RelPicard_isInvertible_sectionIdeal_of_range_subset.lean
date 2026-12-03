@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicCurve_RelCartier
 import Definitions.Def_AlgebraicGeometry_RelPicardThetaBundle
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_RelPicard_isInvertible_sectionIdeal_of_range_subset
 
 set_option autoImplicit false

@@ -1,7 +1,17 @@
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Int.Star
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.LinearAlgebra.SymplecticGroup
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.DedekindDomain.SInteger
+import Mathlib.RingTheory.LaurentSeries
+import Mathlib.Topology.Order.UpperLowerSetTopology
+import Mathlib.Topology.Separation.AlexandrovDiscrete
 import Mathlib
 import Definitions.Def_PeriodPair_Uniformization
 import Theorems.Thm_PeriodPair_discriminant_ne_zero
-import P2M.Util
 namespace P2MW.S_PeriodPair_jLattice_surjective
 
 set_option autoImplicit false

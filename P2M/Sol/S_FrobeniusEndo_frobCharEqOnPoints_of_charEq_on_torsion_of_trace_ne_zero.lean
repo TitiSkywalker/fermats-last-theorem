@@ -4,10 +4,6 @@ import Mathlib.Data.Fin.VecNotation
 import Mathlib.Data.Fin.Tuple.Sort
 import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
 import Mathlib.Algebra.MvPolynomial.CommRing
-import Mathlib.Algebra.MvPolynomial.Basic
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Abel
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.FieldSimp
 import Mathlib.GroupTheory.Perm.Basic
@@ -19,13 +15,7 @@ import Mathlib.AlgebraicGeometry.EllipticCurve.Jacobian.Point
 import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
 import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
 import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.FieldTheory.Separable
-import Mathlib.Data.Nat.Factorization.Induction
-import Mathlib.Logic.Embedding.Set
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Data.Set.Card
 import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.Algebra.Polynomial.Roots
 import Definitions.Def_EllipticCurve_FrobeniusEndo
 import Definitions.Def_WeierstrassCurve_EDSEngine
 import P2M.Util

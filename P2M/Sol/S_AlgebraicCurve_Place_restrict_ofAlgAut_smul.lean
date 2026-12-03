@@ -1,6 +1,7 @@
 import Definitions.Def_AlgebraicCurve_DivisorPushPull
 import Definitions.Def_AlgebraicCurve_BaseChangeGalois
 import P2M.Util
+import Mathlib.Algebra.Ring.Action.ConjAct
 namespace P2MW.S_AlgebraicCurve_Place_restrict_ofAlgAut_smul
 
 set_option autoImplicit false

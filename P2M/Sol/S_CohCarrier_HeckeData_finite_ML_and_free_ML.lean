@@ -4,11 +4,6 @@ import Theorems.Thm_IharaLemma_IdempotentSplitting_isLocalizedModule_toCorner_ma
 import P2M.Sol.S_IharaLemma_isLocalizedModule_comap_primeCompl
 import Theorems.Thm_IharaLemma_finite_cornerSubmodule
 import Theorems.Thm_IharaLemma_free_cornerSubmodule
-import Mathlib.RingTheory.Noetherian.Basic
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.RingTheory.Finiteness.Basic
-import Mathlib.LinearAlgebra.FreeModule.Basic
-import P2M.Util
 namespace P2MW.S_CohCarrier_HeckeData_finite_ML_and_free_ML
 
 set_option autoImplicit false

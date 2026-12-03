@@ -1,6 +1,5 @@
 import Definitions.Def_CohCarrier_Level
 import Theorems.Thm_CohCarrier_coresAdd_comp_subtype
-import P2M.Util
 namespace P2MW.S_CohCarrier_jDeg_comp_iDegP_self
 
 set_option autoImplicit false

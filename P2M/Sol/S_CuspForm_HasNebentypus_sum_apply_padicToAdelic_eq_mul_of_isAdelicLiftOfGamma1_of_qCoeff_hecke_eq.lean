@@ -1,14 +1,22 @@
+import Mathlib.Analysis.Normed.Field.Instances
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.NumberTheory.Padics.ProperSpace
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.Topology.Category.LightProfinite.Basic
+import Mathlib.Topology.Order.UpperLowerSetTopology
+import Mathlib.Topology.Separation.AlexandrovDiscrete
+import Mathlib.Topology.UniformSpace.Uniformizable
 import Definitions.Def_CuspForm_AdelicLiftGamma1
 import Definitions.Def_CuspForm_PrimitiveFormGamma1
 import Definitions.Def_CuspForm_Gamma1HeckeOperators
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_FLTPrelim_Modularity
 import Theorems.Thm_HeckeCosets_sum_apply_eq_slash
 import Theorems.Thm_AutomorphicForm_ext_of_invariant_of_forall_glFin_eq_one_rat
 import Theorems.Thm_CuspForm_qCoeff_heckeTLinOne
 import Theorems.Thm_CuspForm_HasNebentypus_diamondLinOne_apply_eq_smul
 import Theorems.Thm_UpperHalfPlane_eq_of_forall_qCoeff_eq
-import P2M.Util
 namespace P2MW.S_CuspForm_HasNebentypus_sum_apply_padicToAdelic_eq_mul_of_isAdelicLiftOfGamma1_of_qCoeff_hecke_eq
 
 set_option autoImplicit false

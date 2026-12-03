@@ -1,6 +1,6 @@
+import Mathlib.CategoryTheory.Groupoid.Discrete
 import Definitions.Def_AlgebraicGeometry_FGSubalgebra
 import Theorems.Thm_AlgebraicGeometry_FGSubalgebra_nonempty_isColimit_cocone
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_FGSubalgebra_nonempty_isLimit_specCone
 
 set_option autoImplicit false

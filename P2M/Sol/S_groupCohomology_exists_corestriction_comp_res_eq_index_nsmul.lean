@@ -1,7 +1,7 @@
+import Mathlib.Algebra.Category.CommBialgCat
 import Mathlib
 import P2M.Sol.S_Rep_exists_hom_coind_res_comp_eq_index_smul
 import P2M.Sol.S_groupCohomology_coindIso_hom_eq_map_subtype_comp_map_eval_one
-import P2M.Util
 
 namespace P2MW.S_groupCohomology_exists_corestriction_comp_res_eq_index_nsmul
 

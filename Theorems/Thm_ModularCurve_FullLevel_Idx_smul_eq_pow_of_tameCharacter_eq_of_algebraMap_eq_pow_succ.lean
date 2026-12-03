@@ -1,7 +1,6 @@
 import Definitions.Def_GaloisRep_TameCharacter
 import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_ModularCurve_FullLevelJacobian
-import Mathlib.FieldTheory.Finite.GaloisField
 import P2M.Util
 import P2M.Sol.S_ModularCurve_FullLevel_Idx_smul_eq_pow_of_tameCharacter_eq_of_algebraMap_eq_pow_succ
 

@@ -1,8 +1,6 @@
 import Definitions.Def_ModularCurve_EichlerShimuraData
 import Definitions.Def_ModularCurve_AttachmentConcrete
 import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_FLTPrelim_Ramification
 import P2M.Util
 import P2M.Sol.S_W54_tateModule_unramified
 

@@ -1,6 +1,8 @@
 import Definitions.Def_NumberField_AdelicHeight
 import Definitions.Def_NumberField_TateGlobalZeta
 import Theorems.Thm_AutomorphicForm_isInducedSection_adelicHeight_cpow
+import Definitions.Def_AutomorphicForm_ArchKFinite
+import Lean
 import P2M.Util
 namespace P2MW.S_NumberField_AdelicHeight_adelicHeight_diagOne
 attribute [-instance] instCountableOfNumberField_definitions

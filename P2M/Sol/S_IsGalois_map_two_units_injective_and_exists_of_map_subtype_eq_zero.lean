@@ -3,7 +3,6 @@ import P2M.Sol.S_groupCohomology_inf_injective_and_exact_of_isZero_res
 import P2M.Sol.S_groupCohomology_nonempty_linearEquiv_of_iso_res_mulEquiv
 import P2M.Sol.S_groupCohomology_isZero_H1_res_units_of_smul_eq
 import P2M.Sol.S_IsGalois_exists_units_quotientToInvariants_iso_res_apply_eq
-import P2M.Util
 
 namespace P2MW.S_IsGalois_map_two_units_injective_and_exists_of_map_subtype_eq_zero
 

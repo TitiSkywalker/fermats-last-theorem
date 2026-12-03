@@ -1,6 +1,6 @@
 import Definitions.Def_AlgebraicGeometry_PolarisationPicZero
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import P2M.Util
+import Definitions.Def_SheafOfModules_Monoidal
+import P2M.Sol.S_PresheafOfModules_isMonoidal_inverseImage_W_toPresheaf
 namespace P2MW.S_AlgebraicGeometry_Polarisation_inPicZero_tensorUnit
 
 set_option autoImplicit false

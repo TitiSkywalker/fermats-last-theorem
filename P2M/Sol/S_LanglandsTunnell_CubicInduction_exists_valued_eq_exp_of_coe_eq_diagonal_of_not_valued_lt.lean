@@ -1,5 +1,6 @@
 import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_valued_eq_exp_of_coe_eq_diagonal_of_not_valued_lt
 
 set_option autoImplicit false

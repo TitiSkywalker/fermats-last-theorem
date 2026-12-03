@@ -1,8 +1,13 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.Num.ZNum
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_TateSlots
 import Definitions.Def_ModularCurve_KatzLevelPCusps
 import Theorems.Thm_ModularCurve_coeff_two_mul_tateUnivY_add_tateUnivX
-import P2M.Util
 namespace P2MW.S_ModularCurve_coeff_two_mul_cuspPoint_snd_add_fst
 
 set_option autoImplicit false

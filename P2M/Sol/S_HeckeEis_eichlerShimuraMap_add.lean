@@ -1,3 +1,4 @@
+import Mathlib.Probability.Kernel.Defs
 import Mathlib
 import Definitions.Def_HeckeEis_BinaryFormRep
 import Definitions.Def_Gamma0CoeffCohomology
@@ -5,7 +6,6 @@ import Definitions.Def_HeckeEis_EichlerIntegral
 import Theorems.Thm_HeckeEis_exists_isEichlerIntegral_isParabolicCocycle
 import Theorems.Thm_HeckeEis_eichlerShimuraMap_eq_coeffH1parMk
 import Theorems.Thm_HeckeEis_IsEichlerIntegral_add
-import P2M.Util
 namespace P2MW.S_HeckeEis_eichlerShimuraMap_add
 
 set_option autoImplicit false

@@ -1,5 +1,10 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.AlgebraicGeometry.Morphisms.Proper
+import Mathlib.Topology.Category.Compactum
 import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionSheaf
+import Definitions.Def_ModularCurve_JZeroToricTorsion
+import Definitions.Def_ModularCurve_JZeroNeronDataPrime
+import Definitions.Def_ModularCurve_ModularUnit
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
 import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension

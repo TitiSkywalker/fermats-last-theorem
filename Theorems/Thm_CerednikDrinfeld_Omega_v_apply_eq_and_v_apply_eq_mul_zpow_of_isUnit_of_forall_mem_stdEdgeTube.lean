@@ -1,5 +1,4 @@
 import Definitions.Def_CerednikDrinfeld_OmegaTubes
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_Omega_v_apply_eq_and_v_apply_eq_mul_zpow_of_isUnit_of_forall_mem_stdEdgeTube
 

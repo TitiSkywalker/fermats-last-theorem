@@ -1,15 +1,10 @@
 import Definitions.Def_ModularCurve_PeriodMap
 import P2M.Sol.S_Matrix_SpecialLinearGroup_exists_generators_free_mod_neg_one_of_forall_trace_ne
-import Mathlib.LinearAlgebra.Basis.Defs
-import Mathlib.LinearAlgebra.Basis.Basic
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.NumberTheory.Padics.Complex
 import Mathlib.GroupTheory.Schreier
-import Mathlib.GroupTheory.FreeGroup.Basic
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import Mathlib.Algebra.Module.Torsion.Basic
-import P2M.Util
 namespace P2MW.S_ModularCurve_Period_exists_basis_parabolicHoms_castAddHom_comp
 
 set_option autoImplicit false

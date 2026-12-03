@@ -1,10 +1,13 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.RepresentationTheory.Continuous.TopRep
 import Mathlib
 import Definitions.Def_WeierstrassCurve_VeluPointMap2
 import Theorems.Thm_WeierstrassCurve_veluQuotient2_Delta_eq
 import Theorems.Thm_WeierstrassCurve_velu2_secant_negAddY_cleared_identity
 import Theorems.Thm_WeierstrassCurve_velu2_tangent_addX_cleared_identity
 import Theorems.Thm_WeierstrassCurve_velu2_tangent_negAddY_cleared_identity
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_exists_addMonoidHom_coe_eq_veluPointMap2
 
 set_option Elab.async false

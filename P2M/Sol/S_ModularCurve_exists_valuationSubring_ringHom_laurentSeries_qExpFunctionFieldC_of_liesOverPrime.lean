@@ -1,3 +1,4 @@
+import Mathlib.Algebra.CharP.Subring
 import Mathlib
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularCurve_JqCoeff
@@ -5,9 +6,7 @@ import Definitions.Def_AlgebraicCurve_RegularProlongation
 import Definitions.Def_GaloisRep_Flat
 import Theorems.Thm_ModularCurve_transcendental_jqModC
 import Theorems.Thm_GaloisRep_ratLocalizedAt_maximalIdeal_eq_span_natCast
-import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
 import Theorems.Thm_ModularCurve_exists_regularProlongation_laurentBaseChange_qExpFunctionFieldC_residue_mul_eq
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_valuationSubring_ringHom_laurentSeries_qExpFunctionFieldC_of_liesOverPrime
 
 set_option autoImplicit false

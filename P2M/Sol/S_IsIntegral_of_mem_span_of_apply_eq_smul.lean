@@ -2,8 +2,6 @@ import Mathlib.Data.Complex.Basic
 import Mathlib.LinearAlgebra.Matrix.Charpoly.LinearMap
 import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 import P2M.Util
-import Mathlib.RingTheory.Finiteness.Defs
-import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
 
 namespace P2MW.S_IsIntegral_of_mem_span_of_apply_eq_smul
 

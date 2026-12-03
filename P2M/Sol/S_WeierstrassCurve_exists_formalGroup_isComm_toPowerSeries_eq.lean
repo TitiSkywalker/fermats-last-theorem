@@ -1,9 +1,9 @@
+import Mathlib.LinearAlgebra.RootSystem.Defs
 import Mathlib
 import Definitions.Def_WeierstrassCurve_FormalGroupLaw
 import Definitions.Def_WeierstrassCurve_FormalGroup
 import Theorems.Thm_WeierstrassCurve_formalW_map_and_formalGroupLawFixed_map
 import Theorems.Thm_WeierstrassCurve_formalGroupLawFixed_comm_of_commRing
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_exists_formalGroup_isComm_toPowerSeries_eq
 
 set_option autoImplicit false

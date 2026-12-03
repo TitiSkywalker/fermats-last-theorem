@@ -3,7 +3,6 @@ import Definitions.Def_ModularCurve_XHDifferentialsModL
 import Definitions.Def_ModularCurve_QExpCoeffSemilinearAut
 import Theorems.Thm_AlgebraicCurve_Place_restrictAlong_eq_smul_of_forall_eq_inv_smul_pow
 import Theorems.Thm_ModularCurve_pow_mem_ssJSet_iff_of_perfectField
-import P2M.Util
 namespace P2MW.S_ModularCurve_qExpFrobeniusPlaceModL_bijective
 
 set_option autoImplicit false

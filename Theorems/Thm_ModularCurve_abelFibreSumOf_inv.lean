@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_AbelFibreSumOf
-import P2M.Util
 import P2M.Sol.S_ModularCurve_abelFibreSumOf_inv
 
 set_option autoImplicit false

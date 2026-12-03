@@ -1,8 +1,10 @@
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Order.SuccPred.Tree
 import Mathlib
-import Definitions.Def_JacJ1Iface
 import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
 import P2M.Sol.S_AlgebraicGeometry_Scheme_exists_iso_comp_homOfLE_eq_homOfLE_comp_of_preimage_eq
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_OrderedAffineCover_exists_transitions_any_pair
 
 set_option autoImplicit false

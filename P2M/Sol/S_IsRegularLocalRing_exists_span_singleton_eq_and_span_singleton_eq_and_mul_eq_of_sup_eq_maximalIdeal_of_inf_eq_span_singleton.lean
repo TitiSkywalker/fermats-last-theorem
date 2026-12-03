@@ -1,7 +1,11 @@
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Order.Category.Semilat
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import P2M.Sol.S_IsRegularLocalRing_isDomain
 import P2M.Sol.S_IsRegularLocalRing_quotient_span_singleton_of_notMem_sq_of_forall_minimalPrimes_notMem
-import P2M.Util
 
 namespace P2MW.S_IsRegularLocalRing_exists_span_singleton_eq_and_span_singleton_eq_and_mul_eq_of_sup_eq_maximalIdeal_of_inf_eq_span_singleton
 

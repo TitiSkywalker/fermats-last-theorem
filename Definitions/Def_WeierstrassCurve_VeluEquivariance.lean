@@ -1,5 +1,16 @@
+import Mathlib.Algebra.Category.Ring.FilteredColimits
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.NumberTheory.Padics.Complex
 import Mathlib
-import Definitions.Def_WeierstrassCurve_VeluBundledMap
+import Definitions.Def_WeierstrassCurve_VeluPointMap
+import Definitions.Def_WeierstrassCurve_VeluQuotientMap
 
 open Polynomial
 

@@ -1,6 +1,5 @@
 import Definitions.Def_AlgebraicCurve_Correspondence
 import Theorems.Thm_AlgebraicCurve_Divisor_correspondence_single
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_Divisor_correspondence_single_of_forall_restrictAlong_eq
 
 open AlgebraicCurve AlgebraicCurve.SemilinearAut

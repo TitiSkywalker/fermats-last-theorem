@@ -1,5 +1,4 @@
 import Definitions.Def_FLTPrelim_Ramification
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.FieldTheory.Galois.Profinite
 import Mathlib.FieldTheory.Galois.Infinite
 import Mathlib.NumberTheory.NumberField.Basic

@@ -1,6 +1,5 @@
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
 import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_FormalOmega_AdicPoint_exists_isTwistedAct_iff_exists_eq_act
 

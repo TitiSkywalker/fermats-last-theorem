@@ -1,12 +1,7 @@
 import Definitions.Def_WeierstrassCurve_ProjModel
 import Theorems.Thm_WeierstrassProjModel_projModelStrCR_isProper
 import Theorems.Thm_WeierstrassProjModel_schemeNsmul_locallyQuasiFinite_of_isPointsEval
-import Mathlib.AlgebraicGeometry.Morphisms.Finite
-import Mathlib.AlgebraicGeometry.Morphisms.Proper
-import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
 import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import P2M.Util
 namespace P2MW.S_WeierstrassProjModel_isFinite_schemeKerStr_of_isPointsEval
 
 set_option autoImplicit false

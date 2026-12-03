@@ -1,8 +1,8 @@
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
 import Mathlib
 import Definitions.Def_NeronModelInfra_WeakNeronModel
 import P2M.Sol.S_AlgebraicGeometry_Smooth_isDiscreteValuationRing_stalk_of_forall_specializes
 import P2M.Sol.S_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
-import P2M.Util
 namespace P2MW.S_NeronModelInfra_isIndexOneExtension_stalk_of_smooth_of_forall_specializes
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 

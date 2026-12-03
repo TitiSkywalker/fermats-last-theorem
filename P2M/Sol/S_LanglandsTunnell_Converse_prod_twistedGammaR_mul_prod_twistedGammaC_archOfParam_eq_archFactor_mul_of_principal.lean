@@ -1,5 +1,7 @@
 import Definitions.Def_LanglandsTunnell_ArchBaseChange
+import Definitions.Def_LanglandsTunnell_ConverseData
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_Converse_prod_twistedGammaR_mul_prod_twistedGammaC_archOfParam_eq_archFactor_mul_of_principal
 
 set_option autoImplicit false

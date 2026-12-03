@@ -1,3 +1,8 @@
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.GroupTheory.MonoidLocalization.Order
+import Mathlib.RingTheory.HopfAlgebra.Quotient
+import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+import Mathlib.Topology.Instances.ZMod
 import Mathlib
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 import Definitions.Def_ModularCurve_X1
@@ -13,7 +18,6 @@ import Theorems.Thm_ModularCurve_FullLevel_isLevelAutAt_unique_mul_one_of_exists
 import Theorems.Thm_ModularCurve_FullLevel_exists_isLevelAutAt_of_mem_gamma0_of_eq_levelH_inf_ker
 import P2M.Sol.S_CongruenceSubgroup_exists_mem_Gamma_mem_Gamma0_mul_inv_mem_Gamma_of_not_dvd
 import Theorems.Thm_ModularCurve_FullLevel_isLevelAutAt_neg_iff
-import P2M.Util
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevelOne_blowupChart_drinfeldFibre_hAction_of_isLevelAutAt_of_fibrePackage_of_dvd
 
 set_option autoImplicit false

@@ -1,7 +1,6 @@
 import Definitions.Def_ModularCurve_PeriodHomPair
 import Theorems.Thm_ModularCurve_periodMap_add
 import Theorems.Thm_ModularCurve_periodMap_smul
-import P2M.Util
 namespace P2MW.S_ModularCurve_existsPeriodMapLinear
 
 set_option autoImplicit false

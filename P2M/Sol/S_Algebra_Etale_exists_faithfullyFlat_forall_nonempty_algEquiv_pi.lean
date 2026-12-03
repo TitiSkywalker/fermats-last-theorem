@@ -1,6 +1,10 @@
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.Data.FinEnum
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib
 import P2M.Sol.S_Algebra_Etale_exists_finite_etale_faithfullyFlat_tensorProduct_algEquiv_pi_of_rankAtStalk_eq
-import P2M.Util
 
 namespace P2MW.S_Algebra_Etale_exists_faithfullyFlat_forall_nonempty_algEquiv_pi
 

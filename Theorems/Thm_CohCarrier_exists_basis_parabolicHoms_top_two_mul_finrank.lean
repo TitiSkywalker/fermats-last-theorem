@@ -1,7 +1,5 @@
 import Definitions.Def_CohCarrier_Level
 import Definitions.Def_ModularCurve_PeriodMap
-import Mathlib.LinearAlgebra.Basis.Defs
-import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.NumberTheory.ModularForms.Basic
 import P2M.Util
 import P2M.Sol.S_CohCarrier_exists_basis_parabolicHoms_top_two_mul_finrank

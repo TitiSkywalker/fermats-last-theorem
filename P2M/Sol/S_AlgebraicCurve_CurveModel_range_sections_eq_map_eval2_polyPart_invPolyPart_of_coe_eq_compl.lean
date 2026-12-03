@@ -1,10 +1,15 @@
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.NumberTheory.RatFunc.Ostrowski
 import Mathlib
 import Definitions.Def_AlgebraicCurve_CurveModel
 import Definitions.Def_AlgebraicCurve_RatFuncPlaces
 import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
 import Definitions.Def_TwoChartCech_GluedLines
 import Theorems.Thm_AlgebraicCurve_range_algebraMap_functionField_eq_iInf_of_isAffineOpen
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_CurveModel_range_sections_eq_map_eval2_polyPart_invPolyPart_of_coe_eq_compl
 
 set_option autoImplicit false

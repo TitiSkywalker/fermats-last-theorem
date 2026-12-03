@@ -5,10 +5,15 @@ import Theorems.Thm_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeT
 import Theorems.Thm_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeTlower
 import Theorems.Thm_IharaTower_exists_degeneracyDescent_iDegL_jDegL_two
 import Theorems.Thm_IharaTower_RungAssembly_deltaComb_two
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
-import Mathlib.Algebra.BigOperators.Fin
-import P2M.Util
+import Mathlib.Algebra.Category.Ring.FilteredColimits
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.Data.FinEnum
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
 namespace P2MW.S_IharaTower_exists_rungDatum_two
 
 set_option autoImplicit false

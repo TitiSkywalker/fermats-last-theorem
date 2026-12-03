@@ -1,6 +1,7 @@
 import Definitions.Def_CerednikDrinfeld_EquivariantUniformization
+import Mathlib.Data.Num.Lemmas
+import Mathlib.Tactic.ENatToNat
 import P2M.Util
-import Definitions.Def_Compat_Mathlib430
 namespace P2MW.S_CerednikDrinfeld_Mumford_EquivariantUniformization_eFull_restrict_U_torsion_and_equiv
 
 set_option autoImplicit false

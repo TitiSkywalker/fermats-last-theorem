@@ -2,8 +2,6 @@ import Mathlib.Analysis.MellinTransform
 import Definitions.Def_LanglandsTunnell_ArchBessel
 import Theorems.Thm_LanglandsTunnell_ArchBessel_hasDerivAt_besselKernel
 import Theorems.Thm_LanglandsTunnell_ArchBessel_mul_besselKernel_eq_mul_sub
-import Mathlib
-import P2M.Util
 namespace P2MW.S_LanglandsTunnell_ArchBessel_hasDerivAt_besselKernel_and_hasDerivAt_deriv_besselKernel
 
 set_option autoImplicit false

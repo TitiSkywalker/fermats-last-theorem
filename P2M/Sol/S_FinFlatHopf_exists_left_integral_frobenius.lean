@@ -1,19 +1,8 @@
 import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib.RingTheory.HopfAlgebra.Convolution
-import Mathlib.RingTheory.Coalgebra.Convolution
 import Mathlib.RingTheory.LocalRing.Module
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.Algebra.Module.Projective
-import Mathlib.LinearAlgebra.Basis.Defs
-import Mathlib.LinearAlgebra.LinearIndependent.Defs
-import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
-import Mathlib.LinearAlgebra.FreeModule.Basic
-import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 import Mathlib.LinearAlgebra.Dual.Basis
-import Mathlib.LinearAlgebra.TensorProduct.Basis
 import P2M.Util
-import Mathlib.RingTheory.LocalRing.Defs
-import Mathlib.RingTheory.Finiteness.Basic
 
 namespace P2MW.S_FinFlatHopf_exists_left_integral_frobenius
 

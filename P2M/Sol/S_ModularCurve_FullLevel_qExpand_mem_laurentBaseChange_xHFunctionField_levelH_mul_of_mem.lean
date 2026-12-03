@@ -1,11 +1,10 @@
+import Mathlib.Algebra.Ring.IsFormallyReal
 import Mathlib
 import Definitions.Def_ModularCurve_XH
 import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_LaurentCoeff
 import Definitions.Def_ModularCurve_XHDifferentialsModL
 import Theorems.Thm_ModularCurve_qExpand_mem_xHFunctionField_of_mem_div
 import Theorems.Thm_ModularCurve_qExpand_mem_laurentBaseChange
-import P2M.Util
 namespace P2MW.S_ModularCurve_FullLevel_qExpand_mem_laurentBaseChange_xHFunctionField_levelH_mul_of_mem
 
 set_option autoImplicit false

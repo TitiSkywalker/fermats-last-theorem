@@ -1,9 +1,12 @@
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import Definitions.Def_FLTPrelim_Modularity
 import P2M.Sol.S_CuspForm_span_frickeRational_E4_pow_E6_pow_eq_top
 import P2M.Sol.S_ModularForm_gamma1_qExpansion_coeff_mem_of_frickeRational
 import P2M.Sol.S_CuspForm_finiteDimensional_of_isArithmetic
-import P2M.Util
 namespace P2MW.S_CuspForm_exists_basis_gamma1_qCoeff_mem_adjoin_exp_of_even
 
 set_option autoImplicit false

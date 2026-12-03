@@ -1,10 +1,14 @@
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.Order.Grade
+import Mathlib.Topology.ContinuousMap.CompactlySupported
+import Mathlib.Topology.Hom.Open
+import Mathlib.Topology.Order.Hom.Esakia
 import Mathlib
 import Definitions.Def_PadicComplex_TateTrace
 import Definitions.Def_PadicAlgCl_CyclotomicTower
 import Theorems.Thm_PadicComplex_exists_isTateTrace_of_norm_sum_pow_apply_le
 import Theorems.Thm_PadicAlgCl_finrank_cyclotomicTower_and_pow_mem_fixingSubgroup
 import Theorems.Thm_PadicAlgCl_norm_sum_pow_apply_le_of_mem_cyclotomicTower
-import P2M.Util
 namespace P2MW.S_PadicComplex_exists_isTateTrace_cyclotomicTower
 
 set_option autoImplicit false

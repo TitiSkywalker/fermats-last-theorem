@@ -1,3 +1,7 @@
+import Mathlib.AlgebraicGeometry.Morphisms.Finite
+import Mathlib.CategoryTheory.GradedObject
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.GroupTheory.IsPerfect
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_KaehlerModule
 import P2M.Util

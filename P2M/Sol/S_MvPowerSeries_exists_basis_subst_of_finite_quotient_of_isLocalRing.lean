@@ -1,6 +1,5 @@
 import Mathlib
 import P2M.Sol.S_MvPowerSeries_existsUnique_eq_sum_subst_mul_of_basis_residueField_tensor_quotient
-import P2M.Util
 
 namespace P2MW.S_MvPowerSeries_exists_basis_subst_of_finite_quotient_of_isLocalRing
 attribute [-instance] instTopologicallyFGOfFiniteType

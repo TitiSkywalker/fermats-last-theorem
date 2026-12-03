@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_PDivisibleGroup_Points
 import P2M.Sol.S_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
-import P2M.Util
 namespace P2MW.S_PDivisibleGroup_natCard_torsionBy_points_eq_pow
 
 set_option autoImplicit false

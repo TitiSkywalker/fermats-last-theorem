@@ -1,6 +1,5 @@
 import Mathlib
 import P2M.Sol.S_Algebra_TensorProduct_isDomain_and_isIntegrallyClosed_of_isReduced_fibre
-import P2M.Util
 
 namespace P2MW.S_Subalgebra_isDomain_and_isIntegrallyClosed_tensor_of_isReduced_fibre
 

@@ -1,11 +1,21 @@
 import Definitions.Def_FLTPrelim_FreyPackage
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_ModularRep
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_FreyPackage_GaloisRep
-import Definitions.Def_FreyPackage_LevelRaising
-import Definitions.Def_GaloisRep_GlobalUnramifiedAt
+import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+import Mathlib.Algebra.Order.Archimedean.Basic
+import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Formula
+import Mathlib.Data.Multiset.Fintype
+import Mathlib.FieldTheory.IsAlgClosed.Basic
+import Mathlib.FieldTheory.SplittingField.Construction
+import Mathlib.LinearAlgebra.FreeModule.Norm
+import Mathlib.RingTheory.ClassGroup.Basic
+import Mathlib.RingTheory.SimpleModule.Basic
+import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+import Mathlib.Combinatorics.Matroid.Init
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+import Mathlib.LinearAlgebra.Matrix.Integer
+import Mathlib.MeasureTheory.Integral.Bochner.L1
+import Mathlib.NumberTheory.ModularForms.ArithmeticSubgroups
 
 set_option autoImplicit false
 

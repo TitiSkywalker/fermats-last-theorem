@@ -5,6 +5,7 @@ import Mathlib.Analysis.Analytic.Uniqueness
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Data.Sign.Basic
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_Converse_ArchDatumR_zetaEntire_diagOne_mul
 
 set_option autoImplicit false

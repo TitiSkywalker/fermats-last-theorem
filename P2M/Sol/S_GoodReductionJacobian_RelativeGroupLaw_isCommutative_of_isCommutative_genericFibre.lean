@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
 import Theorems.Thm_NeronModelInfra_genericFibreRestrict_injective_of_flat_of_isSeparated
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_isCommutative_of_isCommutative_genericFibre
 
 set_option autoImplicit false

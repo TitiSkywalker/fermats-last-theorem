@@ -1,9 +1,19 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.GroupTheory.GroupAction.CardCommute
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.RingTheory.GradedAlgebra.TensorProduct
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_HeckeEis_BinaryFormRep
 import Definitions.Def_Gamma0CoeffCohomology
 import Definitions.Def_Gamma0CoeffCohomologyEigen
 import Theorems.Thm_HeckeEis_exists_coeffH1_map_ringHom_binaryFormRepSL
-import P2M.Util
 namespace P2MW.S_HeckeEis_exists_injective_baseChange_coeffH1_binaryFormRepSL
 
 set_option autoImplicit false

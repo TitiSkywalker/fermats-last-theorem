@@ -10,7 +10,6 @@ import Definitions.Def_AlgebraicCurve_IsCurveOver
 import Definitions.Def_ModularCurve_FibreModel
 import Definitions.Def_ModularCurve_IgusaScheme
 import Definitions.Def_AlgebraicCurve_CurveModelConstruction
-import P2M.Util
 import P2M.Sol.S_ValuationSubring_exists_ratLocalizedAt_ringHom_of_liesOverPrime
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian

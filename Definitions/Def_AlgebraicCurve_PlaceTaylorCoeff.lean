@@ -1,3 +1,8 @@
+import Mathlib.Algebra.Category.MonCat.FilteredColimits
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Data.FinEnum
+import Mathlib.GroupTheory.IsPerfect
 import Mathlib
 import Definitions.Def_AlgebraicCurve_PlaceEvaluation
 

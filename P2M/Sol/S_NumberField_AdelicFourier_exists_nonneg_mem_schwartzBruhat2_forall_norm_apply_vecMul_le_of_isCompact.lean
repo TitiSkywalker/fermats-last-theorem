@@ -1,5 +1,6 @@
 import Definitions.Def_AutomorphicForm_GodementSection
 import P2M.Util
+import Lean
 namespace P2MW.S_NumberField_AdelicFourier_exists_nonneg_mem_schwartzBruhat2_forall_norm_apply_vecMul_le_of_isCompact
 
 set_option autoImplicit false

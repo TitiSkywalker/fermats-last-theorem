@@ -1,7 +1,12 @@
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
 import Mathlib
+import Definitions.Def_ClassGroup_ModP
+import Definitions.Def_EllipticCurve_FrobeniusTrace
+import Definitions.Def_ExtEndgame_ProductionDatum
+import Definitions.Def_GroupCohomology_SelmerAdm
+import Definitions.Def_Stickelberger_Basic
 import Definitions.Def_ExtCitation_LocalLevelResidues
 import Theorems.Thm_ExtCitation_LocalLevel_isDiscreteValuationRing_Rw
-import P2M.Util
 
 namespace P2MW.S_IntermediateField_exists_uniformiser_padic
 

@@ -1,7 +1,9 @@
 import Definitions.Def_ModularCurve_X0ModL
 import Definitions.Def_ModularCurve_PhiGen
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
 import Theorems.Thm_ModularCurve_exists_modularPolynomialData_evalSymm
-import P2M.Util
 namespace P2MW.S_ModularCurve_isIntegral_adjoin_jqNModC_jqModC
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 

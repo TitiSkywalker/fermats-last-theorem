@@ -1,6 +1,26 @@
 import Mathlib.SetTheory.Cardinal.Finite
-import Definitions.Def_ModularCurve_ComplexPlaceDictionary
-import Definitions.Def_ModularForm_HeckeOperator
+import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+import Mathlib.Algebra.GradedMonoid
+import Mathlib.Analysis.BoxIntegral.Box.Basic
+import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.Meromorphic.Order
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.RingTheory.LaurentSeries
+import Mathlib.Algebra.Order.WithTop.Untop0
+import Mathlib.Analysis.Complex.Convex
+import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Analysis.InnerProductSpace.Defs
+import Mathlib.Analysis.Meromorphic.Basic
+import Mathlib.FieldTheory.RatFunc.AsPolynomial
+import Mathlib.MeasureTheory.Integral.Bochner.L1
+import Mathlib.RingTheory.Binomial
+import Mathlib.RingTheory.HahnSeries.PowerSeries
+import Mathlib.RingTheory.HahnSeries.Summable
+import Mathlib.RingTheory.PowerSeries.Inverse
+import Mathlib.RingTheory.PowerSeries.Trunc
+import Mathlib.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
 
 set_option autoImplicit false
 

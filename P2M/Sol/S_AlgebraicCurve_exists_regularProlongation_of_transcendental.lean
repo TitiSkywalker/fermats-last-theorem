@@ -1,7 +1,9 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.RingTheory.Valuation.LocalSubring
 import Mathlib
 import Definitions.Def_AlgebraicCurve_RegularProlongation
 import Theorems.Thm_ValuationSubring_exists_regularProlongation_ratFunc
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_exists_regularProlongation_of_transcendental
 
 p2m_open "AlgebraicCurve P2MW.S_AlgebraicCurve_exists_regularProlongation_of_transcendental.AlgebraicCurve IsLocalRing Polynomial"

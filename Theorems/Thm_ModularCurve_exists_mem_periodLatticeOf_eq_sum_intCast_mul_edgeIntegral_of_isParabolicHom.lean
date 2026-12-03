@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodOf
 import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
-import P2M.Util
 import P2M.Sol.S_ModularCurve_exists_mem_periodLatticeOf_eq_sum_intCast_mul_edgeIntegral_of_isParabolicHom
 
 set_option autoImplicit false

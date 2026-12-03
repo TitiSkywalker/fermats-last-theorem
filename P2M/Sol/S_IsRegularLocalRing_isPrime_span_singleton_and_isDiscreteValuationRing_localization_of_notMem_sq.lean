@@ -1,6 +1,5 @@
 import Mathlib
 import P2M.Sol.S_IsRegularRing_uniqueFactorizationMonoid_of_isLocalRing
-import P2M.Util
 
 namespace P2MW.S_IsRegularLocalRing_isPrime_span_singleton_and_isDiscreteValuationRing_localization_of_notMem_sq
 attribute [-instance] instTopologicallyFGOfFiniteType

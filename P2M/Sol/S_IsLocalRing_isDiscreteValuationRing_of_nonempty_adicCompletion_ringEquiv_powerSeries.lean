@@ -1,7 +1,11 @@
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.PowerSeries.Inverse
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import Theorems.Thm_IsLocalRing_comap_map_adicCompletion_eq
 import P2M.Sol.S_IsLocalRing_isPrincipal_of_isPrincipal_map_adicCompletion
-import P2M.Util
 
 namespace P2MW.S_IsLocalRing_isDiscreteValuationRing_of_nonempty_adicCompletion_ringEquiv_powerSeries
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal

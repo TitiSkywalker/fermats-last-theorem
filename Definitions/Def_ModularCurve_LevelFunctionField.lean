@@ -1,7 +1,13 @@
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_LaurentCoeff
+import Mathlib.RingTheory.HahnSeries.Basic
+import Mathlib.RingTheory.PowerSeries.PiTopology
+import Mathlib.Algebra.Order.AddTorsor
+import Mathlib.Data.Int.Interval
+import Mathlib.Data.Nat.Squarefree
+import Mathlib.FieldTheory.RatFunc.AsPolynomial
+import Mathlib.RingTheory.MvPowerSeries.PiTopology
+import Mathlib.RingTheory.PowerSeries.Order
+import Mathlib.RingTheory.PowerSeries.Trunc
 import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 
 set_option autoImplicit false
 

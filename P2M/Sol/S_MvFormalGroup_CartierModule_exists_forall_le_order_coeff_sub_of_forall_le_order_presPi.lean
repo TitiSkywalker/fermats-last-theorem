@@ -1,3 +1,8 @@
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.Data.Int.Star
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_CartierModule
@@ -5,7 +10,6 @@ import Definitions.Def_MvFormalGroup_CartierModuleHomothety
 import Definitions.Def_MvFormalGroup_CartierModuleWittAction
 import Definitions.Def_MvFormalGroup_WittPointFamily
 import Theorems.Thm_MvFormalGroup_CartierModule_presPi_verPt_sub_sum_teichPt_frobPt_eq_presPi_frobPt_iterate
-import P2M.Util
 namespace P2MW.S_MvFormalGroup_CartierModule_exists_forall_le_order_coeff_sub_of_forall_le_order_presPi
 
 set_option autoImplicit false

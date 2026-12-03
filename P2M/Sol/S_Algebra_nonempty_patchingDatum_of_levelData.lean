@@ -1,22 +1,11 @@
 import Definitions.Def_Algebra_PatchingDatum
-import Mathlib.Algebra.MonoidAlgebra.Basic
 import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
 import Mathlib.RingTheory.LocalRing.RingHom.Basic
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 import Mathlib.RingTheory.AdicCompletion.Noetherian
 import Mathlib.RingTheory.MvPowerSeries.Inverse
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.Algebra.BigOperators.Pi
-import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Data.ZMod.Basic
 import P2M.Sol.S_MonoidAlgebra_exists_mvPowerSeries_algHom_surjective_ker_eq
 import P2M.Sol.S_MonoidAlgebra_ker_counitAlgHom_eq_span_of_closure_eq_top
-import P2M.Sol.S_MvPowerSeries_exists_algHom_apply_X_eq
-import P2M.Sol.S_MvPowerSeries_algHom_ext_of_apply_X_mem
 import P2M.Sol.S_MvPowerSeries_isAdicComplete_maximalIdeal
-import P2M.Util
 namespace P2MW.S_Algebra_nonempty_patchingDatum_of_levelData
 
 set_option autoImplicit false

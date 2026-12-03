@@ -3,13 +3,6 @@ import Theorems.Thm_Algebra_PatchingDatum_nonempty_of_exists_presentation_of_fre
 import Theorems.Thm_Algebra_PatchingDatum_bijective_and_free_of_surjective
 import P2M.Sol.S_AlgHom_bijective_and_free_of_length_le_of_levelChange
 import P2M.Sol.S_AlgHom_length_cotangent_mul_eq_length_quotient_of_free
-import Mathlib.RingTheory.FiniteType
-import Mathlib.RingTheory.Ideal.Cotangent
-import Mathlib.RingTheory.Length
-import Mathlib.RingTheory.MvPowerSeries.Basic
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import P2M.Util
 namespace P2MW.S_GaloisRep_DeformationRingData_exists_patchingDatum_of_ladder
 
 private theorem levelLoweringMap_aux

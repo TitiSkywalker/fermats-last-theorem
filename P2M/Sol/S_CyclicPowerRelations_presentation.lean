@@ -1,15 +1,13 @@
 import Mathlib.Algebra.MvPolynomial.Eval
-import Mathlib.LinearAlgebra.Basis.Defs
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.RingTheory.Ideal.Maps
-import Mathlib.Algebra.MvPolynomial.Basic
 import Mathlib.RingTheory.MvPolynomial.Groebner
 import Mathlib.Data.Finsupp.MonomialOrder.DegLex
 import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 import Mathlib.RingTheory.FiniteType
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import P2M.Util
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
+import Mathlib.Data.Fintype.Order
 
 namespace P2MW.S_CyclicPowerRelations_presentation
 

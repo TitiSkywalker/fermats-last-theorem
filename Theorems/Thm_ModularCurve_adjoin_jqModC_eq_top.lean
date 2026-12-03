@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_X0ModL
-import P2M.Util
 import P2M.Sol.S_ModularCurve_adjoin_jqModC_eq_top
 
 set_option autoImplicit false

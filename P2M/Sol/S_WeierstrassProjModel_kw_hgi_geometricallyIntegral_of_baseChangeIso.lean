@@ -1,8 +1,7 @@
 import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Definitions.Def_AlgebraicGeometry_ProjectiveWeierstrassPolynomialPrime
+import Mathlib.CategoryTheory.Sites.Types
+import Mathlib.Topology.Category.Compactum
 import Mathlib.AlgebraicGeometry.Geometrically.Integral
-import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic
-import Mathlib.RingTheory.LocalProperties.Reduced
 import P2M.Util
 namespace P2MW.S_WeierstrassProjModel_kw_hgi_geometricallyIntegral_of_baseChangeIso
 

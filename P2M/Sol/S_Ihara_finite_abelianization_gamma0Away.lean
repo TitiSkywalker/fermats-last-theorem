@@ -1,13 +1,5 @@
 import Definitions.Def_Gamma0Away
-import Mathlib.GroupTheory.Abelianization.Defs
 import Theorems.Thm_Ihara_gamma0Away_hom_factor
-import Theorems.Thm_Ihara_amalgamToGamma0Away_surjective
-import Mathlib.GroupTheory.Finiteness
-import Mathlib.GroupTheory.Schreier
-import Mathlib.GroupTheory.FiniteAbelian.Basic
-import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import P2M.Util
 namespace P2MW.S_Ihara_finite_abelianization_gamma0Away
 attribute [-instance] Ihara.instNormalSpecialLinearGroupFinOfNatNatZAwayPrincipalCongruenceAway
 attribute [-simp] Ihara.mennickeA_coe Ihara.mennickeU_coe Ihara.gamma0FinUnitsChar_coe Ihara.gamma0FinMap_apply

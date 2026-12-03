@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
-import P2M.Util
+import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
+import Definitions.Def_PresheafOfModules_PullbackMonoidal
 namespace P2MW.S_AlgebraicGeometry_Polarisation_isSymmetric_tensor_pullback_negMor
 
 set_option autoImplicit false

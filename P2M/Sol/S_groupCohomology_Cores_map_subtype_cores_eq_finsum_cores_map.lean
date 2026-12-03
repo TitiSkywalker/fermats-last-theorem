@@ -1,7 +1,11 @@
+import Mathlib.CategoryTheory.Category.Quiv
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.GroupTheory.DoubleCoset
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
+import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
 import Mathlib
 import Definitions.Def_GroupCohomology_Corestriction2
 import Theorems.Thm_groupCohomology_Cores_cores_eq_cores
-import P2M.Util
 namespace P2MW.S_groupCohomology_Cores_map_subtype_cores_eq_finsum_cores_map
 
 set_option autoImplicit false

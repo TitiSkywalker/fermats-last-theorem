@@ -1,3 +1,11 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.ModelTheory.Order
+import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_TorsionCharacter
 import Definitions.Def_HopfAlgebra_CartierDual

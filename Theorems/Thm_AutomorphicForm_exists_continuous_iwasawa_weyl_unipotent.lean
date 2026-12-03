@@ -3,8 +3,6 @@ import Definitions.Def_AutomorphicForm_EtaFamily
 import Definitions.Def_AutomorphicForm_WeylIntertwining
 import Definitions.Def_AutomorphicForm_RowIsometryInvariance
 import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_NumberField_AdelicLevel
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
 import P2M.Util
 import P2M.Sol.S_AutomorphicForm_exists_continuous_iwasawa_weyl_unipotent
 attribute [-instance] instCountableOfNumberField_definitions

@@ -5,6 +5,7 @@ import Definitions.Def_AutomorphicForm_WhittakerCoefficient
 import Definitions.Def_NumberField_AdelicTraceFin
 import Definitions.Def_NumberField_TateGlobalZeta
 import P2M.Util
+import Lean
 import P2M.Sol.S_AutomorphicForm_whittakerCoefficient_diagOne_satisfies_whittaker_ode_of_archCasimirAt_eq_smul_of_hasArchCharacterAt
 
 set_option autoImplicit false

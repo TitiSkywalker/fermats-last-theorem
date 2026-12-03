@@ -4,6 +4,8 @@ import Definitions.Def_AlgebraicCurve_Repartitions
 import Theorems.Thm_AlgebraicCurve_Place_taylorCoeff_mul
 import Theorems.Thm_AlgebraicCurve_IsConfluentPattern_exists_eq_of_lt_jetMult
 import P2M.Util
+import Lean
+import Mathlib
 namespace P2MW.S_AlgebraicCurve_det_taylorCoeff_mul_eq_prod_evalAt_mul_det_jetMatrix
 
 set_option autoImplicit false

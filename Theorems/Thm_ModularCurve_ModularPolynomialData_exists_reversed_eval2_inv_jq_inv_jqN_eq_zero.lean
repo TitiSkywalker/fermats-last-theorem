@@ -3,6 +3,7 @@ import Definitions.Def_ModularCurve_X0
 import Definitions.Def_ModularCurve_PhiGen
 import P2M.Util
 import P2M.Sol.S_ModularCurve_ModularPolynomialData_exists_reversed_eval2_inv_jq_inv_jqN_eq_zero
+import Definitions.Def_ModularCurve_JqCoeff
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.jqNModC_one
 
 open ModularCurve Polynomial

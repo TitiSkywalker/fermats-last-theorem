@@ -1,7 +1,5 @@
 import Mathlib.NumberTheory.ModularForms.NormTrace
 import P2M.Util
-import Mathlib.Analysis.Complex.UpperHalfPlane.Exp
-import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
 
 namespace P2MW.S_ModularCurve_coeff_eq_zero_of_hasSum_of_slash_invariant
 

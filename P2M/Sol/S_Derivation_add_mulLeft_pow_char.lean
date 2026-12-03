@@ -1,13 +1,7 @@
 import Mathlib.RingTheory.Derivation.Basic
-import Mathlib.Algebra.Polynomial.Basic
-import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.Data.Int.GCD
 import Mathlib.Data.Nat.Choose.Dvd
-import Mathlib.Algebra.Module.NatInt
-import Mathlib.GroupTheory.GroupAction.Ring
-import Mathlib.Algebra.GroupWithZero.Action.Defs
 import P2M.Util
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
 
 namespace P2MW.S_Derivation_add_mulLeft_pow_char
 

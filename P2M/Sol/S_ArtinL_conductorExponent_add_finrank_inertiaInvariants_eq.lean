@@ -1,9 +1,18 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.ModelTheory.Graph
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.WittVector.Isocrystal
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_ArtinL_Conductor
 import Definitions.Def_GaloisRep_Residual
 import Theorems.Thm_ValuationSubring_exists_algEquiv_smul_eq_of_liesOverPrime
 import Theorems.Thm_IsLocalRing_pow_mem_lowerRamificationGroup_succ
-import P2M.Util
 namespace P2MW.S_ArtinL_conductorExponent_add_finrank_inertiaInvariants_eq
 
 set_option autoImplicit false

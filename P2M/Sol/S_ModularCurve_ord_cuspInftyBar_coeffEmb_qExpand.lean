@@ -2,7 +2,6 @@ import Definitions.Def_ModularCurve_AtkinLehner
 import Theorems.Thm_ModularCurve_ord_cuspInftyBar
 import Theorems.Thm_ModularCurve_order_coeffEmb
 import Theorems.Thm_ModularCurve_order_qExpand
-import P2M.Util
 namespace P2MW.S_ModularCurve_ord_cuspInftyBar_coeffEmb_qExpand
 
 open ModularCurve AlgebraicCurve

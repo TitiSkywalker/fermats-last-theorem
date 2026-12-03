@@ -1,8 +1,5 @@
 import Theorems.Thm_FrobeniusDensity_primeSum_toReal_add_log_isBigO
-import Theorems.Thm_FrobeniusDensity_idealSum_ne_top
 import Theorems.Thm_FrobeniusDensity_primeSum_eq_degOneSum_add
-import Definitions.Def_FrobeniusDensity_PrimeSums
-import P2M.Util
 import Mathlib.NumberTheory.RamificationInertia.Basic
 namespace P2MW.S_FrobeniusDensity_degOneSum_add_log_isBigO
 

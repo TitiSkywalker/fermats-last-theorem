@@ -1,7 +1,11 @@
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.ModelTheory.Basic
+import Mathlib.RingTheory.Valuation.LocalSubring
 import Mathlib
 import Definitions.Def_ModularCurve_NodeDescent
 import P2M.Sol.S_ValuationSubring_exists_eq_valuationSubringAtPrime_of_forall_algebraMap_mem
-import P2M.Util
 namespace P2MW.S_ModularCurve_NodeLocalized_coeffSubring_eq_or_isDiscreteValuationRing
 
 set_option autoImplicit false

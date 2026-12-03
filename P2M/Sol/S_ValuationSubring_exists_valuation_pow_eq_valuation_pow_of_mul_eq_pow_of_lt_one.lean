@@ -1,7 +1,8 @@
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
 import Mathlib
 import Definitions.Def_FieldTheory_RatAlgClosureGalois
 import P2M.Sol.S_ValuationSubring_exists_valuation_pow_eq_valuation_zpow_of_isAlgebraic
-import P2M.Util
 
 namespace P2MW.S_ValuationSubring_exists_valuation_pow_eq_valuation_pow_of_mul_eq_pow_of_lt_one
 

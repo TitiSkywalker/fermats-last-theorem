@@ -1,5 +1,6 @@
 import Definitions.Def_NumberField_IdeleProductMeasure
 import P2M.Util
+import Lean
 namespace P2MW.S_NumberField_Idele_lintegral_mul_finprod_eq_lintegral_sPartMeasure_mul_iSup
 
 set_option autoImplicit false

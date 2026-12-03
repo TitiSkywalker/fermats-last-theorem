@@ -1,7 +1,10 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.ModelTheory.Bundled
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_hom_of_mem_chartAlgFin_of_forall_pow_mul_mem
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_exists_iso_of_mem_chartAlgFin_of_forall_exists_mul_mem
 
 set_option autoImplicit false

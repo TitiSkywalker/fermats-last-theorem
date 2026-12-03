@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
-import P2M.Util
 import P2M.Sol.S_ModularCurve_XHDRModelAtP_mem_smoothLocus_of_mem_range_fst_geomGeneric
 
 set_option autoImplicit false

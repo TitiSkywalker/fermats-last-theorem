@@ -1,7 +1,7 @@
+import Mathlib.RingTheory.Etale.StandardEtale
 import Mathlib
 import Definitions.Def_Mathlib_Algebra_IsDirectLimit
 import Theorems.Thm_Algebra_exists_isDirectLimit_of_finitePresentation
-import P2M.Util
 namespace P2MW.S_Algebra_FinitePresentation_of_forall_isDirectLimit_exists_comp_eq
 
 set_option autoImplicit false

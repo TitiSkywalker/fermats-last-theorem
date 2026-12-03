@@ -1,7 +1,6 @@
 import Definitions.Def_CuspForm_HeckeGaloisRepDatum
 import Definitions.Def_HeckeGalois_EichlerShimura
 import Definitions.Def_GaloisRep_LocalConditions
-import P2M.Util
 import P2M.Sol.S_W54_exists_galoisRepAdic_of_eigenPiece_ordinary
 
 open Polynomial

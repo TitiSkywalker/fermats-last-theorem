@@ -1,5 +1,4 @@
 import Mathlib.RingTheory.LaurentSeries
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 import P2M.Util
 import P2M.Sol.S_LaurentSeries_exists_algHom_comp_map_eq_single
 

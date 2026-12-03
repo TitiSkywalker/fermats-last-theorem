@@ -1,5 +1,4 @@
 import Definitions.Def_CuspForm_HeckeAlgebra
-import P2M.Util
 import P2M.Sol.S_CuspForm_isReduced_of_adjoin_range_heckeAlgebra_eq_top
 attribute [-simp] PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU
 

@@ -1,7 +1,13 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.CategoryTheory.Limits.Shapes.ConcreteCategory
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_ModularCurve_LambdaSeries
 import Definitions.Def_ModularCurve_LambdaModularPolynomialData
-import Definitions.Def_ModularCurve_KroneckerTransport
 import P2M.Util
 namespace P2MW.S_ModularCurve_laurentMap_evalAtLambdaInt_kroneckerRemainder_eval_X_pow
 

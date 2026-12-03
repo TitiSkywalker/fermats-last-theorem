@@ -1,9 +1,12 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.RingTheory.Polynomial.IsIntegral
 import Mathlib
 import Definitions.Def_ModularCurve_LambdaSeries
 import Theorems.Thm_ModularCurve_transcendental_lambdaModC
 import Theorems.Thm_ModularCurve_jq_mul_lambdaModC_mul_one_sub_pow_four
 import Theorems.Thm_ModularCurve_modularPolynomialFamily
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_pow_mul_minpoly_lambdaNModC_coeff_mem_adjoin
 attribute [-instance] ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid
 attribute [-simp] ModularCurve.ProjectiveLine.map_mk ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL

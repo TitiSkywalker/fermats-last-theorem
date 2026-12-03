@@ -1,5 +1,10 @@
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.Algebra.Ring.BooleanRing
 import Mathlib
-import Definitions.Def_FreyPackage_LoweringAtUniform
+import Definitions.Def_FLTPrelim_GaloisRep
+import Definitions.Def_RibetLevelLowering_CharacterGroupApparatusV2
+import Definitions.Def_FreyPackage_LevelRaising
+import Definitions.Def_RibetLevelLowering_ExchangeData
 
 set_option autoImplicit false
 

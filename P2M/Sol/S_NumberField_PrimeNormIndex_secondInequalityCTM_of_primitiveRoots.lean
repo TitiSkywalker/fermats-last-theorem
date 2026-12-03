@@ -1,14 +1,24 @@
+import Mathlib.Algebra.CharP.Pi
+import Mathlib.Algebra.Divisibility.Finite
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Analysis.Quaternion
+import Mathlib.NumberTheory.Cyclotomic.CyclotomicCharacter
+import Mathlib.NumberTheory.FunctionField
+import Mathlib.Order.Category.OmegaCompletePartialOrder
+import Mathlib.RingTheory.Etale.Finite
+import Mathlib.RingTheory.Polynomial.UniversalFactorizationRing
+import Mathlib.Topology.MetricSpace.Ultra.Pi
 import Mathlib
 import Definitions.Def_AutomorphicForm_AdelicLsXi
 import Definitions.Def_DedekindDomain_Completion_BaseChange
 import Definitions.Def_HeckeCharacter_FiniteOrder
 import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
 import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
-import Definitions.Def_LanglandsTunnell_ArtinFrobenius
 import Definitions.Def_M4aHerbrand_AdeleBaseChange
 import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_NarrowRayClassGroup
 import Definitions.Def_NumberField_Completion_HenselianLocalRing
 import Definitions.Def_NumberField_IdeleBox
 import Definitions.Def_PrimeNormIndex_AdmissibleExpAt
@@ -27,7 +37,6 @@ import Theorems.Thm_NumberField_AdeleRing_relIndex_ideleBox_unitIdelesOutside
 import Theorems.Thm_NumberField_exists_pow_eq_of_forall_mem_range_powMonoidHom
 import P2M.Sol.S_NumberField_natCard_sUnit_quotient_range_powMonoidHom
 import P2M.Sol.S_NumberField_prod_natCard_units_adicCompletion_quotient_range_powMonoidHom_mul_prod_infinitePlace_eq_pow
-import P2M.Util
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_NumberField_PrimeNormIndex_secondInequalityCTM_of_primitiveRoots

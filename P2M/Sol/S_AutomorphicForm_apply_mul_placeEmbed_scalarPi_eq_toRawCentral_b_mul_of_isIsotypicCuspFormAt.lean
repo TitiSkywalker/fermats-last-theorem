@@ -3,6 +3,7 @@ import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
 import Definitions.Def_NumberField_AdelicLevel
 import Definitions.Def_AdelicDock_LocalEmbedding
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_apply_mul_placeEmbed_scalarPi_eq_toRawCentral_b_mul_of_isIsotypicCuspFormAt
 
 set_option autoImplicit false

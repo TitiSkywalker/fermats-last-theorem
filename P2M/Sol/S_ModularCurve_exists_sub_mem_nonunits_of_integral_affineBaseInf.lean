@@ -1,11 +1,5 @@
 import Definitions.Def_ModularCurve_FibreModel
-import Definitions.Def_ModularCurve_ArithmeticGalois
 import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.FieldTheory.Minpoly.Field
 import P2M.Util
 namespace P2MW.S_ModularCurve_exists_sub_mem_nonunits_of_integral_affineBaseInf
 

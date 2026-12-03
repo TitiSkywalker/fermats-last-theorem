@@ -1,9 +1,7 @@
 import Theorems.Thm_NumberField_AdelicLevel_exists_glFin_globalPoints_mul_mem_finiteLevelOne_rat
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import P2M.Util
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Data.FinEnum
+import Mathlib.ModelTheory.Graph
 namespace P2MW.S_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
 attribute [-simp] AutomorphicForm.unipotentGL2_zero AutomorphicForm.constantTerm_const AutomorphicForm.constantTerm_zero AutomorphicForm.unipotentGL2_coe
 

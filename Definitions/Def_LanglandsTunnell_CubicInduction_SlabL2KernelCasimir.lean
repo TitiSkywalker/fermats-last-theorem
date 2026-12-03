@@ -1,6 +1,6 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Mathlib.Analysis.Calculus.FDeriv.Basic
+import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
+import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmooth3
+import Definitions.Def_AutomorphicForm_SmoothingKernel
 
 set_option autoImplicit false
 

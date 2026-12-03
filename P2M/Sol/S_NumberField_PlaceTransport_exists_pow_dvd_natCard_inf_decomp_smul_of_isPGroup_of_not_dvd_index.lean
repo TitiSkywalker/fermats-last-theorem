@@ -1,9 +1,10 @@
+import Mathlib.GroupTheory.FiniteIndexNormalSubgroup
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_NumberField_PlaceTransport
 import Definitions.Def_NumberField_PlaceDecompositionAction
 import Definitions.Def_NumberField_LevelArithmeticModP
 import Theorems.Thm_NumberField_PlaceTransport_stabilizer_eq_decomp
-import P2M.Util
 namespace P2MW.S_NumberField_PlaceTransport_exists_pow_dvd_natCard_inf_decomp_smul_of_isPGroup_of_not_dvd_index
 
 set_option autoImplicit false

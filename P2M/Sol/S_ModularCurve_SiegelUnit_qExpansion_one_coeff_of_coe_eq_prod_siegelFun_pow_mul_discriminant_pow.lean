@@ -1,8 +1,16 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
+import Mathlib.RepresentationTheory.Invariants
+import Mathlib.Topology.Order.LowerUpperTopology
 import Mathlib
 import Definitions.Def_ModularCurve_SiegelFunction
 import Theorems.Thm_ModularCurve_SiegelUnit_exists_isIntegral_hasSum_prod_siegelFun_pow
 import P2M.Sol.S_UpperHalfPlane_qExpansion_coeff_mul_width
-import P2M.Util
 namespace P2MW.S_ModularCurve_SiegelUnit_qExpansion_one_coeff_of_coe_eq_prod_siegelFun_pow_mul_discriminant_pow
 
 set_option autoImplicit false

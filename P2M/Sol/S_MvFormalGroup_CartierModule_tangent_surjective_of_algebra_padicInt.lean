@@ -1,3 +1,11 @@
+import Mathlib.Algebra.Algebra.Field
+import Mathlib.Algebra.Order.PUnit
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Data.Rat.Star
+import Mathlib.ModelTheory.Graph
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.RepresentationTheory.Invariants
+import Mathlib.RingTheory.FormalGroup.Basic
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_CartierModule
@@ -5,7 +13,6 @@ import Definitions.Def_MvFormalGroup_BigWittLaw
 import Definitions.Def_MvFormalGroup_ArtinHasse
 import Theorems.Thm_MvFormalGroup_ArtinHasse_map_series_eq_map_exp_subst
 import Theorems.Thm_MvFormalGroup_BigWittLaw_exists_hom_subst_curveFam_eq
-import P2M.Util
 namespace P2MW.S_MvFormalGroup_CartierModule_tangent_surjective_of_algebra_padicInt
 attribute [-simp] MvPowerSeries.blockPermEmbed_apply
 

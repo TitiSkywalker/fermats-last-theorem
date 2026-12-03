@@ -1,6 +1,4 @@
 import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
 import P2M.Util
 
 namespace P2MW.S_WeierstrassCurve_exists_variableChange_of_isShortNF_of_sq

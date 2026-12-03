@@ -1,3 +1,12 @@
+import Mathlib.Algebra.Lie.Derivation.Basic
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.Data.Int.Star
+import Mathlib.GroupTheory.Schreier
+import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
+import Mathlib.Order.Category.FinBddDistLat
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
 import Definitions.Def_Gamma0HeckeOperatorHom
 import Definitions.Def_Gamma0CoeffCohomology
@@ -8,7 +17,6 @@ import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
 import Theorems.Thm_HeckeEis_binaryFormAlphaAdj_comp_binaryFormRepSL_heckeConj
 import Theorems.Thm_HeckeEis_coeffHeckeFun_coeffHeckeFun_sub_coeffHeckeFun_mul_mem_coeffCoboundaries
 import Theorems.Thm_HeckeEis_exists_filtration_binaryForm_subquotient_le_sub_one
-import P2M.Util
 namespace P2MW.S_HeckeEis_exists_le_sub_one_isEigensystemH1_binaryFormRepSL_of_isEigensystemH1
 
 set_option autoImplicit false

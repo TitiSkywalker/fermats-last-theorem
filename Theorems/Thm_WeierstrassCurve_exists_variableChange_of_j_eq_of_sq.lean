@@ -1,5 +1,4 @@
 import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
-import Mathlib.Tactic.LinearCombination
 import P2M.Util
 import P2M.Sol.S_WeierstrassCurve_exists_variableChange_of_j_eq_of_sq
 

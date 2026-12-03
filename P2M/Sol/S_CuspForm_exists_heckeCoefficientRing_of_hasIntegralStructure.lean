@@ -6,7 +6,6 @@ import Theorems.Thm_CuspForm_heckeLocal_residue_pi
 import Theorems.Thm_CuspForm_heckeLocal_adjoin_range_pi
 import Theorems.Thm_CuspForm_heckeLocal_exists_point
 import Theorems.Thm_CuspForm_heckeLocal_residue_surjective
-import P2M.Util
 namespace P2MW.S_CuspForm_exists_heckeCoefficientRing_of_hasIntegralStructure
 
 open CuspForm

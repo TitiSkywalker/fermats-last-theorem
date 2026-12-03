@@ -11,7 +11,6 @@ import Theorems.Thm_AlgebraicCurve_indexOfSpecialty_eq_of_genusReached
 import Theorems.Thm_AlgebraicCurve_RiemannGenusReachedAt_eq_of_ge
 import Theorems.Thm_AlgebraicCurve_finite_H1_of_genusReached
 import Theorems.Thm_AlgebraicCurve_cechH1ToH1_bijective
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_cechRiemannRoch_of_genusReached
 
 set_option autoImplicit false

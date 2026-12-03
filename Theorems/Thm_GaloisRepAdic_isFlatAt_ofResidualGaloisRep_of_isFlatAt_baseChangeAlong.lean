@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_GaloisRep_Residual
 import P2M.Util
 import P2M.Sol.S_GaloisRepAdic_isFlatAt_ofResidualGaloisRep_of_isFlatAt_baseChangeAlong
 attribute [-instance] instIsScalarTowerTensorProduct_definitions

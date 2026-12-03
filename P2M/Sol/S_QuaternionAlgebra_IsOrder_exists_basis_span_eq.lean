@@ -1,7 +1,9 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Data.FinEnum
 import Mathlib
 import Definitions.Def_QuaternionAlgebra_Order
 import Theorems.Thm_QuaternionAlgebra_IsOrder_finrank_eq_four
-import P2M.Util
 namespace P2MW.S_QuaternionAlgebra_IsOrder_exists_basis_span_eq
 
 set_option autoImplicit false

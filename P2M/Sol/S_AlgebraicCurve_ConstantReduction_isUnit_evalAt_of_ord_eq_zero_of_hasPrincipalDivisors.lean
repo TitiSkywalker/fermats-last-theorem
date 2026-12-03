@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_FinitePlaceLift
 import Theorems.Thm_AlgebraicCurve_ConstantReduction_isPointwise_of_hasPrincipalDivisors
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_ConstantReduction_isUnit_evalAt_of_ord_eq_zero_of_hasPrincipalDivisors
 
 set_option autoImplicit false

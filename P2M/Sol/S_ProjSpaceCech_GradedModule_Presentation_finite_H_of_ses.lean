@@ -1,8 +1,9 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Order.SuccPred.Tree
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
 import Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule
 import Theorems.Thm_ProjSpaceCech_GradedModule_d_sq
-import P2M.Util
 namespace P2MW.S_ProjSpaceCech_GradedModule_Presentation_finite_H_of_ses
 
 set_option autoImplicit false

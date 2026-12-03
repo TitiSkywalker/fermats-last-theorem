@@ -1,9 +1,7 @@
 import Mathlib.GroupTheory.Subgroup.Centralizer
 import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Algebra.Group.Conj
 import Mathlib.Tactic.Group
 import P2M.Util
-import Mathlib.GroupTheory.Commutator.Basic
 
 namespace P2MW.S_Ihara_ker_inf_commutator_eq_bot_of_dicyclic_closure_pair
 

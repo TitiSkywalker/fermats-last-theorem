@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodLattice
-import P2M.Util
 import P2M.Sol.S_ModularCurve_periodAlong_smul_sub_periodAlong_eq_period
 attribute [-simp] ModularCurve.Period.IsEquivariantPrimitive.periodHom_apply ModularCurve.Period.IsEquivariantPrimitive.period_one
 

@@ -1,7 +1,11 @@
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.FieldTheory.PerfectClosure
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.NumberTheory.Padics.PadicIntegers
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
-import Definitions.Def_GaloisRep_CompletionBridge
 import P2M.Sol.S_HopfAlgebra_exists_quotientFlag_of_galoisStableChain_of_fixedPoints
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_exists_finiteFlat_padicInt_surjective_points_eq_of_galoisStable_addSubgroup
 

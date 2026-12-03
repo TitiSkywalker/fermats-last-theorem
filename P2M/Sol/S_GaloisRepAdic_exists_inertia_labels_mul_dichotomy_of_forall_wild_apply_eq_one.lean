@@ -1,10 +1,13 @@
 import Definitions.Def_GaloisRep_Adic
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.ModelTheory.Bundled
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
 import Mathlib
 import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_FLTPrelim_Ramification
 import Theorems.Thm_GaloisRepAdic_exists_charpoly_inertia_eq_and_pow_sq_sub_one_eq_one_of_forall_mem_inertiaSubgroupIn_wild_apply_eq_one
 import Theorems.Thm_ValuationSubring_tameCharacter_mul_of_mem_inertiaSubgroupIn
-import P2M.Util
 namespace P2MW.S_GaloisRepAdic_exists_inertia_labels_mul_dichotomy_of_forall_wild_apply_eq_one
 
 set_option autoImplicit false

@@ -1,5 +1,6 @@
 import Definitions.Def_CuspForm_HeckeLocal
-import P2M.Util
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
 namespace P2MW.S_CuspForm_heckeLocal_exists_point
 
 set_option autoImplicit false

@@ -1,7 +1,11 @@
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Probability.Kernel.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import Mathlib
 import Definitions.Def_NumberField_PlaceDecompositionAction
 import Theorems.Thm_NumberField_PlaceDecomp_natCard_decomp_eq_ramificationIdx_mul_inertiaDeg
-import P2M.Util
 namespace P2MW.S_NumberField_PlaceDecomp_dvd_natCard_decomp_of_pow_eq_prime
 
 set_option autoImplicit false

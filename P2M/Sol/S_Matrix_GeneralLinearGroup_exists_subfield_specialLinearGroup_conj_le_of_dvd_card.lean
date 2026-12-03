@@ -1,7 +1,9 @@
+import Mathlib.Algebra.Quaternion
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_SL2Elementary
 import Theorems.Thm_Matrix_SpecialLinearGroup_exists_subfield_forall_upperElem_mem_iff_of_finite
-import P2M.Util
 
 namespace P2MW.S_Matrix_GeneralLinearGroup_exists_subfield_specialLinearGroup_conj_le_of_dvd_card
 

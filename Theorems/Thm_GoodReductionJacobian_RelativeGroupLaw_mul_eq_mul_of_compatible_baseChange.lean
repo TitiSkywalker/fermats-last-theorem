@@ -4,7 +4,6 @@ import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
 import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
 import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import P2M.Util
 import P2M.Sol.S_GoodReductionJacobian_RelativeGroupLaw_mul_eq_mul_of_compatible_baseChange
 
 set_option autoImplicit false

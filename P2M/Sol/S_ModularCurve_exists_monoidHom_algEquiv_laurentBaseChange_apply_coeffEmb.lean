@@ -1,7 +1,9 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
-import Definitions.Def_ModularCurve_X1
+import Definitions.Def_ModularCurve_LaurentCoeff
 import Theorems.Thm_ModularCurve_exists_algEquiv_laurentBaseChange_cover
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_monoidHom_algEquiv_laurentBaseChange_apply_coeffEmb
 
 set_option autoImplicit false

@@ -1,6 +1,6 @@
+import Mathlib.AlgebraicGeometry.Group.Affine
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import P2M.Util
 namespace P2MW.S_ModularCurve_JZeroNeronObjectAtP_exists_forall_muPt_comp_eq_comp_of_torusMatrix_of_rigid
 
 set_option autoImplicit false

@@ -1,5 +1,4 @@
 import Definitions.Def_LanglandsTunnell_ArchBessel
-import Mathlib.Analysis.MellinTransform
 import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 import P2M.Util
 import P2M.Sol.S_LanglandsTunnell_RankinSelberg_exists_entire_apply_zero_eq_zero_mul_Gamma_mul_mellin_besselProfile_eq_one

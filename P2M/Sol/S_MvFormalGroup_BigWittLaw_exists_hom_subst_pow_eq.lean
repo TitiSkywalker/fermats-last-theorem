@@ -1,12 +1,10 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.RepresentationTheory.Continuous.TopRep
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
 import Definitions.Def_MvFormalGroup_BigWittLaw
-import Definitions.Def_MvFormalGroup_BigWittFrobenius
-import Definitions.Def_MvFormalGroup_ArtinHasse
 import Theorems.Thm_MvFormalGroup_BigWittLaw_exists_hom_subst_curveFam_eq
-import P2M.Util
 namespace P2MW.S_MvFormalGroup_BigWittLaw_exists_hom_subst_pow_eq
 attribute [-simp] MvPowerSeries.blockPermEmbed_apply
 

@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import P2M.Util
 import P2M.Sol.S_ModularCurve_PlaceSpecialization_mem_valuationSubring_of_isIntegral_of_sp_isAffineGeomPlace
 set_option autoImplicit false
 

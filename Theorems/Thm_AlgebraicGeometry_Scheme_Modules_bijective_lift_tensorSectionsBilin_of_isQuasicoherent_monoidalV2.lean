@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
 import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_bijective_lift_tensorSectionsBilin_of_isQuasicoherent_monoidalV2
 
 set_option autoImplicit false

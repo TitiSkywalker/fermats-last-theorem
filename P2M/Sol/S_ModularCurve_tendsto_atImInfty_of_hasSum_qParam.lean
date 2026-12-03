@@ -1,8 +1,5 @@
 import Mathlib.NumberTheory.ModularForms.QExpansion
 import P2M.Util
-import Mathlib.Analysis.Complex.UpperHalfPlane.Exp
-import Mathlib.Analysis.Complex.UpperHalfPlane.Manifold
-import Mathlib.Analysis.Complex.UpperHalfPlane.FunctionsBoundedAtInfty
 
 namespace P2MW.S_ModularCurve_tendsto_atImInfty_of_hasSum_qParam
 

@@ -1,9 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_ModuliPlace
-import Definitions.Def_ModularCurve_ModuliPointMap
 import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import P2M.Util
 import P2M.Sol.S_ModularCurve_isModuliPlaceOf_map_frobenius_smul
 
 set_option autoImplicit false

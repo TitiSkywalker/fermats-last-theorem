@@ -3,6 +3,7 @@ import Definitions.Def_FormalGroup_NSeries
 import Definitions.Def_WeierstrassCurve_FormalGroupLaw
 import P2M.Util
 import P2M.Sol.S_WeierstrassCurve_exists_formalGroup_toPowerSeries_eq_formalGroupLawFixed_map_and_nthSeries_eq_X_mul_map_mul_map
+import Definitions.Def_FormalGroup_DrinfeldBasis
 attribute [-simp] FormalGroup.DrinfeldLevel.mk.sizeOf_spec FormalGroup.DrinfeldLevel.mk.injEq FormalGroup.LawIso.mk.sizeOf_spec FormalGroup.LawHom.mk.sizeOf_spec FormalGroup.LawHom.mk.injEq FormalGroup.LawIso.mk.injEq
 
 set_option autoImplicit false

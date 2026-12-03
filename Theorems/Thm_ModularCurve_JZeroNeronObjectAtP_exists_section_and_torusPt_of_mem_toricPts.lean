@@ -1,7 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import P2M.Util
 import P2M.Sol.S_ModularCurve_JZeroNeronObjectAtP_exists_section_and_torusPt_of_mem_toricPts
 
 set_option autoImplicit false

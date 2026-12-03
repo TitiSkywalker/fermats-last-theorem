@@ -1,10 +1,5 @@
 import Theorems.Thm_ModularCurve_closure_elemSet_eq_top
-import Definitions.Def_ModularCurve_SL2Elementary
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Tactic.NoncommRing
-import Mathlib.Tactic.Group
-import P2M.Util
+import Mathlib.Algebra.Field.ZMod
 
 namespace P2MW.S_ModularCurve_SerreImage_contains_SL2
 

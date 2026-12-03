@@ -1,7 +1,14 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Analysis.Calculus.Deriv.Abs
+import Mathlib.Analysis.Complex.UnitDisc.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+import Mathlib.Geometry.Manifold.PartitionOfUnity
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.Geometry.Manifold.VectorField.Pullback
+import Mathlib.Order.SuccPred.Tree
 import Mathlib
 import P2M.Sol.S_MeasureTheory_exists_contDiff_integral_mul_log_normSq_add_normSq_eq_add_normSq_mul_log_mul_of_hasCompactSupport
 import P2M.Sol.S_MeasureTheory_contDiff_integral_smul_comp_of_contDiff_of_hasCompactSupport
-import P2M.Util
 
 namespace P2MW.S_MeasureTheory_exists_contDiff_integral_integral_mul_log_normSq_clm_add_normSq_eq_add_normSq_mul_log_mul_of_hasCompactSupport
 

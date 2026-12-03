@@ -1,3 +1,7 @@
+import Mathlib.Algebra.Category.MonCat.FilteredColimits
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.NumberTheory.Padics.HeightOneSpectrum
 import Mathlib
 import Definitions.Def_AutomorphicForm_HeckeEigensystem
 

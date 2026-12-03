@@ -1,3 +1,6 @@
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.Order.Extension.Well
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 import Definitions.Def_CerednikDrinfeld_MumfordVertexType
@@ -6,7 +9,6 @@ import Definitions.Def_QuaternionAlgebra_ReducedNorm
 import Definitions.Def_FLTPrelim_Ramification
 import Theorems.Thm_CerednikDrinfeld_BruhatTits_mem_typePreserving_iff_even_of_det_eq_mul_zpow
 import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_valuationSubring_ratClosure_and_irreducible_natCast_and_finite_quotient_of_liesOverPrime
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_BruhatTits_mem_typePreserving_iff_even_padicValRat_nrd
 attribute [-simp] LT.LatticeTree.IntegralHom.mk.sizeOf_spec LT.LatticeTree.Vertex.baseChange_mk LT.LatticeTree.vecMap_apply LT.LatticeTree.vecMap_refl LT.LatticeTree.IntegralHom.mk.injEq LocalGL2.swapUnit_val
 

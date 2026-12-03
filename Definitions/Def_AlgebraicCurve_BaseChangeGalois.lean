@@ -1,6 +1,4 @@
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Mathlib.Algebra.Ring.Action.End
-import Mathlib.LinearAlgebra.Dimension.Finrank
 
 set_option autoImplicit false
 

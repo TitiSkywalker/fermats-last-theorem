@@ -3,6 +3,7 @@ import Definitions.Def_NumberField_TateGlobalZeta
 import Definitions.Def_DedekindDomain_Completion_BaseChange
 import Definitions.Def_M4aHerbrand_GenuineBeta
 import P2M.Util
+import Lean
 namespace P2MW.S_NumberField_TateGlobal_exists_isIdeleClassChar_continuous_localChar_eq_finprod_localChar_extension_algebraMap
 
 set_option autoImplicit false

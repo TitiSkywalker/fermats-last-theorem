@@ -1,7 +1,10 @@
-import Mathlib.NumberTheory.LegendreSymbol.Basic
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Data.Nat.Totient
-import Mathlib.NumberTheory.Divisors
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.Algebra.CharP.Algebra
+import Mathlib.Algebra.Group.Submonoid.Units
+import Mathlib.FieldTheory.Finiteness
+import Mathlib.FieldTheory.Galois.Notation
+import Mathlib.FieldTheory.Perfect
+import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 import Definitions.Def_ModularCurve_X0
 
 namespace ModularCurve

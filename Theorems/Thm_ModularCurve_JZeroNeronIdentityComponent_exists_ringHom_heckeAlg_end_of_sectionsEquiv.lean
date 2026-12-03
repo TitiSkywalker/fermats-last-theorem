@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_HeckeModule
 import Definitions.Def_ModularCurve_JZeroNeronIdentityComponent
-import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
 import P2M.Util
 import P2M.Sol.S_ModularCurve_JZeroNeronIdentityComponent_exists_ringHom_heckeAlg_end_of_sectionsEquiv
 

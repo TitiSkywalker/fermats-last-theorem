@@ -1,8 +1,17 @@
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_DrinfeldCurve_FunctionField
 import P2M.Sol.S_MvPolynomial_mem_span_map_of_aeval_X_pow_mem_span_map
 import Theorems.Thm_DrinfeldCurve_isDomain_coordRing_of_ne_one
-import P2M.Util
 namespace P2MW.S_DrinfeldCurve_exists_algHom_drinfeldFunctionField_apply_x_eq_pow
 
 set_option autoImplicit false

@@ -1,6 +1,7 @@
 import Definitions.Def_ModularCurve_X0ModL
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.RepresentationTheory.Continuous.TopRep
 import Definitions.Def_ModularCurve_QExpansionDiff
-import P2M.Util
 namespace P2MW.S_ModularCurve_thetaL_jqNModC_ne_zero
 set_option autoImplicit false
 noncomputable section

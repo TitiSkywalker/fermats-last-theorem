@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_SupersingularNodePlaces
 import Definitions.Def_AlgebraicCurve_GluedPic0
-import P2M.Util
 import P2M.Sol.S_ModularCurve_exists_eq_algebraMap_of_hasValue_smul_of_generalPosition
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000

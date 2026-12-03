@@ -1,6 +1,7 @@
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.NumberTheory.NumberField.CMField
 import Definitions.Def_TateCurve_PointSeries
 import Theorems.Thm_TateCurve_hasSum_xfun
-import P2M.Util
 namespace P2MW.S_TateCurve_sOne_eq_tsum_xfun
 p2m_open "TateCurve P2MW.S_TateCurve_sOne_eq_tsum_xfun.TateCurve IsUltrametricDist Filter"
 open scoped NNReal

@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_PlaceWidthChar
 import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import P2M.Util
 namespace P2MW.S_ModularCurve_placeWidthChar_arithFrobC_smul
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000

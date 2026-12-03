@@ -1,5 +1,4 @@
 import Definitions.Def_FLTPrelim_Modularity
-import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
 import P2M.Util
 import P2M.Sol.S_FLT_ModelTransfer_card_eq_of_variableChange_smul_eq
 attribute [-simp] WeierstrassCurve.Affine.vcY_vcYInv WeierstrassCurve.Affine.vcXInv_vcX WeierstrassCurve.Affine.Point.vcFun_zero WeierstrassCurve.Affine.vcX_vcXInv WeierstrassCurve.Affine.vcYInv_vcY WeierstrassCurve.Affine.Point.vcInvFun_zero

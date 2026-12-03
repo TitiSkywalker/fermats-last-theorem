@@ -1,19 +1,20 @@
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.Dynamics.Ergodic.Action.Regular
+import Mathlib.MeasureTheory.Category.MeasCat
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Mathlib.Probability.ProductMeasure
+import Mathlib.Topology.Algebra.ProperAction.Basic
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Definitions.Def_AutomorphicForm_WhittakerCoefficient
 import Definitions.Def_NumberField_AdelicBox
 import Definitions.Def_Mathlib_LinearAlgebra_Countable
 import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
-import Definitions.Def_NumberField_AdelicHaar
 import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
 import P2M.Sol.S_NumberField_AdeleRing_compactSpace_quotient_principalSubgroup
 import Theorems.Thm_NumberField_AdelicFourier_mem_range_algebraMap_of_forall_apply_mul_eq_one
 import P2M.Sol.S_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
-import Mathlib.Topology.ContinuousMap.StoneWeierstrass
-import Mathlib.MeasureTheory.Constructions.Polish.Basic
-import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
-import Mathlib.MeasureTheory.Function.AEEqOfIntegral
-import Mathlib.Topology.Metrizable.Urysohn
-import Mathlib.LinearAlgebra.Countable
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_hasSum_whittakerCoefficient
 
 set_option autoImplicit false

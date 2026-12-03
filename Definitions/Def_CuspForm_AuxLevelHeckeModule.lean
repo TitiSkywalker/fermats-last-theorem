@@ -1,6 +1,7 @@
 import Definitions.Def_CohCarrier_Inst
 import Definitions.Def_CuspForm_HeckeAlgebra
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
 
 set_option autoImplicit false
 

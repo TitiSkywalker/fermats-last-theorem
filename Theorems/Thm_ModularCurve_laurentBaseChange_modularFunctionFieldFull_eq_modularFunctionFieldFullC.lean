@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_X0ModL
-import P2M.Util
 import P2M.Sol.S_ModularCurve_laurentBaseChange_modularFunctionFieldFull_eq_modularFunctionFieldFullC
 
 set_option autoImplicit false

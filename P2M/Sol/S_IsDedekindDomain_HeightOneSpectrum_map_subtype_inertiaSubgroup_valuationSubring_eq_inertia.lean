@@ -1,8 +1,12 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.Valuation.AlgebraInstances
 import Mathlib
 import Definitions.Def_NumberField_PlaceDecompositionAction
 import Definitions.Def_NumberField_PlaceTransport
 import Theorems.Thm_NumberField_PlaceTransport_stabilizer_eq_decomp
-import P2M.Util
 
 namespace P2MW.S_IsDedekindDomain_HeightOneSpectrum_map_subtype_inertiaSubgroup_valuationSubring_eq_inertia
 

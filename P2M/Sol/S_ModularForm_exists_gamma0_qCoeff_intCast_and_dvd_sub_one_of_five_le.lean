@@ -1,4 +1,6 @@
-import Definitions.Def_CuspForm_ModPForms
+import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+import Mathlib.Data.Finite.Card
+import Mathlib.NumberTheory.ModularForms.QExpansion
 import Definitions.Def_FLTPrelim_Modularity
 import Mathlib.NumberTheory.Bernoulli
 import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion

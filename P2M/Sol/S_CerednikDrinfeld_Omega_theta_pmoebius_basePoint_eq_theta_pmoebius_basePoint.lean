@@ -2,8 +2,6 @@ import Definitions.Def_CerednikDrinfeld_DrinfeldUpperHalfPlane
 import Theorems.Thm_CerednikDrinfeld_Omega_crossRatio_mul_crossRatio
 import Theorems.Thm_CerednikDrinfeld_Omega_theta_pmoebius_pmoebius
 import Theorems.Thm_CerednikDrinfeld_Omega_theta_self_eq_one
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Omega_theta_pmoebius_basePoint_eq_theta_pmoebius_basePoint
 
 set_option autoImplicit false

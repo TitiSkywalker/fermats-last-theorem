@@ -1,6 +1,5 @@
 import Definitions.Def_FreyPackage_ModMCarrier_Rescale
 import Definitions.Def_ModularForm_HeckeOperatorForms
-import P2M.Util
 import P2M.Sol.S_CuspForm_heckeTLin_rescaleLin
 
 theorem CuspForm.heckeTLin_rescaleLin {R M d ℓ : ℕ} [NeZero M] (hdRM : d * R ∣ M)

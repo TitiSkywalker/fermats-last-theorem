@@ -1,9 +1,17 @@
 import Definitions.Def_CuspForm_TWLevelHeckeModule
+import Mathlib.Algebra.Azumaya.Defs
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RepresentationTheory.Maschke
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.RegularLocalRing.Polynomial
+import Mathlib.RingTheory.TotallySplit
 import Theorems.Thm_CohCarrier_surjective_jDeg_one_and_jDeg_eq_zero_iff_of_four_le
 import Theorems.Thm_CohCarrier_jDeg_heckeT_comm_flat
 import Theorems.Thm_CohCarrier_jDeg_heckeT_comm_of_dvd
 import Theorems.Thm_CohCarrier_jDeg_diamondRaw_comm
-import P2M.Util
 namespace P2MW.S_CuspForm_TWLevel_exists_linearMap_ML_HQ_HR_surjective_and_ker_eq_span
 
 set_option autoImplicit false

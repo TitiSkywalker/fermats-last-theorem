@@ -1,7 +1,6 @@
 import Mathlib
 import P2M.Sol.S_ValuationSubring_exists_normal_commutator_mem_of_isDiscreteValuationRing
 import P2M.Sol.S_ValuationSubring_isPGroup_of_forall_mem_iff_smul_sub_mem_sq
-import P2M.Util
 
 namespace P2MW.S_ValuationSubring_exists_normal_isPGroup_commutator_le_inertiaSubgroup
 

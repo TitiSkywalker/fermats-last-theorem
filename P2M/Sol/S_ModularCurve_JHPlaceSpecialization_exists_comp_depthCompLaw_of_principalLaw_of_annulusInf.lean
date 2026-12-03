@@ -1,11 +1,11 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.ModelTheory.Order
 import Mathlib
 import Definitions.Def_ModularCurve_JHNeronObjectAtP
 import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_ModularCurve_ComponentGroup
 import Definitions.Def_AlgebraicCurve_SemistableCharts
 import Definitions.Def_ModularCurve_JHNodeDepth
 import Definitions.Def_ModularCurve_JHNodeDepthInf
-import P2M.Util
 namespace P2MW.S_ModularCurve_JHPlaceSpecialization_exists_comp_depthCompLaw_of_principalLaw_of_annulusInf
 
 set_option autoImplicit false

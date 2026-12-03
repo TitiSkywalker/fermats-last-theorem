@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_CuspForm_AtkinLehnerOperator
 import Definitions.Def_ModularForm_HeckeOperatorForms
-import P2M.Util
 import P2M.Sol.S_CuspForm_atkinLehnerLin_heckeULin
 
 theorem CuspForm.atkinLehnerLin_heckeULin {M q : ℕ} [NeZero M] (A : ModularForm.AtkinLehnerDatum M q) (hq : q.Prime)

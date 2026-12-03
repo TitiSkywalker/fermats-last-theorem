@@ -1,3 +1,4 @@
+import Mathlib.RingTheory.HahnSeries.Multiplication
 import Mathlib
 import Definitions.Def_HopfAlgebra_HopfKer
 import Theorems.Thm_HopfAlgebra_map_hopfKer_eq_hopfKer_of_comul_mul_tmul_eq
@@ -7,7 +8,6 @@ import P2M.Sol.S_IsLocalRing_exists_smul_mul_one_sub_eq_of_map_maximalIdeal_eq_t
 import Theorems.Thm_HopfAlgebra_hopfKer_baseChange_toSubmodule_eq_range_baseChange
 import P2M.Sol.S_HopfAlgebra_comul_finitePartIdempotent_mul
 import P2M.Sol.S_HopfAlgebra_counit_finitePartIdempotent
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_map_hopfKer_eq_hopfKer_of_finitePartIdempotent
 attribute [-instance] HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra
 attribute [-simp] HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul

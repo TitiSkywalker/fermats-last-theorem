@@ -1,6 +1,4 @@
 import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_Correspondence
-import P2M.Util
 import P2M.Sol.S_ModularCurve_frobOnPlacesGeomLevel_restrictAlong_degeneracyPair
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000

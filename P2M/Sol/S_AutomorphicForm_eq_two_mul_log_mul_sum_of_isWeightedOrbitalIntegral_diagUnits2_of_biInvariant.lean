@@ -1,6 +1,8 @@
 import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
 import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
 import Theorems.Thm_LocalGL2_iwasawa_decomposition
+import Definitions.Def_LocalLanglands_CartanDecomposition
+import Lean
 import P2M.Sol.S_MeasureTheory_integrable_and_integral_mul_mul_eq_of_integral_subgroup_translate_eq_one_of_continuous
 import P2M.Util
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext

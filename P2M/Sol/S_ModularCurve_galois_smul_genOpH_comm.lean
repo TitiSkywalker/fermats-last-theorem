@@ -1,7 +1,10 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_XHOperators
 import Theorems.Thm_AlgebraicCurve_SemilinearAut_pic0_correspondence_smul
-import P2M.Util
 namespace P2MW.S_ModularCurve_galois_smul_genOpH_comm
 
 set_option autoImplicit false

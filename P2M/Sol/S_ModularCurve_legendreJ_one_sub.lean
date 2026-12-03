@@ -1,3 +1,5 @@
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Order.CompletePartialOrder
 import Mathlib
 import Definitions.Def_ModularCurve_LegendreJ
 import P2M.Util

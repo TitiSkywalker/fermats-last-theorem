@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_CuspForm_LevelLoweringTrace
 import Definitions.Def_ModularForm_HeckeOperatorForms
-import P2M.Util
 import P2M.Sol.S_CuspForm_traceLin_heckeULin
 attribute [-simp] ModularForm.coe_atkinLehnerLin_apply CuspForm.coe_atkinLehnerLin_apply
 

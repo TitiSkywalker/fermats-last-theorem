@@ -1,5 +1,4 @@
 import Definitions.Def_CuspForm_HeckeLocal
-import P2M.Util
 import P2M.Sol.S_CuspForm_heckeLocal_isLocalHom_and_residue_apply_pi
 
 set_option autoImplicit false

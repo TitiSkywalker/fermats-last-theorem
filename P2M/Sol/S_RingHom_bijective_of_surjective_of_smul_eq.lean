@@ -1,6 +1,18 @@
 import Mathlib.LinearAlgebra.FreeModule.Basic
 import Mathlib.RingTheory.Ideal.Maps
-import Mathlib.Algebra.Module.Torsion.Basic
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Rat.Floor
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Order.Filter.Defs
+import Mathlib.Tactic.NormNum.GCD
+import Lean.Meta.Tactic.NormCast
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
+import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+import Mathlib.Algebra.Order.Round
+import Mathlib.Data.Nat.Cast.Field
+import Mathlib.Data.Nat.Factorization.Basic
+import Mathlib.Data.Nat.Factorization.Induction
+import Mathlib.Data.Nat.Periodic
 import P2M.Util
 
 namespace P2MW.S_RingHom_bijective_of_surjective_of_smul_eq

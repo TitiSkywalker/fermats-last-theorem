@@ -1,9 +1,9 @@
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
 import Definitions.Def_AlgebraicGeometry_ModulesGlueOfCocycle
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isInvertible_of_forall_exists_isFrameOn
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_isInvertible_glueOfCocycle
 
 set_option autoImplicit false

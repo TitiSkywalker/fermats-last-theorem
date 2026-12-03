@@ -1,5 +1,4 @@
 import Definitions.Def_CuspForm_HeckeAlgebra
-import P2M.Util
 import P2M.Sol.S_CuspForm_linearIndependent_complex_of_linearIndependent_int_of_periodPackage
 set_option autoImplicit false
 

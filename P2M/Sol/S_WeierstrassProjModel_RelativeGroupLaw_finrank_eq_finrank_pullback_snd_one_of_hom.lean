@@ -1,5 +1,6 @@
 import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
 import Definitions.Def_WeierstrassCurve_ProjModel
+import Mathlib.Order.Category.OmegaCompletePartialOrder
 import P2M.Util
 namespace P2MW.S_WeierstrassProjModel_RelativeGroupLaw_finrank_eq_finrank_pullback_snd_one_of_hom
 

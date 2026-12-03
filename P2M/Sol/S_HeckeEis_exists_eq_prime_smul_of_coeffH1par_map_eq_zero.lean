@@ -1,3 +1,6 @@
+import Mathlib.GroupTheory.Schreier
+import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_HeckeEis_BinaryFormRep
 import Definitions.Def_Gamma0CoeffCohomology
@@ -5,7 +8,6 @@ import P2M.Sol.S_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
 import Theorems.Thm_HeckeEis_binaryFormRepSL_neg_one_apply
 import Theorems.Thm_HeckeEis_coeffH1par_binaryFormRepSL_int_eq_zero_of_smul_eq_zero
 import Theorems.Thm_HeckeEis_mem_range_binaryFormRepSL_T_zpow_sub_one_of_prime_smul_mem
-import P2M.Util
 namespace P2MW.S_HeckeEis_exists_eq_prime_smul_of_coeffH1par_map_eq_zero
 
 set_option autoImplicit false

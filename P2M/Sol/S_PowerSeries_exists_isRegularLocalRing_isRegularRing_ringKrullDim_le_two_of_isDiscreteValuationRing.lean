@@ -1,6 +1,10 @@
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.RingTheory.AdicCompletion.Noetherian
+import Mathlib.RingTheory.Etale.Finite
+import Mathlib.RingTheory.PowerSeries.Ideal
 import Mathlib
 import P2M.Sol.S_IsRegularLocalRing_isRegularRing_of_ringKrullDim_le_two
-import P2M.Util
 
 namespace P2MW.S_PowerSeries_exists_isRegularLocalRing_isRegularRing_ringKrullDim_le_two_of_isDiscreteValuationRing
 

@@ -1,12 +1,8 @@
 import Theorems.Thm_Representation_span_range_eq_top_of_isIrreducible
 import P2M.Sol.S_Representation_span_range_baseChange_eq_top_iff
-import Definitions.Def_GaloisRep_ResidualEquiv
-import Mathlib.RepresentationTheory.Irreducible
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
-import P2M.Util
+import Definitions.Def_GaloisRep_Residual
+import Definitions.Def_EllipticCurve_FrobeniusTrace
+import Definitions.Def_FLTPrelim_Modularity
 namespace P2MW.S_ResidualGaloisRep_isAbsolutelyIrreducible_iff_span_eq_top
 
 open Module LinearMap

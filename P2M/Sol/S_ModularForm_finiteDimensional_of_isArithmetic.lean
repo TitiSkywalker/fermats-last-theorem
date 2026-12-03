@@ -2,7 +2,6 @@ import Mathlib.NumberTheory.ModularForms.QExpansion
 import Mathlib.RingTheory.PowerSeries.Order
 import P2M.Sol.S_Subgroup_IsArithmetic_exists_nat_mem_strictPeriods_conj
 import P2M.Sol.S_ModularForm_eq_zero_of_lt_order_qExpansion_of_isArithmetic
-import P2M.Util
 
 namespace P2MW.S_ModularForm_finiteDimensional_of_isArithmetic
 

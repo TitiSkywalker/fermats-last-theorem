@@ -1,7 +1,6 @@
 import Mathlib
 import Theorems.Thm_IsIntegrallyClosed_isDiscreteValuationRing_localization_of_mem_associatedPrimes
 import P2M.Sol.S_Ideal_height_eq_one_of_isDiscreteValuationRing_localization_atPrime
-import P2M.Util
 
 namespace P2MW.S_IsIntegrallyClosed_height_eq_one_of_mem_associatedPrimes
 

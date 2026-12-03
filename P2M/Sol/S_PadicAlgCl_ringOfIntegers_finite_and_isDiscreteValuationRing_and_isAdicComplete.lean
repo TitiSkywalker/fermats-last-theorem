@@ -1,7 +1,9 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
 import Mathlib
 import Definitions.Def_PadicAlgCl_RingOfIntegers
 import P2M.Sol.S_integralClosure_finite_and_isDiscreteValuationRing_and_isAdicComplete_maximalIdeal
-import P2M.Util
 namespace P2MW.S_PadicAlgCl_ringOfIntegers_finite_and_isDiscreteValuationRing_and_isAdicComplete
 
 set_option autoImplicit false

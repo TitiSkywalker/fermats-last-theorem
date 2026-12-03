@@ -1,7 +1,5 @@
 import Definitions.Def_CerednikDrinfeld_OmegaTubes
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Theorems.Thm_CerednikDrinfeld_Omega_exists_eq_mul_prod_zpow_mul_one_add_of_isUnit
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Omega_v_apply_eq_and_v_apply_eq_mul_zpow_of_isUnit_of_forall_mem_stdEdgeTube
 
 set_option autoImplicit false

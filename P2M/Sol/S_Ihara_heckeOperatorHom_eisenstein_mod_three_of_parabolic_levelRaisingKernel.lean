@@ -3,22 +3,9 @@ import Definitions.Def_Gamma0HeckeOperatorHom
 import Definitions.Def_ModularCurve_PeriodMap
 import Definitions.Def_IharaMennickeCarrier
 import Definitions.Def_IharaGamma0Fin
-import Definitions.Def_Gamma0Away
-import Definitions.Def_Gamma0AwayUnitsChar
-import Definitions.Def_Gamma0UnitsChar
-import Definitions.Def_IharaAmalgam
-import Definitions.Def_IharaAmalgamMap
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 import Mathlib.GroupTheory.Schreier
-import Mathlib.GroupTheory.Index
 import Mathlib.Data.ZMod.Units
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Data.Nat.Factorization.Induction
-import Mathlib.RingTheory.Nilpotent.Basic
 import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Tactic.LinearCombination
 import Theorems.Thm_Ihara_amalgamToGamma0Away_injective
 import Theorems.Thm_Ihara_amalgamToGamma0Away_surjective
 import Theorems.Thm_HeckeEis_postcomp_heckeOperatorHom
@@ -26,7 +13,6 @@ import Theorems.Thm_HeckeEis_heckeOperatorHom_comp_gamma0UnitsChar
 import Theorems.Thm_LevelRaising_parabolicHoms_castAddHom_comp_eq_zero_iff
 import Theorems.Thm_ModularCurve_Period_heckeOperatorHom_preserves_parabolic
 import Theorems.Thm_Ihara_exists_principalCongruenceAway_le_of_finiteIndex
-import P2M.Util
 namespace P2MW.S_Ihara_heckeOperatorHom_eisenstein_mod_three_of_parabolic_levelRaisingKernel
 
 set_option autoImplicit false

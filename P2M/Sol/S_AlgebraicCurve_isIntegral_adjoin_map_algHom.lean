@@ -1,5 +1,4 @@
 import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
-import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 import P2M.Util
 
 namespace P2MW.S_AlgebraicCurve_isIntegral_adjoin_map_algHom

@@ -1,9 +1,6 @@
 import Definitions.Def_ModularCurve_X0
 import Theorems.Thm_ModularCurve_qExpansion_E4_eq_map_eisenstein4
 import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Basic
-import P2M.Util
 namespace P2MW.S_ModularCurve_hasSum_jNum_qParam
 
 set_option autoImplicit false

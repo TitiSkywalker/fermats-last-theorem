@@ -1,6 +1,5 @@
 import Definitions.Def_Gamma0HeckeOperatorHom
 import Theorems.Thm_HeckeEis_coresHom_resHom_apply
-import P2M.Util
 namespace P2MW.S_HeckeEis_heckeOperatorHom_apply_of_conj_invariant
 
 open CongruenceSubgroup Subgroup

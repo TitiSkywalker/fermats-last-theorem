@@ -1,7 +1,6 @@
 import Mathlib.Data.Complex.Basic
 import Mathlib.Data.Set.Countable
-import Mathlib.Order.Bounds.Basic
-import Mathlib.Data.Fintype.Lattice
+import Mathlib.Data.Finset.Lattice.Fold
 import Mathlib.Data.Set.Finite.Lattice
 import P2M.Util
 

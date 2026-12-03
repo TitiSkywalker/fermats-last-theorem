@@ -1,8 +1,8 @@
+import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.StructureSheaf
 import Mathlib
 import Definitions.Def_ModularCurve_X1Diamond
 import Definitions.Def_ModularCurve_XH
 import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_slash_of_mem_Gamma0
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_monoidHom_diamondAut_mem_xHFunctionField_iff
 
 set_option autoImplicit false

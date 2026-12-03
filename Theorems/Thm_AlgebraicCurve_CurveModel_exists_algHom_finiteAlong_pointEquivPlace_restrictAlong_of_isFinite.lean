@@ -1,6 +1,5 @@
 import Definitions.Def_AlgebraicCurve_CurveModel
 import Definitions.Def_AlgebraicCurve_Correspondence
-import Mathlib.AlgebraicGeometry.Morphisms.Finite
 import P2M.Util
 import P2M.Sol.S_AlgebraicCurve_CurveModel_exists_algHom_finiteAlong_pointEquivPlace_restrictAlong_of_isFinite
 

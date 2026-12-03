@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_FrobeniusModL
-import P2M.Util
 import P2M.Sol.S_ModularCurve_frobeniusPullbackModL_eq_zero_of_natCast_smul_eq_zero
 attribute [-simp] AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero
 

@@ -1,8 +1,5 @@
 import Mathlib
 import P2M.Sol.S_ModularForm_eta_neg_one_div_sq
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_CuspForm_exists_degeneracy_Gamma0
-import P2M.Util
 
 namespace P2MW.S_ModularForm_etaProductEleven_fricke
 

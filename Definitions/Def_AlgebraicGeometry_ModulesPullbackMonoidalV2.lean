@@ -3,6 +3,7 @@ import Definitions.Def_PresheafOfModules_InternalHom
 import Definitions.Def_SheafOfModules_MonoidalV2
 import Definitions.Def_PresheafOfModules_PullbackMonoidal
 import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
+import Lean
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

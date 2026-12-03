@@ -1,6 +1,6 @@
+import Mathlib.Computability.TuringMachine.Computable
 import Mathlib
 import P2M.Sol.S_HopfAlgebra_nonempty_algEquiv_pi_or_bialgEquiv_monoidAlgebra_of_finrank_eq_two_of_irreducible
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_nonempty_bialgEquiv_monoidAlgebra_of_finrank_eq_two_of_forall_isIdempotentElem
 

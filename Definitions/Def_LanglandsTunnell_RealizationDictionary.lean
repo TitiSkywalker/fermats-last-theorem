@@ -1,9 +1,8 @@
+import Mathlib.NumberTheory.Padics.HeightOneSpectrum
 import Mathlib
 import Definitions.Def_AutomorphicForm_HeckeEigensystem
-import Definitions.Def_FormalHecke_Eigensystem
 import Definitions.Def_LanglandsTunnell_ExplicitLift
 import Definitions.Def_ModularForm_EisensteinChiNegThree
-import Definitions.Def_CuspForm_IntegralLattice
 
 set_option autoImplicit false
 

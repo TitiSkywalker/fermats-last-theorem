@@ -1,7 +1,6 @@
 import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib.RingTheory.Bialgebra.Convolution
 import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.FiniteType
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.Algebra.Field.ZMod
 import Definitions.Def_AlgebraicGeometry_FppfCohomologyLES

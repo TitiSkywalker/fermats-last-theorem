@@ -1,7 +1,6 @@
 import Definitions.Def_ModularCurve_PeriodMapBundled
 import Definitions.Def_CuspForm_LevelLoweringTrace
 import Definitions.Def_Gamma0HeckeOperatorHom
-import P2M.Util
 import P2M.Sol.S_ModularCurve_periodMap_traceLin
 
 set_option autoImplicit false

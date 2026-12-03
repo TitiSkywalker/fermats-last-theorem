@@ -1,5 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Polarisation_LocIsoOnBase_pullback_of_isPullback
 
 set_option autoImplicit false

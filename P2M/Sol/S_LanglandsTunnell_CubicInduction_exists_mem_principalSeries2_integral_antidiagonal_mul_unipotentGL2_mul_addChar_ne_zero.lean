@@ -3,6 +3,7 @@ import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
 import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
 import Definitions.Def_AutomorphicForm_ConstantTerm
 import P2M.Util
+import Lean
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_mem_principalSeries2_integral_antidiagonal_mul_unipotentGL2_mul_addChar_ne_zero
 

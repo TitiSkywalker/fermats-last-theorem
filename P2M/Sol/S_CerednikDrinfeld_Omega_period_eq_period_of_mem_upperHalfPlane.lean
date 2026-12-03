@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_CerednikDrinfeld_DrinfeldUpperHalfPlane
 import Theorems.Thm_CerednikDrinfeld_Omega_theta_mul_theta_eq_theta
 import Theorems.Thm_CerednikDrinfeld_Omega_theta_pmoebius_basePoint_mul_inv
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Omega_period_eq_period_of_mem_upperHalfPlane
 
 set_option autoImplicit false

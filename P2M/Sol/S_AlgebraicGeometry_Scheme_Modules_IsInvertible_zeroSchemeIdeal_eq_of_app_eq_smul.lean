@@ -1,6 +1,6 @@
+import Mathlib.Tactic.ENatToNat
 import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_zeroSchemeIdeal_eq_of_app_eq_smul
 
 set_option autoImplicit false

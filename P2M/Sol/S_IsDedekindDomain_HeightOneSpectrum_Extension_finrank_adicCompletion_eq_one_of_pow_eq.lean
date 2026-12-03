@@ -1,3 +1,6 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.NumberTheory.RamificationInertia.Galois
 import Mathlib
 import Definitions.Def_DedekindDomain_Completion_BaseChange
 import P2M.Util

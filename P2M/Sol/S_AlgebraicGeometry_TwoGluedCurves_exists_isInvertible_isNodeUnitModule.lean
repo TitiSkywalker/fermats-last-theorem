@@ -1,10 +1,13 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Definitions.Def_AlgebraicGeometry_RelPicardPullback
 import Definitions.Def_AlgebraicGeometry_TwoGluedCurvesNodeUnitModule
 import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_isNodeUnitModule_one_unit
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_TwoGluedCurves_exists_isInvertible_isNodeUnitModule
 
 set_option autoImplicit false

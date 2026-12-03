@@ -1,9 +1,16 @@
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Data.Seq.Defs
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.HopfAlgebra.TensorProduct
 import Mathlib
 import Theorems.Thm_IsLocalRing_existsUnique_algHom_residue_eq_of_flat_of_map_maximalIdeal_eq_of_isSeparable_of_isAdicComplete
 import P2M.Sol.S_IsLocalRing_exists_isLocalRing_etale_free_residueField_algEquiv
 import P2M.Sol.S_AdicCompletion_exists_isLocalRing_and_existsUnique_lift_of_isArtinianRing
 import P2M.Sol.S_IsLocalRing_isAdicComplete_of_module_finite
-import P2M.Util
 
 namespace P2MW.S_AdicCompletion_exists_moduleFinite_etale_adicCompletion_tensorProduct_of_flat_of_map_maximalIdeal_eq
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal

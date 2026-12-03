@@ -5,7 +5,6 @@ import Definitions.Def_GroupCohomology_TateShiftMaps
 import Theorems.Thm_Rep_exact_tateH0Map_tateDelta0
 import Theorems.Thm_Rep_exact_tateHneg1Map_tateDeltaNeg1
 import Theorems.Thm_Rep_exact_map_tateDeltaNeg2
-import P2M.Util
 namespace P2MW.S_Rep_exact_tateMap_tateDelta
 
 set_option autoImplicit false

@@ -1,9 +1,7 @@
 import Mathlib.GroupTheory.Transfer
-import Mathlib.GroupTheory.Index
 import Definitions.Def_CohCarrier_Level
 import Definitions.Def_CohCarrier_Inst
 import Theorems.Thm_CohCarrier_coresAdd_comp_subtype
-import P2M.Util
 namespace P2MW.S_CohCarrier_injective_iDeg_one_and_range_eq_of_isUnit_index
 
 set_option autoImplicit false

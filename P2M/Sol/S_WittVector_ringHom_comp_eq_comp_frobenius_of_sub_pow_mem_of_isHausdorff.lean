@@ -1,6 +1,7 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
 import Mathlib
 import P2M.Sol.S_WittVector_existsUnique_ringHom_comp_eq_of_surjective_of_mul_eq_zero_of_isNilpotent
-import P2M.Util
 
 namespace P2MW.S_WittVector_ringHom_comp_eq_comp_frobenius_of_sub_pow_mem_of_isHausdorff
 

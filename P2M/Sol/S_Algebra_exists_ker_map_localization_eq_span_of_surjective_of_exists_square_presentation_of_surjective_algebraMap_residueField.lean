@@ -1,7 +1,10 @@
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Order.Category.FinBddDistLat
+import Mathlib.RingTheory.PicardGroup
 import Mathlib
 import P2M.Sol.S_Algebra_exists_ker_eq_span_of_surjective_truncated_of_ker_eq_span
 import P2M.Sol.S_Ideal_map_algebraMap_localizationAtPrime_eq_span_of_le_span_sup_mul
-import P2M.Util
 
 namespace P2MW.S_Algebra_exists_ker_map_localization_eq_span_of_surjective_of_exists_square_presentation_of_surjective_algebraMap_residueField
 

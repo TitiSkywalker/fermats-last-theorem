@@ -1,3 +1,6 @@
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import Definitions.Def_HopfAlgebra_CharacterClosure
 import P2M.Util

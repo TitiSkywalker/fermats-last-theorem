@@ -1,8 +1,24 @@
+import Mathlib.Algebra.DirectSum.Internal
+import Mathlib.Algebra.Homology.HomotopyCategory.Plus
+import Mathlib.Algebra.Ring.BooleanRing
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.Category.Semilat
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Bialgebra.Equiv
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_CategoryTheory_OverTotalPresheaf
 import Definitions.Def_AlgebraicGeometry_LocalRepresentabilityULift
 import Definitions.Def_AlgebraicGeometry_AffineLimit
 import P2M.Util
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.SimpUtil
 namespace P2MW.S_AlgebraicGeometry_AffineLimit_presheafULift_isOpenImmersion_and_isLocallySurjective_of_locallyOfFiniteType
 
 set_option autoImplicit false

@@ -1,3 +1,5 @@
+import Mathlib.NumberTheory.NumberField.AdeleRing
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_IsDedekindDomain_FiniteUnitIdeles
 

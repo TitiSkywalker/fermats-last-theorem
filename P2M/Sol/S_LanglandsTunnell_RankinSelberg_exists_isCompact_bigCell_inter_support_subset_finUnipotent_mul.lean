@@ -7,6 +7,7 @@ import Definitions.Def_HaarQuotient
 import Definitions.Def_AutomorphicForm_ConstantTerm
 
 import Theorems.Thm_AutomorphicForm_isCompact_levelOne_inf_finiteAdelicGL2Subgroup
+import Lean
 import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
 import Definitions.Def_AutomorphicForm_UnipotentQuotient
 import Mathlib

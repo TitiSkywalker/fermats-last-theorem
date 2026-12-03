@@ -1,6 +1,4 @@
 import Definitions.Def_IharaLemma_IdempotentSplitting
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-import Mathlib.RingTheory.Ideal.Maps
 import P2M.Util
 import P2M.Sol.S_IharaLemma_mem_cornerSubmodule_of_forall_exists_pow_sub_algebraMap_smul_mem
 

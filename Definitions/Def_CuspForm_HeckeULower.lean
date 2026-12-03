@@ -1,5 +1,10 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Probability.Kernel.Defs
 import Mathlib
-import Definitions.Def_ModularForm_HeckeOperatorForms
+import Theorems.Thm_CuspFormClass_isZeroAt_heckeU
+import Theorems.Thm_ModularForm_mdifferentiable_heckeU
+import P2M.Sol.S_CuspFormClass_isZeroAt_heckeU
+import P2M.Sol.S_ModularForm_mdifferentiable_heckeU
 import Theorems.Thm_ModularForm_heckeU_slash_eq_self_of_mem_Gamma0_div
 
 set_option autoImplicit false

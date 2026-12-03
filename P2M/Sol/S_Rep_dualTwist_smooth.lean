@@ -1,7 +1,10 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Order.Category.Semilat
+import Mathlib.RepresentationTheory.Coinduced
 import Mathlib
 import Definitions.Def_GroupCohomology_Selmer
 import P2M.Sol.S_Representation_exists_isGalois_level_forall_apply_eq_self
-import P2M.Util
 namespace P2MW.S_Rep_dualTwist_smooth
 
 set_option autoImplicit false

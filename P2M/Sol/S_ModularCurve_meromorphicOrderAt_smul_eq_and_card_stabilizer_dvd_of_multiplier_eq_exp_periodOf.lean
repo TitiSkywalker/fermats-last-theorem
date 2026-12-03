@@ -1,8 +1,18 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.StructureSheaf
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.Quaternion
+import Mathlib.Data.Seq.Defs
+import Mathlib.NumberTheory.ModularForms.ProperlyDiscontinuous
+import Mathlib.Topology.Category.LightProfinite.Basic
+import Mathlib.Topology.Order.WithTop
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodOf
 import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitiveOf
 import Theorems.Thm_ModularCurve_periodOf_apply_eq_sub_of_hasEquivariantPrimitiveOf
-import P2M.Util
 namespace P2MW.S_ModularCurve_meromorphicOrderAt_smul_eq_and_card_stabilizer_dvd_of_multiplier_eq_exp_periodOf
 
 set_option autoImplicit false

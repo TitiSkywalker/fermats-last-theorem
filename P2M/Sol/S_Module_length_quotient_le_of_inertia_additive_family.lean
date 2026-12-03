@@ -1,27 +1,15 @@
 import Mathlib.Data.Matrix.Basic
-import Mathlib.Data.Fin.VecNotation
 import Mathlib.LinearAlgebra.Matrix.Adjugate
 import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.LinearAlgebra.FreeModule.PID
 import Mathlib.LinearAlgebra.FreeModule.Finite.Quotient
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.RingTheory.OrderOfVanishing.Basic
-import Mathlib.RingTheory.Length
-import Mathlib.RingTheory.FiniteLength
-import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.RingTheory.DiscreteValuationRing.Basic
 import Mathlib.RingTheory.KrullDimension.PID
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Ring
-import Mathlib.Algebra.Group.Subgroup.Basic
-import Mathlib.LinearAlgebra.Isomorphisms
-import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.Tactic.Group
 import P2M.Util
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.Data.Fintype.Order
 
 namespace P2MW.S_Module_length_quotient_le_of_inertia_additive_family
 

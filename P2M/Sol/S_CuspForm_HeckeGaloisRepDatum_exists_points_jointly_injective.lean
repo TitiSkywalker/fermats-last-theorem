@@ -1,25 +1,22 @@
 import Mathlib.RingTheory.DedekindDomain.IntegralClosure
 import Mathlib.RingTheory.DiscreteValuationRing.TFAE
 import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
-import Mathlib.RingTheory.Ideal.MinimalPrime.Localization
-import Mathlib.RingTheory.Algebraic.Integral
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
-import Mathlib.RingTheory.Finiteness.Cardinality
-import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.RingTheory.LocalRing.Module
-import Mathlib.RingTheory.LocalRing.RingHom.Basic
-import Mathlib.Algebra.CharP.Algebra
 import Mathlib.LinearAlgebra.Semisimple
-import Mathlib.FieldTheory.Perfect
-import Mathlib.RingTheory.Polynomial.GaussLemma
-import Mathlib.LinearAlgebra.FreeModule.PID
 import Definitions.Def_CuspForm_HeckeGaloisRepDatum
+import Mathlib.Algebra.Algebra.Subalgebra.Unitization
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.FieldTheory.PerfectClosure
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.HopfAlgebra.Quotient
+import Mathlib.Topology.Algebra.Localization
 import P2M.Sol.S_IsLocalRing_isAdicComplete_of_module_finite
 import P2M.Sol.S_IsLocalRing_of_isDomain_of_moduleFinite_of_isAdicComplete
 import Theorems.Thm_CuspForm_isReduced_heckeAlgebra_of_primeFactors_subset
 import Theorems.Thm_CuspForm_moduleFinite_heckeAlgebra_two
-import P2M.Util
 namespace P2MW.S_CuspForm_HeckeGaloisRepDatum_exists_points_jointly_injective
 attribute [-simp] PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU
 

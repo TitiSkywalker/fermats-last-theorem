@@ -1,6 +1,5 @@
 import Definitions.Def_NumberField_AdelicHeight
 import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_AdelicLsXi
 import P2M.Util
 import P2M.Sol.S_NumberField_AdelicHeight_adelicHeight_unipotentGL2_mul_and_centralScalar_mul
 

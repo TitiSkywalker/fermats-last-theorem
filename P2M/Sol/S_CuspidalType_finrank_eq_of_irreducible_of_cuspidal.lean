@@ -1,12 +1,9 @@
 import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.RepresentationTheory.Irreducible
 import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
-import Mathlib.LinearAlgebra.Trace
 import Mathlib.RepresentationTheory.Character
-import Mathlib.RepresentationTheory.Invariants
 import P2M.Util
 namespace P2MW.S_CuspidalType_finrank_eq_of_irreducible_of_cuspidal
 

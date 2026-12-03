@@ -1,10 +1,7 @@
 import Definitions.Def_Gamma0HeckeOperatorHom
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.IntervalCases
 import Mathlib.Data.Nat.Prime.Int
 import P2M.Util
+import Mathlib.Data.Fintype.Order
 namespace P2MW.S_ModularCurve_index_heckeUpper
 
 set_option autoImplicit false

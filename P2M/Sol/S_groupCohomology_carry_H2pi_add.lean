@@ -1,3 +1,4 @@
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LongExactSequence
 import Mathlib
 import Definitions.Def_GroupCohomology_CyclicCarry
 import P2M.Util

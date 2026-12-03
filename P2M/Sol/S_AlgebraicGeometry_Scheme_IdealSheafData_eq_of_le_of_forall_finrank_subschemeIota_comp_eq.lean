@@ -1,7 +1,5 @@
 import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
 import P2M.Sol.S_AlgebraicGeometry_isIso_of_isClosedImmersion_of_finrank_comp_eq
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_eq_of_le_of_forall_finrank_subschemeIota_comp_eq
 

@@ -1,6 +1,5 @@
 import Definitions.Def_ModularForm_HeckeOperator
 import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Defs
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 import P2M.Util
 import P2M.Sol.S_ModularCurve_eisensteinTwoSlash_slash_eq_self
 

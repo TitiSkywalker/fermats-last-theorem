@@ -1,12 +1,8 @@
 import P2M.Sol.S_HopfAlgebra_algebra_etale_of_module_finite_of_charZero
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
 import P2M.Sol.S_Algebra_Etale_natCard_algHom_eq_finrank_of_isAlgClosed
 import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FiniteFlat_ClosureHopf
-import Mathlib.RingTheory.TensorProduct.Finite
-import Mathlib.RingTheory.HopfAlgebra.TensorProduct
-import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
-import P2M.Util
+import Definitions.Def_FiniteFlat_SchematicClosure
 namespace P2MW.S_GaloisRep_natCard_withConv_algHom_eq_finrank_of_finiteFlatHopf
 
 open GaloisRep TensorProduct

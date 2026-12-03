@@ -1,6 +1,6 @@
+import Mathlib.NumberTheory.Harmonic.Bounds
 import Mathlib
 import P2M.Sol.S_Complex_hasSum_one_div_add_one_sub_one_div_add_eq_digamma_add_eulerMascheroniConstant
-import P2M.Util
 namespace P2MW.S_Complex_exists_forall_norm_digamma_le_mul_log_of_le_re
 
 set_option autoImplicit false

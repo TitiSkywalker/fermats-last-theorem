@@ -1,9 +1,15 @@
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.GroupTheory.MonoidLocalization.Order
+import Mathlib.Order.Category.FinBddDistLat
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib
 import P2M.Sol.S_HopfAlgebra_bijective_translate_and_map_mem_and_exists_comp_translate_eq
 import P2M.Sol.S_PrimeSpectrum_eq_univ_of_isOpen_of_nonempty_of_forall_isMaximal
 import P2M.Sol.S_HopfAlgebra_faithfullyFlat_of_flat_of_injective_of_isAlgClosed
 import P2M.Sol.S_Module_Flat_isOpen_setOf_flat_localization_atPrime
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_faithfullyFlat_subalgebra_of_isReduced_of_fg_of_isAlgClosed
 

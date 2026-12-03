@@ -1,3 +1,6 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Algebra.Quaternion
 import Mathlib
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularForm_HeckeOperator
@@ -7,7 +10,6 @@ import Theorems.Thm_ModularForm_mdifferentiable_heckeU
 import Theorems.Thm_ModularFormClass_isBoundedAt_heckeU
 import Theorems.Thm_ModularFormClass_qExpansion_heckeU_eq_heckeU
 import Theorems.Thm_ModularCurve_map_intCast_pow_char_eq_qExpand
-import P2M.Util
 namespace P2MW.S_ModularCurve_qExpFunctionFieldC_gamma0_eq_qExpFunctionFieldC_gamma0_div_of_sq_dvd
 
 set_option autoImplicit false

@@ -1,7 +1,10 @@
+import Mathlib.Algebra.Category.BoolRing
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
+import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
+import Mathlib.CategoryTheory.Sites.Descent.DescentDataPrime
+import Mathlib.Topology.Category.TopCat.GrothendieckTopology
 import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
 import P2M.Sol.S_AlgebraicGeometry_isAffine_of_isClosedImmersion_of_surjective
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_exists_isAffineOpen_isPullback_restrict_of_isPullback_of_isNilpotent
 

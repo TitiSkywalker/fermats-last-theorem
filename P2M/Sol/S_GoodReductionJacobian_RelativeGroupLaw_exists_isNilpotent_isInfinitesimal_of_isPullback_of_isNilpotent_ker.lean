@@ -1,5 +1,14 @@
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
+import Definitions.Def_CerednikDrinfeld_QMModuli
+import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
+import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+import Definitions.Def_JacJ1Iface
+import Definitions.Def_MvFormalGroup_NegV2
 import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_isNilpotent_isInfinitesimal_of_isPullback_of_isNilpotent_ker
 

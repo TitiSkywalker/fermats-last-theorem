@@ -1,7 +1,9 @@
 import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_AlgebraicCurve_Differentials
+import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+import Mathlib.RingTheory.Kaehler.Basic
 import P2M.Util
 import P2M.Sol.S_ModularCurve_D_jqModC_ne_zero
+import Definitions.Def_ModularCurve_X0ModL
 attribute [-simp] ModularCurve.qExpandAlgHomC_apply ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff ModularCurve.coeffMap_id ModularCurve.coeffMap_single
 
 theorem ModularCurve.D_jqModC_ne_zero (K : Type*) [Field K] (N : ℕ) [NeZero N] :

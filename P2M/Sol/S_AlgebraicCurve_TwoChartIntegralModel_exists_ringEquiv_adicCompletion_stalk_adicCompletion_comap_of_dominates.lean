@@ -1,6 +1,19 @@
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 import P2M.Sol.S_IsLocalization_AtPrime_exists_ringEquiv_adicCompletion_maximalIdeal
-import P2M.Util
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.CategoryTheory.Abelian.Basic
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.CategoryTheory.Preadditive.CommGrp_
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.GroupTheory.Nilpotent
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RingTheory.Bialgebra.Equiv
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_exists_ringEquiv_adicCompletion_stalk_adicCompletion_comap_of_dominates
 
 set_option autoImplicit false

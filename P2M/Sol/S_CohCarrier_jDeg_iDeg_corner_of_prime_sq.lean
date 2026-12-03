@@ -9,7 +9,6 @@ import Theorems.Thm_CohCarrier_index_GammaHUpper_of_prime
 import P2M.Sol.S_CohCarrier_transfer_transitive
 import Theorems.Thm_CohCarrier_heckeSym_top_of_coprime
 import Theorems.Thm_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeTlower_of_coprime
-import P2M.Util
 namespace P2MW.S_CohCarrier_jDeg_iDeg_corner_of_prime_sq
 
 set_option autoImplicit false

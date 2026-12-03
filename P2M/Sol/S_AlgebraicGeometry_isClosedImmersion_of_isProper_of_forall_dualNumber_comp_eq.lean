@@ -1,7 +1,7 @@
+import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_formallyUnramified_of_forall_dualNumber_comp_eq
 import P2M.Sol.S_AlgebraicGeometry_mono_of_formallyUnramified_of_forall_comp_eq
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_isClosedImmersion_of_isProper_of_forall_dualNumber_comp_eq
 

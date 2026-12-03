@@ -1,7 +1,6 @@
 import Definitions.Def_ModularCurve_JqCoeff
 import Definitions.Def_ModularCurve_PhiGen
 import Theorems.Thm_ModularCurve_isIntegral_jqNModC_mul
-import P2M.Util
 namespace P2MW.S_ModularCurve_isIntegral_jqNModC_all_of_modularPolynomialFamily
 
 noncomputable section

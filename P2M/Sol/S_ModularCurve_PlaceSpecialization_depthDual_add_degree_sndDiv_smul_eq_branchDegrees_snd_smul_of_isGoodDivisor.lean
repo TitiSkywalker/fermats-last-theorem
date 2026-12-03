@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_NodeDepth
 import Definitions.Def_ModularCurve_LevelOneGlueData
-import P2M.Util
 namespace P2MW.S_ModularCurve_PlaceSpecialization_depthDual_add_degree_sndDiv_smul_eq_branchDegrees_snd_smul_of_isGoodDivisor
 
 set_option autoImplicit false

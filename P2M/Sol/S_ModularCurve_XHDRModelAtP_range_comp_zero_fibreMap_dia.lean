@@ -1,6 +1,6 @@
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
-import P2M.Util
 namespace P2MW.S_ModularCurve_XHDRModelAtP_range_comp_zero_fibreMap_dia
 
 set_option autoImplicit false

@@ -1,3 +1,9 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Order.Grade
+import Mathlib.Topology.Category.TopCat.Monoidal
+import Mathlib.Topology.Order.ScottTopology
 import Mathlib
 import Definitions.Def_M4aHerbrand_ArchSemilocal
 import P2M.Util

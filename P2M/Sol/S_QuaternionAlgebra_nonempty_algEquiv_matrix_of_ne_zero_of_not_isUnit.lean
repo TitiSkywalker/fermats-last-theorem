@@ -1,6 +1,13 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.FinEnum
+import Mathlib.ModelTheory.Basic
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.PiTensorProduct
 import Mathlib
 import P2M.Sol.S_QuaternionAlgebra_nonempty_algEquiv_matrix_of_eq_mul_self_sub
-import P2M.Util
 namespace P2MW.S_QuaternionAlgebra_nonempty_algEquiv_matrix_of_ne_zero_of_not_isUnit
 
 set_option autoImplicit false

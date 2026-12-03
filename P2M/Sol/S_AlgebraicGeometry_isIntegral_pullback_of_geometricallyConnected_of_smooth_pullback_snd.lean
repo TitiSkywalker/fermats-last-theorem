@@ -1,7 +1,10 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
+import Mathlib.AlgebraicGeometry.Geometrically.Integral
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_isIntegral_of_smooth_of_preconnectedSpace
 import P2M.Sol.S_AlgebraicGeometry_pullback_snd_specMap_comp_of_isStableUnderBaseChange
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_isIntegral_pullback_of_geometricallyConnected_of_smooth_pullback_snd
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply

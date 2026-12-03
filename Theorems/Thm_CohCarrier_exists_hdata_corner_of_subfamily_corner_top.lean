@@ -1,8 +1,6 @@
 import Definitions.Def_CuspForm_HeckeLocal
 import Definitions.Def_CohCarrier_Inst
 import Definitions.Def_IharaLemma_IdempotentSplitting
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import P2M.Util
 import P2M.Sol.S_CohCarrier_exists_hdata_corner_of_subfamily_corner_top
 
 set_option autoImplicit false

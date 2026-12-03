@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_DRModelPackageLevel
-import P2M.Util
 import P2M.Sol.S_ModularCurve_DRLevel_exists_retraction_chart_comp_zero_eq
 
 set_option autoImplicit false

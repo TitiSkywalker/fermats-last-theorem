@@ -1,8 +1,10 @@
 import Definitions.Def_ModularCurve_ComponentGroup
-import Mathlib.LinearAlgebra.Dual.Defs
-import Mathlib.Data.Matrix.Basic
+import Mathlib.Algebra.Module.BigOperators
+import Mathlib.LinearAlgebra.Basis.Defs
+import Mathlib.LinearAlgebra.Matrix.Defs
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.Order.Filter.Defs
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
 
 set_option autoImplicit false
 

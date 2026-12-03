@@ -1,8 +1,10 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Data.Nat.Cast.SetInterval
+import Mathlib.ModelTheory.Graph
 import Definitions.Def_ModularForm_KatzLevelOne
 import Theorems.Thm_ModularCurve_map_coeffMap_tateLaurent
 import Theorems.Thm_KatzModularForm_exists_toFun_eq_mul_b2_of_weight_two_zmod_two
 import Theorems.Thm_KatzModularForm_constantCoeff_ne_one_of_weight_two_zmod_eight
-import P2M.Util
 namespace P2MW.S_KatzModularForm_exists_toFun_eq_mul_b2_of_weight_two_zmod_two_pow
 
 set_option autoImplicit false

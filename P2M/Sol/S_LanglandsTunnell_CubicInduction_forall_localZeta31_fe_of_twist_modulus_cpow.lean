@@ -21,6 +21,7 @@ import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
 
 import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_forall_localZeta31_fe_of_twist_modulus_cpow
 
 set_option autoImplicit false

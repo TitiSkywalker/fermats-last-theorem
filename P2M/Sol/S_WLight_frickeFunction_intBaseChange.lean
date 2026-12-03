@@ -2,19 +2,14 @@ import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
 import Mathlib.NumberTheory.ModularForms.QExpansion
 import Mathlib.NumberTheory.ModularForms.Discriminant
 import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
-import Mathlib.Geometry.Manifold.Notation
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.RingTheory.Adjoin.Polynomial.Basic
-import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.Algebra.Polynomial.Lifts
 import P2M.Sol.S_WLight_frickeFunction_modularity_package
 import P2M.Sol.S_WLight_frickeFunction_orbit_package
 import Theorems.Thm_WLight_exists_mdifferentiable_div_of_monicRel
 import P2M.Sol.S_IsIntegral_mem_span_of_adjoin_simple_constants
 import P2M.Sol.S_IsIntegral_mem_span_of_adjoin_simple_constants_transcendental
-import P2M.Util
-import Mathlib.RingTheory.Adjoin.Basic
+import Mathlib.Topology.Algebra.ValuativeRel.ValuativeTopology
+import Mathlib.Topology.Algebra.Valued.ValuedField
+import Mathlib.Analysis.Normed.Algebra.Spectrum
 
 namespace P2MW.S_WLight_frickeFunction_intBaseChange
 

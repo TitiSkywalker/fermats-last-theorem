@@ -3,6 +3,7 @@ import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
 import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
 import Definitions.Def_AdelicDock_LocalEmbedding
 import P2M.Util
+import Lean
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_isOpen_forall_mul_eq_of_mem_principalSeries2
 

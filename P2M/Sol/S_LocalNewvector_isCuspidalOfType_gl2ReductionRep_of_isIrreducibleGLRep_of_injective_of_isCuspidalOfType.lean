@@ -1,9 +1,26 @@
+import Mathlib.Algebra.BrauerGroup.Defs
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Homology.HomotopyCategory.HomComplex
+import Mathlib.Algebra.Lie.Derivation.Basic
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Data.Int.Star
+import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
+import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.PiTensorProduct
 import Mathlib
 import Definitions.Def_CuspidalType_IsCuspidalOfType
 import Definitions.Def_LocalNewvector_ConductorDatum
 import Definitions.Def_LocalNewvector_ReductionFunctor
 import Theorems.Thm_CuspidalType_IsCuspidalOfType_of_linearEquiv
-import P2M.Util
 namespace P2MW.S_LocalNewvector_isCuspidalOfType_gl2ReductionRep_of_isIrreducibleGLRep_of_injective_of_isCuspidalOfType
 
 set_option autoImplicit false

@@ -1,3 +1,18 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.GroupWithZero.Action.ConjAct
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.Quaternion
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
+import Mathlib.LinearAlgebra.Lagrange
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
+import Mathlib.Probability.Kernel.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_X0
 import Definitions.Def_ModularCurve_LaurentCoeff
@@ -5,8 +20,6 @@ import Definitions.Def_ModularCurve_QExpansionDiff
 import Definitions.Def_ModularCurve_JqCoeff
 import P2M.Sol.S_ModularForm_exists_qExpansion_eq_aeval_mul_pow_levelOne
 import Theorems.Thm_omegaRow_T2
-import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
-import P2M.Util
 namespace P2MW.S_ModularCurve_isIntegral_adjoin_coeffEmb_jq_inv_of_mul_thetaL_eq_qExpansion
 
 noncomputable section

@@ -1,11 +1,8 @@
 import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
 import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Definitions.Def_CerednikDrinfeld_MumfordVertexType
 import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
 import Definitions.Def_AlgebraicCurve_TotallyDegenerateCovering
-import Definitions.Def_AlgebraicCurve_Repartitions
 import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_CerednikDrinfeld_Ribbon
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_Omega_exists_forall_exists_smul_mem_affinoid_of_relIndex_ne_zero
 attribute [-simp] LT.LatticeTree.IntegralHom.mk.sizeOf_spec LT.LatticeTree.Vertex.baseChange_mk LT.LatticeTree.vecMap_apply LT.LatticeTree.vecMap_refl LT.LatticeTree.IntegralHom.mk.injEq

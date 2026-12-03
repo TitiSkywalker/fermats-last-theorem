@@ -1,6 +1,12 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import Theorems.Thm_PadicInt_dvd_of_one_add_prime_pow_eq_pow
-import P2M.Util
 namespace P2MW.S_Padic_dvd_of_prime_zpow_mul_one_add_prime_zpow_eq_pow
 
 open Polynomial

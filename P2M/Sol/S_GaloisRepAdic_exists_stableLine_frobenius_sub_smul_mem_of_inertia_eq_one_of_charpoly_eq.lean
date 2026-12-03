@@ -1,8 +1,17 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.ModelTheory.Graph
+import Mathlib.ModelTheory.Order
+import Mathlib.NumberTheory.Padics.Complex
 import Mathlib
 import Definitions.Def_GaloisRep_Adic
 import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime
 import Theorems.Thm_ModularCurve_exists_frobeniusAt_pow_mul_inertia_fixing_of_mem_decompositionSubgroup
-import P2M.Util
 namespace P2MW.S_GaloisRepAdic_exists_stableLine_frobenius_sub_smul_mem_of_inertia_eq_one_of_charpoly_eq
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 

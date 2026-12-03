@@ -1,4 +1,9 @@
 import Definitions.Def_AutomorphicForm_AdelicLsXi
+import Mathlib.Algebra.Category.Grp.FilteredColimits
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.Order.CompletePartialOrder
 import Definitions.Def_AutomorphicForm_ConstantTerm
 
 noncomputable section

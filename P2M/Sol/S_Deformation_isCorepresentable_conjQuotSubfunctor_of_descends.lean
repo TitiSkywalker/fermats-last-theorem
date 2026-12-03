@@ -5,7 +5,6 @@ import Definitions.Def_Mathlib_CategoryTheory_Corepresentable
 import Theorems.Thm_Deformation_exists_weaklyInitial_elements_conjQuotSubfunctor
 import Theorems.Thm_Deformation_exists_cond_lift_traceAlgebra
 import Theorems.Thm_Deformation_hom_ext_of_mk_mapRepn_eq
-import P2M.Util
 namespace P2MW.S_Deformation_isCorepresentable_conjQuotSubfunctor_of_descends
 
 p2m_open "CategoryTheory CategoryTheory.Limits"

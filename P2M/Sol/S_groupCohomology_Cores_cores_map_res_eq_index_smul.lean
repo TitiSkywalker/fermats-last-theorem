@@ -1,3 +1,6 @@
+import Mathlib.CategoryTheory.Functor.Functorial
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
 import Mathlib
 import Definitions.Def_GroupCohomology_Corestriction2
 import P2M.Util

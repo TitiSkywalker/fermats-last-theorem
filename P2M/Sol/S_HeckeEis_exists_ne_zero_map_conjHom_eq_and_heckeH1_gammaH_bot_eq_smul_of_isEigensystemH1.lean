@@ -1,3 +1,15 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.StructureSheaf
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.Data.Seq.Defs
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.RepresentationTheory.Coinduced
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
+import Mathlib.RingTheory.AdicCompletion.Algebra
+import Mathlib.Topology.Instances.ZMod
 import Mathlib
 import Definitions.Def_Gamma0CoeffCohomologyEigen
 import Definitions.Def_CuspidalType_IsCuspidalOfType
@@ -5,7 +17,8 @@ import Definitions.Def_CohCarrier_Level
 import Definitions.Def_GroupCohomology_TransferHecke
 import Definitions.Def_GroupCohomology_DClassCoeff
 import P2M.Sol.S_ModularCurve_surjective_specialLinearGroup_map_zmod
-import P2M.Util
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.SimpUtil
 namespace P2MW.S_HeckeEis_exists_ne_zero_map_conjHom_eq_and_heckeH1_gammaH_bot_eq_smul_of_isEigensystemH1
 
 set_option autoImplicit false

@@ -1,8 +1,17 @@
 import Definitions.Def_CuspForm_LatticeHeckeFamily
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Int.Star
+import Mathlib.GroupTheory.FiniteAbelian.Basic
+import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.RingTheory.PiTensorProduct
 import Theorems.Thm_CuspForm_mem_intLattice_iff
 import Theorems.Thm_CuspForm_exists_mem_heckeAlgebra_qCoeff_one_eq_qCoeff_of_one_le
 import Theorems.Thm_CuspForm_qCoeff_zero
-import P2M.Util
 namespace P2MW.S_CuspForm_exists_injective_linearMap_torsionBySet_intLattice_quotient
 
 set_option autoImplicit false

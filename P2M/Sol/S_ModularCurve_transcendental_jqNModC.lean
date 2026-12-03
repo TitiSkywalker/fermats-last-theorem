@@ -1,5 +1,7 @@
 import Definitions.Def_ModularCurve_X0ModL
-import P2M.Util
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Data.Int.Star
+import Theorems.Thm_ModularCurve_coeff_jqModC_pow_self
 namespace P2MW.S_ModularCurve_transcendental_jqNModC
 
 set_option autoImplicit false

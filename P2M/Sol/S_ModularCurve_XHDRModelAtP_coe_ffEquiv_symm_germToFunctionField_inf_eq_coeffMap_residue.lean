@@ -1,8 +1,13 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.CategoryTheory.Groupoid.Grpd.Basic
+import Mathlib.CategoryTheory.Groupoid.VertexGroup
+import Mathlib.CategoryTheory.Limits.SmallComplete
+import Mathlib.CategoryTheory.Monoidal.Cartesian.Normal
+import Mathlib.ModelTheory.Graph
+import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_ModularCurve_QAdicPlaceMod
-import P2M.Util
 namespace P2MW.S_ModularCurve_XHDRModelAtP_coe_ffEquiv_symm_germToFunctionField_inf_eq_coeffMap_residue
 
 set_option autoImplicit false

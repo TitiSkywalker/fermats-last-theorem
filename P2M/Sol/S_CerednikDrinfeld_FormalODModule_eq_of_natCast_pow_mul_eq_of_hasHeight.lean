@@ -1,7 +1,7 @@
+import Mathlib.RepresentationTheory.Invariants
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 import Theorems.Thm_CerednikDrinfeld_FormalODModule_subst_injective_of_hasKernelOfDegree
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_eq_of_natCast_pow_mul_eq_of_hasHeight
 
 set_option autoImplicit false

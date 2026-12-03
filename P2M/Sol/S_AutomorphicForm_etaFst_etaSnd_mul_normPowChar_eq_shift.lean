@@ -1,6 +1,7 @@
 import Definitions.Def_AutomorphicForm_EtaFamily
 import Definitions.Def_NumberField_NormPowChar
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_etaFst_etaSnd_mul_normPowChar_eq_shift
 
 set_option autoImplicit false

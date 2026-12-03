@@ -1,7 +1,5 @@
 import Definitions.Def_ModularCurve_LaurentCoeff
 import Mathlib.RingTheory.PowerSeries.Ideal
-import Mathlib.RingTheory.Polynomial.RationalRoot
-import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 import P2M.Util
 import P2M.Sol.S_ModularCurve_exists_coeffMap_eq_of_isIntegralElem_of_exists_eq_div
 

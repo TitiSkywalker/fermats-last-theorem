@@ -4,6 +4,7 @@ import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
 import Definitions.Def_LanglandsTunnell_RSCarrier
 import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
 import P2M.Util
+import Lean
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_UnramifiedWhittaker_eq_of_forall_unipotent_of_localLevelOne_of_scalarPi_of_diagZ
 

@@ -1,5 +1,4 @@
 import Definitions.Def_EllipticCurve_FrobeniusEndo
-import Mathlib.LinearAlgebra.Determinant
 import P2M.Util
 import P2M.Sol.S_FrobeniusEndo_galoisTrace_det_eq_of_isScalarTower
 

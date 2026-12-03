@@ -1,11 +1,13 @@
+import Mathlib.Data.FinEnum
+import Mathlib.Data.Pi.Interval
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.ModelTheory.Basic
 import Definitions.Def_FreyPackage_ModMCarrier_Rescale
 import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_CuspForm_LevelLoweringTrace
 import Definitions.Def_CuspForm_AtkinLehnerOperator
 import Theorems.Thm_ModularForm_alSlash_alSlash
 import Theorems.Thm_CuspForm_traceLin_rescaleLin
-import P2M.Util
 namespace P2MW.S_CuspForm_sum_range_slash_heckeDiagMatrix_heckeDiagMatrix_conj_eq
 
 set_option autoImplicit false

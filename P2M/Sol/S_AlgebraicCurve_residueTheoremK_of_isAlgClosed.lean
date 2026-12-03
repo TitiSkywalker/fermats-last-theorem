@@ -1,3 +1,6 @@
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.AlgebraicTopology.SimplicialComplex.Basic
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
 import Mathlib
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Definitions.Def_AlgebraicCurve_RatFuncPlaces
@@ -16,7 +19,6 @@ import Definitions.Def_AlgebraicCurve_TateResidueCurrency
 import Definitions.Def_AlgebraicCurve_CanonicalLocalResidueInstance
 import Theorems.Thm_AlgebraicCurve_residueTraceCompletionCommute
 import Theorems.Thm_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed
 
 set_option autoImplicit false

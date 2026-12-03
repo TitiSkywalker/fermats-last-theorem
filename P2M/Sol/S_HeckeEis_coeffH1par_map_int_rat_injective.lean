@@ -1,8 +1,8 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
 import Mathlib
 import Definitions.Def_HeckeEis_BinaryFormRep
 import Definitions.Def_Gamma0CoeffCohomology
 import Theorems.Thm_HeckeEis_coeffH1par_binaryFormRepSL_int_eq_zero_of_smul_eq_zero
-import P2M.Util
 namespace P2MW.S_HeckeEis_coeffH1par_map_int_rat_injective
 
 set_option autoImplicit false

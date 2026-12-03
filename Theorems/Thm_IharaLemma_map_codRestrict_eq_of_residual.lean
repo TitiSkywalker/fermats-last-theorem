@@ -2,8 +2,6 @@ import Definitions.Def_IharaLemma_IdempotentSplitting
 import Mathlib.LinearAlgebra.Dimension.Torsion.Finite
 import Mathlib.LinearAlgebra.Dimension.RankNullity
 import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.Noetherian.Basic
-import Mathlib.LinearAlgebra.FreeModule.Basic
 import P2M.Util
 import P2M.Sol.S_IharaLemma_map_codRestrict_eq_of_residual
 

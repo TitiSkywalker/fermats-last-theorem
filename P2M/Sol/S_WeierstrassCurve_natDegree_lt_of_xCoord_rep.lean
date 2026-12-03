@@ -1,9 +1,15 @@
+import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Data.Set.Finite.Monad
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import P2M.Sol.S_WeierstrassCurve_Affine_Point_zsmul_some_eq_some_div
 import P2M.Sol.S_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
 import P2M.Sol.S_WeierstrassCurve_Affine_Point_nsmul_some_eq_zero_iff_eval_prePsi
 import P2M.Sol.S_WeierstrassCurve_isCoprime_Phi_PsiSq
-import P2M.Util
 
 namespace P2MW.S_WeierstrassCurve_natDegree_lt_of_xCoord_rep
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly

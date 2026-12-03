@@ -1,7 +1,4 @@
 import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
-import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.Topology.Bases
 import P2M.Util
 
 namespace P2MW.S_MeasureTheory_exists_measurableSet_isFundamentalDomain_op_of_discreteTopology

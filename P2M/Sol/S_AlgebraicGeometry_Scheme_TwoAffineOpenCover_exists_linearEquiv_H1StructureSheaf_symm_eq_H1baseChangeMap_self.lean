@@ -1,7 +1,5 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_PicDualNumberDeformationClassSpec
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverH1BaseChange
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_linearEquiv_H1StructureSheaf_symm_eq_H1baseChangeMap_self
 
 set_option autoImplicit false

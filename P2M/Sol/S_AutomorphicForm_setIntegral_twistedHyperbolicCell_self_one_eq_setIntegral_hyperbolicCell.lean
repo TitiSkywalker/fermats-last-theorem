@@ -19,6 +19,7 @@ import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
 import Definitions.Def_AutomorphicForm_SigmaAdelicAction
 import Definitions.Def_AutomorphicForm_AdelicKernel
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_setIntegral_twistedHyperbolicCell_self_one_eq_setIntegral_hyperbolicCell
 
 set_option autoImplicit false

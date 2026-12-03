@@ -8,6 +8,7 @@ import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
 import Definitions.Def_AutomorphicForm_LocalOrbitalBase
 import Definitions.Def_NumberField_AdelicLevel
 import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
+import Lean
 import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
 import Mathlib
 import P2M.Util

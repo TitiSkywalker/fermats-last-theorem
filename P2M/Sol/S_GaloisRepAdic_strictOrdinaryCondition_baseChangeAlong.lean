@@ -3,7 +3,6 @@ import Definitions.Def_GaloisRep_StrictOrdinary
 import Theorems.Thm_GaloisRepAdic_isStrictOrdinaryAt_baseChangeAlong
 import Theorems.Thm_GaloisRepAdic_detIsCyclotomic_baseChangeAlong
 import Theorems.Thm_GaloisRepAdic_isUnramifiedAt_baseChangeAlong
-import P2M.Util
 namespace P2MW.S_GaloisRepAdic_strictOrdinaryCondition_baseChangeAlong
 
 set_option autoImplicit false

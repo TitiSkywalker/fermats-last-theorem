@@ -1,5 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroGoodReductionV2
+import Definitions.Def_ModularCurve_SpecializationWitness
 import Definitions.Def_WeierstrassCurve_ReductionMap
 import Definitions.Def_AlgebraicCurve_Pic0Congr
 import Theorems.Thm_ModularCurve_surjOn_reductionModL_torsion_of_not_dvd

@@ -1,7 +1,9 @@
 import Definitions.Def_NumberField_TateGlobalZeta
 import Definitions.Def_M4aHerbrand_IdeleClassVocab
 import Definitions.Def_NumberField_Completion_Finite
+import Definitions.Def_Mathlib_LinearAlgebra_Countable
 import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
+import Lean
 import P2M.Util
 namespace P2MW.S_NumberField_TateGlobal_compactSpace_normOneIdeleClass
 

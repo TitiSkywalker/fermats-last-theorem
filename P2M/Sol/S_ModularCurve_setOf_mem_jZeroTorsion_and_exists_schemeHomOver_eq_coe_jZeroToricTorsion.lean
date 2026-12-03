@@ -1,3 +1,7 @@
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
+import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
+import Mathlib.AlgebraicGeometry.ValuativeCriterion
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroToricTorsion
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
@@ -10,7 +14,6 @@ import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_formallyUnramified_sc
 import P2M.Sol.S_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
 import P2M.Sol.S_ValuationSubring_mem_inertiaSubgroup_map_subtype_iff
 import Theorems.Thm_ModularCurve_eisensteinNumerator_coprime
-import P2M.Util
 namespace P2MW.S_ModularCurve_setOf_mem_jZeroTorsion_and_exists_schemeHomOver_eq_coe_jZeroToricTorsion
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian ModularCurve

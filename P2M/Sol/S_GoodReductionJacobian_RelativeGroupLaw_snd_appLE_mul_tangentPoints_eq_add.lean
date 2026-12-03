@@ -1,8 +1,12 @@
+import Mathlib.Algebra.DualNumber
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
 import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
-import Definitions.Def_Algebra_PointDerivations
 import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_snd_appLE_mul_tangentPoints_eq_add
 

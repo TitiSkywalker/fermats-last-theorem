@@ -1,3 +1,5 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Ring.WithZero
 import Definitions.Def_AutomorphicForm_ConstantTerm
 import Definitions.Def_NumberField_StandardGlobalAddCharRat
 import P2M.Util

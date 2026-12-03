@@ -1,6 +1,18 @@
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.Computability.AkraBazzi.SumTransform
+import Mathlib.Data.FinEnum
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.MeasureTheory.Category.MeasCat
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
+import Mathlib.Topology.Category.Compactum
+import Mathlib.Topology.Order.UpperLowerSetTopology
+import Mathlib.Topology.Separation.AlexandrovDiscrete
+import Mathlib
+import Definitions.Def_AutomorphicForm_HeckeEigensystem
 import P2M.Util
 
 namespace P2MW.S_AutomorphicForm_integrable_one_add_sum_abs_add_abs_sub_rpow_neg

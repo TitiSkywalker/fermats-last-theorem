@@ -1,6 +1,5 @@
 import Definitions.Def_GaloisRep_Flat
 import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_FLTPrelim_GaloisRep
 import P2M.Util
 import P2M.Sol.S_WeierstrassCurve_tateModuleRep_isFlatAt
 

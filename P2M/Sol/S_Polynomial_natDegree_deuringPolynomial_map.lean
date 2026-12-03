@@ -1,3 +1,8 @@
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_Polynomial_DeuringPolynomial
 import P2M.Util

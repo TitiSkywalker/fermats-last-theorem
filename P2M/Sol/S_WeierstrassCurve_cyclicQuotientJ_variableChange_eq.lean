@@ -1,8 +1,11 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Data.Num.Lemmas
 import Mathlib
 import Definitions.Def_WeierstrassCurve_CyclicQuotientJ
 import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
 import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_cyclicQuotientJ_variableChange_eq
 
 open WeierstrassCurve WeierstrassCurve.Affine

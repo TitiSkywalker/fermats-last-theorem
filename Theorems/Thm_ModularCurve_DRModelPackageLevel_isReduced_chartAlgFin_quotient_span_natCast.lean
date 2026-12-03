@@ -1,8 +1,8 @@
+import Mathlib.RingTheory.Spectrum.Prime.IsOpenComapC
 import Mathlib
 import Definitions.Def_ModularCurve_DRModelPackageLevel
 import Definitions.Def_ModularCurve_ModularUnit
 import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import P2M.Util
 import P2M.Sol.S_ModularCurve_DRModelPackageLevel_isReduced_chartAlgFin_quotient_span_natCast
 set_option autoImplicit false
 set_option maxHeartbeats 800000

@@ -1,8 +1,8 @@
+import Mathlib.Algebra.CharP.Subring
 import Mathlib
-import Definitions.Def_GaloisRep_FrobeniusPowerDense
+import Definitions.Def_EllipticCurve_FrobeniusTrace
 import Theorems.Thm_NumberField_exists_prime_isArithFrobAt_of_isGalois
 import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime
-import P2M.Util
 namespace P2MW.S_FrobeniusDensity_exists_isFrobeniusAt_conj_mem_of_le_ker
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal Deep.NTSupply.instNormalRayClassSubgroup NumberField.NormResidueChar.fintype_G NumberField.NormResidueChar.finite_G
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec

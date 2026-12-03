@@ -1,3 +1,5 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.Order.CompletePartialOrder
 import Mathlib
 import Definitions.Def_GroupCohomology_RelationModule
 

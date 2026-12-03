@@ -1,6 +1,9 @@
 import Mathlib.GroupTheory.QuotientGroup.Basic
 import Mathlib.GroupTheory.Index
-import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Ring.RingNF
+import Mathlib.Tactic.Ring.Basic
+import Mathlib.Tactic.TryThis
+import Mathlib.Util.AtomM.Recurse
 import P2M.Util
 
 namespace P2MW.S_M4aLocalCFT_herbrandQuotient_eq_one_of_cohTrivial_finiteIndex

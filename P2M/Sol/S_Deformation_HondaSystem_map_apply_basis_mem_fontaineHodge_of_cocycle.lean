@@ -1,3 +1,22 @@
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Analysis.Normed.Field.Instances
+import Mathlib.CategoryTheory.Action.Continuous
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.Order.Grade
+import Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
+import Mathlib.Topology.Category.Compactum
+import Mathlib.Topology.EMetricSpace.Paracompact
+import Mathlib.Topology.ExtremallyDisconnected
+import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
+import Mathlib.Topology.Order.Priestley
+import Mathlib.Topology.Order.ScottTopology
+import Mathlib.Topology.Separation.AlexandrovDiscrete
+import Mathlib.Topology.Separation.Lemmas
+import Mathlib.Topology.Separation.LinearUpperLowerSetTopology
+import Mathlib.Topology.UniformSpace.Uniformizable
 import Mathlib
 import Definitions.Def_Dieudonne_DatumAndHonda
 import Definitions.Def_Dieudonne_WittVectorHom
@@ -5,7 +24,6 @@ import Definitions.Def_Dieudonne_WittHomColimit
 import Definitions.Def_Dieudonne_FontaineHodge
 import Definitions.Def_Dieudonne_UnipotentWittCovector
 import Definitions.Def_Dieudonne_FontaineFunctor
-import Definitions.Def_HopfAlgebra_CartierDual
 import Definitions.Def_PDivisibleGroup_Basic
 import Definitions.Def_MvFormalGroup_BasicV2
 import Definitions.Def_MvFormalGroup_EndRingV2
@@ -15,7 +33,6 @@ import Definitions.Def_Deformation_SplitCoordinates
 import Theorems.Thm_Deformation_FontaineLift_isPadicLimit_wPartialSum_adicEval
 import Theorems.Thm_Deformation_PLoc_isPadicLimit_wPartialSum_wSeries_of_eventually_mem_span
 import P2M.Sol.S_IsAdicComplete_of_module_finite_free_span_natCast
-import P2M.Util
 namespace P2MW.S_Deformation_HondaSystem_map_apply_basis_mem_fontaineHodge_of_cocycle
 
 set_option autoImplicit false

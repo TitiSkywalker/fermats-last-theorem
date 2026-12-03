@@ -1,8 +1,8 @@
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_GroupCohomology_LocallyConstantClasses
 import Theorems.Thm_groupCohomology_mem_inflationImage_iff_exists_cocycles1_apply_eq_zero
 import P2M.Sol.S_groupCohomology_cocycles1_apply_eq_zero_of_mem_closure
-import P2M.Util
 namespace P2MW.S_groupCohomology_exists_cocycles1_unramified_iff_mem_inflationImage_sup
 
 open CategoryTheory Module groupCohomology

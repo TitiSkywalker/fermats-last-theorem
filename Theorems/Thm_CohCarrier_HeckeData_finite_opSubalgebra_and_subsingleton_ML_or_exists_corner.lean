@@ -2,8 +2,6 @@ import Definitions.Def_CohCarrier_HeckeData
 import Definitions.Def_IharaLemma_IdempotentSplitting
 import Mathlib.RingTheory.AdicCompletion.Basic
 import Mathlib.RingTheory.Noetherian.Defs
-import Mathlib.RingTheory.Finiteness.Defs
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
 import P2M.Util
 import P2M.Sol.S_CohCarrier_HeckeData_finite_opSubalgebra_and_subsingleton_ML_or_exists_corner
 

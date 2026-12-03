@@ -1,8 +1,11 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Category.ModuleCat.Projective
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.CategoryTheory.Preadditive.Mat
 import Mathlib
 import Definitions.Def_PDivisibleGroup_Basic
 import Definitions.Def_HopfAlgebra_CartierDual
 import Theorems.Thm_PDivisibleGroup_Hopf_nsmulAlgHom_eq_sum_pow_apply_smul_pow
-import P2M.Util
 namespace P2MW.S_PDivisibleGroup_Hopf_exists_verschiebung_algHom_zmodp
 
 set_option autoImplicit false

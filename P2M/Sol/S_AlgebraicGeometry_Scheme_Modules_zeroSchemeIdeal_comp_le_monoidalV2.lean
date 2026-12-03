@@ -1,5 +1,6 @@
-import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroSchemeV2
-import P2M.Util
+import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
+import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_zeroSchemeIdeal_comp_le_monoidalV2
 
 set_option autoImplicit false

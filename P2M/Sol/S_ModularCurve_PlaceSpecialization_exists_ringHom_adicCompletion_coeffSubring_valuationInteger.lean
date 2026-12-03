@@ -1,10 +1,15 @@
+import Mathlib.Analysis.Normed.Field.Instances
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Subsemiring
 import Mathlib
 import Definitions.Def_ModularCurve_NodeDescent
-import Definitions.Def_ModularCurve_NodeDepth
+import Definitions.Def_FieldTheory_RatAlgClosureGalois
+import P2M.Util
 import P2M.Sol.S_ValuationSubring_exists_valuation_pow_lt_of_isAlgebraic
 import P2M.Sol.S_Valued_isAdicComplete_integer_span_singleton_of_forall_exists_pow_lt
 import P2M.Sol.S_AdicCompletion_exists_ringHom_comp_algebraMap_eq_of_forall_exists_pow_le_comap
-import P2M.Util
 namespace P2MW.S_ModularCurve_PlaceSpecialization_exists_ringHom_adicCompletion_coeffSubring_valuationInteger
 
 set_option autoImplicit false

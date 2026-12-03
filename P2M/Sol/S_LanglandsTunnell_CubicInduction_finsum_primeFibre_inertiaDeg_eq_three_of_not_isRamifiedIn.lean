@@ -1,5 +1,6 @@
 import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_finsum_primeFibre_inertiaDeg_eq_three_of_not_isRamifiedIn
 
 set_option autoImplicit false

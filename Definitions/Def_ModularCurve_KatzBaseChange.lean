@@ -1,3 +1,4 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
 import Mathlib
 import Definitions.Def_ModularForm_KatzLevelOne
 import Definitions.Def_ModularCurve_KatzLevelP

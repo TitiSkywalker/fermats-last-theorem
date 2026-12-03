@@ -1,6 +1,4 @@
 import Definitions.Def_ModularCurve_MazurStepThreeInputs
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
 import Definitions.Def_AlgebraicCurve_PlacesOverDVR
 import Definitions.Def_AlgebraicCurve_RatFuncPlaces
 import P2M.Util

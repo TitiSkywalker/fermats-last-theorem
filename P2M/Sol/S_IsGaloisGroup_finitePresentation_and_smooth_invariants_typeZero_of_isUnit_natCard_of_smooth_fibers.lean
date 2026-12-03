@@ -1,8 +1,8 @@
+import Mathlib.RingTheory.Smooth.Fiber
 import Mathlib
 import P2M.Sol.S_IsGaloisGroup_exists_retraction_and_forall_ideal_invariants_of_isUnit_natCard
 import P2M.Sol.S_IsGaloisGroup_isIntegrallyClosed_of_isIntegrallyClosed
 import P2M.Sol.S_Algebra_IsIntegral_ringKrullDim_le_of_injective
-import P2M.Util
 
 namespace P2MW.S_IsGaloisGroup_finitePresentation_and_smooth_invariants_typeZero_of_isUnit_natCard_of_smooth_fibers
 

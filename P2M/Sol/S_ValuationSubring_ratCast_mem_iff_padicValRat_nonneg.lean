@@ -1,8 +1,7 @@
 import Mathlib.RingTheory.Valuation.ValuationSubring
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
 import P2M.Sol.S_ValuationSubring_valuation_ratCast_eq_zpow_padicValRat
-import P2M.Util
-import Mathlib
+import Mathlib.LinearAlgebra.RootSystem.Defs
 
 namespace P2MW.S_ValuationSubring_ratCast_mem_iff_padicValRat_nonneg
 

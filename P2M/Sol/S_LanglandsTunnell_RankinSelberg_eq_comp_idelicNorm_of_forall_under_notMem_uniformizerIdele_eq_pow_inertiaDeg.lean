@@ -1,5 +1,7 @@
 import Definitions.Def_AutomorphicForm_AdelicLsXi
 import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+import Definitions.Def_AbstractHeckeOperator
+import Definitions.Def_AutomorphicForm_HeckeEigensystem
 import Definitions.Def_NumberField_TateGlobalZeta
 import Definitions.Def_M4aHerbrand_GenuineDescent
 import Definitions.Def_HeckeCharacter_FiniteOrder

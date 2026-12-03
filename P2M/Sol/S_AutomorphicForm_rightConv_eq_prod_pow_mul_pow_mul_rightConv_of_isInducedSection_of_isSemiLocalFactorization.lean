@@ -1,6 +1,7 @@
 import Mathlib
 import Definitions.Def_AutomorphicForm_TwistedOrbital
 import Definitions.Def_LocalLanglands_HeckeCosetLocal
+import Definitions.Def_LocalLanglands_CartanDecomposition
 import Definitions.Def_LocalLanglands_HeckeCosetSystem
 import Definitions.Def_NumberField_TateGlobalZeta
 import Definitions.Def_AutomorphicForm_InducedSection
@@ -11,6 +12,7 @@ import Definitions.Def_AutomorphicForm_ArithCuspRealization
 import Definitions.Def_NumberField_AdelicHaar
 import Definitions.Def_AdelicDock_LocalEmbedding
 import Theorems.Thm_LocalGL2_iwasawa_decomposition
+import Lean
 import Theorems.Thm_AutomorphicForm_rightConv_apply_mul_eq_rightConv_comp_inv_mul_apply
 import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
 import P2M.Util

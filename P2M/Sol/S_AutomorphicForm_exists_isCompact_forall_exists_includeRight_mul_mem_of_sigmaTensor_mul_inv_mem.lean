@@ -5,6 +5,7 @@ import Definitions.Def_AutomorphicForm_RowIsometryInvariance
 import Definitions.Def_AutomorphicForm_ConstantTerm
 import Definitions.Def_AutomorphicForm_BaseChangePlaces
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_exists_isCompact_forall_exists_includeRight_mul_mem_of_sigmaTensor_mul_inv_mem
 
 set_option autoImplicit false

@@ -1,8 +1,15 @@
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
+import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
+import Mathlib.AlgebraicGeometry.Sites.Fpqc
+import Mathlib.Analysis.Normed.Algebra.TrivSqZeroExt
+import Mathlib.CategoryTheory.ExtremalEpi
+import Mathlib.LinearAlgebra.RootSystem.Hom
+import Mathlib.RingTheory.AdicCompletion.LocalRing
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_QMModuli
 import Definitions.Def_MvFormalGroup_PointsV2
 import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_mvFormalGroup_kernelOfReduction_of_smooth
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_exists_cover_forall_trace_eq_algebraMap_of_smooth_of_isCommutative
 
 set_option autoImplicit false

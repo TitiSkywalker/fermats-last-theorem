@@ -1,3 +1,5 @@
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.RepresentationTheory.Continuous.TopRep
 import Mathlib
 import Definitions.Def_MvFormalGroup_CartierModule
 import Definitions.Def_MvFormalGroup_CartierModuleHomothety

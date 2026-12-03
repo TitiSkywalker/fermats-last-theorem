@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Category.CommBialgCat
 import Mathlib
 import Definitions.Def_WeierstrassCurve_GenusOnePic0
 

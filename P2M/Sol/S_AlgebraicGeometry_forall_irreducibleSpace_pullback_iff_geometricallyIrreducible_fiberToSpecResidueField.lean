@@ -1,6 +1,7 @@
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.RingTheory.LittleWedderburn
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_geometricallyIrreducible_of_irreducibleSpace_pullback_of_isAlgClosed
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_forall_irreducibleSpace_pullback_iff_geometricallyIrreducible_fiberToSpecResidueField
 

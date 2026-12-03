@@ -1,6 +1,5 @@
 import Definitions.Def_IharaMennickeCarrier
 import Theorems.Thm_Ihara_mennickeCSP_of_prime
-import P2M.Util
 namespace P2MW.S_Ihara_exists_principalCongruenceAway_le_of_finiteIndex
 
 set_option autoImplicit false

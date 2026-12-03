@@ -1,13 +1,7 @@
 import Mathlib.RingTheory.AdicCompletion.Functoriality
 import Mathlib.RingTheory.AdicCompletion.Exactness
 import Mathlib.RingTheory.AdicCompletion.Noetherian
-import Mathlib.RingTheory.Finiteness.Cardinality
-import Mathlib.RingTheory.LocalRing.Quotient
-import Mathlib.RingTheory.LocalRing.RingHom.Basic
-import Mathlib.RingTheory.Artinian.Module
-import Mathlib.RingTheory.Ideal.Over
 import P2M.Util
-import Mathlib.RingTheory.MvPowerSeries.Inverse
 
 namespace P2MW.S_IsAdicComplete_of_module_finite
 

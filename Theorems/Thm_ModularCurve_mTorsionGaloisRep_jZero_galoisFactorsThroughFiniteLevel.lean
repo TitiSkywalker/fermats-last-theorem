@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_HeckeGalois_EichlerShimura
 import Definitions.Def_ModularCurve_JZeroTorsionFinite
 import Definitions.Def_GaloisRep_Residual
 import P2M.Util

@@ -1,6 +1,5 @@
 import Definitions.Def_WeierstrassCurve_FullKernelQuotient
 import Definitions.Def_ModularCurve_CycSubRootBridgeOdd
-import P2M.Util
 import P2M.Sol.S_WeierstrassCurve_fullKernelQuotient_eq_veluQuotient_of_odd
 
 open scoped Classical

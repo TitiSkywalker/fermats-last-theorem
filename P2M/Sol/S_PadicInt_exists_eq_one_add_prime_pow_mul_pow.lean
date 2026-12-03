@@ -1,6 +1,9 @@
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.Data.Num.Lemmas
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import Theorems.Thm_PadicInt_exists_pow_eq_of_toZModPow_two_eq_one
-import P2M.Util
 namespace P2MW.S_PadicInt_exists_eq_one_add_prime_pow_mul_pow
 
 open Polynomial

@@ -1,3 +1,4 @@
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
 import Mathlib
 import Definitions.Def_FormalGroup_PointTransport
 import Definitions.Def_IsLocalRing_SmallExtensionTangent

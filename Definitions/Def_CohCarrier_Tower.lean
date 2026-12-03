@@ -1,6 +1,5 @@
 import Definitions.Def_CohCarrier_Level
 import Mathlib.Algebra.Polynomial.Module.AEval
-import Mathlib.LinearAlgebra.Prod
 
 set_option autoImplicit false
 

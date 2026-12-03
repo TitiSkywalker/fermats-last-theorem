@@ -1,11 +1,11 @@
+import Mathlib.AlgebraicGeometry.Geometrically.Integral
+import Mathlib.Topology.Algebra.Ring.Compact
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Theorems.Thm_ModularCurve_transcendental_jqModC
 import Definitions.Def_ModularCurve_DRModelPackage
 import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModelCharts
-import P2M.Util
 namespace P2MW.S_ModularCurve_DRModelPackage_not_isClosed_of_forall_stalk_mem_integersFst
 
 set_option autoImplicit false

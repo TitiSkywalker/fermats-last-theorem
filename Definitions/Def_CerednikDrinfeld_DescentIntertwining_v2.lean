@@ -1,9 +1,11 @@
 import Definitions.Def_CerednikDrinfeld_HeckeTower
 import Definitions.Def_CerednikDrinfeld_MumfordQuotient
 import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
 import Definitions.Def_ValuationSubring_CompletionRatClosure
 import Definitions.Def_ValuationSubring_CompletionDecompositionAction
 import Definitions.Def_EllipticCurve_FrobeniusTrace
+import Definitions.Def_FLTPrelim_Ramification
 
 set_option autoImplicit false
 

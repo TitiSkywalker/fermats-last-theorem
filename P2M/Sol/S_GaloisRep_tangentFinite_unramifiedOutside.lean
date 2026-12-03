@@ -1,10 +1,20 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Analysis.Normed.Algebra.TrivSqZeroExt
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.PiTensorProduct
 import Definitions.Def_GaloisRep_DeformationCondition
 import Definitions.Def_GaloisRep_LocalConditions
 import Definitions.Def_GaloisRep_Flat
 import Theorems.Thm_GaloisRep_tangentFinite_of_uniform_level
 import Theorems.Thm_AlgebraicClosure_exists_uniform_level_of_characters_unramified_outside
-import Mathlib
-import P2M.Util
 namespace P2MW.S_GaloisRep_tangentFinite_unramifiedOutside
 
 set_option autoImplicit false

@@ -1,12 +1,12 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Data.Seq.Defs
+import Mathlib.RepresentationTheory.Continuous.TopRep
 import Mathlib
 import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_ModularCurve_PeriodMap
 import Definitions.Def_Gamma0CoeffCohomology
 import Definitions.Def_ProjectiveLineMatrixAction
 import Definitions.Def_IharaIota
 import P2M.Sol.S_Int_exists_modEq_and_modEq_and_isCoprime
-import P2M.Sol.S_Function_exists_eq_apply_sub_of_sum_range_minimalPeriod_eq_zero
-import P2M.Util
 namespace P2MW.S_HeckeEis_mem_coeffCoboundaries_of_forall_apply_infty_eq_zero
 
 set_option autoImplicit false

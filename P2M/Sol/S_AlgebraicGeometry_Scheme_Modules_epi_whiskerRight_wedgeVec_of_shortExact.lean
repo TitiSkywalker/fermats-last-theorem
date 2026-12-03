@@ -1,3 +1,5 @@
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_PresheafOfModules_ExteriorPower
 import Definitions.Def_AlgebraicGeometry_ModulesDet
@@ -10,7 +12,6 @@ import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_Hom_epi_iff_locallySurjective
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_exists_app_eq_of_exact_of_app_eq_zero
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsLocallyFreeOfRank_exists_basis
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_basis_one
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_epi_whiskerRight_wedgeVec_of_shortExact
 
 set_option autoImplicit false

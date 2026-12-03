@@ -1,4 +1,5 @@
 import P2M.Sol.S_NumberField_AdicCompletion_map_linearMap_eq_norm_det_inv_smul_of_isAddHaarMeasure
+import Lean
 import Definitions.Def_AutomorphicForm_TwistedOrbital
 import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
 import Definitions.Def_AutomorphicForm_ConstantTerm

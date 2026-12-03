@@ -1,5 +1,7 @@
 import Definitions.Def_ModularCurve_UVCrossingModel
 import Theorems.Thm_ModularCurve_UVCrossingModel_U_notMem_span_V
 import P2M.Util
+import Lean
+import Mathlib
 namespace P2MW.S_ModularCurve_UVCrossingModel_U_ne_V
 

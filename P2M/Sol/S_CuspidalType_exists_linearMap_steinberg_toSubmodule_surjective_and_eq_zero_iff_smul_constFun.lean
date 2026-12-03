@@ -1,6 +1,5 @@
 import Definitions.Def_CuspidalType_IsCuspidalOfType
 import P2M.Util
-import Definitions.Def_Compat_Mathlib430
 namespace P2MW.S_CuspidalType_exists_linearMap_steinberg_toSubmodule_surjective_and_eq_zero_iff_smul_constFun
 
 set_option autoImplicit false

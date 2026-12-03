@@ -2,7 +2,6 @@ import Definitions.Def_CerednikDrinfeld_QMStructureOnPolarised
 
 import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_pullback_of_comp_eq
 import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_equivalence
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_PolarisedAbelianScheme_QMStructure_Iso_refl_symm_trans
 
 set_option autoImplicit false

@@ -1,7 +1,5 @@
 import Definitions.Def_CerednikDrinfeld_MumfordTower
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 import Theorems.Thm_CerednikDrinfeld_FormalOmega_MumfordTower_exists_action_forall_q_eq_q_comp
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_MumfordTower_exists_monoidHom_aut_forall_q_eq_q_comp_of_le
 
 set_option autoImplicit false

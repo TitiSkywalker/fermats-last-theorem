@@ -1,16 +1,9 @@
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.ModelTheory.Graph
 import Definitions.Def_WeierstrassCurve_ProjModel
 import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
 import Theorems.Thm_WeierstrassProjModel_exists_zChartAway_equiv_coordinateRing
 import Theorems.Thm_WeierstrassProjModel_exists_yChartAway_equiv_coordinateRing
-import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import Mathlib.RingTheory.RingHom.StandardSmooth
-import Mathlib.RingTheory.Smooth.StandardSmooth
-import Mathlib.RingTheory.Extension.Presentation.Submersive
-import Mathlib.RingTheory.MvPolynomial.Ideal
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Basic
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import P2M.Util
 namespace P2MW.S_WeierstrassProjModel_projModelStrCR_smoothOfRelativeDimension_one
 
 set_option autoImplicit false

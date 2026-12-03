@@ -2,6 +2,7 @@ import Definitions.Def_AutomorphicForm_BaseChangePlaces
 import Definitions.Def_AutomorphicForm_AdelicLsXi
 import Definitions.Def_NumberField_AdelicLevel
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_isNormOf_scalar_tensorPlace_of_normString_eq_toTensorGL_centralScalar
 
 set_option autoImplicit false

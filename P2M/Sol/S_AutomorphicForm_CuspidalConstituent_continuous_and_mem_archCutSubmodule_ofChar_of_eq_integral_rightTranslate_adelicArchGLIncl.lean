@@ -4,6 +4,7 @@ import Definitions.Def_AutomorphicForm_CuspidalConstituent
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Topology.UniformSpace.HeineCantor
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_CuspidalConstituent_continuous_and_mem_archCutSubmodule_ofChar_of_eq_integral_rightTranslate_adelicArchGLIncl
 
 set_option autoImplicit false

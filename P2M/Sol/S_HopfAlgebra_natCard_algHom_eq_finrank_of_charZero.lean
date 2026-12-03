@@ -1,7 +1,6 @@
 import Mathlib
 import P2M.Sol.S_HopfAlgebra_algebra_etale_of_module_finite_of_charZero
 import P2M.Sol.S_Algebra_Etale_natCard_algHom_eq_finrank_of_isAlgClosed
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
 

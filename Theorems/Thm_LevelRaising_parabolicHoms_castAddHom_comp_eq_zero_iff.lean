@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_PeriodMap
-import Mathlib.Data.ZMod.Basic
 import P2M.Util
 import P2M.Sol.S_LevelRaising_parabolicHoms_castAddHom_comp_eq_zero_iff
 

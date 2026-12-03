@@ -1,5 +1,7 @@
 import Mathlib
 import Definitions.Def_ModularCurve_QExpFrobeniusModL
+import Theorems.Thm_ModularCurve_coeff_jqModC_pow_self
+import Theorems.Thm_ModularCurve_pow_char_eq_qExpand_of_coeff_fixed
 import Definitions.Def_ModularCurve_LaurentCoeff
 import Definitions.Def_AlgebraicCurve_Repartitions
 import Definitions.Def_AlgebraicCurve_IsCurveOver

@@ -1,6 +1,5 @@
 import Definitions.Def_AlgebraicGeometry_ProjSpace
 import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Mathlib.AlgebraicGeometry.Morphisms.Affine
 
 set_option autoImplicit false
 

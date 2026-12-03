@@ -1,9 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicCurve_RatFuncPlaces
 import Theorems.Thm_AlgebraicCurve_Place_isRational_of_range_stalk_section_eq
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_CurveModel_isRational_pointEquivPlace
 
 set_option autoImplicit false

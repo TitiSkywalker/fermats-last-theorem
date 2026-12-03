@@ -1,6 +1,5 @@
 import Definitions.Def_AlgebraicCurve_SemistableCharts
 import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_Repartitions
 import Definitions.Def_AlgebraicCurve_SemistableModel
 import P2M.Util
 import P2M.Sol.S_AlgebraicCurve_SemistableModel_mem_localRing_iff_mem_range_of_level

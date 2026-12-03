@@ -1,7 +1,7 @@
 import Definitions.Def_CuspForm_HeckeAlgebra
 import P2M.Sol.S_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
+import Mathlib.RepresentationTheory.Continuous.TopRep
 import Theorems.Thm_CuspForm_isNormalizedEigenform_iff_heckeTLin
-import P2M.Util
 namespace P2MW.S_CuspForm_IsNormalizedEigenform_exists_ringHom_heckeAlgebra
 
 noncomputable section

@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_GaloisRep_Flat
 import P2M.Sol.S_HopfAlgebra_exists_normOneTorus_nthPowerPair_of_generators
 import P2M.Sol.S_HopfAlgebra_exists_cocomm_adjoin_nTorsion_quotient_of_powerPair
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_exists_cocomm_adjoin_nTorsion_quotient_of_adjoin_normOneTorus
 

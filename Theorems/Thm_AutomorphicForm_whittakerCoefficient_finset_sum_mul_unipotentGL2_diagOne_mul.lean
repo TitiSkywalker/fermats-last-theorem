@@ -1,5 +1,4 @@
 import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Mathlib.Probability.ConditionalProbability
 import Definitions.Def_AutomorphicForm_WhittakerCoefficient
 import Definitions.Def_NumberField_AdelicBox
 import Definitions.Def_NumberField_AdelicLevel

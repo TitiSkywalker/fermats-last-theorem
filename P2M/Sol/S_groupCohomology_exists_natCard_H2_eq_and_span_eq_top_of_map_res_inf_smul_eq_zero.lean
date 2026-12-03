@@ -1,6 +1,8 @@
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.ModelTheory.Bundled
 import Mathlib
 import P2M.Sol.S_groupCohomology_map_two_injective_and_range_eq_ker_of_isZero_H1
-import P2M.Util
 
 namespace P2MW.S_groupCohomology_exists_natCard_H2_eq_and_span_eq_top_of_map_res_inf_smul_eq_zero
 

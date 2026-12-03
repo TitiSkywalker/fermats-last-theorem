@@ -1,7 +1,7 @@
+import Mathlib.Algebra.Ring.CentroidHom
 import Mathlib
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Theorems.Thm_AlgebraicCurve_Place_exists_of_valuationSubring_of_finiteDimensional
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_Place_mem_toValuationSubring_iff_map_mem_of_forall_place_eq_of_testFamily
 
 set_option autoImplicit false

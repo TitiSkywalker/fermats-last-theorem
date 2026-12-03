@@ -1,7 +1,17 @@
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_PowerSeries_FormalHeckeOperators
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Complex.UnitDisc.Basic
+import Mathlib.NumberTheory.Pell
+import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Theorems.Thm_CuspForm_qCoeff_zero
-import P2M.Util
 namespace P2MW.S_PowerSeries_coeff_heckeT_pow_sub_mem_span
 
 set_option autoImplicit false

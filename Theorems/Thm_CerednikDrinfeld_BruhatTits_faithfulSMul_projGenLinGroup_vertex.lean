@@ -1,6 +1,4 @@
 import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.Algebra.Group.Action.Faithful
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_BruhatTits_faithfulSMul_projGenLinGroup_vertex
 

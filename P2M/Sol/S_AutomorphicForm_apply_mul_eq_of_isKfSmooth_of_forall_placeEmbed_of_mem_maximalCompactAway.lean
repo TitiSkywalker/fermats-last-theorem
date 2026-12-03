@@ -1,10 +1,11 @@
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.RepresentationTheory.Continuous.TopRep
 import Mathlib
 import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
 import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
 import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AdelicDock_LocalEmbedding
 import Theorems.Thm_AutomorphicForm_exists_maximalCompactAway_subset_of_mem_nhds_one
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_apply_mul_eq_of_isKfSmooth_of_forall_placeEmbed_of_mem_maximalCompactAway
 
 set_option autoImplicit false

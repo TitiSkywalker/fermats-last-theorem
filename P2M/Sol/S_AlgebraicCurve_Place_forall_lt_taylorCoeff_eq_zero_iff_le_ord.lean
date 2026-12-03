@@ -1,8 +1,9 @@
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Order.Category.PartOrdEmb
 import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
 import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
 import Definitions.Def_AlgebraicCurve_Repartitions
 import Theorems.Thm_AlgebraicCurve_Place_taylorRem_eq_mul_inv_pow_of_forall_taylorCoeff_eq_zero
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_Place_forall_lt_taylorCoeff_eq_zero_iff_le_ord
 
 set_option autoImplicit false

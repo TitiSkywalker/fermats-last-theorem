@@ -1,5 +1,4 @@
 import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Point
 import P2M.Util
 import P2M.Sol.S_WeierstrassProjModel_chartEval_equation_and_apply_self_eq_one
 

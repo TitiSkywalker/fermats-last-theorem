@@ -1,11 +1,9 @@
 import Definitions.Def_ModularCurve_TateSlots
+import Definitions.Def_ModularCurve_JqCoeff
 import Mathlib.Topology.Algebra.Valued.NormedValued
 import Mathlib.RingTheory.Valuation.Discrete.RankOne
-import Mathlib.RingTheory.MvPowerSeries.Substitution
 import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
 import P2M.Util
-import Mathlib.RingTheory.LaurentSeries
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
 
 namespace P2MW.S_ModularCurve_tsum_of_coeff_lt_eq_zero
 

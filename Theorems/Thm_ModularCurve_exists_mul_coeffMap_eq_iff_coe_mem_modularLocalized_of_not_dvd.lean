@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_LaurentCoeff
 import Definitions.Def_ModularCurve_CharPReduction
 import P2M.Util
 import P2M.Sol.S_ModularCurve_exists_mul_coeffMap_eq_iff_coe_mem_modularLocalized_of_not_dvd

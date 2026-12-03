@@ -1,5 +1,4 @@
 import Mathlib.NumberTheory.NumberField.DedekindZeta
-import Mathlib.NumberTheory.NumberField.ClassNumber
 import P2M.Util
 import P2M.Sol.S_NumberField_exists_isBigO_card_absNorm_le_mk_eq_sub
 set_option autoImplicit false

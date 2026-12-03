@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_SheafOfModules_Monoidal
 import Definitions.Def_AlgebraicGeometry_ModulesRigidify
 import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_nonempty_rigidify_iso_of_nonempty_pullback_iso_unit
 
 set_option autoImplicit false

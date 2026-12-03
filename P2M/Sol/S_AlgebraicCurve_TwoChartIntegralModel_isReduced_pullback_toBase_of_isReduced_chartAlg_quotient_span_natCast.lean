@@ -1,12 +1,22 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.RingTheory.GradedAlgebra.Noetherian
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import Mathlib
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_IgusaScheme
+import Definitions.Def_GaloisRep_Flat
 import P2M.Sol.S_Algebra_isReduced_tensorProduct_of_perfectField
 import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
 import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
 import Theorems.Thm_GaloisRep_irreducible_natCast_ratLocalizedAt
 import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_isReduced_pullback_toBase_of_isReduced_chartAlg_quotient_span_natCast
 
 set_option autoImplicit false

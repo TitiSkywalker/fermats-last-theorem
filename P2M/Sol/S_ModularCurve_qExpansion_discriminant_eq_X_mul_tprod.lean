@@ -1,7 +1,4 @@
 import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.RingTheory.PowerSeries.PiTopology
-import Mathlib.Analysis.Complex.TaylorSeries
-import Mathlib.Analysis.Complex.LocallyUniformLimit
 import P2M.Util
 
 namespace P2MW.S_ModularCurve_qExpansion_discriminant_eq_X_mul_tprod

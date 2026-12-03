@@ -1,6 +1,6 @@
+import Mathlib.RepresentationTheory.Continuous.TopRep
 import Mathlib
 import Theorems.Thm_exteriorPower_map_apply_eq_det_smul
-import P2M.Util
 namespace P2MW.S_exteriorPower_map_mulLeft_apply_eq_norm_smul
 
 set_option autoImplicit false

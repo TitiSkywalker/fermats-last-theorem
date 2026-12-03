@@ -2,8 +2,22 @@ import Mathlib.GroupTheory.Torsion
 import Mathlib.LinearAlgebra.Determinant
 import Definitions.Def_EllipticCurve_TateModule
 import P2M.Sol.S_PadicInt_natCard_quotient_range_eq_pow_valuation_det
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Algebra.Ring.Subring.Order
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Theorems.Thm_TateModule_nonempty_basis_of_card_torsionBy
-import P2M.Util
 namespace P2MW.S_TateModule_natCard_primaryComponent_ker_eq_pow_valuation_det
 set_option autoImplicit false
 

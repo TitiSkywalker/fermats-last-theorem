@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Definitions.Def_AlgebraicGeometry_RelPicardThetaBundle
 import Definitions.Def_AlgebraicCurve_RelCartier
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_RelPicard_isInvertible_comap_sectionIdeal_and_finrank_eq_one_of_ideal_eq_bot
 
 set_option autoImplicit false

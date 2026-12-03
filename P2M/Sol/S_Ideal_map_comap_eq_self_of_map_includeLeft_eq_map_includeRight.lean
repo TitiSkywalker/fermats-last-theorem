@@ -1,6 +1,6 @@
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
-import Mathlib.RingTheory.TensorProduct.Basic
 import P2M.Util
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
 
 namespace P2MW.S_Ideal_map_comap_eq_self_of_map_includeLeft_eq_map_includeRight
 

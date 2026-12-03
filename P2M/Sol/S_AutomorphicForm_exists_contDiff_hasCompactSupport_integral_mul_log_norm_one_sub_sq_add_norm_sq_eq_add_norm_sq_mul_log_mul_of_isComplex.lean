@@ -1,13 +1,26 @@
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
+import Definitions.Def_NumberField_AdelicHaar
 import Definitions.Def_NumberField_AdelicLevel
-import Mathlib.MeasureTheory.Measure.Haar.Unique
 import P2M.Sol.S_NumberField_InfiniteAdeleRing_isHomeomorph_ringEquiv_mixedSpace
 import P2M.Sol.S_NumberField_mixedEmbedding_exists_continuousLinearEquiv_measurePreserving_fst_eq_of_isComplex
+import Mathlib.Analysis.Complex.UnitDisc.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Geometry.Manifold.PartitionOfUnity
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.Geometry.Manifold.VectorField.Pullback
+import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.PolarCoord
+import Mathlib.Order.Category.OmegaCompletePartialOrder
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.RingTheory.WittVector.Isocrystal
+import Mathlib.Topology.Category.LightProfinite.Basic
+import Mathlib.Topology.ContinuousMap.CompactlySupported
+import Mathlib.Topology.Hom.Open
+import Mathlib.Topology.Order.Hom.Esakia
+import Mathlib.Topology.Separation.LinearUpperLowerSetTopology
 import P2M.Sol.S_MeasureTheory_exists_contDiff_integral_mul_log_normSq_add_normSq_eq_add_normSq_mul_log_mul_of_hasCompactSupport
 import P2M.Sol.S_MeasureTheory_contDiff_integral_smul_comp_of_contDiff_of_hasCompactSupport
 import P2M.Sol.S_NumberField_InfiniteAdeleRing_isEmbedding_units_val
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_exists_contDiff_hasCompactSupport_integral_mul_log_norm_one_sub_sq_add_norm_sq_eq_add_norm_sq_mul_log_mul_of_isComplex
 
 set_option autoImplicit false

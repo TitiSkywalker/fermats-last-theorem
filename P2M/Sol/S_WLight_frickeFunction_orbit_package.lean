@@ -1,6 +1,5 @@
 import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
 import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
-import Mathlib.Geometry.Manifold.Notation
 import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
 import Mathlib.RingTheory.DedekindDomain.IntegralClosure
 import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
@@ -8,28 +7,14 @@ import Mathlib.RingTheory.Unramified.Field
 import Mathlib.Analysis.Meromorphic.NormalForm
 import Mathlib.RingTheory.Discriminant
 import Mathlib.RingTheory.Adjoin.PowerBasis
-import Mathlib.FieldTheory.PrimitiveElement
 import Mathlib.RingTheory.RootsOfUnity.Complex
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.LinearAlgebra.Lagrange
 import Mathlib.FieldTheory.LinearDisjoint
 import Mathlib.FieldTheory.Galois.Infinite
-import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
-import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
-import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
-import Mathlib.RingTheory.Polynomial.RationalRoot
-import Mathlib.Analysis.Analytic.Order
-import Mathlib.RingTheory.PowerSeries.Order
 import Mathlib.RingTheory.Polynomial.IsIntegral
 import P2M.Sol.S_WLight_levelOne_hauptmodul_package
 import P2M.Sol.S_WLight_frickeFunction_modularity_package
-import P2M.Sol.S_ModularForm_weierstrassP_torsion_qExpansion_package
-import P2M.Util
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Basic
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import Mathlib.Analysis.Complex.UpperHalfPlane.Manifold
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 
 namespace P2MW.S_WLight_frickeFunction_orbit_package
 

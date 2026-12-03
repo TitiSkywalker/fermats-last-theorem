@@ -1,10 +1,10 @@
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.Topology.MetricSpace.Ultra.Pi
 import Mathlib
 import Definitions.Def_PDivisibleGroup_Points
 import Definitions.Def_PDivisibleGroup_BaseChange
 import Definitions.Def_PadicAlgCl_RingOfIntegers
-import Definitions.Def_FLTPrelim_Ramification
 import Theorems.Thm_PDivisibleGroup_finite_point_and_natCard_point_eq_pow
-import P2M.Util
 namespace P2MW.S_PDivisibleGroup_exists_linearEquiv_tateModule_baseChange_ringOfIntegers_of_ringHom_padicAlgCl
 
 set_option autoImplicit false

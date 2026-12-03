@@ -1,5 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_GradedOAlgebraSectionRing
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_map_tensorPowAdd_hom_comp_pullbackTensorPowIso_tensorPowMapIso_hom
 
 set_option autoImplicit false

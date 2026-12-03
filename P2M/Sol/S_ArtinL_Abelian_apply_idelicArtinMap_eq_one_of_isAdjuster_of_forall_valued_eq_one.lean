@@ -1,5 +1,5 @@
 import Mathlib
-import Definitions.Def_ArtinL_Abelian
+import Definitions.Def_LanglandsTunnell_ArtinFrobenius
 import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
 import Definitions.Def_NormIndex_AdmissibleExpOfDegree
 import Definitions.Def_M4aHerbrand_GenuineDescent
@@ -7,7 +7,6 @@ import Definitions.Def_M4aHerbrand_SIdeleClassGroup
 
 import P2M.Sol.S_IsDedekindDomain_FiniteAdeleRing_exists_sub_algebraMap_mem_adicCompletionIntegers
 import P2M.Sol.S_NumberField_exists_ne_zero_and_sub_one_mem_and_lt_zero_iff
-import P2M.Util
 namespace P2MW.S_ArtinL_Abelian_apply_idelicArtinMap_eq_one_of_isAdjuster_of_forall_valued_eq_one
 
 set_option autoImplicit false

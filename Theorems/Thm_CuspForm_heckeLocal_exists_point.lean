@@ -1,5 +1,4 @@
 import Definitions.Def_CuspForm_HeckeLocal
-import P2M.Util
 import P2M.Sol.S_CuspForm_heckeLocal_exists_point
 
 open CuspForm

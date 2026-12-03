@@ -1,8 +1,6 @@
 import Definitions.Def_ModularCurve_IgusaScheme
-import Definitions.Def_GaloisRep_Flat
 import P2M.Sol.S_AlgebraicGeometry_smoothOfRelativeDimension_of_irreducibleSpace
 import Mathlib.AlgebraicGeometry.Morphisms.SmoothFiber
-import P2M.Util
 namespace P2MW.S_ModularCurve_IgusaScheme_smoothOfRelativeDimension_one_igusaTo_of_smooth_fiber
 
 set_option autoImplicit false

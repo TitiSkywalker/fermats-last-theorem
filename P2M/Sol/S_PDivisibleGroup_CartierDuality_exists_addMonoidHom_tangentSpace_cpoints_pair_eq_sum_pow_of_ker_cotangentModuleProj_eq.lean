@@ -1,9 +1,13 @@
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.SpecialFunctions.RegularizedHypergeometric
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Computability.TuringMachine.Computable
 import Mathlib
 import Definitions.Def_PDivisibleGroup_CartierDuality
 import Definitions.Def_PDivisibleGroup_CharacterDifferential
 import Definitions.Def_PDivisibleGroup_CompletedPoints
 import P2M.Sol.S_PDivisibleGroup_Hopf_convPow_apply_mul_eq_sum_of_apply_mul_eq
-import P2M.Util
 namespace P2MW.S_PDivisibleGroup_CartierDuality_exists_addMonoidHom_tangentSpace_cpoints_pair_eq_sum_pow_of_ker_cotangentModuleProj_eq
 
 set_option autoImplicit false

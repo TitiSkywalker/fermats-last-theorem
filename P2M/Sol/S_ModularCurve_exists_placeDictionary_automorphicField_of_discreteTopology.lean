@@ -1,12 +1,22 @@
 import Definitions.Def_ModularCurve_AutomorphicField
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Mathlib.Analysis.Meromorphic.Order
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Algebra.Ring.Subring.Order
+import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.StructureSheaf
+import Mathlib.Analysis.Quaternion
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Seq.Defs
+import Mathlib.ModelTheory.Order
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.AdicCompletion.Algebra
+import Mathlib.Topology.Algebra.RestrictedProduct.Basic
+import Mathlib.Topology.Order.UpperLowerSetTopology
+import Mathlib.Topology.Separation.AlexandrovDiscrete
 import Mathlib
 import P2M.Sol.S_UpperHalfPlane_natCard_stabilizer_dvd_two_mul_of_meromorphicOrderAt_eq_of_det_eq_one
 import P2M.Sol.S_UpperHalfPlane_two_dvd_natCard_stabilizer_of_neg_one_mem
-import P2M.Sol.S_UpperHalfPlane_finite_stabilizer_and_isCyclic_of_det_eq_one
 import Theorems.Thm_AlgebraicCurve_Place_exists_of_orderMap
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_placeDictionary_automorphicField_of_discreteTopology
 
 set_option autoImplicit false

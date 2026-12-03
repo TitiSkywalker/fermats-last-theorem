@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronIdentityComponentGood
-import P2M.Util
 import P2M.Sol.S_ModularCurve_nonempty_jZeroNeronIdentityComponentGood_of_subsingleton
 
 open ModularCurve

@@ -6,6 +6,7 @@ import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
 import Definitions.Def_LanglandsTunnell_RSCarrier
 import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_inducedE3_eq_zero_of_isRamifiedIn_of_finrank_eq_three
 
 set_option autoImplicit false

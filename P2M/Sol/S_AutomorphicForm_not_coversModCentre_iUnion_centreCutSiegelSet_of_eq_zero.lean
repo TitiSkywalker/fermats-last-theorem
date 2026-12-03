@@ -1,6 +1,7 @@
 import Definitions.Def_AutomorphicForm_SiegelCovering
 import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_not_coversModCentre_iUnion_centreCutSiegelSet_of_eq_zero
 
 set_option autoImplicit false

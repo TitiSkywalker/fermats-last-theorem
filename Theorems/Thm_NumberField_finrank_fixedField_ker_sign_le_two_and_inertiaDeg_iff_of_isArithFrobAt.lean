@@ -1,7 +1,5 @@
 import Mathlib.NumberTheory.RamificationInertia.HilbertTheory
 import Mathlib.RingTheory.Frobenius
-import Mathlib.FieldTheory.Normal.Closure
-import Mathlib.GroupTheory.Perm.Sign
 import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
 import P2M.Util
 import P2M.Sol.S_NumberField_finrank_fixedField_ker_sign_le_two_and_inertiaDeg_iff_of_isArithFrobAt

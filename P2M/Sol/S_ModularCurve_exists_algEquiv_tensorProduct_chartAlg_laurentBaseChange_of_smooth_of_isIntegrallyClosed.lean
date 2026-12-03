@@ -1,3 +1,13 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.ModelTheory.Graph
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.GradedAlgebra.Noetherian
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import Mathlib
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 import Definitions.Def_ModularCurve_LaurentCoeff
@@ -10,7 +20,6 @@ import Theorems.Thm_ModularCurve_isFractionRing_tensorProduct_laurentBaseChange
 import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_flat_chartAlg
 import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isFractionRing_chartAlg
 import P2M.Sol.S_Algebra_Smooth_isIntegrallyClosed_of_isDomain
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_algEquiv_tensorProduct_chartAlg_laurentBaseChange_of_smooth_of_isIntegrallyClosed
 
 set_option autoImplicit false

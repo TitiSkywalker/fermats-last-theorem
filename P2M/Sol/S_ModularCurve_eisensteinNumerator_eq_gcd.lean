@@ -1,7 +1,4 @@
 import Definitions.Def_ModularCurve_ModularUnit
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Data.Nat.GCD.Basic
-import Mathlib.Tactic.Ring
 import P2M.Util
 namespace P2MW.S_ModularCurve_eisensteinNumerator_eq_gcd
 set_option autoImplicit false

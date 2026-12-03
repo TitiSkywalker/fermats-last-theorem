@@ -1,6 +1,14 @@
+import Mathlib.AlgebraicGeometry.Geometrically.Integral
+import Mathlib.AlgebraicGeometry.Morphisms.Proper
+import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.CategoryTheory.GradedObject
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Combinatorics.Quiver.ReflQuiver
 import Mathlib
 import P2M.Sol.S_Algebra_TensorProduct_isReduced_of_perfectField_of_isReduced
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_GeometricallyReduced_of_isReduced_of_perfectField
 set_option autoImplicit false
 open scoped TensorProduct

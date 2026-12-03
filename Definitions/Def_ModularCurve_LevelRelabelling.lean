@@ -1,8 +1,8 @@
+import Mathlib.ModelTheory.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_LevelModuliPackage
 import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
 import Definitions.Def_ModularCurve_WeierstrassLevelComponents
-import Definitions.Def_ModularCurve_KatzLevelP
 import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
 
 set_option autoImplicit false

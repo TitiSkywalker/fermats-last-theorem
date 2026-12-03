@@ -1,3 +1,9 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
 import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
@@ -10,7 +16,6 @@ import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
 import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechOrdered
 import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_od_oext
 import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_ores_ounitPullback_oext
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_IterCech_exists_dTot_eq_single_augTot_sub_single_augCech_cup
 
 set_option autoImplicit false

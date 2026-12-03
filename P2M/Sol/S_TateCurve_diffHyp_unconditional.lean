@@ -7,7 +7,6 @@ import Theorems.Thm_TateCurve_ks17_C1_exports
 import Theorems.Thm_TateCurve_ks17_C3_exports
 import Theorems.Thm_TateCurve_ks17_D2_exports
 import Theorems.Thm_TateCurve_symAdd_sum_regional
-import P2M.Util
 namespace P2MW.S_TateCurve_diffHyp_unconditional
 
 set_option linter.unusedSectionVars false

@@ -1,8 +1,6 @@
 import Mathlib
 import Definitions.Def_PadicAlgCl_RingOfIntegers
 import Definitions.Def_PadicComplex_GaloisAction
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_FLTPrelim_Ramification
 import P2M.Util
 import P2M.Sol.S_PadicAlgCl_mem_inertiaSubgroupIn_iff_forall_norm_sub_lt_one
 

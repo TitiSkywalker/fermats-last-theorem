@@ -1,13 +1,8 @@
 import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_X0
 import Theorems.Thm_ModularCurve_pow_char_eq_qExpand_of_coeff_fixed
 import Theorems.Thm_ModularCurve_StarBank_hassePolyDescent
 import P2M.Sol.S_ModularCurve_StarBank_eisInt_series
 import P2M.Sol.S_ModularCurve_StarBank_eisInt_not_dvd_num
-import Mathlib.Algebra.Polynomial.Degree.Lemmas
-import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.FieldTheory.Finite.Basic
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_natDegree_eq_sub_one_and_modularUnit_intCast_eq_aeval_jqModC_of_charP
 attribute [-simp] ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff ModularCurve.coeffMap_id ModularCurve.coeffMap_single
 

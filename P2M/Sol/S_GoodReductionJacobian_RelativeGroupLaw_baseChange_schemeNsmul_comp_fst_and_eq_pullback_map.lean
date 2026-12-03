@@ -1,6 +1,7 @@
 import Mathlib
-import Definitions.Def_JacJ1Iface
+import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
 import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_baseChange_schemeNsmul_comp_fst_and_eq_pullback_map
 

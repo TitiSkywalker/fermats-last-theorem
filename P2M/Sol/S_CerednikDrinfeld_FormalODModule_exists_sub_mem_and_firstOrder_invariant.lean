@@ -1,3 +1,8 @@
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.ModelTheory.Order
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_PointsV2
@@ -5,7 +10,6 @@ import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 import Theorems.Thm_MvPowerSeries_span_range_X_eq_ker_constantCoeff
 import P2M.Sol.S_HopfAlgebra_le_span_coinvariant_and_exists_coinvariant_sub_mem
 import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_levelCoaction_of_subgroup_ideal_of_ne_zero
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_exists_sub_mem_and_firstOrder_invariant
 
 set_option autoImplicit false

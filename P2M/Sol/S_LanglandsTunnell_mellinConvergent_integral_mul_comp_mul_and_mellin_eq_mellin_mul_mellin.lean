@@ -1,6 +1,4 @@
 import Mathlib.Analysis.MellinTransform
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import P2M.Util
 
 namespace P2MW.S_LanglandsTunnell_mellinConvergent_integral_mul_comp_mul_and_mellin_eq_mellin_mul_mellin

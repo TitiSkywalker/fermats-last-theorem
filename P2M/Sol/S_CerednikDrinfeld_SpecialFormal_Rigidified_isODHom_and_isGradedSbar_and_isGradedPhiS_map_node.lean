@@ -1,3 +1,7 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_CartierModule
@@ -14,11 +18,8 @@ import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
 import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
 import Definitions.Def_CerednikDrinfeld_CartierModuleModel
 import Definitions.Def_CerednikDrinfeld_CartierQuadruple
-import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
-import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
 import Definitions.Def_CerednikDrinfeld_EdgeFamilyConstants
 import Theorems.Thm_CerednikDrinfeld_FormalODModule_isCompl_gradedPiece_zero_one_of_isNilpotent
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_SpecialFormal_Rigidified_isODHom_and_isGradedSbar_and_isGradedPhiS_map_node
 
 set_option autoImplicit false

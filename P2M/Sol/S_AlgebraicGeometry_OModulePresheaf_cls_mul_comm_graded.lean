@@ -1,5 +1,6 @@
+import Mathlib.LinearAlgebra.TensorPower.Basic
 import Mathlib
-import Definitions.Def_JacJ1Iface
+import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
 import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechCup
@@ -15,7 +16,6 @@ import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_sub_oext_ores_mem_of_od_eq
 import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_od_orev
 import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_orev_ocup
 import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_orev_oext
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_cls_mul_comm_graded
 attribute [-instance] AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableOSub
 

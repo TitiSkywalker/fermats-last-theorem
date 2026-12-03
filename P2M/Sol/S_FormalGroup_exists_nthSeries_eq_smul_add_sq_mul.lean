@@ -1,7 +1,8 @@
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_FormalGroup_NSeries
 import Theorems.Thm_FormalGroup_coeff_one_nthSeries
-import P2M.Util
 namespace P2MW.S_FormalGroup_exists_nthSeries_eq_smul_add_sq_mul
 
 set_option autoImplicit false

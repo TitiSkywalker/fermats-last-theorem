@@ -1,9 +1,15 @@
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.QuaternionBasis
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import Definitions.Def_QuaternionAlgebra_EichlerOrder
 import Definitions.Def_CerednikDrinfeld_ShimuraCurve
 
 import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
-import P2M.Util
 namespace P2MW.S_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_span_range_map_algebraMap_eq_top_of_isMaximalOrder
 
 set_option autoImplicit false

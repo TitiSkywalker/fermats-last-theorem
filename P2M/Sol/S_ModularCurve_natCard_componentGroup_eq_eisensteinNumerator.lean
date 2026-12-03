@@ -1,8 +1,10 @@
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.GroupTheory.IsPerfect
 import Definitions.Def_ModularCurve_ComponentGroupKirchhoff
 import Definitions.Def_ModularCurve_ModularUnit
 import Theorems.Thm_ModularCurve_natCard_componentGroup_eq_kirchhoffCount
 import Theorems.Thm_ModularCurve_kirchhoffCount_eq_eisensteinNumerator_of_massFormula
-import P2M.Util
 namespace P2MW.S_ModularCurve_natCard_componentGroup_eq_eisensteinNumerator
 
 open ModularCurve Finset

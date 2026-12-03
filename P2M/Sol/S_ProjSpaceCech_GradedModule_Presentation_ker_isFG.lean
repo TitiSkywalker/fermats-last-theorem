@@ -1,3 +1,7 @@
+import Mathlib.Data.Int.Star
+import Mathlib.Order.Category.CompleteLat
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
 import Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule

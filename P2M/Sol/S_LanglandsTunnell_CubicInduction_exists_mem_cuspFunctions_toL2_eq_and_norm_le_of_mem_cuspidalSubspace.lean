@@ -26,6 +26,9 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Ring
 import P2M.Sol.S_NumberField_AdeleRing_secondCountableTopology
+import Definitions.Def_Mathlib_Topology_Algebra_ContinuousMonoidHom
+import Definitions.Def_Mathlib_Topology_Algebra_Group_Units
+import Definitions.Def_Mathlib_Topology_Algebra_Module_Quotient
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.Probability.ConditionalProbability

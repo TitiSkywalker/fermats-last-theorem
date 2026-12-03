@@ -1,10 +1,20 @@
 import Mathlib.RingTheory.MvPowerSeries.Rename
 import Mathlib.RingTheory.PowerSeries.Basic
-import Mathlib.Data.Finsupp.Option
-import Mathlib.Logic.Equiv.Fin.Basic
 import P2M.Util
-import Mathlib.RingTheory.MvPowerSeries.Inverse
-import Mathlib.RingTheory.AdicCompletion.Noetherian
+import Mathlib.Algebra.EuclideanDomain.Field
+import Mathlib.Algebra.Star.StarAlgHom
+import Mathlib.Data.Nat.Totient
+import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Tactic.Positivity.Finset
+import Mathlib.Algebra.EuclideanDomain.Defs
+import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+import Mathlib.Algebra.Star.StarRingHom
+import Mathlib.Data.Finset.Density
+import Mathlib.Data.Nat.Cast.Field
+import Mathlib.Data.Nat.Factorization.Basic
+import Mathlib.Data.Nat.Factorization.Induction
+import Mathlib.Data.Nat.Periodic
 
 namespace P2MW.S_MvPowerSeries_exists_algEquiv_powerSeries_fin_succ
 

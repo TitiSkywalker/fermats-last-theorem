@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_TateCurve_TorsionParametrization
 import Theorems.Thm_TateCurve_tpow_succ_point_eq_add
-import P2M.Util
 namespace P2MW.S_TateCurve_tateTorsionPoint_snd_eq_nsmul
 
 open scoped NNReal WeierstrassCurve.Affine

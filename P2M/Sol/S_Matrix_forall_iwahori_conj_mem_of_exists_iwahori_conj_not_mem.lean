@@ -1,6 +1,7 @@
+import Mathlib.Analysis.Normed.Field.Instances
+import Mathlib.NumberTheory.LocalField.Basic
 import Mathlib
 import P2M.Sol.S_Matrix_exists_eq_iwahori_mul_diagonal_mul_iwahori_or_eq_atkinLehner_mul_of_mem_iwahori
-import P2M.Util
 
 namespace P2MW.S_Matrix_forall_iwahori_conj_mem_of_exists_iwahori_conj_not_mem
 

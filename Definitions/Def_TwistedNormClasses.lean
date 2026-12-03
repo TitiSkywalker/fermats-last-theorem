@@ -1,17 +1,8 @@
 import Definitions.Def_AutomorphicForm_SigmaConjugacy
-import Mathlib.Tactic.Group
-import Mathlib.Logic.Function.Iterate
-import Mathlib.Algebra.BigOperators.Group.List.Basic
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 import Mathlib.Algebra.Polynomial.Lifts
 import Mathlib.FieldTheory.Galois.Basic
 import Mathlib.RingTheory.Norm.Transitivity
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.Algebra.Group.Conj
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Ring
-import Mathlib.LinearAlgebra.Matrix.Trace
 
 set_option autoImplicit false
 

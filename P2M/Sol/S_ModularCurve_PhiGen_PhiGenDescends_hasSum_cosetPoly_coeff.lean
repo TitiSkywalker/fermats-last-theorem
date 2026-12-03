@@ -2,8 +2,6 @@ import Definitions.Def_ModularCurve_X0
 import Definitions.Def_ModularCurve_PhiGen
 import Definitions.Def_ModularForm_HeckeOperator
 import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
-import Mathlib.NumberTheory.Cyclotomic.Basic
-import Mathlib.RingTheory.RootsOfUnity.Complex
 import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Basic
 import Mathlib.NumberTheory.ModularForms.Discriminant
 import Theorems.Thm_ModularCurve_coeffMap_qExpand
@@ -11,7 +9,6 @@ import Theorems.Thm_ModularCurve_hasSum_jq_qParam
 import P2M.Sol.S_ModularCurve_hasSum_qParam_mul_laurent
 import Theorems.Thm_ModularCurve_hasSum_qParam_heckeMatrix_smul
 import Theorems.Thm_ModularCurve_hasSum_qParam_heckeDiagMatrix_smul
-import P2M.Util
 namespace P2MW.S_ModularCurve_PhiGen_PhiGenDescends_hasSum_cosetPoly_coeff
 
 set_option autoImplicit false

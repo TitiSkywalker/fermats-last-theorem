@@ -1,9 +1,15 @@
+import Mathlib.Algebra.Category.CoalgCat.ComonEquivalence
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib
 import P2M.Sol.S_Algebra_Etale_existsUnique_algHom_forall_comp_eq_of_equivariant
 import P2M.Sol.S_Algebra_Etale_algHom_ext_of_forall_comp_eq
 import P2M.Sol.S_Algebra_Etale_eq_of_forall_algHom_apply_eq
-import P2M.Util
-import Mathlib.RingTheory.Etale.Field
 import Mathlib.RingTheory.Bialgebra.Convolution
 
 namespace P2MW.S_HopfAlgebra_exists_algEquiv_comul_of_etale_of_withConv_equiv_algClosure

@@ -2,7 +2,14 @@ import Definitions.Def_NumberField_AdelicBox
 import Definitions.Def_NumberField_AdelicFourier
 import Mathlib.NumberTheory.NumberField.Discriminant.Defs
 import Theorems.Thm_NumberField_AdelicBox_inv_measure_adelicBox_mul_integral_pureTensor_eq
-import P2M.Util
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
 namespace P2MW.S_EisensteinGeneral_Factorization_inv_measure_adelicBox_mul_fourierIntegral_tensor_eq
 attribute [-instance] instCountableOfNumberField_definitions
 

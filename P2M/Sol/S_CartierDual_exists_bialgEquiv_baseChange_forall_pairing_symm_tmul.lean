@@ -1,3 +1,4 @@
+import Mathlib.Computability.TuringMachine.Computable
 import Mathlib
 import Definitions.Def_HopfAlgebra_CartierDual
 import Definitions.Def_HopfAlgebra_CharacterClosure

@@ -1,6 +1,5 @@
 import Definitions.Def_AutomorphicForm_ComplexIwasawa
 import Mathlib.Analysis.Fourier.FourierTransformDeriv
-import Mathlib.Topology.Compactness.Compact
 import P2M.Util
 import P2M.Sol.S_AutomorphicForm_ComplexIwasawa_contDiff_and_exists_forall_bound_iteratedFDeriv_cpow_neg_radC_of_isCompact
 

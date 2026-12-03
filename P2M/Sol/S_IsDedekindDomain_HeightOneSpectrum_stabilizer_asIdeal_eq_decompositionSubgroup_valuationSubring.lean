@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Order.Quantale
 import Mathlib
 import Definitions.Def_NumberField_PlaceDecompositionAction
 import P2M.Util

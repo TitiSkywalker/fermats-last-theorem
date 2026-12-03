@@ -7,6 +7,8 @@ import Definitions.Def_DrinfeldCurve_LocalChart
 import Definitions.Def_ModularCurve_FullLevelLevelAutAt
 import P2M.Util
 import P2M.Sol.S_ModularCurve_FullLevel_AuxLevel_forall_coeff_mem_maximalIdeal_iff_of_isLevelAutAt_T_zpow_inv_of_exists_ringHom
+import Definitions.Def_AlgebraicCurve_ConstantReduction
+import Definitions.Def_ModularCurve_JqCoeff
 attribute [-simp] AlgebraicCurve.ConstantReduction.mk.injEq AlgebraicCurve.ConstantReduction.mk.sizeOf_spec AlgebraicCurve.ConstantReduction.divMap_apply AlgebraicCurve.ConstantReduction.coe_degZeroMap ModularCurve.jqNModC_one
 
 set_option autoImplicit false

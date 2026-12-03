@@ -1,6 +1,7 @@
 import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
 import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_semiLocalWeight_diagUnits2_mul_mul_eq_of_mem_semiLocalIntegralSet
 set_option autoImplicit false
 

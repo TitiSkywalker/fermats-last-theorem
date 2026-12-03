@@ -1,9 +1,11 @@
 import Theorems.Thm_LocalGL2_heckeIndicator_diagPi_mul_localRepInf_pow
+import Mathlib.Algebra.Quandle
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.Data.Int.Star
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
 import Theorems.Thm_LocalGL2_heckeIndicator_diagPi_mul_self
 import Theorems.Thm_LocalGL2_existsUnique_mem_doubleCoset_zpow
 import Theorems.Thm_LocalGL2_finite_image_integralSubgroup_mul_singleton
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import P2M.Util
 namespace P2MW.S_LocalGL2_sum_indicator_integralSubgroup_ofFn_prod_inv_mul_eq_walkCount_of_mem_doubleCoset_zpow
 
 set_option autoImplicit false

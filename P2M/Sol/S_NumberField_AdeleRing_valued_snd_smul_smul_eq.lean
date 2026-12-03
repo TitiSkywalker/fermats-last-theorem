@@ -1,11 +1,9 @@
 import Mathlib
-import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
 import Definitions.Def_M4aHerbrand_IdeleClassVocab
 import Definitions.Def_NumberField_PlaceTransport
 import Definitions.Def_M4aHerbrand_GenuineDescent
 import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_snd_apply
 import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
-import P2M.Util
 namespace P2MW.S_NumberField_AdeleRing_valued_snd_smul_smul_eq
 
 set_option autoImplicit false

@@ -1,4 +1,10 @@
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+import Mathlib.Algebra.CharP.Frobenius
+import Mathlib.Algebra.Polynomial.Eval.SMul
+import Mathlib.Algebra.Polynomial.RingDivision
+import Mathlib.LinearAlgebra.Matrix.Block
+import Mathlib.RingTheory.Localization.Basic
+import Mathlib.RingTheory.MatrixPolynomialAlgebra
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 
 set_option autoImplicit false

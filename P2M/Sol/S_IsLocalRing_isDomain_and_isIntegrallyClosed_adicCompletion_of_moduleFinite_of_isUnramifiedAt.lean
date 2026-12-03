@@ -1,3 +1,10 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas
+import Mathlib.Data.PNat.Order
+import Mathlib.NumberTheory.SumTwoSquares
+import Mathlib.RingTheory.Artinian.Instances
+import Mathlib.RingTheory.Regular.Flat
 import Mathlib
 import Definitions.Def_AdicCompletionLocalRing
 import P2M.Sol.S_AdicCompletion_isNoetherianRing_of_isNoetherianRing
@@ -6,7 +13,6 @@ import P2M.Sol.S_IsIntegrallyClosed_isRegularLocalRing_localization_of_ne_maxima
 import P2M.Sol.S_IsLocalRing_ringKrullDim_adicCompletion_maximalIdeal_eq
 import P2M.Sol.S_IsLocalRing_isDomain_and_isIntegrallyClosed_and_isFractionRing_of_forall_not_isMaximal_isRegularLocalRing
 import P2M.Sol.S_IsIntegrallyClosed_exists_isRegular_pair_of_two_le_ringKrullDim
-import P2M.Util
 
 namespace P2MW.S_IsLocalRing_isDomain_and_isIntegrallyClosed_adicCompletion_of_moduleFinite_of_isUnramifiedAt
 

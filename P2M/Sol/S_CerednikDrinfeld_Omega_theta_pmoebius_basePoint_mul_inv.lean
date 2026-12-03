@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_CerednikDrinfeld_DrinfeldUpperHalfPlane
 import Theorems.Thm_CerednikDrinfeld_Omega_theta_pmoebius_mul_basePoint
 import Theorems.Thm_CerednikDrinfeld_Omega_theta_self_eq_one
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Omega_theta_pmoebius_basePoint_mul_inv
 
 set_option autoImplicit false

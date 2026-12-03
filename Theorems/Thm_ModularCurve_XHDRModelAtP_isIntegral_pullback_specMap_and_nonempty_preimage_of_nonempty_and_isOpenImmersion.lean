@@ -1,8 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JHNeronObjectAtP
 import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_X1
-import P2M.Util
 import P2M.Sol.S_ModularCurve_XHDRModelAtP_isIntegral_pullback_specMap_and_nonempty_preimage_of_nonempty_and_isOpenImmersion
 
 set_option autoImplicit false

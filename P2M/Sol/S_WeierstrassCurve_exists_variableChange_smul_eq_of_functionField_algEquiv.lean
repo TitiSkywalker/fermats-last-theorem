@@ -1,9 +1,12 @@
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Algebra.Localization
 import Mathlib
 import Definitions.Def_WeierstrassCurve_FunctionFieldQuadratic
 import Definitions.Def_EllipticCurve_ValuationInfty
 import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
 import P2M.Sol.S_WeierstrassCurve_Affine_FunctionField_eq_valuationSubring_of_X_not_mem
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_exists_variableChange_smul_eq_of_functionField_algEquiv
 
 set_option autoImplicit false

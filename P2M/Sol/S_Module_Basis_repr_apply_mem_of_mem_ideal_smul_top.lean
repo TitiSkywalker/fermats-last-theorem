@@ -1,6 +1,27 @@
 import Mathlib.LinearAlgebra.Basis.Defs
-import Mathlib.RingTheory.Ideal.Operations
+import Mathlib.Algebra.Algebra.Operations
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.RingTheory.Ideal.Defs
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
+import Mathlib.Tactic.Ring.RingNF
+import Lean.Elab.Tactic.Omega
+import Mathlib.Algebra.Algebra.Bilinear
+import Mathlib.Algebra.Algebra.Opposite
+import Mathlib.Algebra.Group.Pointwise.Finset.Basic
+import Mathlib.Algebra.Group.Pointwise.Set.BigOperators
+import Mathlib.Algebra.Module.Submodule.Finsupp
+import Mathlib.Algebra.Order.Field.Rat
+import Mathlib.Algebra.Ring.NonZeroDivisors
+import Mathlib.Algebra.Ring.Submonoid.Pointwise
+import Mathlib.Data.Rat.Cast.Lemmas
+import Mathlib.Data.Set.Semiring
+import Mathlib.GroupTheory.GroupAction.SubMulAction.Pointwise
+import Mathlib.Tactic.NormNum.Ineq
+import Mathlib.Tactic.Ring.Basic
 import P2M.Util
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
 
 namespace P2MW.S_Module_Basis_repr_apply_mem_of_mem_ideal_smul_top
 

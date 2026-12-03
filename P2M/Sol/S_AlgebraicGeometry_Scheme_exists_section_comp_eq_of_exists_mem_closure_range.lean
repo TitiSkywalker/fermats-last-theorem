@@ -1,7 +1,9 @@
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
+import Mathlib.AlgebraicGeometry.Sites.Fpqc
+import Mathlib.CategoryTheory.ExtremalEpi
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_Scheme_exists_opens_extension_of_mem_image_graph
 import P2M.Sol.S_AlgebraicGeometry_Smooth_isDiscreteValuationRing_stalk_of_forall_specializes
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_section_comp_eq_of_exists_mem_closure_range
 

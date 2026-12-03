@@ -2,7 +2,6 @@ import Definitions.Def_CohCarrier_Level
 import Theorems.Thm_CohCarrier_heckeT_iDeg_interchange
 import Theorems.Thm_CohCarrier_heckeT_iDeg_one_comm_of_dvd
 import Theorems.Thm_CohCarrier_heckeT_iDeg_q_eq_smul
-import P2M.Util
 namespace P2MW.S_CohCarrier_heckeT_comb_eq_zero
 
 set_option autoImplicit false

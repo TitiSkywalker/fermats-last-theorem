@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_UVCrossingModel
 import Theorems.Thm_ModularCurve_UVCrossingModel_exists_ringEquiv_quotient_span_U_powerSeries
-import P2M.Util
 namespace P2MW.S_ModularCurve_UVCrossingModel_V_notMem_span_U
 
 open ModularCurve ModularCurve.UVCrossingModel in

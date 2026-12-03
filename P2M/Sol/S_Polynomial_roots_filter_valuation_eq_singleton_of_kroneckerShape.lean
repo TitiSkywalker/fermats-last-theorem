@@ -1,6 +1,14 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.Normed.Unbundled.AlgebraNorm
+import Mathlib.Data.Int.Star
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.ModelTheory.Basic
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import P2M.Sol.S_Polynomial_valuation_root_dichotomy_of_kroneckerShape
-import P2M.Util
 
 namespace P2MW.S_Polynomial_roots_filter_valuation_eq_singleton_of_kroneckerShape
 

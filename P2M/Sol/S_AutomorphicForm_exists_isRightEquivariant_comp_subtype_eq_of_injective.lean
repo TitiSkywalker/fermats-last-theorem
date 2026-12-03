@@ -1,5 +1,6 @@
 import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_exists_isRightEquivariant_comp_subtype_eq_of_injective
 
 set_option autoImplicit false

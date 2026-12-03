@@ -1,3 +1,6 @@
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.NumberTheory.Cyclotomic.CyclotomicCharacter
 import Mathlib
 import Definitions.Def_GaloisRep_Adic
 import Definitions.Def_EllipticCurve_TateModule
@@ -5,7 +8,6 @@ import Theorems.Thm_GaloisRepAdic_trace_eq_of_trace_frobenius_eq
 import Theorems.Thm_ValuationSubring_IsFrobeniusAt_apply_eq_pow_of_pow_eq_one
 import Theorems.Thm_GaloisRepAdic_charpoly_residual
 import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_of_isAbsolutelyIrreducible_of_charpoly_eq
-import P2M.Util
 namespace P2MW.S_GaloisRepAdic_eisensteinTrace_not_isAbsolutelyIrreducible_residual
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal Deep.NTSupply.instNormalRayClassSubgroup NumberField.NormResidueChar.fintype_G NumberField.NormResidueChar.finite_G
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec

@@ -1,9 +1,31 @@
-import Mathlib.RingTheory.MvPowerSeries.Inverse
-import Mathlib.RingTheory.AdicCompletion.Noetherian
+import Mathlib.RingTheory.LocalRing.Defs
+import Mathlib.Data.Finsupp.WellFounded
+import Mathlib.RingTheory.Ideal.Maximal
+import Mathlib.RingTheory.MvPowerSeries.Order
+import Mathlib.Algebra.EuclideanDomain.Field
+import Mathlib.Tactic.Positivity.Finset
+import Mathlib.Algebra.EuclideanDomain.Defs
+import Mathlib.Algebra.Module.Torsion.Basic
+import Mathlib.Algebra.MvPolynomial.CommRing
+import Mathlib.Algebra.MvPolynomial.Equiv
+import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.Algebra.Ring.Hom.InjSurj
+import Mathlib.Algebra.Ring.Regular
+import Mathlib.Data.Finset.Density
+import Mathlib.Data.FunLike.Module
+import Mathlib.RingTheory.AdicCompletion.Basic
+import Mathlib.RingTheory.Artinian.Module
+import Mathlib.RingTheory.Nilpotent.Basic
+import Mathlib.Topology.Maps.Proper.Basic
+import Mathlib.Topology.Sets.Opens
 import Mathlib.RingTheory.AdicCompletion.RingHom
-import Mathlib.RingTheory.AdicCompletion.Completeness
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.RingTheory.MvPolynomial.Ideal
+import Mathlib.RingTheory.MvPowerSeries.Rename
+import Mathlib.RingTheory.PowerSeries.Substitution
 import Mathlib.RingTheory.MvPowerSeries.Equiv
 import P2M.Util
+import Mathlib.RingTheory.Valuation.Basic
 
 namespace P2MW.S_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
 

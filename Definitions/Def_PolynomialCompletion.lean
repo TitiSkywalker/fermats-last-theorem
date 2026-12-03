@@ -1,5 +1,33 @@
-import Mathlib.RingTheory.MvPowerSeries.Equiv
+import Mathlib.Algebra.Field.Subfield.Defs
+import Mathlib.Algebra.Lie.Basic
+import Mathlib.Algebra.MvPolynomial.Basic
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.RingTheory.AdicCompletion.Algebra
+import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
+import Mathlib.Algebra.Module.LinearMap.DivisionRing
+import Mathlib.Algebra.Module.Torsion.Basic
+import Mathlib.Algebra.MonoidAlgebra.Basic
+import Mathlib.Algebra.MonoidAlgebra.Support
+import Mathlib.Algebra.Regular.Pow
+import Mathlib.Data.Finsupp.Antidiagonal
+import Mathlib.Data.Finsupp.WellFounded
+import Mathlib.Data.FunLike.Module
+import Mathlib.Data.FunLike.Ring
+import Mathlib.Data.List.ToFinsupp
+import Mathlib.Data.Nat.Factorial.BigOperators
+import Mathlib.Data.Nat.Factorial.DoubleFactorial
+import Mathlib.RingTheory.AdicCompletion.Basic
+import Mathlib.RingTheory.Ideal.MinimalPrime.Basic
+import Mathlib.RingTheory.Localization.Basic
+import Mathlib.RingTheory.Nilpotent.Lemmas
+import Mathlib.RingTheory.Spectrum.Maximal.Defs
+import Mathlib.RingTheory.Spectrum.Prime.Defs
+import Mathlib.Tactic.Polynomial.Core
+import Mathlib.Topology.Algebra.IsUniformGroup.Defs
+import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.RingTheory.Localization.AtPrime.Basic
+import Mathlib.RingTheory.Valuation.Basic
 
 set_option autoImplicit false
 

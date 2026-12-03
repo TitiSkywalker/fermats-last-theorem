@@ -1,6 +1,5 @@
 import Definitions.Def_AutomorphicForm_WhittakerCoefficient
 import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_NumberField_AdelicBox
 import P2M.Util
 import P2M.Sol.S_AutomorphicForm_sum_norm_whittakerCoefficient_sq_le_integral_norm_sq
 

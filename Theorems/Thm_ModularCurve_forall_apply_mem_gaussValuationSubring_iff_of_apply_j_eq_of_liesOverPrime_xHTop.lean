@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_ModularCurve_JqCoeff
 import P2M.Util
 import P2M.Sol.S_ModularCurve_forall_apply_mem_gaussValuationSubring_iff_of_apply_j_eq_of_liesOverPrime_xHTop

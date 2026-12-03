@@ -1,6 +1,7 @@
 import Definitions.Def_LatticeTreeBaseChange
 import P2M.Util
 import P2M.Sol.S_LT_LatticeTree_unitOrbitalCount_eq_one_of_anisotropic_and_eq_two_of_eisenstein_of_depth_zero
+import Definitions.Def_TwistedNormClasses
 attribute [-simp] LT.TwistedNorm.sigmaPartialNorm_zero LT.TwistedNorm.GL2.traceDetCompanion_apply_10 LT.TwistedNorm.GL2.traceDetCompanion_apply_00 LT.TwistedNorm.GL2.traceDetCompanion_apply_01 LT.TwistedNorm.GL2.traceDetCompanion_apply_11
 
 set_option autoImplicit false

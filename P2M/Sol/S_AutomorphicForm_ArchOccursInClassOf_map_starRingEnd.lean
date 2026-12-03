@@ -1,6 +1,7 @@
 import Mathlib
 import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_ArchOccursInClassOf_map_starRingEnd
 
 set_option autoImplicit false

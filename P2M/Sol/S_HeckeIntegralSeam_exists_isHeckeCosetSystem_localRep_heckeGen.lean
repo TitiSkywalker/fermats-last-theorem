@@ -1,9 +1,11 @@
 import Definitions.Def_LocalLanglands_HeckeCosetSystem
 import Definitions.Def_LocalLanglands_HeckeCosetLocal
+import Definitions.Def_LocalLanglands_CartanDecomposition
 import Definitions.Def_AdelicDock_LocalEmbedding
 import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
 import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
 import P2M.Util
+import Lean
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
 

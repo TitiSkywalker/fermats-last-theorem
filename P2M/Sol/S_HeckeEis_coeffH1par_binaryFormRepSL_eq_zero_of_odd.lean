@@ -1,9 +1,11 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_Gamma0CoeffCohomology
 import Definitions.Def_HeckeEis_BinaryFormRep
 
 import Theorems.Thm_HeckeEis_binaryFormRepSL_neg_one_apply
-import P2M.Util
 namespace P2MW.S_HeckeEis_coeffH1par_binaryFormRepSL_eq_zero_of_odd
 
 set_option autoImplicit false

@@ -1,3 +1,14 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.ModelTheory.Order
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import Definitions.Def_ModularCurve_UVCrossingModel
 import Definitions.Def_ModularCurve_UVCrossingChart
@@ -11,7 +22,6 @@ import Theorems.Thm_ModularCurve_UVCrossingModel_exists_uvSwapEquiv_eq_and_mk_eq
 import P2M.Sol.S_MvPowerSeries_exists_rename_swap_eq_add_mul_X
 import Theorems.Thm_ModularCurve_UVCrossingModel_isNoetherianRing
 import Theorems.Thm_ModularCurve_UVCrossingModel_isLocalRing_of_not_isUnit
-import P2M.Util
 namespace P2MW.S_ModularCurve_UVCrossingModel_exists_ringEquiv_adjoinRoot_of_isPrecomplete
 
 set_option autoImplicit false

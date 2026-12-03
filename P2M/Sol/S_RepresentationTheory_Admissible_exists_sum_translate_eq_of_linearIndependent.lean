@@ -1,9 +1,5 @@
 import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.RingTheory.SimpleModule.Basic
 import Mathlib.RepresentationTheory.Basic
-import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.LinearAlgebra.LinearIndependent.Defs
-import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Definitions.Def_RepTheory_SmoothAdmissibleSchurCommutant
 import P2M.Util
 

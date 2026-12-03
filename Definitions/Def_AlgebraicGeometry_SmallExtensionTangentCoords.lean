@@ -1,3 +1,7 @@
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.Data.FinEnum
+import Mathlib.RingTheory.WittVector.IsPoly
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
 

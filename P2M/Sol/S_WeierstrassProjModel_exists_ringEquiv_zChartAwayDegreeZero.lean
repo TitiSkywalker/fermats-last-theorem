@@ -1,8 +1,8 @@
 import Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization
 import Mathlib.RingTheory.MvPolynomial.Homogeneous
-import Mathlib.RingTheory.Localization.Away.Basic
 import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Basic
 import P2M.Util
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
 
 namespace P2MW.S_WeierstrassProjModel_exists_ringEquiv_zChartAwayDegreeZero
 

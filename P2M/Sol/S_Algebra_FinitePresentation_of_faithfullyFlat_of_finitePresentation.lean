@@ -1,7 +1,8 @@
+import Mathlib.AlgebraicTopology.SimplicialComplex.Basic
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
 import Mathlib
 import P2M.Sol.S_Algebra_FiniteType_of_faithfullyFlat_of_finitePresentation
-import P2M.Sol.S_Module_Flat_exists_fg_subalgebra_flat_tensorProduct
-import P2M.Util
 
 namespace P2MW.S_Algebra_FinitePresentation_of_faithfullyFlat_of_finitePresentation
 

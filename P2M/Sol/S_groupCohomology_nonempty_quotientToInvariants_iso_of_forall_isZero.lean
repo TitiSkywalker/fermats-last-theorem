@@ -1,6 +1,5 @@
 import Mathlib
 import P2M.Sol.S_groupCohomology_inf_injective_and_exact_of_isZero_res
-import P2M.Util
 
 namespace P2MW.S_groupCohomology_nonempty_quotientToInvariants_iso_of_forall_isZero
 

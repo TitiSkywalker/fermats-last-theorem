@@ -1,8 +1,16 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
+import Mathlib.RingTheory.MvPolynomial
+import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
+import Mathlib.RingTheory.MvPowerSeries.Evaluation
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import Definitions.Def_HeckeGalois_EichlerShimura
 import Definitions.Def_GaloisRep_FrobeniusPowerDense
 import Theorems.Thm_Representation_cayleyHamilton_of_frobeniusPowerDense
-import P2M.Util
 namespace P2MW.S_ModularCurve_cayleyHamilton_forall_of_frobeniusQuadratic_of_dense
 
 set_option autoImplicit false

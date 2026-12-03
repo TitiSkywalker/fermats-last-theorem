@@ -1,4 +1,5 @@
 import Definitions.Def_FreyPackage_LevelRaising
+import Definitions.Def_FLTPrelim_ModularRep
 import Definitions.Def_ModularCurve_HeckeModule
 import Definitions.Def_ModularCurve_ToricMonodromyPart
 import Definitions.Def_ModularCurve_ToricDescentData

@@ -1,9 +1,21 @@
+import Mathlib.Algebra.Category.ModuleCat.Sheaf.Free
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicGeometry.Sites.AffineEtale
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.CategoryTheory.Distributive.Monoidal
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.ModelTheory.Order
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import Definitions.Def_SheafOfModules_Monoidal
 import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
 import Definitions.Def_AlgebraicGeometry_ModulesProjectionMorphism
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_projectionMorphism_naturality
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_isIso_projectionMorphism_of_iso_free
 
 set_option autoImplicit false

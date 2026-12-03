@@ -1,6 +1,5 @@
 import Mathlib
 import P2M.Sol.S_SetLike_GradedMonoid_listProd_ne_zero_of_linearIndependent_of_kunneth_injective
-import P2M.Util
 
 namespace P2MW.S_SetLike_GradedMonoid_rank_le_of_eq_bot_of_kunneth_injective
 

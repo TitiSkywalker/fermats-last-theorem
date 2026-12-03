@@ -4,6 +4,7 @@ import Definitions.Def_AlgebraicCurve_RegularProlongation
 import Definitions.Def_AlgebraicCurve_IsCurveOver
 import P2M.Util
 import P2M.Sol.S_AlgebraicCurve_NodeAnnulusEngine_exists_mem_and_toValuationSubring_eq_of_forall_mem_of_not_mem_nonunits
+import Definitions.Def_ModularCurve_CanonicalDivisor
 attribute [-simp] AlgebraicCurve.Place.differentialCoeff_zero AlgebraicCurve.Place.differentialCoeff_dCoord
 
 set_option autoImplicit false

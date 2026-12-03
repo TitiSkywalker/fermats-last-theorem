@@ -1,14 +1,16 @@
 import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FLTPrelim_Ramification
 import Mathlib.RingTheory.DiscreteValuationRing.Basic
 import Mathlib.RingTheory.HopfAlgebra.TensorProduct
-import Mathlib.RingTheory.TensorProduct.Finite
 import Mathlib.RingTheory.Flat.Stability
-import Mathlib.FieldTheory.Minpoly.Field
 import Mathlib.FieldTheory.Galois.Infinite
-import Mathlib.FieldTheory.PrimitiveElement
 import P2M.Sol.S_HopfAlgebra_exists_finiteFlat_quotient_of_forall_fixing_smul_mem
-import P2M.Util
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
+import Mathlib.ModelTheory.Graph
+import Mathlib.Topology.Category.LightProfinite.Basic
 namespace P2MW.S_GaloisRep_exists_finset_forall_dvr_finiteFlat_inertia_displacement_quotient_of_finiteFlatHopf
 attribute [-instance] instIsScalarTowerTensorProduct_definitions AlgebraicClosure.Rat.isGalois
 attribute [-simp] closureCounit_apply genericFibreAlgHom_tmul tensorInclusion_closureComul coe_closureAntipode_apply tensorToGenericFibre_tmul tensorInclusion_tmul mem_flatClosure_iff

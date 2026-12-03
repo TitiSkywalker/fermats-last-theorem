@@ -1,3 +1,4 @@
+import Mathlib.Computability.TuringMachine.Computable
 import Mathlib
 import Definitions.Def_GroupCohomology_ContinuousUnramified
 import Theorems.Thm_groupCohomology_eq_continuousH1S_of_forall_mem_iff
@@ -5,7 +6,6 @@ import Theorems.Thm_ValuationSubring_decompositionSubgroup_padicPlace_le_closure
 import Theorems.Thm_ValuationSubring_exists_algEquiv_smul_eq_of_liesOverPrime
 import Theorems.Thm_ValuationSubring_conj_mem_inertiaSubgroupIn_of_mem_inertiaSubgroupIn_smul
 import Theorems.Thm_ExtCitation_liesOverPrime_primeLocalPlace
-import P2M.Util
 namespace P2MW.S_groupCohomology_mem_continuousH1S_of_forall_map_primeLocalToGlobal_eq_zero
 
 set_option autoImplicit false

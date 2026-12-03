@@ -1,9 +1,16 @@
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.ModelTheory.Order
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
 import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
 import Theorems.Thm_CerednikDrinfeld_GradedCartierModuleData_eq_of_map_smul_of_map_verschiebung_of_forall_apply_basis_eq
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_GradedCartierModuleData_baseChange_of_map_smul_of_map_verschiebung_of_isHomogeneousVBasis
 
 set_option autoImplicit false

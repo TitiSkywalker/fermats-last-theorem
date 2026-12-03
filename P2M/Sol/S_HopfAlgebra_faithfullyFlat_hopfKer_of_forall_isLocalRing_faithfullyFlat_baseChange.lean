@@ -1,8 +1,10 @@
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RingTheory.HopfAlgebra.Quotient
+import Mathlib.RingTheory.PiTensorProduct
 import Mathlib
 import Definitions.Def_HopfAlgebra_HopfKer
 import Theorems.Thm_HopfAlgebra_hopfKer_baseChange_toSubmodule_eq_range_baseChange
 import P2M.Sol.S_Module_FaithfullyFlat_of_forall_isMaximal_exists_flat_algebra
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_faithfullyFlat_hopfKer_of_forall_isLocalRing_faithfullyFlat_baseChange
 
 set_option autoImplicit false

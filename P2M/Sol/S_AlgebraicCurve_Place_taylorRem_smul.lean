@@ -1,7 +1,6 @@
 import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
 import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
 import Theorems.Thm_AlgebraicCurve_Place_taylorRem_mem_toValuationSubring
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_Place_taylorRem_smul
 
 set_option autoImplicit false

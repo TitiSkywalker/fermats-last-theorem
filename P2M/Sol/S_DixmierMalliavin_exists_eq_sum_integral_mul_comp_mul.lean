@@ -2,28 +2,9 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.MeasureTheory.Measure.Haar.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Topology.Algebra.Support
 import Theorems.Thm_DixmierMalliavin_exists_eq_integral_mul_comp_mul_exp_smul_add
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
-import Mathlib.Topology.Algebra.Module.Determinant
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.MeasureTheory.Function.Jacobian
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Measure.Prod
-import Mathlib.Data.Fintype.BigOperators
-import P2M.Util
 namespace P2MW.S_DixmierMalliavin_exists_eq_sum_integral_mul_comp_mul
 
 set_option autoImplicit false

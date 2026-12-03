@@ -4,8 +4,8 @@ import Mathlib.RingTheory.Nilpotent.Defs
 import Mathlib.RingTheory.Noetherian.Defs
 import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
 import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.RingTheory.Nilpotent.Lemmas
 import P2M.Util
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
 
 namespace P2MW.S_AlgHom_congruenceIdeal_ne_bot_of_isReduced
 

@@ -1,6 +1,6 @@
+import Std.Sat.CNF.Basic
 import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
 import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Mathlib.Analysis.Calculus.ContDiff.Defs
 
 set_option autoImplicit false
 

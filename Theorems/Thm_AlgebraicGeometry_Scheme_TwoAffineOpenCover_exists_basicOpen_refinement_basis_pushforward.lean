@@ -1,8 +1,6 @@
 import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesLocallyFreeOfRank
 import Definitions.Def_SheafOfModules_Monoidal
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_basicOpen_refinement_basis_pushforward
 
 set_option autoImplicit false

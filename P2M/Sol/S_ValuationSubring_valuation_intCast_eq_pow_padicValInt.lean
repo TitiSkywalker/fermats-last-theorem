@@ -1,8 +1,7 @@
 import Mathlib.RingTheory.Valuation.ValuationSubring
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
 import P2M.Sol.S_ValuationSubring_valuation_intCast_eq_one_of_not_dvd
-import P2M.Util
-import Mathlib
+import Mathlib.Data.Num.Lemmas
 
 namespace P2MW.S_ValuationSubring_valuation_intCast_eq_pow_padicValInt
 

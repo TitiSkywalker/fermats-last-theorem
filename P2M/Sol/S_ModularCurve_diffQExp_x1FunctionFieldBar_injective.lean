@@ -1,10 +1,9 @@
+import Mathlib.FieldTheory.PerfectClosure
 import Mathlib
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularCurve_HeckeDifferential
-import Definitions.Def_AlgebraicCurve_RegularDifferentials
 import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
 import P2M.Sol.S_KaehlerDifferential_exists_unique_smul_D_of_transcendental
-import P2M.Util
 namespace P2MW.S_ModularCurve_diffQExp_x1FunctionFieldBar_injective
 
 set_option autoImplicit false

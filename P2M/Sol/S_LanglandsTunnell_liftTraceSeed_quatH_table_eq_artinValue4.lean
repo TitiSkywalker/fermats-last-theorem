@@ -2,6 +2,8 @@ import Definitions.Def_LanglandsTunnell_C4Character
 import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
 import Definitions.Def_LanglandsTunnell_Lift48
 import Theorems.Thm_LanglandsTunnell_exists_finset_forall_inertia_eq_bot
+import Definitions.Def_FrobeniusDensity_DegOneAsymptotic
+import Lean
 import P2M.Util
 namespace P2MW.S_LanglandsTunnell_liftTraceSeed_quatH_table_eq_artinValue4
 

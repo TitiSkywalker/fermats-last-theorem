@@ -1,6 +1,13 @@
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.Limits.Shapes.ConcreteCategory
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.Category.PartOrdEmb
 import Mathlib
 import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
 import Definitions.Def_FormalGroup_PointTransport
 import P2M.Util
 namespace P2MW.S_FormalGroup_exists_lawIso_series_eq_of_isUnit_coeff_one

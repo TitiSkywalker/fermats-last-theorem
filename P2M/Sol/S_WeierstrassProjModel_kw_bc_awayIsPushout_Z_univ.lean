@@ -1,14 +1,11 @@
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.CategoryTheory.IsoCat
+import Mathlib.RingTheory.HopfAlgebra.Quotient
+import Std.Sync.Broadcast
+import Std.Sync.Channel
 import Definitions.Def_WeierstrassCurve_ProjModel
 import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
 import P2M.Sol.S_WeierstrassProjModel_exists_ringEquiv_zChartAwayDegreeZero_univ
-import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Functor
-import Mathlib.RingTheory.TensorProduct.Quotient
-import Mathlib.RingTheory.TensorProduct.MvPolynomial
-import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Basic
-import Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
-import Mathlib.RingTheory.Localization.Away.Basic
-import P2M.Util
 namespace P2MW.S_WeierstrassProjModel_kw_bc_awayIsPushout_Z_univ
 
 universe u

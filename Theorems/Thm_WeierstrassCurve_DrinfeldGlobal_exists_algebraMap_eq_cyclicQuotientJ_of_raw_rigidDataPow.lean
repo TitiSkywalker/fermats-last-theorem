@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
 import Definitions.Def_WeierstrassCurve_CyclicQuotientJ
 import P2M.Util
 import P2M.Sol.S_WeierstrassCurve_DrinfeldGlobal_exists_algebraMap_eq_cyclicQuotientJ_of_raw_rigidDataPow

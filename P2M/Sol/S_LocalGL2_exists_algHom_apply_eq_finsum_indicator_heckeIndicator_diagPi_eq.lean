@@ -1,7 +1,12 @@
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Data.Seq.Defs
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.SuccPred.Tree
 import Definitions.Def_LocalLanglands_HeckeCosetLocal
 import Definitions.Def_LocalLanglands_HeckePair
 import Theorems.Thm_LocalGL2_iwasawa_decomposition_diag
-import P2M.Util
 namespace P2MW.S_LocalGL2_exists_algHom_apply_eq_finsum_indicator_heckeIndicator_diagPi_eq
 
 set_option autoImplicit false

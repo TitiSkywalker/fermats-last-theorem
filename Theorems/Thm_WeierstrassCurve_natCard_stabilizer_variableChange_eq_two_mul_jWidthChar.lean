@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_PlaceWidthChar
-import P2M.Util
 import P2M.Sol.S_WeierstrassCurve_natCard_stabilizer_variableChange_eq_two_mul_jWidthChar
 
 set_option autoImplicit false

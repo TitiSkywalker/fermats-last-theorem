@@ -1,3 +1,6 @@
+import Mathlib.NumberTheory.DirichletCharacter.Orthogonality
+import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+import Mathlib.Topology.Order.WithTop
 import Mathlib
 import Definitions.Def_LanglandsTunnell_NormClass
 import Definitions.Def_NumberField_CompletedRayL
@@ -12,7 +15,6 @@ import P2M.Sol.S_NumberField_InfinitePlace_sign_norm_eq_prod_sign_embedding_of_i
 import P2M.Sol.S_Complex_exists_norm_le_of_continuousOn_of_exp_eq_of_tendsto
 import Theorems.Thm_FrobeniusDensity_primeSum_toReal_add_log_isBigO
 import Theorems.Thm_FrobeniusDensity_tailSum_le
-import P2M.Util
 
 namespace P2MW.S_NumberField_exists_forall_abs_tsum_absNorm_rpow_neg_sub_inv_finrank_mul_log_le_of_isCyclotomicExtension
 

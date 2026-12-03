@@ -1,7 +1,6 @@
 import Definitions.Def_ModularCurve_TateSlots
 import Mathlib.Topology.Algebra.Valued.NormedValued
 import Mathlib.RingTheory.Valuation.Discrete.RankOne
-import Mathlib.RingTheory.MvPowerSeries.Substitution
 import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
 import P2M.Util
 namespace P2MW.S_ModularCurve_coeff_slotSubst_tateUnivY

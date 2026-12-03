@@ -1,7 +1,6 @@
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_Scheme_quotientInvariants_pullback_of_flat
 import P2M.Sol.S_AlgebraicGeometry_Scheme_orbit_iff_of_isAffineHom_of_invariants
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Scheme_orbit_iff_of_quotient_pullback_of_flat
 

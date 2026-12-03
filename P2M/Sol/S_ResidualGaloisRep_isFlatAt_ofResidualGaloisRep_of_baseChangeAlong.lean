@@ -1,7 +1,8 @@
+import Mathlib.Algebra.BrauerGroup.Defs
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
 import Mathlib
 import Definitions.Def_GaloisRep_Flat
 import Theorems.Thm_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection
-import P2M.Util
 namespace P2MW.S_ResidualGaloisRep_isFlatAt_ofResidualGaloisRep_of_baseChangeAlong
 
 set_option autoImplicit false

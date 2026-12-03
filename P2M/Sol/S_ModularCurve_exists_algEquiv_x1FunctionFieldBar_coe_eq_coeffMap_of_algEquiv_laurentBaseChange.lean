@@ -1,8 +1,7 @@
 import Mathlib
-import Definitions.Def_ModularCurve_X1HeckeOperator
+import Definitions.Def_ModularCurve_X1
 import Theorems.Thm_ModularCurve_existsUnique_algEquiv_qExpFunctionFieldC_coe_apply_eq_coeffMap
 import Theorems.Thm_ModularCurve_laurentBaseChange_qExpFunctionFieldC_eq
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_algEquiv_x1FunctionFieldBar_coe_eq_coeffMap_of_algEquiv_laurentBaseChange
 attribute [-simp] ModularCurve.qExpandAlgHomC_apply ModularCurve.jqNModC_one
 

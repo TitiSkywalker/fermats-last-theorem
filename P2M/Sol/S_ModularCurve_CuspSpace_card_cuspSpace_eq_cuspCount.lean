@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_CuspSpace
 import Definitions.Def_ModularCurve_GenusNumerics
 import Theorems.Thm_ModularCurve_CuspSpace_classification
-import P2M.Util
 namespace P2MW.S_ModularCurve_CuspSpace_card_cuspSpace_eq_cuspCount
 
 set_option autoImplicit false

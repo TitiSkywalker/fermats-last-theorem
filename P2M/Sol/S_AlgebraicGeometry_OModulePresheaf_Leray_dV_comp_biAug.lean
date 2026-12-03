@@ -1,5 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_OModulePresheafLerayDoubleComplex
-import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_Leray_dV_comp_biAug
 

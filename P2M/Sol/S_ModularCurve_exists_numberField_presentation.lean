@@ -1,3 +1,11 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.Order.Category.Semilat
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import Definitions.Def_ModularCurve_NodeLocalized
 import Definitions.Def_ModularCurve_NodeDescent
@@ -5,7 +13,6 @@ import Definitions.Def_ModularCurve_ArithmeticGalois
 import Theorems.Thm_ModularCurve_laurentBaseChange_le_of_divisor_generators_mem
 import Theorems.Thm_ModularCurve_coeffEmb_qExpand
 import Theorems.Thm_ModularCurve_coeffEmb_jq
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_numberField_presentation
 
 set_option autoImplicit false

@@ -1,7 +1,10 @@
+import Mathlib.AlgebraicGeometry.Artinian
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.Topology.Category.TopCat.GrothendieckTopology
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_MumfordTower
 import Theorems.Thm_CerednikDrinfeld_FormalOmega_MumfordTower_eq_of_q_eq_of_natural_of_invariant
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_MumfordTower_exists_hom_pullback_of_natural_of_invariant
 
 set_option autoImplicit false

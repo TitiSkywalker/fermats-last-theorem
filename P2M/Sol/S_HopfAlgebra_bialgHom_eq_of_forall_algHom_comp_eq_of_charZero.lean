@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_GaloisRep_Flat
 import Definitions.Def_PDivisibleGroup_Points
 import P2M.Sol.S_HopfAlgebra_existsUnique_bialgHom_forall_apply_comp_eq_of_charZero
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_bialgHom_eq_of_forall_algHom_comp_eq_of_charZero
 

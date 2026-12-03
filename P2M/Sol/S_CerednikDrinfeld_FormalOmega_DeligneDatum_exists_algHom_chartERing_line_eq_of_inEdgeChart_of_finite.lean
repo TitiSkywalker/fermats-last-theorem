@@ -1,3 +1,7 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Divisibility.Finite
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings

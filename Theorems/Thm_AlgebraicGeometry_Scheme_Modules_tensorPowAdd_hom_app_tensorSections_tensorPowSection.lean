@@ -1,5 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_GradedOAlgebraSectionRing
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_tensorPowAdd_hom_app_tensorSections_tensorPowSection
 
 set_option autoImplicit false

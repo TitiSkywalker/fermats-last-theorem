@@ -1,7 +1,6 @@
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
 import Mathlib
 import Definitions.Def_ModularCurve_LevelOneProlongationPair
-import Definitions.Def_ModularCurve_CuspidalClass
-import P2M.Util
 namespace P2MW.S_ModularCurve_isInftySide_cuspInftyBar
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 6400000

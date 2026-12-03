@@ -5,6 +5,7 @@ import Definitions.Def_LanglandsTunnell_CubicInduction_Growth
 import Definitions.Def_NumberField_AdelicHaar
 import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
 import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
+import Lean
 import Definitions.Def_MeasureTheory_ContractionDecay
 import P2M.Util
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext

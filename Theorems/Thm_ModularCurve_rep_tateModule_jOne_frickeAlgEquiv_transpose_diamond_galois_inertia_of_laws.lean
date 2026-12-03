@@ -1,9 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_X1HeckeModule
-import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_ModularCurve_X1PrimitiveSpecializationAtP
-import P2M.Util
 import P2M.Sol.S_ModularCurve_rep_tateModule_jOne_frickeAlgEquiv_transpose_diamond_galois_inertia_of_laws
 
 set_option autoImplicit false

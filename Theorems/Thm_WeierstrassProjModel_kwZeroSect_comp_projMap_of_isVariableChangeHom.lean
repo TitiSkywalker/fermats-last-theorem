@@ -1,8 +1,6 @@
 import Mathlib
 import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisRelative
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSum
+import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
 import P2M.Util
 import P2M.Sol.S_WeierstrassProjModel_kwZeroSect_comp_projMap_of_isVariableChangeHom
 

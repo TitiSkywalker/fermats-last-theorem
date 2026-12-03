@@ -1,9 +1,19 @@
+import Mathlib.Algebra.CharP.Subring
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.AlgebraicGeometry.Fiber
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.Data.FinEnum
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_JacJ1Iface
 import Definitions.Def_GaloisRep_Flat
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
 import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_abelianSchemePropertyBundle_pullback_snd_ratLocalizedAt
 
 set_option autoImplicit false

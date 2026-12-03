@@ -2,7 +2,6 @@ import Definitions.Def_Gamma0HeckeOperatorHom
 import Definitions.Def_Gamma0UnitsChar
 import Definitions.Def_IharaIota
 import Theorems.Thm_HeckeEis_heckeOperatorHom_comp_gamma0UnitsChar
-import P2M.Util
 namespace P2MW.S_HeckeEis_heckeOperatorHom_eq_of_kernelPair
 
 universe u

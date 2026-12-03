@@ -3,7 +3,6 @@ import P2M.Sol.S_PowerSeries_norm_coeff_mul_mul_pow_le
 import P2M.Sol.S_PowerSeries_taylorShift_add
 import P2M.Sol.S_PowerSeries_taylorShift_mul
 import P2M.Sol.S_PowerSeries_norm_coeff_sum_C_mul_prod_mul_pow_le
-import P2M.Util
 
 namespace P2MW.S_PowerSeries_taylorShift_sum_C_mul_prod
 

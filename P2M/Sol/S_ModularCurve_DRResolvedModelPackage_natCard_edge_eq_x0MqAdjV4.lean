@@ -1,3 +1,6 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Order.Category.PartOrdEmb
 import Mathlib
 import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
 import P2M.Util

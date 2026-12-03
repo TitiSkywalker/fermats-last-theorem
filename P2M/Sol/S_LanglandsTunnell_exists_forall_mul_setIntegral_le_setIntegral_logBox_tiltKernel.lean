@@ -1,14 +1,10 @@
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.Probability.Kernel.IonescuTulcea.Traj
+import Mathlib.Topology.Order.ScottTopology
 import Mathlib
 import P2M.Sol.S_MeasureTheory_setIntegral_exp_mul_le_exp_neg_mul_setIntegral_of_gap
 import P2M.Sol.S_LanglandsTunnell_exists_forall_integrable_and_setIntegral_longitudinal_compl_window_le_mul_integral
-import P2M.Util
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 namespace P2MW.S_LanglandsTunnell_exists_forall_mul_setIntegral_le_setIntegral_logBox_tiltKernel
 

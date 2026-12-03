@@ -1,7 +1,15 @@
-import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.GroupTheory.Index
-import Mathlib.Tactic.NoncommRing
+import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+import Mathlib.Data.Fintype.Parity
+import Mathlib.LinearAlgebra.Matrix.Action
+import Mathlib.LinearAlgebra.Matrix.Adjugate
+import Mathlib.LinearAlgebra.Matrix.ToLin
+import Mathlib.LinearAlgebra.Matrix.Transvection
+import Mathlib.RingTheory.RootsOfUnity.Basic
+import Lean.Elab.Tactic.Omega.Frontend
+import Mathlib.Algebra.EuclideanDomain.Field
+import Lean.Elab.Tactic.FalseOrByContra
+import Lean.Elab.Tactic.Omega.Core
+import Mathlib.Algebra.EuclideanDomain.Defs
 
 set_option autoImplicit false
 

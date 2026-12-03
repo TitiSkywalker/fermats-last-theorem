@@ -1,6 +1,8 @@
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.RingTheory.Coalgebra.CoassocSimps
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import P2M.Sol.S_MeasureTheory_Measure_map_withDensity_gramMeasure_eq_of_linearEquiv_of_bilinForm_eq
-import P2M.Util
 
 namespace P2MW.S_MeasureTheory_Measure_sqrt_abs_det_gram_smul_map_volume_image_pi_Ico_eq_of_span_eq
 

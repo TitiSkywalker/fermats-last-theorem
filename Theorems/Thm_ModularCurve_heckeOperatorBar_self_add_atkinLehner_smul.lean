@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_DegeneracyVp
-import Definitions.Def_ModularCurve_HeckeModule
 import Definitions.Def_ModularCurve_AtkinLehnerPartial
 import Definitions.Def_ModularCurve_GeometricBaseChange
 import P2M.Util

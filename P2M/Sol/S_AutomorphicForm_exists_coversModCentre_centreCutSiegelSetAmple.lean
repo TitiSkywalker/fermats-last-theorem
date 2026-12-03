@@ -4,6 +4,7 @@ import Definitions.Def_AutomorphicForm_SiegelCoordinates
 import Definitions.Def_AutomorphicForm_SiegelReduction
 import Definitions.Def_AutomorphicForm_ConstantTerm
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_exists_coversModCentre_centreCutSiegelSetAmple
 
 set_option autoImplicit false

@@ -1,9 +1,5 @@
-import Definitions.Def_ModularCurve_X0
+import Mathlib.RingTheory.LaurentSeries
 import Definitions.Def_ModularCurve_LaurentCoeff
-import Mathlib.Algebra.Algebra.Subalgebra.Lattice
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.RingTheory.Adjoin.Basic
 import P2M.Util
 namespace P2MW.S_ModularCurve_mem_of_coeffEmb_mem_laurentBaseChange
 

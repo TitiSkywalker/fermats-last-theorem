@@ -1,4 +1,9 @@
 import Definitions.Def_NumberField_StandardGlobalAddChar
+import Mathlib.AlgebraicGeometry.Morphisms.FormallyUnramified
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.ModelTheory.Graph
+import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import Std.Tactic.BVDecide.Normalize.Prop
 
 open Function IsDedekindDomain NumberField NumberField.InfinitePlace NumberField.InfinitePlace.Completion
 

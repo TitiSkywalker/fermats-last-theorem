@@ -1,3 +1,10 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.CharP.Pi
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.RingTheory.WittVector.Complete
+import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
@@ -5,7 +12,6 @@ import P2M.Sol.S_Matrix_isCompl_range_mulVecLin_and_invertible_of_trace_eq_one_o
 import Theorems.Thm_MvFormalGroup_exists_subst_eq_X_of_linearPart_eq_one
 import Theorems.Thm_MvPowerSeries_span_range_X_eq_ker_constantCoeff
 import P2M.Sol.S_MvPowerSeries_finite_free_finrank_quotient_span_eq_of_isArtinianRing_of_finite_map
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_isSpecial_and_hasHeight_four_of_isIso_of_isArtinianRing
 attribute [-instance] instTopologicallyFGOfFiniteType
 

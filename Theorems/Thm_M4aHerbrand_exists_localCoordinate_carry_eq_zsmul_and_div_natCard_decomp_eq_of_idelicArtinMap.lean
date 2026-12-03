@@ -3,7 +3,6 @@ import Definitions.Def_M4aHerbrand_SIdeleClassGroup
 import Definitions.Def_M4aHerbrand_GenuineDescent
 import Definitions.Def_NumberField_PlaceDecompositionAction
 import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
-import Definitions.Def_GroupCohomology_CyclicCarry
 import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
 import Definitions.Def_NormIndex_AdmissibleExpOfDegree
 import P2M.Util

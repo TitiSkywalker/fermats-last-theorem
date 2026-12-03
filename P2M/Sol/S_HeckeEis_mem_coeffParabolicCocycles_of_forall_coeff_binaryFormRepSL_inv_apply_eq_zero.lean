@@ -1,10 +1,13 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.HahnSeries.Multiplication
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_HeckeEis_BinaryFormRep
 import Definitions.Def_Gamma0CoeffCohomology
 import Theorems.Thm_HeckeEis_coeff_single_one_eq_eval_of_mem_binaryForm
 import Theorems.Thm_HeckeEis_mem_range_binaryFormRepSL_T_zpow_sub_one
 import P2M.Sol.S_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
-import P2M.Util
 namespace P2MW.S_HeckeEis_mem_coeffParabolicCocycles_of_forall_coeff_binaryFormRepSL_inv_apply_eq_zero
 
 set_option autoImplicit false

@@ -1,4 +1,10 @@
 import Definitions.Def_AutomorphicForm_AdelicLsXi
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Ring.FilteredColimits
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 
 noncomputable section
 

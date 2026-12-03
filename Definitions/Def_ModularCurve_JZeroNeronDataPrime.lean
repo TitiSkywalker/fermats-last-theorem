@@ -1,9 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronData
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_ModularCurve_HeckeInputsAll
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_Flat
 
 set_option autoImplicit false
 

@@ -1,7 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_NodeDepth
-import Definitions.Def_ModularCurve_GlueData
-import P2M.Util
 import P2M.Sol.S_ModularCurve_PlaceSpecialization_depthDual_eq_zero_of_isGoodDiv
 
 set_option autoImplicit false

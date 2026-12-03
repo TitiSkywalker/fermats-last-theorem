@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_NodeLocalized
 import Definitions.Def_ModularCurve_LevelOneProlongationPair
-import P2M.Util
 import P2M.Sol.S_ModularCurve_NodeLocalized_exists_sub_algebraMap_mem_nonunits_of_mem_modularLocalizedAtPoint
 
 set_option autoImplicit false

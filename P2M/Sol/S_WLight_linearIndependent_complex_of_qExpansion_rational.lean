@@ -1,12 +1,8 @@
 import Mathlib.FieldTheory.IntermediateField.Basic
 import Mathlib.LinearAlgebra.Dimension.DivisionRing
 import Mathlib.LinearAlgebra.LinearIndependent.BaseChange
-import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.NumberTheory.ModularForms.QExpansion
 import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.NumberTheory.ModularForms.CuspFormSubmodule
-import Mathlib.NumberTheory.ModularForms.LevelOne.Basic
-import Mathlib.Geometry.Manifold.Notation
 import P2M.Util
 
 namespace P2MW.S_WLight_linearIndependent_complex_of_qExpansion_rational

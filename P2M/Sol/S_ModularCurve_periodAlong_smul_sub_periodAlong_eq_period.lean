@@ -1,9 +1,9 @@
+import Mathlib.Analysis.Quaternion
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodLattice
 import Definitions.Def_ModularCurve_PeriodMapBundled
 import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitive
 import Theorems.Thm_ModularCurve_period_apply_eq_sub_of_hasEquivariantPrimitive
-import P2M.Util
 namespace P2MW.S_ModularCurve_periodAlong_smul_sub_periodAlong_eq_period
 
 open UpperHalfPlane

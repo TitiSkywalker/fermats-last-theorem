@@ -1,6 +1,15 @@
 import Definitions.Def_M4aHerbrand_IdeleClassVocab
 import Definitions.Def_M4aHerbrand_AdeleBaseChange
 import Definitions.Def_NumberField_Extension
+import Mathlib.Algebra.BrauerGroup.Defs
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.ModelTheory.Topology.Types
+import Mathlib.NumberTheory.NumberField.Completion.Ramification
+import Mathlib.Topology.Algebra.Group.OpenMapping
+import Mathlib.Topology.Category.Profinite.Nobeling.Span
 import Definitions.Def_DedekindDomain_Completion_BaseChange
 import Definitions.Def_DedekindDomain_FiniteAdeleRing_TensorRestrictedProduct
 import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_Equiv

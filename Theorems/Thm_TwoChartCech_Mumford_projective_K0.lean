@@ -1,7 +1,5 @@
 import Definitions.Def_AlgebraicGeometry_MumfordTruncation
 import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.Noetherian.Basic
-import Mathlib.Algebra.Module.Projective
 import P2M.Util
 import P2M.Sol.S_TwoChartCech_Mumford_projective_K0
 

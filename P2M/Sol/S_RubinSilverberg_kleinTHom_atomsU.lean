@@ -1,12 +1,9 @@
 import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import Definitions.Def_EllipticCurve_RubinSilverbergFamily
 import P2M.Sol.S_RubinSilverberg_icoU_THom_slots_p1
 import P2M.Sol.S_RubinSilverberg_icoU_THom_slots_p2
 import P2M.Sol.S_RubinSilverberg_icoU_THom_slots_p3
-import P2M.Util
 namespace P2MW.S_RubinSilverberg_kleinTHom_atomsU
 
 open RubinSilverberg

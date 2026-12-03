@@ -1,4 +1,4 @@
-import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
+import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import P2M.Util
 import P2M.Sol.S_GoodReductionJacobian_RelativeGroupLaw_exists_isCommutative_forall_mul_comp_eq_of_charts
 

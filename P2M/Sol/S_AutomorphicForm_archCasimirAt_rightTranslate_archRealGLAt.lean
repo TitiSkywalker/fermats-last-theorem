@@ -4,6 +4,7 @@ import Definitions.Def_AutomorphicForm_ArchDerivCasimir
 import Definitions.Def_AutomorphicForm_FactorizableTestFn
 import Definitions.Def_AutomorphicForm_RightConvolution
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_archCasimirAt_rightTranslate_archRealGLAt
 
 set_option autoImplicit false

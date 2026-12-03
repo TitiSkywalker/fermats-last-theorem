@@ -2,7 +2,6 @@ import Definitions.Def_CohCarrier_Lower
 import Theorems.Thm_CohCarrier_index_GammaHUpper_of_prime
 import Theorems.Thm_CohCarrier_index_GammaHUpper_of_dvd
 import Theorems.Thm_CohCarrier_iotaDeg_comp
-import P2M.Util
 namespace P2MW.S_CohCarrier_index_range_iotaDeg_of_prime_sq
 
 set_option autoImplicit false

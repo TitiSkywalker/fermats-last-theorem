@@ -1,8 +1,9 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_HilbertFunctor
 import Theorems.Thm_AlgebraicGeometry_HilbertFunctor_exists_linearEquiv_baseChange_piece_map
 import P2M.Sol.S_Module_exists_ideal_forall_projective_and_rankAtStalk_eq_iff
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_HilbertFunctor_exists_ideal_forall_projective_piece_succ_iff
 
 set_option autoImplicit false

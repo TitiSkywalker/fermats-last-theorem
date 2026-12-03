@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_HeckeEis_BinaryFormRep
 import Definitions.Def_Gamma0CoeffCohomology
 import Theorems.Thm_HeckeEis_exists_basis_coeffH1par_int_complex
-import P2M.Util
 namespace P2MW.S_HeckeEis_span_range_coeffH1par_map_int_complex_eq_top
 
 set_option autoImplicit false

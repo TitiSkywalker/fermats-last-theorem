@@ -1,5 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_OModulePresheafSectionsLinearRes
-import Mathlib.Algebra.Module.LocalizedModule.Basic
 import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_OModulePresheaf_isLocalizedModule_res_of_isQuasicoherent
 

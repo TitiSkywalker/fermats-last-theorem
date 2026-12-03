@@ -1,8 +1,12 @@
 import Definitions.Def_AutomorphicForm_ArchKFinite
+import Mathlib.Topology.ContinuousMap.CompactlySupported
+import Mathlib.Topology.Hom.Open
+import Mathlib.Topology.Homotopy.Basic
+import Mathlib.Topology.Order.Completion
+import Mathlib.Topology.Order.Hom.Esakia
 import Definitions.Def_AutomorphicForm_BorelSubgroup
 import P2M.Sol.S_Matrix_UnitaryGroup_exists_polynomial_eq_of_continuous_of_rightFinite
 import Theorems.Thm_AutomorphicForm_exists_continuousMulEquiv_rowIsometrySubgroup_unitaryGroup_of_isComplex
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_exists_mvPolynomial_apply_eq_mul_eval_bottomRow_of_rightTranslatesSpanFinite_of_isComplex
 
 set_option autoImplicit false

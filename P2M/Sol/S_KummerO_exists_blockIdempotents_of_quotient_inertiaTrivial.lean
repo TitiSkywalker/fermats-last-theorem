@@ -1,6 +1,8 @@
+import Mathlib.GroupTheory.FiniteAbelian.Duality
+import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_HopfAlgebra_CartierDual
 import Definitions.Def_HopfAlgebra_CartierDualInstances
 import Definitions.Def_HopfAlgebra_CartierDualMap
@@ -9,7 +11,6 @@ import P2M.Sol.S_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
 import Theorems.Thm_CartierDual_exists_algEquiv_monoidAlgebra_pi
 import Theorems.Thm_CartierDual_exists_bialgEquiv_bidual
 import Theorems.Thm_HopfAlgebra_exists_surjective_bialgHom_monoidAlgebra_of_inertiaCyclotomic_submonoid
-import P2M.Util
 namespace P2MW.S_KummerO_exists_blockIdempotents_of_quotient_inertiaTrivial
 
 local notation "Γℚ" => (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)

@@ -1,7 +1,9 @@
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.Order.Category.PartOrdEmb
 import Mathlib
 import P2M.Sol.S_Algebra_Etale_of_formallyUnramified_of_isStandardSmoothOfRelativeDimension
 import P2M.Sol.S_MvPolynomial_isStandardSmoothOfRelativeDimension_natCard
-import P2M.Util
 
 namespace P2MW.S_Algebra_Etale_of_basis_eq_D
 

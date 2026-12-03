@@ -1,6 +1,17 @@
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Category.Compactum
+import Mathlib.Topology.Category.UniformSpace
+import Mathlib.Topology.Order.Completion
 import Mathlib
 import P2M.Sol.S_Algebra_ringKrullDim_eq_toENat_trdeg_of_finiteType
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_toENat_trdeg_residueField_eq_topologicalKrullDim_closure
 

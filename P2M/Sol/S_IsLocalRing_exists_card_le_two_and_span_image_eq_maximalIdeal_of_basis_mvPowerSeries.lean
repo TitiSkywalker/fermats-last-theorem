@@ -1,7 +1,19 @@
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.Subring.Order
+import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.StructureSheaf
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.Data.Seq.Defs
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
+import Mathlib.Topology.Category.Profinite.Nobeling.Span
 import Mathlib
 import P2M.Sol.S_MvPowerSeries_exists_basis_ker_linearCombination_of_ne_zero
 import P2M.Sol.S_IsLocalRing_choose_two_le_of_basis_ker_linearCombination
-import P2M.Util
 
 namespace P2MW.S_IsLocalRing_exists_card_le_two_and_span_image_eq_maximalIdeal_of_basis_mvPowerSeries
 

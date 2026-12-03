@@ -1,10 +1,10 @@
+import Mathlib.FieldTheory.Relrank
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_ExtEndgame_ProductionDatum
 import Definitions.Def_GroupCohomology_ContinuousUnramified
 import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
 import Theorems.Thm_IntermediateField_adjoin_isUnramifiedOutside_of_isPrimitiveRoot_pow
-import P2M.Util
 namespace P2MW.S_IntermediateField_exists_le_isUnramifiedOutside_dvd_finrank
 attribute [-instance] WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
 attribute [-simp] WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply

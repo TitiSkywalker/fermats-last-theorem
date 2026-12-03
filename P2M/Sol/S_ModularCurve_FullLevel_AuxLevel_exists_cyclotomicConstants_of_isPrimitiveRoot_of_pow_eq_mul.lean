@@ -1,6 +1,9 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Data.Num.Lemmas
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import P2M.Sol.S_IsCyclotomicExtension_exists_isUnit_pow_sub_one_eq_mul_natCast_of_isDiscreteValuationRing
-import P2M.Util
 
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevel_exists_cyclotomicConstants_of_isPrimitiveRoot_of_pow_eq_mul
 

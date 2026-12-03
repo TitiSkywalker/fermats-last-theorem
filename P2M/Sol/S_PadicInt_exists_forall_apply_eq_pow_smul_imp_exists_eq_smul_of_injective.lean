@@ -1,6 +1,13 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import P2M.Sol.S_PadicInt_addMonoidHom_map_smul_of_free
-import P2M.Util
 
 namespace P2MW.S_PadicInt_exists_forall_apply_eq_pow_smul_imp_exists_eq_smul_of_injective
 

@@ -1,8 +1,8 @@
+import Mathlib.NumberTheory.Padics.Complex
 import Mathlib
 import Definitions.Def_EllipticCurve_FrobeniusTrace
 import Theorems.Thm_ValuationSubring_apply_eq_self_of_pow_eq_prime_of_mem_inertiaSubgroupIn_of_cyc_eq_one
 import Theorems.Thm_ValuationSubring_inertiaCharacter_eq_one_of_apply_kummerRoot_eq
-import P2M.Util
 namespace P2MW.S_ValuationSubring_inertiaCharacter_eq_one_of_cyclotomic_eq_one
 
 set_option autoImplicit false

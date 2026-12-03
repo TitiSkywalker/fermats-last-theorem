@@ -1,7 +1,14 @@
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.AlgebraicGeometry.Morphisms.Finite
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.RingTheory.Bialgebra.Equiv
 import Mathlib
 import P2M.Sol.S_Algebra_card_algHom_le_finrank_residueField_tensorProduct
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_finite_and_natCard_le_finrank_tensorProduct_sections_of_isFinite
 
 set_option autoImplicit false

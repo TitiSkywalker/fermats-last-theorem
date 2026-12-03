@@ -1,7 +1,9 @@
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_FLTPrelim_Modularity
 import P2M.Sol.S_CongruenceSubgroup_isCusp_infty_gamma1_mapGL
-import P2M.Util
 namespace P2MW.S_CuspForm_qCoeff_zero_eq_zero_gamma1
 
 open ModularFormClass UpperHalfPlane

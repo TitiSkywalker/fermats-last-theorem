@@ -25,6 +25,7 @@ import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
 import Definitions.Def_NumberField_AdelicLevel
 import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_conj_transposeInvN_mem_principalSeries2
 
 set_option autoImplicit false

@@ -1,6 +1,14 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.ModelTheory.Order
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import P2M.Sol.S_Algebra_FormallySmooth_exists_powerSeries_expansion_along_section
-import P2M.Util
 namespace P2MW.S_Algebra_FormallySmooth_exists_powerSeries_expansion_along_section_apply_eq_X
 
 set_option autoImplicit false

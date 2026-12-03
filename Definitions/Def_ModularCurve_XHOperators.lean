@@ -1,4 +1,5 @@
 import Definitions.Def_ModularCurve_XHHeckeOperator
+import Mathlib.Algebra.CharP.MixedCharZero
 import Definitions.Def_CohCarrier_Inst
 
 set_option autoImplicit false

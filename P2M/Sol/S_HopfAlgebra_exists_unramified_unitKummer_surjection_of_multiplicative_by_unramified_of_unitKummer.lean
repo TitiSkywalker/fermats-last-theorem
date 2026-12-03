@@ -1,9 +1,19 @@
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Algebra.Quandle
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.ModelTheory.Order
+import Mathlib.NumberTheory.SumTwoSquares
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_GaloisRep_CompletionBridge
 import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_padicIntegers_localGaloisToGlobal_eq
 import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow_of_pow_prime_pow_eq_one
 import Theorems.Thm_padicPlace_liesOverPrime
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_exists_unramified_unitKummer_surjection_of_multiplicative_by_unramified_of_unitKummer
 
 set_option autoImplicit false

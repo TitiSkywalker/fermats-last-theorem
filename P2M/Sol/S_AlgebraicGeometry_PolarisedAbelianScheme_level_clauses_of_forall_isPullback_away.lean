@@ -1,4 +1,13 @@
 import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.ModelTheory.Basic
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_PolarisedAbelianScheme_level_clauses_of_forall_isPullback_away
 

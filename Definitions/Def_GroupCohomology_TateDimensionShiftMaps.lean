@@ -1,3 +1,9 @@
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.CategoryTheory.IsoCat
+import Mathlib.CategoryTheory.Monad.Adjunction
+import Mathlib.CategoryTheory.Triangulated.HomologicalFunctor
+import Mathlib.Data.FinEnum
 import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
 import Definitions.Def_GroupCohomology_TateDimensionShift

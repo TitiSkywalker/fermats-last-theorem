@@ -1,6 +1,19 @@
+import Mathlib.Algebra.Group.WithOne.Basic
+import Mathlib.Algebra.GroupWithZero.ProdHom
+import Mathlib.CategoryTheory.ConnectedComponents
+import Mathlib.CategoryTheory.Sums.Basic
+import Mathlib.Data.Pi.Interval
+import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
+import Mathlib.ModelTheory.Graph
+import Mathlib.ModelTheory.Order
+import Mathlib.NumberTheory.Padics.RingHoms
+import Mathlib.Order.Category.FinBddDistLat
+import Mathlib.RingTheory.AdicCompletion.Noetherian
+import Mathlib.RingTheory.AdicCompletion.RingHom
+import Mathlib.RingTheory.LocalRing.Subring
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
 import Definitions.Def_AlgebraicCurve_IsCurveOver
 import Definitions.Def_ModularCurve_CanonicalDivisor
 import Definitions.Def_ModularCurve_CanonicalDivisorUniformizer
@@ -12,7 +25,8 @@ import Definitions.Def_AlgebraicCurve_DivisorPushPull
 import Definitions.Def_DedekindDomain_AdicValuation_InlineSpecific
 import Definitions.Def_AlgebraicCurve_PlaceCompletion
 import Definitions.Def_AlgebraicCurve_TateResidueCurrency
-import Definitions.Def_AlgebraicCurve_CanonicalLocalResidueInstance
+import Definitions.Def_AlgebraicCurve_CanonicalLocalResidueInstanceV2
+import Definitions.Def_AlgebraicCurve_WeilOfKaehler
 import P2M.Util
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AlgebraicCurve_tateAgreement

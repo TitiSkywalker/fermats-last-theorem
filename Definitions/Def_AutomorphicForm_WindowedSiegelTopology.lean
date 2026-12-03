@@ -1,4 +1,8 @@
 import Definitions.Def_AutomorphicForm_WindowedSiegelSet
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Order.UpperLowerSetTopology
+import Mathlib.Topology.Separation.AlexandrovDiscrete
 
 open IsDedekindDomain NumberField MeasureTheory Matrix
 

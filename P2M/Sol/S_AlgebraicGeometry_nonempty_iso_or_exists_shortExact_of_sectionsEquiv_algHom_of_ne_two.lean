@@ -1,8 +1,30 @@
-import Definitions.Def_ModularCurve_JZeroNeronTorsionFlag
+import Definitions.Def_AlgebraicGeometry_FppfKummerProp17
+import Mathlib.Algebra.Homology.HomotopyCategory.Plus
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.CategoryTheory.Abelian.SerreClass.Basic
+import Mathlib.CategoryTheory.Abelian.Subcategory
+import Mathlib.CategoryTheory.Enriched.Limits.HasConicalTerminal
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.CategoryTheory.Galois.Basic
+import Mathlib.CategoryTheory.IsoCat
+import Mathlib.CategoryTheory.Monad.Comonadicity
+import Mathlib.CategoryTheory.Pi.Monoidal
+import Mathlib.CategoryTheory.Presentable.LocallyPresentable
+import Mathlib.CategoryTheory.RegularCategory.Basic
+import Mathlib.CategoryTheory.Sites.EpiMono
+import Mathlib.CategoryTheory.Sites.LocalSite
+import Mathlib.CategoryTheory.Topos.Sheaf
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.Topology.Category.Compactum
+import Definitions.Def_AlgebraicGeometry_FppfCohomologyLES
+import Definitions.Def_AlgebraicGeometry_FppfGmRepresentable
+import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
 import Definitions.Def_GaloisRep_Flat
+import Mathlib
 import Definitions.Def_AlgebraicGeometry_FppfH0Identification
 import Theorems.Thm_HopfAlgebra_exists_completeOrthogonalIdempotents_zmod_of_natCard_algHom_eq_of_ne_two
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_nonempty_iso_or_exists_shortExact_of_sectionsEquiv_algHom_of_ne_two
 
 open ModularCurve AlgebraicGeometry AlgebraicGeometry.Scheme ValuationSubring CategoryTheory

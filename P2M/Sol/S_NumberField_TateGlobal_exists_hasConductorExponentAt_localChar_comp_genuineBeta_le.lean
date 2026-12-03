@@ -5,6 +5,7 @@ import Definitions.Def_M4aHerbrand_GenuineBeta
 
 import Mathlib.NumberTheory.RamificationInertia.Basic
 import P2M.Util
+import Lean
 namespace P2MW.S_NumberField_TateGlobal_exists_hasConductorExponentAt_localChar_comp_genuineBeta_le
 
 set_option autoImplicit false

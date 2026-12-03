@@ -1,8 +1,8 @@
 import Mathlib
 import Definitions.Def_QuaternionAlgebra_ClassSetHecke
+import Definitions.Def_QuaternionAlgebra_Order
 import Theorems.Thm_Submodule_ofFiniteIdele_eq_ofFiniteIdele_iff
 import Theorems.Thm_Submodule_ofFiniteIdele_diagonal_mul
-import P2M.Util
 namespace P2MW.S_QuaternionAlgebra_IsOrder_heckeKernel_mk_mk_eq_natCard_of_forall_mul_mem
 
 set_option autoImplicit false

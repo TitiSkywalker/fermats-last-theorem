@@ -1,9 +1,15 @@
+import Mathlib.Algebra.Homology.HomotopyCategory.HomComplex
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Analysis.Normed.Field.UnitBall
+import Mathlib.Analysis.Normed.Lp.lpSpace
+import Mathlib.Analysis.Normed.Module.MStructure
+import Mathlib.NumberTheory.Padics.PadicIntegers
+import Mathlib.RingTheory.FormalGroup.Basic
 import Mathlib
 import Definitions.Def_QuaternionAlgebra_EichlerOrder
 import Definitions.Def_CerednikDrinfeld_ShimuraCurve
 import Definitions.Def_AlgebraicGeometry_ModulesTensorPowV2
 import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_sum_smul_biadditive_mul_eq_sum_smul_biadditive_mul_star
-import P2M.Util
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_exists_nonempty_iso_foldr_tensor_tensorPow_of_nonempty_iso_tensor
 
 set_option autoImplicit false

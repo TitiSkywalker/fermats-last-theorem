@@ -1,6 +1,10 @@
 import Definitions.Def_LanglandsTunnell_RSCarrier
 import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+import Definitions.Def_AbstractHeckeOperator
+import Definitions.Def_AutomorphicForm_ProductionPinsCompact
+import Definitions.Def_AutomorphicForm_SmoothCuspRealization
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_pos_forall_rsFinIntegral_eq_const_of_ideleNorm_det_eq_one_of_nonneg
 
 set_option autoImplicit false

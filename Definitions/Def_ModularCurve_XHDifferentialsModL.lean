@@ -1,5 +1,8 @@
+import Mathlib.Data.Int.Star
+import Mathlib.Data.Pi.Interval
 import Mathlib
 import Definitions.Def_ModularCurve_XHDiamondModL
+import Definitions.Def_GaloisRep_Residual
 import Definitions.Def_ModularCurve_QExpFrobeniusModL
 import Definitions.Def_ModularCurve_HeckeDifferential
 import Definitions.Def_AlgebraicCurve_PolarDifferentials

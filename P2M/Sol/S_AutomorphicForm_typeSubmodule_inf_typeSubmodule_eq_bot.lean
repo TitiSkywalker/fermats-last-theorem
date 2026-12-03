@@ -1,5 +1,6 @@
 import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_typeSubmodule_inf_typeSubmodule_eq_bot
 
 set_option autoImplicit false

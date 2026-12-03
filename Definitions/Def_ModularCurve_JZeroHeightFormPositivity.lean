@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_JZeroHeightForm
-import Definitions.Def_Compat_Mathlib430
 set_option autoImplicit false
 set_option Elab.async false
 

@@ -1,7 +1,6 @@
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_toDescentData_map_bijective_of_openCover
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_toDescentData_essSurj_of_openCover
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_isStackFor_openCover
 

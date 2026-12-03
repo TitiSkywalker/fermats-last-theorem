@@ -1,7 +1,5 @@
 import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
 import P2M.Util
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.RingTheory.Finiteness.Defs
 
 namespace P2MW.S_IharaLemma_isPrecomplete_of_finite
 

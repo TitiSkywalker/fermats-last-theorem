@@ -1,7 +1,9 @@
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
+import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronIdentityComponentGood
 import Theorems.Thm_ValuationSubring_inv_natCast_mem_of_coprime_of_liesOverPrime
-import P2M.Util
 namespace P2MW.S_ModularCurve_nonempty_jZeroNeronIdentityComponentGood_of_subsingleton
 
 set_option autoImplicit false

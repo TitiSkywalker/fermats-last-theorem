@@ -1,8 +1,11 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.CategoryTheory.Preadditive.Mat
 import Mathlib
 import Definitions.Def_ModularCurve_SiegelFunction
 import Theorems.Thm_ModularCurve_siegelFun_specialLinearGroup_smul
 import Theorems.Thm_ModularCurve_SiegelUnit_siegelFun_add_level
-import P2M.Util
 namespace P2MW.S_ModularCurve_SiegelUnit_prod_siegelFun_pow_specialLinearGroup_smul
 
 set_option autoImplicit false

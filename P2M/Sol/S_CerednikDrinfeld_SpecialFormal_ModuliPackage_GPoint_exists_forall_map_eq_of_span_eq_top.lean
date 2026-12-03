@@ -1,6 +1,12 @@
 import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.SimpleRing.Principal
 import P2M.Sol.S_Localization_Away_existsUnique_forall_algebraMap_eq_of_span_eq_top
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_SpecialFormal_ModuliPackage_GPoint_exists_forall_map_eq_of_span_eq_top
 
 set_option autoImplicit false

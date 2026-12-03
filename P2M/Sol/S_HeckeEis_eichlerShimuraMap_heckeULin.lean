@@ -1,3 +1,4 @@
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import Mathlib
 import Definitions.Def_HeckeEis_BinaryFormRep
 import Definitions.Def_Gamma0HeckeOperatorHom
@@ -8,9 +9,7 @@ import Definitions.Def_ModularForm_HeckeOperatorForms
 import Theorems.Thm_HeckeEis_IsEichlerIntegral_binarySubst_adjugate_comp_smul
 import Theorems.Thm_HeckeEis_binaryFormAlphaAdj_comp_binaryFormRepSL_heckeConj
 import Theorems.Thm_HeckeEis_exists_isEichlerIntegral_isParabolicCocycle
-import Theorems.Thm_HeckeEis_isParabolicCocycle_cocycle_of_isEichlerIntegral
 import Theorems.Thm_HeckeEis_eichlerShimuraMap_eq_coeffH1parMk
-import P2M.Util
 namespace P2MW.S_HeckeEis_eichlerShimuraMap_heckeULin
 
 set_option autoImplicit false

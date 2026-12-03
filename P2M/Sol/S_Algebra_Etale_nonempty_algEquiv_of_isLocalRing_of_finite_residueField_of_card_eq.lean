@@ -1,7 +1,6 @@
 import Mathlib
 import P2M.Sol.S_FiniteField_nonempty_algEquiv_of_card_eq
 import P2M.Sol.S_Algebra_Etale_exists_algEquiv_residue_eq_of_isLocalRing_of_isAdicComplete
-import P2M.Util
 
 namespace P2MW.S_Algebra_Etale_nonempty_algEquiv_of_isLocalRing_of_finite_residueField_of_card_eq
 

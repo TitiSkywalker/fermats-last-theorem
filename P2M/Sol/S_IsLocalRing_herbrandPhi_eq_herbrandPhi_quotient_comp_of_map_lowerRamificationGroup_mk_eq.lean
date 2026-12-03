@@ -1,3 +1,4 @@
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroupPsi
 import Definitions.Def_Mathlib_RingTheory_Valuation_LowerRamificationGroupSubgroup

@@ -1,3 +1,7 @@
+import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.NumberTheory.SumTwoSquares
 import Mathlib
 import Definitions.Def_Gamma0CoeffCohomologyEigen
 import Definitions.Def_CuspidalType_IsCuspidalOfType
@@ -6,8 +10,6 @@ import Theorems.Thm_HeckeEis_isEigensystemH1_of_isEigensystemH1_of_surjective_of
 import P2M.Sol.S_CohCarrier_subsingleton_H2_gamma0_of_isUnit_index
 import Theorems.Thm_ResidualGaloisRep_exists_index_two_stable_line_of_trace_frobenius_eq_zero_of_modEq_two
 import Theorems.Thm_HeckeEis_isEigensystemH1_or_of_isEigensystemH1_of_injective
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
 namespace P2MW.S_HeckeEis_isEigensystemH1_ind_comp_or_eisenstein_of_isEigensystemH1_of_steinberg_quotient_of_charP_three
 attribute [-instance] AlgebraicClosure.Rat.isGalois FrobeniusDensity.isMaximal_ratPrimeIdeal FrobeniusDensity.liesOver_ratBelow
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec

@@ -1,6 +1,5 @@
 import Theorems.Thm_ModularCurve_sharpUnitNecessary_of_prime
 import Theorems.Thm_ModularCurve_sharpUnitNecessary_of_mod_twelve_eq_one
-import P2M.Util
 namespace P2MW.S_ModularCurve_sharpUnitNecessary
 
 theorem solution (ℓ : ℕ) [Fact (Nat.Prime ℓ)] : ModularCurve.SharpUnitNecessary ℓ := by

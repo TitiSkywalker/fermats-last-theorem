@@ -1,6 +1,7 @@
 import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
 import Definitions.Def_AutomorphicForm_TransversalMeasure
 import P2M.Util
+import Lean
 namespace P2MW.S_TwistedUnipotentTerm_semiLocalCharacter_eq_finprod_zpow_neg_log_of_forall_mem_integralUnits
 
 set_option autoImplicit false

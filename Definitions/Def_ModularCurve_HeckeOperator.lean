@@ -1,5 +1,9 @@
 import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_ModularCurve_ArithmeticGalois
+import Definitions.Def_ModularCurve_LaurentCoeff
+import Definitions.Def_ModularCurve_X0
+import Mathlib.Data.Nat.Squarefree
+import Mathlib.RingTheory.LaurentSeries
+import Mathlib.RingTheory.PowerSeries.PiTopology
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
 import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
-import Definitions.Def_LocalNewvector_CharConductor
-import Definitions.Def_LocalLanglands_IntegralSubgroupCompact
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Pi.Interval
+import Mathlib.NumberTheory.SumTwoSquares
 import Definitions.Def_LocalLanglands_IntegralSubgroupOpen
 import P2M.Util
 namespace P2MW.S_LocalNewvector_indicator_borelCell_mem_of_integralBorelInvariant_of_rightTranslate_stable

@@ -1,6 +1,4 @@
 import Definitions.Def_EllipticCurve_FifteenA1
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
 import P2M.Util
 namespace P2MW.S_ModularCurve_FifteenA1_deltaPairHom
 

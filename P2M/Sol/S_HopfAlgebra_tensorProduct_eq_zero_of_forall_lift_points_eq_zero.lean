@@ -1,6 +1,9 @@
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import P2M.Sol.S_Algebra_TensorProduct_eq_zero_of_forall_lift_apply_eq_zero
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_tensorProduct_eq_zero_of_forall_lift_points_eq_zero
 

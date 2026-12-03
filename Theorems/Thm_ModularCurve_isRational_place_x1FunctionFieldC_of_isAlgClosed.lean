@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_X1
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Definitions.Def_AlgebraicCurve_PlaceEvaluation
 import P2M.Util
 import P2M.Sol.S_ModularCurve_isRational_place_x1FunctionFieldC_of_isAlgClosed

@@ -1,7 +1,5 @@
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import Definitions.Def_CerednikDrinfeld_QMCanonicalPol
+import Definitions.Def_CerednikDrinfeld_QMModuli
+import Lean
 import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
 import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_IsPullbackVia_comp

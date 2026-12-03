@@ -1,12 +1,11 @@
+import Mathlib.GroupTheory.Focal
 import Mathlib
 import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_ExtCitation_KummerBridge
 import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
 import Definitions.Def_GroupCohomology_LevelSubgroup
 import Definitions.Def_NumberField_SUnitsMax
 import Definitions.Def_NumberField_LevelArithmeticModP
 import Theorems.Thm_NumberField_LevelArith_sUnitsMaxStable_eq_sUnitsMax
-import P2M.Util
 namespace P2MW.S_NumberField_LevelArith_exists_three_cochain_val_eq_of_le_sUnitsMaxRep
 
 set_option autoImplicit false

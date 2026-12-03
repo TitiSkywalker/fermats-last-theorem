@@ -3,6 +3,7 @@ import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
 import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
 import Definitions.Def_AutomorphicForm_SmoothingKernel
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_dualSection_mem_principalSeries2_and_jacquetIntegral_eq
 
 set_option autoImplicit false

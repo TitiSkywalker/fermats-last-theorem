@@ -1,9 +1,8 @@
+import Mathlib.RingTheory.HahnSeries.Multiplication
 import Mathlib
-import Definitions.Def_GaloisRep_Flat
 import Definitions.Def_FLTPrelim_Ramification
 import Theorems.Thm_HopfAlgebra_blockPieces_torsor_core
 import P2M.Sol.S_HopfAlgebra_exists_unit_pow_of_torsor_grading_nsmul
-import P2M.Util
 namespace P2MW.S_KummerO_exists_units_of_block
 
 local notation "Γℚ" => (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)

@@ -2,15 +2,13 @@ import Definitions.Def_GaloisRep_TameCharacter
 import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_EllipticCurve_FrobeniusTrace
 import P2M.Sol.S_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
-import Mathlib.FieldTheory.Minpoly.Basic
-import Mathlib.RingTheory.Algebraic.Integral
-import Mathlib.Data.Fintype.Pigeonhole
-import Mathlib.Algebra.Group.Submonoid.BigOperators
-import Mathlib.Algebra.GroupWithZero.Units.Lemmas
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import P2M.Util
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
 namespace P2MW.S_ValuationSubring_tameCharacter_conj_of_isFrobeniusAt
 
 namespace DichTameRows

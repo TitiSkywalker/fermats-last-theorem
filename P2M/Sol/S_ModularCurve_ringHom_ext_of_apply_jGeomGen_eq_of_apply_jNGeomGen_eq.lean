@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JqCoeff
 import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
-import P2M.Util
 namespace P2MW.S_ModularCurve_ringHom_ext_of_apply_jGeomGen_eq_of_apply_jNGeomGen_eq
 
 set_option autoImplicit false

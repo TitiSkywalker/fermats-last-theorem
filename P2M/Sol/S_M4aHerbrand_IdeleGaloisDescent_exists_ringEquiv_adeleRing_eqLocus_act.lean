@@ -1,7 +1,5 @@
 import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
 import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import P2M.Util
 namespace P2MW.S_M4aHerbrand_IdeleGaloisDescent_exists_ringEquiv_adeleRing_eqLocus_act
 
 set_option autoImplicit false

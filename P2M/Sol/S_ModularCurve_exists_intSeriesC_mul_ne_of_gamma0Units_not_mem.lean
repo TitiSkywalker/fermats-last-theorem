@@ -1,8 +1,13 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Order.Category.Semilat
 import Mathlib
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_CohCarrier_Level
 import Theorems.Thm_ModularForm_exists_gamma1_weight_four_isIntegralQExp_partialDivisorSum_slash_eq
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_intSeriesC_mul_ne_of_gamma0Units_not_mem
 
 set_option autoImplicit false

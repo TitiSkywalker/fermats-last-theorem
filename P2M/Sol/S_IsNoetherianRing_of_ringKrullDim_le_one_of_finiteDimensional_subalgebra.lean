@@ -1,6 +1,7 @@
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
 import Mathlib
 import P2M.Sol.S_Subalgebra_isNoetherianRing_and_dimensionLEOne_of_isFractionRing_of_finite
-import P2M.Util
 
 namespace P2MW.S_IsNoetherianRing_of_ringKrullDim_le_one_of_finiteDimensional_subalgebra
 

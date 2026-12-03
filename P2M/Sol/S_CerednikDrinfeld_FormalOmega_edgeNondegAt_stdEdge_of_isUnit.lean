@@ -1,6 +1,8 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
 import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_edgeNondegAt_stdEdge_of_isUnit
 

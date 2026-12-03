@@ -1,9 +1,10 @@
+import Mathlib.Topology.Order.Completion
+import Mathlib.Topology.Order.LawsonTopology
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
 import Definitions.Def_CerednikDrinfeld_OmegaOrdAt
 import Theorems.Thm_CerednikDrinfeld_Omega_exists_eq_coordSub_pow_ordAt_mul_and_apply_ne_zero
 import Theorems.Thm_CerednikDrinfeld_Omega_restrict_mem_holOn_of_subset
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_holRing_mul_eq_mul_and_apply_eq_of_holOn_disc
 
 set_option autoImplicit false

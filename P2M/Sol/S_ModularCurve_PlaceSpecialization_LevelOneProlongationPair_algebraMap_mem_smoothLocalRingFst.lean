@@ -1,6 +1,7 @@
+import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas
+import Mathlib.NumberTheory.SumTwoSquares
 import Mathlib
 import Definitions.Def_ModularCurve_SmoothPointLocalRing
-import P2M.Util
 namespace P2MW.S_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_algebraMap_mem_smoothLocalRingFst
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000

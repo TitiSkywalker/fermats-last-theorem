@@ -4,7 +4,6 @@ import Definitions.Def_ModularCurve_JWidth
 import Theorems.Thm_ModularCurve_sum_inv_jWidth_of_ssJSetHasse
 import Theorems.Thm_ModularCurve_zero_mem_ssJSetHasse_iff
 import Theorems.Thm_ModularCurve_ofNat1728_mem_ssJSetHasse_iff
-import P2M.Util
 namespace P2MW.S_ModularCurve_card_eq_of_ssJSetHasse
 
 set_option autoImplicit false

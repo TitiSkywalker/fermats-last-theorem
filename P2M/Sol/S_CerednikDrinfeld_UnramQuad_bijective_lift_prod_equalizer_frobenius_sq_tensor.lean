@@ -1,6 +1,15 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Ring.Subring.Order
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Data.Int.Star
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.RingTheory.AdicCompletion.LocalRing
+import Mathlib.Topology.Algebra.Ring.Compact
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import P2M.Sol.S_CerednikDrinfeld_UnramQuad_free_finrank_two_equalizer_frobenius_sq
-import P2M.Util
 
 namespace P2MW.S_CerednikDrinfeld_UnramQuad_bijective_lift_prod_equalizer_frobenius_sq_tensor
 

@@ -1,8 +1,6 @@
 import Theorems.Thm_GaloisRepAdic_detIsCyclotomic_of_forall_quotient
 import Theorems.Thm_GaloisRepAdic_isUnramifiedAt_of_forall_quotient
 import Theorems.Thm_GaloisRepAdic_isFlatAt_of_forall_quotient
-import Definitions.Def_GaloisRep_Flat
-import P2M.Util
 namespace P2MW.S_GaloisRepAdic_flatCondition_of_forall_quotient
 
 theorem solution

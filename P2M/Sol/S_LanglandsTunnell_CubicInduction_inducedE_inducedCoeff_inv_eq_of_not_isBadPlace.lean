@@ -9,6 +9,7 @@ import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
 import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
 import Definitions.Def_LanglandsTunnell_CubicInduction_IotaTorus
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_inducedE_inducedCoeff_inv_eq_of_not_isBadPlace
 
 set_option autoImplicit false

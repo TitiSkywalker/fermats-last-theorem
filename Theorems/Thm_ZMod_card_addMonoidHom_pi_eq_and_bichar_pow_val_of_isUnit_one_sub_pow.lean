@@ -1,6 +1,7 @@
 import Mathlib
 import P2M.Util
 import P2M.Sol.S_ZMod_card_addMonoidHom_pi_eq_and_bichar_pow_val_of_isUnit_one_sub_pow
+import Definitions.Def_GroupCohomology_TateCohomology
 attribute [-simp] Rep.coe_invariantsMap_apply Rep.tateH0Map_mk Rep.coe_tateHneg1Map_apply Representation.coe_normToInvariants_apply Representation.normBar_mk
 
 set_option autoImplicit false

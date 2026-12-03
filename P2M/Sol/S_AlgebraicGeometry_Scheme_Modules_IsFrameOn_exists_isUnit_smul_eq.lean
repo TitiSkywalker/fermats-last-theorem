@@ -1,6 +1,6 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsFrameOn_exists_isUnit_smul_eq
 
 set_option autoImplicit false

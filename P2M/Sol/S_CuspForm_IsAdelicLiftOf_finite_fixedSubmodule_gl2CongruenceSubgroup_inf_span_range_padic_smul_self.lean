@@ -1,13 +1,24 @@
-import Definitions.Def_CuspForm_Newforms
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.Algebra.Module.Torsion.Basic
+import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.Data.Finite.Card
+import Mathlib.NumberTheory.ModularForms.QExpansion
+import Mathlib.NumberTheory.NumberField.Basic
+import Mathlib.Tactic.ModCases
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Data.Seq.Defs
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.Probability.Kernel.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.Topology.Order.WithTop
 import Definitions.Def_CuspForm_AdelicLift
 import Definitions.Def_LocalNewvector_AdelicSpanCarrier
 import Definitions.Def_LocalNewvector_ConductorDatum
-import Definitions.Def_LocalNewvector_CongruenceSubgroupK1
-import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
 import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
 import Theorems.Thm_CuspForm_IsAdelicLiftOf_levelZero_inv
 import P2M.Sol.S_CuspForm_finiteDimensional_of_isArithmetic
-import P2M.Util
 namespace P2MW.S_CuspForm_IsAdelicLiftOf_finite_fixedSubmodule_gl2CongruenceSubgroup_inf_span_range_padic_smul_self
 
 set_option autoImplicit false

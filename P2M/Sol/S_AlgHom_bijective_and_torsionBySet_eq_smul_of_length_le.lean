@@ -2,25 +2,6 @@ import P2M.Sol.S_AlgHom_bijective_and_exists_presentation_of_length_cotangent_le
 import P2M.Sol.S_AlgHom_length_quotient_congruenceIdeal_le_length_cotangent
 import P2M.Sol.S_Module_length_quotient_torsionBySet_sup_le
 import P2M.Sol.S_Module_length_quotient_torsionBySet_sup_eq_iff
-import Mathlib.RingTheory.Length
-import Mathlib.RingTheory.HopkinsLevitzki
-import Mathlib.RingTheory.DedekindDomain.Basic
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.Quotient.Pi
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.RingTheory.Ideal.Maps
-import Mathlib.RingTheory.Ideal.Operations
-import Mathlib.RingTheory.Ideal.Quotient.Noetherian
-import P2M.Util
-import Mathlib.RingTheory.Ideal.Cotangent
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.MvPowerSeries.Basic
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Defs
-import Mathlib.RingTheory.TensorProduct.Basic
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
 
 namespace P2MW.S_AlgHom_bijective_and_torsionBySet_eq_smul_of_length_le
 

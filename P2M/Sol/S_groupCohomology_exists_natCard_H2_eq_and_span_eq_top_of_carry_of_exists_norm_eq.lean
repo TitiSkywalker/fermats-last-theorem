@@ -1,10 +1,9 @@
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import Definitions.Def_GroupCohomology_CyclicCarry
 import P2M.Sol.S_groupCohomology_exists_natCard_H2_eq_and_span_eq_top_of_map_res_inf_smul_eq_zero
 import Theorems.Thm_groupCohomology_map_carry_H2pi_eq_smul_carry
-import Theorems.Thm_groupCohomology_carry_H2pi_eq_zero_iff
-import Theorems.Thm_groupCohomology_carryFun_mem_cocycles2
-import P2M.Util
 namespace P2MW.S_groupCohomology_exists_natCard_H2_eq_and_span_eq_top_of_carry_of_exists_norm_eq
 
 set_option autoImplicit false

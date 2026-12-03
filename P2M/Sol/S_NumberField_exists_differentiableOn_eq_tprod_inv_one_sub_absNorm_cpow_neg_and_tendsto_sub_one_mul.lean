@@ -1,6 +1,9 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Data.Finset.Functor
+import Mathlib.ModelTheory.Graph
+import Mathlib.Order.Category.Semilat
 import Mathlib
 import P2M.Sol.S_NumberField_exists_completedDedekindZeta_package
-import P2M.Util
 
 namespace P2MW.S_NumberField_exists_differentiableOn_eq_tprod_inv_one_sub_absNorm_cpow_neg_and_tendsto_sub_one_mul
 

@@ -1,11 +1,11 @@
 import Mathlib.AlgebraicGeometry.Morphisms.Flat
 import Mathlib.RingTheory.Flat.TorsionFree
-import Mathlib.RingTheory.DedekindDomain.Basic
-import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Data.FinEnum
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 import P2M.Sol.S_IsIntegrallyClosed_of_isIntegrallyClosedIn_of_faithfulSMul
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_isIntegrallyClosed_chartAlg
 
 set_option autoImplicit false

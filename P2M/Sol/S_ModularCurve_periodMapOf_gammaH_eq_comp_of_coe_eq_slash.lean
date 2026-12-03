@@ -1,9 +1,13 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.CharP.MixedCharZero
 import Mathlib
-import Definitions.Def_ModularCurve_FullLevelJacobian
+import Definitions.Def_GaloisRep_Residual
+import Definitions.Def_CohCarrier_Inst
+import Definitions.Def_FLTPrelim_Modularity
+import Definitions.Def_HeckeGalois_EichlerShimura
 import Definitions.Def_ModularCurve_PeriodOf
 import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
 import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitiveOf
-import P2M.Util
 namespace P2MW.S_ModularCurve_periodMapOf_gammaH_eq_comp_of_coe_eq_slash
 
 set_option autoImplicit false

@@ -1,4 +1,7 @@
 import Definitions.Def_AlgebraicCurve_FrobeniusEndo
+import Mathlib.Algebra.Category.MonCat.Limits
+import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+import Mathlib.RingTheory.Valuation.ValuationSubring
 import P2M.Util
 namespace P2MW.S_AlgebraicCurve_IsFrobeniusEndo_restrictAlong_injective
 

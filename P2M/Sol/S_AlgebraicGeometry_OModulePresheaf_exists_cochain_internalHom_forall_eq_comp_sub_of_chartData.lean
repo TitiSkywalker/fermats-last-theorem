@@ -1,8 +1,9 @@
+import Mathlib.AlgebraicGeometry.Morphisms.Proper
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import P2M.Sol.S_LinearMap_existsUnique_sub_eq_comp_comp_of_extension
 import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
 import Definitions.Def_AlgebraicGeometry_OModulePresheafInternalHom
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_exists_cochain_internalHom_forall_eq_comp_sub_of_chartData
 
 set_option autoImplicit false

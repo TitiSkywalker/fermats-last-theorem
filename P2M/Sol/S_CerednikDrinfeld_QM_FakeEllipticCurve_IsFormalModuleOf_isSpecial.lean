@@ -1,8 +1,18 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.CharP.Pi
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Int.Star
+import Mathlib.GroupTheory.MonoidLocalization.Order
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.RingTheory.WittVector.Complete
+import Mathlib.RingTheory.WittVector.DiscreteValuationRing
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
 import P2M.Sol.S_Matrix_isCompl_range_mulVecLin_and_invertible_of_trace_eq_one_of_det_eq_zero
 import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_apply_trace_linearPart_addVia_eq_of_isFormalModuleVia
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_IsFormalModuleOf_isSpecial
 
 set_option autoImplicit false

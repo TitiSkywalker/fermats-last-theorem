@@ -1,7 +1,11 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.GroupTheory.MonoidLocalization.Order
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import P2M.Sol.S_IsLocalRing_exists_isNoetherianRing_faithfullyFlat_map_maximalIdeal_eq_residueField_algEquiv_of_isAlgebraic
 import P2M.Sol.S_AdicCompletion_exists_isLocalRing_and_existsUnique_lift_of_isArtinianRing
-import P2M.Util
 
 namespace P2MW.S_IsNoetherianRing_exists_faithfullyFlat_isAdicComplete_isAlgClosed_residueField_atPrime
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal

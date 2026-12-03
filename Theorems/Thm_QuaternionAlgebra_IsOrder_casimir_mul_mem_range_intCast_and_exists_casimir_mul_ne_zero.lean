@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_QuaternionAlgebra_Order
 import P2M.Util
 import P2M.Sol.S_QuaternionAlgebra_IsOrder_casimir_mul_mem_range_intCast_and_exists_casimir_mul_ne_zero
+import Definitions.Def_Submodule_FiniteAdeleBox
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.instAlgebraRatAdicCompletion IsDedekindDomain.HeightOneSpectrum.instModuleRatAdicCompletion
 attribute [-simp] QuaternionAlgebra.nrd_coe QuaternionAlgebra.nrd_one QuaternionAlgebra.trd_mk QuaternionAlgebra.nrd_mk QuaternionAlgebra.nrd_neg QuaternionAlgebra.nrd_zero QuaternionAlgebra.nrd_star Submodule.finiteAdeleEvalAt_tmul Submodule.val_finiteIdeleDiagonal_apply
 

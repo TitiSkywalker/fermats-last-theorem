@@ -1,7 +1,8 @@
 import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_FLTPrelim_Modularity
+import Mathlib.Algebra.Category.Ring.FilteredColimits
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Quaternion
 import Theorems.Thm_ModularFormClass_heckeT_eq_smul_iff
-import P2M.Util
 namespace P2MW.S_CuspForm_heckeTLin_apply_eq_smul_iff
 
 theorem solution {N : ℕ} (k : ℤ) {p : ℕ} (hp : p.Prime) (hpN : ¬ p ∣ N)

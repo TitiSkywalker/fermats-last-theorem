@@ -5,6 +5,7 @@ import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_EllipticCurve_ZeroComponentAt
 import P2M.Util
 import P2M.Sol.S_WeierstrassCurve_level_add_of_inZeroComponentAt
+import Definitions.Def_FLTPrelim_Modularity
 attribute [-instance] WeierstrassCurve.Affine.Point.instFinite
 
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point

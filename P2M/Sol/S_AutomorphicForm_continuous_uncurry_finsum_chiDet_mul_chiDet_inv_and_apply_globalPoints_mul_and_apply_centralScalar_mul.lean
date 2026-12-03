@@ -3,6 +3,7 @@ import Definitions.Def_NumberField_PrincipalLevel
 import Definitions.Def_NumberField_TateGlobalZeta
 import Definitions.Def_LanglandsTunnell_ConverseData
 import Definitions.Def_LocalLanglands_HeckeCosetLocal
+import Definitions.Def_LocalLanglands_CartanDecomposition
 import Definitions.Def_AutomorphicForm_AdelicKernel
 import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
 import Definitions.Def_AutomorphicForm_GeometricRemainder
@@ -22,6 +23,7 @@ import Definitions.Def_AutomorphicForm_RightConvolution
 
 import Definitions.Def_AutomorphicForm_FnTwist
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_continuous_uncurry_finsum_chiDet_mul_chiDet_inv_and_apply_globalPoints_mul_and_apply_centralScalar_mul
 
 set_option autoImplicit false

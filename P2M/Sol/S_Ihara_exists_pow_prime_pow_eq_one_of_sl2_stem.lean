@@ -2,14 +2,8 @@ import P2M.Sol.S_Ihara_ker_inf_commutator_eq_bot_of_dicyclic_closure_pair
 import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
 import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.GroupTheory.Coset.Card
-import Mathlib.Data.Nat.Factorization.Basic
 import Mathlib.GroupTheory.Transfer
-import Mathlib.GroupTheory.Abelianization.Defs
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.Tactic.Group
 import Mathlib.FieldTheory.Finite.GaloisField
-import P2M.Util
 namespace P2MW.S_Ihara_exists_pow_prime_pow_eq_one_of_sl2_stem
 
 namespace SolW1

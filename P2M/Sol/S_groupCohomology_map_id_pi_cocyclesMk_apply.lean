@@ -1,6 +1,5 @@
 import Mathlib
 import P2M.Sol.S_groupCohomology_map_pi_cocyclesMk_apply
-import P2M.Util
 
 namespace P2MW.S_groupCohomology_map_id_pi_cocyclesMk_apply
 

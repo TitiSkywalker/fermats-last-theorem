@@ -1,10 +1,17 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import Definitions.Def_ModularCurve_X0ModL
 import Definitions.Def_ModularCurve_QAdicPlaceMod
 import Theorems.Thm_ModularCurve_transcendental_jqModC
 import Theorems.Thm_ModularCurve_isIntegral_jqNModC_all
 import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_natCast_ne_zero
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_subalgebra_isDedekindDomain_isFractionRing_mem_iff_isIntegral_jModElt
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 

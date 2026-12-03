@@ -1,5 +1,6 @@
 import Definitions.Def_AutomorphicForm_CuspidalConstituent
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_IsIsotypicCuspFormAt_exists_smoothCuspRealizationAt_toFun_eq_of_ne_bot
 
 set_option autoImplicit false

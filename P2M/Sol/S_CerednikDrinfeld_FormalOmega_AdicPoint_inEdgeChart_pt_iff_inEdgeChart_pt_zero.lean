@@ -1,5 +1,17 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.LinearAlgebra.Matrix.Nonsingular
+import Mathlib.Order.Category.Semilat
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
+import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
+import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
+import Definitions.Def_CerednikDrinfeld_OmegaTubes
 import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_AdicPoint_inEdgeChart_pt_iff_inEdgeChart_pt_zero
 

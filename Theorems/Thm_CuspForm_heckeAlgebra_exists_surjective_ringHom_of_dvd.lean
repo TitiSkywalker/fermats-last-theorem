@@ -1,5 +1,4 @@
 import Definitions.Def_CuspForm_HeckeAlgebra
-import P2M.Util
 import P2M.Sol.S_CuspForm_heckeAlgebra_exists_surjective_ringHom_of_dvd
 
 theorem CuspForm.heckeAlgebra.exists_surjective_ringHom_of_dvd

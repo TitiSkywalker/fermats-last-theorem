@@ -33,6 +33,7 @@ import Definitions.Def_AutomorphicForm_GeometricRemainder
 import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
 import Definitions.Def_AutomorphicForm_HeckeEigenfunction
 import P2M.Util
+import Lean
 import P2M.Sol.S_NumberField_AdelicLevel_exists_heckeGen_inv_eq_centralScalar_mul_mul_heckeGen_mul_of_forall_finEmbed_localEmbed_mem
 
 set_option autoImplicit false

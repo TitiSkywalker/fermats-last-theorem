@@ -1,6 +1,10 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.NumberTheory.Padics.HeightOneSpectrum
+import Mathlib.NumberTheory.Padics.ValuativeRel
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import P2M.Sol.S_Padic_exists_ternary_isotropic_of_norm_eq_one_of_ne_two
-import P2M.Util
 
 namespace P2MW.S_Rat_exists_ternary_isotropic_adicCompletion_of_intCast_notMem
 

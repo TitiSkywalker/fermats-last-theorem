@@ -1,8 +1,19 @@
 import Definitions.Def_AutomorphicForm_LocalOrbitalBase
 import P2M.Sol.S_IsLocallyConstant_exists_nhds_one_forall_apply_mul_mul_eq_of_hasCompactSupport
 import P2M.Sol.S_AutomorphicForm_apply_one_eq_zero_of_isLocallyConstant_of_forall_exists_integral_integral_eq_zero
+import Mathlib.Algebra.Ring.WithZero
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.Analysis.Complex.UnitDisc.Basic
+import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
+import Mathlib.Data.Int.Star
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.NumberTheory.Pell
+import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.LaurentSeries
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Topology.Category.TopCat.Monoidal
 import Theorems.Thm_AutomorphicForm_integral_conj_affineChart_eq_zero_of_forall_isOrbitalIntegral_eq_zero
-import P2M.Util
 import Definitions.Def_Compat_Mathlib430
 namespace P2MW.S_AutomorphicForm_apply_scalar_eq_zero_of_nhds_forall_isRegularSemisimple_isOrbitalIntegral_eq_zero
 

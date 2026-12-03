@@ -1,6 +1,7 @@
+import Mathlib.Data.Int.Star
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import P2M.Sol.S_MeasureTheory_exists_div_le_of_le_setAverage_of_nonpos
-import P2M.Util
 namespace P2MW.S_MeasureTheory_exists_mem_le_of_setAverage_chain
 
 theorem solution {α : Type*} [MeasurableSpace α]

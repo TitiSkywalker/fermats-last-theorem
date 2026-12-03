@@ -1,3 +1,4 @@
+import Mathlib.Order.Category.PartOrdEmb
 import Mathlib
 import Definitions.Def_AlgebraicCurve_Correspondence
 import Definitions.Def_AlgebraicCurve_LocalResidue

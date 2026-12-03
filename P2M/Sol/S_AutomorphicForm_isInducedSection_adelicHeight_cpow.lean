@@ -1,10 +1,9 @@
 import Definitions.Def_AutomorphicForm_InducedSection
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Topology.Category.TopCat.Monoidal
 import Definitions.Def_AutomorphicForm_EtaFamily
 import Definitions.Def_NumberField_AdelicHeight
 import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_isInducedSection_adelicHeight_cpow
 attribute [-instance] instCountableOfNumberField_definitions
 

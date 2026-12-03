@@ -1,5 +1,4 @@
 import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.GroupTheory.Index
 import P2M.Util
 
 namespace P2MW.S_MeasureTheory_Measure_measure_coe_eq_relIndex_mul_of_le_of_isMulLeftInvariant

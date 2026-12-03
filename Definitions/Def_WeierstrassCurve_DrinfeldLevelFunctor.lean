@@ -1,3 +1,4 @@
+import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Functor
 import Mathlib
 import Definitions.Def_WeierstrassCurve_ProjModel
 import Definitions.Def_ModularCurve_WeierstrassLevelComponents

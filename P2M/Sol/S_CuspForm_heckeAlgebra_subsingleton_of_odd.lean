@@ -1,6 +1,5 @@
 import Definitions.Def_CuspForm_HeckeAlgebra
 import P2M.Sol.S_CuspForm_eq_zero_of_odd_gamma0
-import P2M.Util
 namespace P2MW.S_CuspForm_heckeAlgebra_subsingleton_of_odd
 
 set_option autoImplicit false

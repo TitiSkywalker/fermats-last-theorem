@@ -1,9 +1,15 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Category.ModuleCat.Projective
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.CategoryTheory.Subobject.Lattice
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import Definitions.Def_HopfAlgebra_CartierDual
 import Definitions.Def_HopfAlgebra_CartierDualInstances
 import P2M.Sol.S_AlgHom_eq_of_forall_sub_mem_of_le_jacobson_of_formallyUnramified
 import Theorems.Thm_CartierDual_algebraEtale_addMonoidAlgebra
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_bialgHom_addMonoidAlgebra_eq_of_mapAlgHom_residueField_comp_eq
 

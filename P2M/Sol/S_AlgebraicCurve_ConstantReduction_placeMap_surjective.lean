@@ -1,3 +1,8 @@
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.FinEnum
+import Mathlib.ModelTheory.Basic
+import Mathlib.Order.Category.PartOrdEmb
 import Mathlib
 import Definitions.Def_AlgebraicCurve_ConstantReduction
 import P2M.Util

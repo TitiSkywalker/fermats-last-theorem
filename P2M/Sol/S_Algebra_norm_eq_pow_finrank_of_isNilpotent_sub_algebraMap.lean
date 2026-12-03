@@ -1,8 +1,12 @@
-import Mathlib.RingTheory.Norm.Basic
+import Mathlib.RingTheory.Norm.Defs
+import Mathlib.FieldTheory.Minpoly.Field
+import Mathlib.LinearAlgebra.Determinant
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.RingTheory.Ideal.IsPrimary
+import Mathlib.RingTheory.Ideal.Over
+import Mathlib.RingTheory.Spectrum.Prime.Defs
 import Mathlib.LinearAlgebra.Eigenspace.Zero
-import Mathlib.LinearAlgebra.Charpoly.BaseChange
 import P2M.Util
-import Mathlib.RingTheory.Nilpotent.Defs
 
 namespace P2MW.S_Algebra_norm_eq_pow_finrank_of_isNilpotent_sub_algebraMap
 

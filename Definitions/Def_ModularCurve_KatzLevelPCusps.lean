@@ -1,3 +1,10 @@
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Data.FinEnum
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.Data.Num.Lemmas
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.Order.Category.PartOrdEmb
 import Mathlib
 import Definitions.Def_ModularCurve_TateSlots
 import Definitions.Def_ModularCurve_PhiGen

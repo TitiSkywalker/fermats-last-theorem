@@ -1,5 +1,18 @@
-import Definitions.Def_AutomorphicForm_AutomorphicFnAt
-import Definitions.Def_LocalNewvector_ConductorDatum
+import Definitions.Def_AutomorphicForm_AdelicLsXi
+import Mathlib.Algebra.Category.MonCat.FilteredColimits
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.GroupTheory.Nilpotent
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Definitions.Def_NumberField_AdelicHaar
+import Mathlib
+import Definitions.Def_LocalNewvector_CongruenceSubgroupK1
 import Definitions.Def_AdelicDock_LocalEmbedding
 
 open NumberField MeasureTheory AutomorphicForm

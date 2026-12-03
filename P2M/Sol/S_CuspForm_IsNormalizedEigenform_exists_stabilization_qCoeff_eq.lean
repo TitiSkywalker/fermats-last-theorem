@@ -1,8 +1,13 @@
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Data.FinEnum
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.Category.PartOrdEmb
 import Mathlib
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_FreyPackage_ModMCarrier_Rescale
 import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import P2M.Util
 namespace P2MW.S_CuspForm_IsNormalizedEigenform_exists_stabilization_qCoeff_eq
 
 set_option autoImplicit false

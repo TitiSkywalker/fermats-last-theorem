@@ -3,9 +3,6 @@ import Mathlib.RingTheory.PowerSeries.Inverse
 import Mathlib.RingTheory.LaurentSeries
 import Mathlib.RingTheory.Henselian
 import Mathlib.RingTheory.AdicCompletion.Completeness
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.Algebra.Polynomial.Monic
 import P2M.Util
 namespace P2MW.S_LaurentSeries_exists_algHom_comp_map_eq_single
 

@@ -1,3 +1,8 @@
+import Mathlib.Algebra.Azumaya.Defs
+import Mathlib.Order.Category.Semilat
+import Mathlib.RingTheory.HahnSeries.Multiplication
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodMap
 import P2M.Sol.S_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
@@ -5,7 +10,6 @@ import Theorems.Thm_ModularCurve_Period_finrank_parabolicHoms_add_natCard_le_fin
 import P2M.Sol.S_Matrix_SpecialLinearGroup_finrank_addMonoidHom_eq_of_forall_trace_ne
 import Theorems.Thm_ModularCurve_Period_exists_basis_parabolicHoms_castAddHom_comp
 import Theorems.Thm_ModularCurve_Period_existsUnique_isParabolicHom_sup_zpowers_neg_one_apply_eq
-import P2M.Util
 namespace P2MW.S_ModularCurve_six_mul_level_mul_finrank_parabolicHoms_Gamma_add_eq
 
 set_option autoImplicit false

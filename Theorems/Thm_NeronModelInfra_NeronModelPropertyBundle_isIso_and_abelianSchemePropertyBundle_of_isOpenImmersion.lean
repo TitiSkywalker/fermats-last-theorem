@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 import P2M.Util
 import P2M.Sol.S_NeronModelInfra_NeronModelPropertyBundle_isIso_and_abelianSchemePropertyBundle_of_isOpenImmersion
 attribute [-instance] instTopologicallyFGOfFiniteType

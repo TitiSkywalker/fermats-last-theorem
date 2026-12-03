@@ -1,6 +1,5 @@
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
 import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_FormalOmega_IsAdicFrame_injective_comp_and_exists_comp_eq_of_isProper
 

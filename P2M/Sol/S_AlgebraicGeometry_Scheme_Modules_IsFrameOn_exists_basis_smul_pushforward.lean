@@ -1,7 +1,8 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.ModelTheory.Graph
 import Mathlib
 import Definitions.Def_SheafOfModules_Monoidal
 import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsFrameOn_exists_basis_smul_pushforward
 
 set_option autoImplicit false

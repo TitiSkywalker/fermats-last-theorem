@@ -1,7 +1,17 @@
+import Mathlib.Analysis.Complex.UnitDisc.Basic
+import Mathlib.Data.Seq.Defs
+import Mathlib.NumberTheory.Pell
+import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+import Mathlib.Order.Category.PartOrdEmb
 import Mathlib
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Theorems.Thm_CuspForm_exists_GammaH_coe_eq_alSlash
+import Definitions.Def_CuspForm_TwoCuspLattice
+import Definitions.Def_GaloisRep_Residual
+import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
+import Definitions.Def_EllipticCurve_FrobeniusTrace
+import Definitions.Def_FLTPrelim_Modularity
+import Definitions.Def_ModularForm_AtkinLehnerDatum
 import P2M.Util
+import Theorems.Thm_CuspForm_exists_GammaH_coe_eq_alSlash
 namespace P2MW.S_CuspForm_mem_twoCuspIntegralSet_of_mem_twoCuspLattice
 
 set_option autoImplicit false

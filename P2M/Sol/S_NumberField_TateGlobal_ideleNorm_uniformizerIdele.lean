@@ -1,6 +1,9 @@
 import Definitions.Def_NumberField_TateGlobalZeta
 import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+import Definitions.Def_AbstractHeckeOperator
+import Definitions.Def_AutomorphicForm_HeckeEigensystem
 import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
+import Lean
 import P2M.Util
 namespace P2MW.S_NumberField_TateGlobal_ideleNorm_uniformizerIdele
 attribute [-instance] instCountableOfNumberField_definitions

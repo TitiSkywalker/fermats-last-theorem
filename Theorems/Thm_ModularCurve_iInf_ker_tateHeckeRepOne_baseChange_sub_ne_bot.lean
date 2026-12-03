@@ -1,5 +1,5 @@
 import Mathlib
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
+import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_ModularCurve_X1HeckeModule
 import P2M.Util
 import P2M.Sol.S_ModularCurve_iInf_ker_tateHeckeRepOne_baseChange_sub_ne_bot

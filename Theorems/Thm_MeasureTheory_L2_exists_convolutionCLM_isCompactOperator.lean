@@ -1,8 +1,6 @@
 import Mathlib.Analysis.Convolution
 import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Measure.Haar.Basic
 import Mathlib.Analysis.Normed.Operator.Compact.Basic
-import Mathlib.Analysis.Normed.Operator.Mul
 import P2M.Util
 import P2M.Sol.S_MeasureTheory_L2_exists_convolutionCLM_isCompactOperator
 attribute [-simp] MeasureTheory.L2.kernelIntegralLM_apply

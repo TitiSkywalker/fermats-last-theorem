@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_CharPReduction
-import Definitions.Def_ModularCurve_X0
 import Mathlib.FieldTheory.Relrank
 import P2M.Util
 import P2M.Sol.S_ModularCurve_CharPModel_exists_eq_const_mul_of_modularRedLocHom_eq_zero

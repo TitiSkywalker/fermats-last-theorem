@@ -1,8 +1,12 @@
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Rat.Star
+import Mathlib.ModelTheory.Bundled
 import Mathlib
 import P2M.Sol.S_ModularCurve_SiegelUnit_mem_span_levelBernoulliWeight_dilate_iff_even
 import P2M.Sol.S_ModularCurve_SiegelUnit_sum_levelBernoulliWeight_add_mul
 import P2M.Sol.S_ModularCurve_SiegelUnit_sum_totient_mul_levelBernoulliWeight_dilate_eq_zero
-import P2M.Util
 
 namespace P2MW.S_ModularCurve_SiegelUnit_exists_peaked_exponent
 

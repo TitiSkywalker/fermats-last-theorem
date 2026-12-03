@@ -3,7 +3,6 @@ import Definitions.Def_ModularCurve_X0
 import Definitions.Def_ModularCurve_JqCoeff
 import Theorems.Thm_ModularCurve_laurentBaseChange_adjoin
 import Theorems.Thm_ModularCurve_coeffEmb_jqN
-import P2M.Util
 namespace P2MW.S_ModularCurve_laurentBaseChange_modularFunctionFieldFull
 
 open ModularCurve IntermediateField Polynomial

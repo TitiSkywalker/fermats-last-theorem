@@ -1,6 +1,8 @@
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.Data.Num.Lemmas
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import P2M.Sol.S_HopfAlgebra_isUnit_withConv_algHom
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_natCard_algHom_dvd_natCard_algHom_of_surjective
 

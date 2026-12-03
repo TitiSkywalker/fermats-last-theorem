@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_AtkinLehner
 import Theorems.Thm_ModularCurve_modularFunctionFieldFull_algHom_ext
-import P2M.Util
 namespace P2MW.S_ModularCurve_frickeInvolutionFull_apply_apply
 
 set_option autoImplicit false

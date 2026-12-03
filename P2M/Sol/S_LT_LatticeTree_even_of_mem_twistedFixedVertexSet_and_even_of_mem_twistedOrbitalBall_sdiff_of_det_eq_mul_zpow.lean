@@ -1,6 +1,5 @@
 import Definitions.Def_LatticeTreeBaseChange
 import Theorems.Thm_LT_LatticeTree_exists_act_stdVertex_eq
-import P2M.Util
 namespace P2MW.S_LT_LatticeTree_even_of_mem_twistedFixedVertexSet_and_even_of_mem_twistedOrbitalBall_sdiff_of_det_eq_mul_zpow
 
 set_option autoImplicit false

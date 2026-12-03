@@ -1,14 +1,15 @@
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.Data.Nat.Cast.SetInterval
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.RingTheory.PowerSeries.Ideal
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import Mathlib
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
 import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
 
 import Theorems.Thm_ModularCurve_exists_gaussValuationSubring_laurentBaseChange_qExpFunctionFieldC
 import Definitions.Def_ModularCurve_JqCoeff
-import P2M.Util
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevel_exists_coeff_eq_algebraMap_of_mem_chartAlgFin
 
 set_option autoImplicit false

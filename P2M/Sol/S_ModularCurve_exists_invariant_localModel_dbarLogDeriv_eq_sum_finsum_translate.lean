@@ -1,9 +1,17 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.Finset.Functor
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.Data.Int.Star
+import Mathlib.Data.Seq.Defs
+import Mathlib.NumberTheory.ModularForms.ProperlyDiscontinuous
+import Mathlib.Order.SuccPred.Tree
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodLattice
-import Definitions.Def_ModularCurve_PeriodMapBundled
-import Definitions.Def_ModularCurve_SmoothedFundamental
+import Definitions.Def_ModularCurve_PeriodMap
 import P2M.Sol.S_UpperHalfPlane_exists_localModel_pair_integral_mul_dbarLogDeriv_eq
-import P2M.Util
 
 namespace P2MW.S_ModularCurve_exists_invariant_localModel_dbarLogDeriv_eq_sum_finsum_translate
 

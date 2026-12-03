@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
 import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
-import P2M.Util
 namespace P2MW.S_ModularCurve_isAffineGeomPlace_frobOnPlacesGeomLevel
 set_option autoImplicit false
 

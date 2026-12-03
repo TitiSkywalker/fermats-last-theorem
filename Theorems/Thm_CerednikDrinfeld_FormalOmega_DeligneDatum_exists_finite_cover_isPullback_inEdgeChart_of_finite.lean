@@ -2,6 +2,7 @@ import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_finite_cover_isPullback_inEdgeChart_of_finite
+import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
 attribute [-instance] CerednikDrinfeld.FormalOmega.edgeQuot.instCommRing CerednikDrinfeld.FormalOmega.edgeQuot.instAlgebra
 
 set_option autoImplicit false

@@ -1,8 +1,30 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Polynomial.SpecificDegree
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.StructureSheaf
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.Seq.Defs
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.RingTheory.AdicCompletion.Algebra
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Topology.Algebra.Group.Matrix
+import Mathlib.Topology.Category.LightProfinite.Basic
+import Mathlib.Topology.Instances.ZMod
 import Mathlib
 import Definitions.Def_SchurMultiplierTrivial
 import Theorems.Thm_Ihara_hasTrivialSchurMultiplier_of_sylow
 import Theorems.Thm_Ihara_hasTrivialSchurMultiplier_of_dicyclic
-import P2M.Util
 namespace P2MW.S_Ihara_hasTrivialSchurMultiplier_SL2_ZMod_of_prime
 
 open scoped MatrixGroups

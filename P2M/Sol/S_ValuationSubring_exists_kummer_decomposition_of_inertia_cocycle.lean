@@ -1,7 +1,13 @@
+import Mathlib.Algebra.Lie.DirectSum
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.GroupTheory.FiniteAbelian.Basic
+import Mathlib.ModelTheory.Basic
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Topology.Instances.ZMod
 import Mathlib
 import Definitions.Def_FLTPrelim_Ramification
 import Theorems.Thm_ValuationSubring_exists_inertia_fixed_kummer_generator_of_additive_character
-import P2M.Util
 namespace P2MW.S_ValuationSubring_exists_kummer_decomposition_of_inertia_cocycle
 attribute [-instance] groupCohomology.Kummer.instMulDistribMulActionRootsOfUnity
 attribute [-simp] groupCohomology.Kummer.coe_kummerCocycleRoots groupCohomology.Kummer.mem_powerSubgroup_iff groupCohomology.Kummer.val_smul_units groupCohomology.Kummer.kummerHom_apply groupCohomology.Kummer.coe_smul_rootsOfUnity

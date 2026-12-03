@@ -1,3 +1,5 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
 import Mathlib
 import Definitions.Def_Dieudonne_DatumAndHonda
 import Definitions.Def_Dieudonne_WittVectorHom
@@ -5,7 +7,6 @@ import Definitions.Def_Dieudonne_WittHomColimit
 import Definitions.Def_Dieudonne_FontaineHodge
 import Theorems.Thm_Deformation_mem_wittHom_of_mem_fontaineKer_of_verschiebung_mem_wittHom
 import Theorems.Thm_Deformation_TruncWitt_exists_mem_fontaineKer_truncate_eq_of_frobeniusFun_mem_fontaineKer
-import P2M.Util
 namespace P2MW.S_Deformation_DieudonneModule_exists_mem_fontaineHodge_add_eq_of_smul_eq_zero
 
 set_option autoImplicit false

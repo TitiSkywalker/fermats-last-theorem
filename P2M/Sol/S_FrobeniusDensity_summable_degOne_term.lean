@@ -1,7 +1,5 @@
 import Theorems.Thm_FrobeniusDensity_idealSum_ne_top
 import Theorems.Thm_FrobeniusDensity_primeSum_eq_degOneSum_add
-import Definitions.Def_FrobeniusDensity_PrimeSums
-import P2M.Util
 namespace P2MW.S_FrobeniusDensity_summable_degOne_term
 
 set_option autoImplicit false

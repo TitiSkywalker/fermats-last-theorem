@@ -1,7 +1,7 @@
+import Mathlib.CategoryTheory.Groupoid.Discrete
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
 import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import P2M.Util
 namespace P2MW.S_ModularCurve_XHDRModelAtP_exists_lift_comp_crossingChart_eq_specMap_lift_of_base_closedPoint_eq
 
 set_option autoImplicit false

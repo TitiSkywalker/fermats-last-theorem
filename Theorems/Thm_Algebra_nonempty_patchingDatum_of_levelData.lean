@@ -1,10 +1,7 @@
 import Definitions.Def_Algebra_PatchingDatum
-import Mathlib.Algebra.MonoidAlgebra.Basic
 import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
 import Mathlib.RingTheory.LocalRing.RingHom.Basic
 import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.RingTheory.Noetherian.Basic
-import Mathlib.Data.ZMod.Basic
 import P2M.Util
 import P2M.Sol.S_Algebra_nonempty_patchingDatum_of_levelData
 

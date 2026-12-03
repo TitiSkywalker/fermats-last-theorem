@@ -1,7 +1,6 @@
 import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
 import Theorems.Thm_NumberField_StandardAddChar_psiLocal_eq_psiLocal_trace
 import Theorems.Thm_NumberField_StandardAddChar_psiLocal_rat_eq_psiV
-import P2M.Util
 namespace P2MW.S_LanglandsTunnell_TateLocal_psiLocal_ne_one
 
 set_option autoImplicit false

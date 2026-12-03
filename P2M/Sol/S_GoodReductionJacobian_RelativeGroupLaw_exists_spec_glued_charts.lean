@@ -1,8 +1,8 @@
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
 import P2M.Sol.S_AlgebraicGeometry_existsUnique_exists_comp_eq_of_isLocalHom_of_forall_ne
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_spec_glued_charts
 
 set_option autoImplicit false

@@ -1,7 +1,9 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_GaloisRep_AdZero
 import Theorems.Thm_ResidualGaloisRep_finrank_ker_adZeroRep_sub_one_eq_one_of_charpoly_eq
-import P2M.Util
 namespace P2MW.S_ResidualGaloisRep_finrank_invariants_adZero_res_zpowers_eq_one_of_det_eq_neg_one
 
 set_option autoImplicit false

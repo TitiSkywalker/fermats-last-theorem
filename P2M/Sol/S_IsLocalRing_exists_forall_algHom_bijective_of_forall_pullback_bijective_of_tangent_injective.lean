@@ -1,7 +1,6 @@
 import Mathlib
 import P2M.Sol.S_IsLocalRing_exists_hull_of_forall_pullback_surjective_of_tangent_injective
 import P2M.Sol.S_IsLocalRing_exists_forall_algHom_bijective_of_forall_pullback_bijective_of_hull
-import P2M.Util
 
 namespace P2MW.S_IsLocalRing_exists_forall_algHom_bijective_of_forall_pullback_bijective_of_tangent_injective
 

@@ -1,9 +1,9 @@
+import Mathlib.FieldTheory.IsRealClosed.Basic
 import Mathlib
 import Definitions.Def_AlgebraicCurve_IsCurveOver
 import Definitions.Def_AlgebraicCurve_CanonicalDivisor
 import Definitions.Def_AlgebraicCurve_PolarDifferentials
 import Theorems.Thm_AlgebraicCurve_dCoordGenerates_of_isCurveOver
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_existsUnique_hasSimpleResidue_of_hasSimplePoleAt
 
 set_option autoImplicit false

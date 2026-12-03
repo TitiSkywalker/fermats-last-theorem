@@ -1,34 +1,16 @@
 import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
-import Mathlib.Algebra.Category.ModuleCat.Abelian
-import Mathlib.Order.Hom.Basic
 import Mathlib.RingTheory.Ideal.Span
 import Mathlib.RingTheory.Ideal.Maps
-import Mathlib.Data.Finset.Preimage
-import Mathlib.Data.Sum.Order
 import Mathlib.Algebra.Homology.HomologySequence
 import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 import Mathlib.LinearAlgebra.CliffordAlgebra.Contraction
 import Mathlib.LinearAlgebra.ExteriorPower.Basis
 import Mathlib.RingTheory.Regular.RegularSequence
-import Mathlib.RingTheory.Ideal.Colon
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.Algebra.FiveLemma
-import Mathlib.Order.Hom.Set
-import Mathlib.RingTheory.Nakayama
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.LinearAlgebra.Pi
-import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.Algebra.Module.Pi
-import Mathlib.Algebra.Module.Submodule.Ker
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.RingTheory.Ideal.Defs
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Tactic.Ring
 import P2M.Util
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.SimpUtil
+import Mathlib.Data.Fintype.Order
 
 namespace P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span
 

@@ -1,6 +1,6 @@
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
 import Mathlib
 import Definitions.Def_ModularCurve_CuspSpace
-import Definitions.Def_ModularCurve_GenusNumerics
 import P2M.Util
 namespace P2MW.S_ModularCurve_CuspSpace_conj_T_zpow_mem_Gamma0_iff
 

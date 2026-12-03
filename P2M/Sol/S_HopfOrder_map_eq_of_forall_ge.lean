@@ -1,8 +1,10 @@
+import Mathlib.Algebra.Category.BialgCat.Monoidal
+import Mathlib.Algebra.Ring.BooleanRing
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
-import Definitions.Def_HopfAlgebra_HopfOrderData
-import Definitions.Def_HopfAlgebra_FVectStructure
 import P2M.Sol.S_HopfOrder_isHopfOrder_map
-import P2M.Util
 
 namespace P2MW.S_HopfOrder_map_eq_of_forall_ge
 

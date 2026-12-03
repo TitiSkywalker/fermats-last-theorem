@@ -1,9 +1,6 @@
 import Definitions.Def_ModularCurve_ArithmeticGalois
 import Definitions.Def_HeckeGalois_EichlerShimura
 import Definitions.Def_EllipticCurve_TateModule
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.Algebra.Algebra.Subalgebra.Lattice
-import Mathlib.LinearAlgebra.Basis.Defs
 
 set_option autoImplicit false
 

@@ -1,5 +1,4 @@
 import Definitions.Def_CuspForm_HeckeLocal
-import P2M.Util
 import P2M.Sol.S_CuspForm_isReduced_heckeLocal_of_primeFactors_subset
 
 theorem CuspForm.isReduced_heckeLocal_of_primeFactors_subset (N : ℕ) [NeZero N] (S : Set ℕ)

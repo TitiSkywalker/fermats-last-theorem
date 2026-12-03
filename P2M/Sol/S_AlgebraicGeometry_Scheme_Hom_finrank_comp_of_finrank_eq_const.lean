@@ -1,6 +1,4 @@
 import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
-import Mathlib.AlgebraicGeometry.ResidueField
-import Mathlib.RingTheory.Artinian.Module
 import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Scheme_Hom_finrank_comp_of_finrank_eq_const

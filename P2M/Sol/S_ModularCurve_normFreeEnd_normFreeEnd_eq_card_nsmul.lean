@@ -1,10 +1,8 @@
 import Mathlib
 import Definitions.Def_ModularCurve_X1HeckeModule
-import Definitions.Def_EllipticCurve_TateModule
 import Definitions.Def_ModularCurve_X1PrimitiveSpecializationAtP
 
 import Theorems.Thm_ModularCurve_sum_diamondOneBar_normFreeEnd_eq_zero
-import P2M.Util
 namespace P2MW.S_ModularCurve_normFreeEnd_normFreeEnd_eq_card_nsmul
 
 set_option autoImplicit false

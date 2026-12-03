@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_FLTPrelim_Ramification
 import Theorems.Thm_ValuationSubring_exists_residue_algebraMap_fixedField_inertiaSubgroupIn_eq
-import P2M.Util
 namespace P2MW.S_ValuationSubring_exists_mem_fixedField_inertiaSubgroupIn_sub_mem_nonunits
 
 set_option autoImplicit false

@@ -1,3 +1,9 @@
+import Mathlib.Algebra.Lie.Derivation.Basic
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.Data.Num.Lemmas
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_HopfAlgebra_CartierDual
 import Definitions.Def_HopfAlgebra_CartierDualInstances

@@ -1,12 +1,5 @@
 import P2M.Sol.S_Polynomial_exists_forall_not_isRoot_of_weighted
 import P2M.Sol.S_WeierstrassCurve_separable_Psi3
-import Mathlib.FieldTheory.Separable
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
-import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
-import Mathlib.Algebra.Polynomial.Degree.Lemmas
-import Mathlib.Algebra.Polynomial.Eval.Coeff
-import P2M.Util
 
 namespace P2MW.S_WeierstrassCurve_exists_forall_not_isRoot_Psi3_specialization
 

@@ -1,3 +1,5 @@
+import Mathlib.RingTheory.WittVector.Frobenius
+import Mathlib.RingTheory.WittVector.Teichmuller
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
 

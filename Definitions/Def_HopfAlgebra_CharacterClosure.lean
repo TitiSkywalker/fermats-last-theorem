@@ -1,3 +1,4 @@
+import Mathlib.RingTheory.Bialgebra.Convolution
 import Mathlib
 import Definitions.Def_HopfAlgebra_CartierDual
 import Definitions.Def_FiniteFlat_SchematicClosure

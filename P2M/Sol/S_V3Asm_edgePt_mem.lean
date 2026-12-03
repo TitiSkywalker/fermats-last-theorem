@@ -1,7 +1,9 @@
+import Mathlib.AlgebraicGeometry.IdealSheaf.IrreducibleComponent
+import Mathlib.ModelTheory.Graph
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
 import Mathlib
 import Definitions.Def_ModularCurve_ResolvedModelSite
 import Theorems.Thm_ModularCurve_DRModelPackage_baseChangeMap_genericPoint_specializes_crossing
-import P2M.Util
 namespace P2MW.S_V3Asm_edgePt_mem
 
 set_option autoImplicit false

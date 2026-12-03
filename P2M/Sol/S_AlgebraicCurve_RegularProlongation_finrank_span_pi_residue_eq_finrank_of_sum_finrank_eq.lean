@@ -1,8 +1,10 @@
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.CategoryTheory.Bicategory.Product
 import Mathlib
 import Definitions.Def_AlgebraicCurve_RegularProlongation
 import P2M.Sol.S_ValuationSubring_exists_forall_mem_and_sub_mem_nonunits
 import Theorems.Thm_AlgebraicCurve_RegularProlongation_sum_finrank_adjoin_residue_le
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_finrank_span_pi_residue_eq_finrank_of_sum_finrank_eq
 
 set_option autoImplicit false

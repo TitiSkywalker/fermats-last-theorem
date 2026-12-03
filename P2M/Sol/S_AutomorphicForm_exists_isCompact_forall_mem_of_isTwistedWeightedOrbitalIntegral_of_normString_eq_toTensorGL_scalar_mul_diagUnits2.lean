@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
 import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_exists_isCompact_forall_mem_of_isTwistedWeightedOrbitalIntegral_of_normString_eq_toTensorGL_scalar_mul_diagUnits2
 
 set_option autoImplicit false

@@ -1,7 +1,11 @@
+import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
+import Mathlib.ModelTheory.Graph
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.HopfAlgebra.TensorProduct
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Theorems.Thm_Algebra_exists_algHom_tensorProduct_map_eq_of_finitePresentation_of_isDirectLimit
 import Theorems.Thm_Algebra_exists_tensorProduct_map_apply_eq_of_finiteType_of_isDirectLimit
-import P2M.Util
 namespace P2MW.S_Algebra_exists_algEquiv_tensorProduct_map_eq_of_finitePresentation_of_isDirectLimit
 
 set_option autoImplicit false

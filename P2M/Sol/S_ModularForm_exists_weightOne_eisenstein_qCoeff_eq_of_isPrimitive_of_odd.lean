@@ -1,9 +1,16 @@
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.Fourier.ZMod
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_EisensteinSeries_WeierstrassZeta
 import Theorems.Thm_EisensteinSeries_eisensteinG1_apply_smul_and_eisensteinG1_add
 import Theorems.Thm_EisensteinSeries_isBoundedAtImInfty_eisensteinG1_and_hasSum_eisensteinG1
-import P2M.Util
 namespace P2MW.S_ModularForm_exists_weightOne_eisenstein_qCoeff_eq_of_isPrimitive_of_odd
 
 set_option autoImplicit false

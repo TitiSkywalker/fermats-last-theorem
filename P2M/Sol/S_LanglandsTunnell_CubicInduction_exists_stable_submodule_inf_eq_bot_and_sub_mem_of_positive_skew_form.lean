@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
 import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_stable_submodule_inf_eq_bot_and_sub_mem_of_positive_skew_form
 
 set_option autoImplicit false

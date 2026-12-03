@@ -1,6 +1,14 @@
+import Mathlib.AlgebraicGeometry.ValuativeCriterion
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.Topology.Algebra.Ring.Compact
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import P2M.Sol.S_IsLocalRing_exists_valuationSubring_isDiscreteValuationRing_dominates_finite_residueField
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_exists_valuativeCommSq_isDiscreteValuationRing_finite_residueField_of_specializes
 
 set_option autoImplicit false

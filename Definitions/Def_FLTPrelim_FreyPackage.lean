@@ -6,11 +6,10 @@ Ported from the Imperial College London FLT formalization
 -/
 import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
 import Mathlib.Algebra.Field.ZMod
-import Mathlib.Algebra.GCDMonoid.Nat
-import Mathlib.Algebra.EuclideanDomain.Int
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.RingTheory.Int.Basic
-import Mathlib.Tactic.ModCases
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 
 set_option autoImplicit false
 

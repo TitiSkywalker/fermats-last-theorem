@@ -1,7 +1,31 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Ring.Subring.Order
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.ConjSqrt
+import Mathlib.CategoryTheory.Sigma.Basic
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.Set.FiniteExhaustion
+import Mathlib.Data.Sigma.Order
+import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.Geometry.Convex.Hull
+import Mathlib.Order.Category.OmegaCompletePartialOrder
+import Mathlib.Order.CountableSupClosed
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.GradedAlgebra.Noetherian
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.Ideal.Norm.RelNorm
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_AlgebraicCurve_RegularProlongation
 import P2M.Sol.S_ValuationSubring_exists_forall_mem_and_sub_mem_nonunits
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_sum_finrank_adjoin_residue_le
 
 p2m_open "AlgebraicCurve P2MW.S_AlgebraicCurve_RegularProlongation_sum_finrank_adjoin_residue_le.AlgebraicCurve IsLocalRing"

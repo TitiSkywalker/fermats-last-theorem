@@ -3,7 +3,6 @@ import Definitions.Def_TateCurve_XMultIdentities
 import Definitions.Def_TateCurve_KeystoneVocab
 import Theorems.Thm_TateCurve_ks17_C2_exports
 import Theorems.Thm_TateCurve_ks17_C3_exports
-import P2M.Util
 namespace P2MW.S_TateCurve_ks17_D3_exports
 
 open scoped NNReal

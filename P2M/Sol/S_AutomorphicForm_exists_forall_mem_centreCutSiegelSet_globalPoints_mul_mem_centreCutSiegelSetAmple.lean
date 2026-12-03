@@ -6,6 +6,7 @@ import Definitions.Def_AutomorphicForm_SiegelCoordinates
 import Definitions.Def_AutomorphicForm_SiegelReduction
 import Definitions.Def_AutomorphicForm_ConstantTerm
 import P2M.Sol.S_NumberField_Units_exists_forall_abs_two_mul_log_add_log_sub_div_le
+import Lean
 import P2M.Util
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext

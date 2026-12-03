@@ -1,6 +1,7 @@
 import Mathlib
 import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_inducedE3_eq_neg_one_pow_mul_finprod_of_not_isRamifiedIn_of_finrank_eq_three
 
 set_option autoImplicit false

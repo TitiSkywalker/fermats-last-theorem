@@ -1,9 +1,9 @@
+import Mathlib.Algebra.Order.Ring.StandardPart
 import Mathlib
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularForm_EisensteinChiNegThree
 import Theorems.Thm_EisensteinWeightOne_e1Chi3IsModular
 import P2M.Sol.S_ModularCurve_exists_ratCast_qExpansion_comp_smul_of_mem_Gamma0
-import P2M.Util
 
 namespace P2MW.S_ModularCurve_exists_ratCast_qExpansion_slash_of_mem_Gamma0
 

@@ -1,9 +1,16 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_GaloisRep_Flat
 import Theorems.Thm_GaloisRep_exists_finiteFlat_of_subalgebra_pi_algebraicClosure
 import P2M.Sol.S_NumberField_exists_isIntegral_discr_mul_and_sum_algEquiv_apply_mul_eq
 import Theorems.Thm_GaloisRep_ratLocalizedAt_isUnit_iff
-import P2M.Util
 namespace P2MW.S_GaloisRep_exists_finiteFlat_pi_of_forall_smul_eq_of_not_dvd_discr
 
 set_option autoImplicit false

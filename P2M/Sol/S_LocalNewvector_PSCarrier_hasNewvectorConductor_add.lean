@@ -1,14 +1,24 @@
 import Definitions.Def_RepTheory_SmoothVectors
 import Definitions.Def_RepTheory_GL2CongruenceSubgroup
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Homology.HomotopyCategory.HomComplex
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Data.Seq.Defs
+import Mathlib.Order.Category.CompleteLat
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.Topology.Order.Completion
 import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_IntegralSubgroupOpen
 import Definitions.Def_LocalLanglands_IntegralSubgroupCompact
 import Definitions.Def_LocalNewvector_CongruenceSubgroupK1
 import Definitions.Def_LocalNewvector_ConductorDatum
 import Definitions.Def_LocalNewvector_CharConductor
 import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
 import Theorems.Thm_LocalNewvector_gl2CongruenceSubgroup_le_padicK1
-import P2M.Util
 namespace P2MW.S_LocalNewvector_PSCarrier_hasNewvectorConductor_add
 
 set_option autoImplicit false

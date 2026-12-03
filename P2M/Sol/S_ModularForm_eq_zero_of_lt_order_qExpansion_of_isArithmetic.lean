@@ -2,8 +2,6 @@ import Mathlib.NumberTheory.ModularForms.NormTrace
 import Mathlib.RingTheory.PowerSeries.Order
 import P2M.Sol.S_UpperHalfPlane_qExpansion_prod
 import P2M.Sol.S_ModularForm_levelOne_eq_zero_of_lt_order_qExpansion
-import P2M.Util
-import Mathlib.NumberTheory.ModularForms.QExpansion
 
 namespace P2MW.S_ModularForm_eq_zero_of_lt_order_qExpansion_of_isArithmetic
 

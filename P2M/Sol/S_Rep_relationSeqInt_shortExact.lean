@@ -1,3 +1,7 @@
+import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+import Mathlib.Algebra.Quandle
+import Mathlib.CategoryTheory.Triangulated.HomologicalFunctor
+import Mathlib.Order.CompletePartialOrder
 import Mathlib
 import Definitions.Def_GroupCohomology_RelationModule
 import P2M.Util

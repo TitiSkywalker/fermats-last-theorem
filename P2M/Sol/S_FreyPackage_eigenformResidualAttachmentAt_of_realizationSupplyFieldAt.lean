@@ -4,7 +4,6 @@ import Definitions.Def_FreyPackage_EigenformResidualAttachment
 import Definitions.Def_ModularCurve_AttachmentConcrete
 import Definitions.Def_ModularCurve_HeckeModule
 import P2M.Sol.S_Module_End_trace_eq_of_mul_self_sub_smul_add_smul_eq_zero
-import P2M.Util
 namespace P2MW.S_FreyPackage_eigenformResidualAttachmentAt_of_realizationSupplyFieldAt
 
 set_option autoImplicit false

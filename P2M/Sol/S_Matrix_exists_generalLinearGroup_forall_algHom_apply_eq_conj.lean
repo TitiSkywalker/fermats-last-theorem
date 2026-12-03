@@ -2,8 +2,8 @@ import Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv
 import Mathlib.RingTheory.SimpleRing.Matrix
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import P2M.Util
+import Mathlib.RingTheory.LocalRing.Basic
 
 namespace P2MW.S_Matrix_exists_generalLinearGroup_forall_algHom_apply_eq_conj
 

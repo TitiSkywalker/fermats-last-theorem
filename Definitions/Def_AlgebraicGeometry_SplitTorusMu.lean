@@ -1,3 +1,5 @@
+import Mathlib.Algebra.Ring.BooleanRing
+import Mathlib.Data.Num.Lemmas
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 

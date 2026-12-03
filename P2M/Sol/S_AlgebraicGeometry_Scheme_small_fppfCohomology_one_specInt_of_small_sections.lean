@@ -1,7 +1,19 @@
+import Mathlib.Algebra.Homology.DerivedCategory.Ext.MapBijective
+import Mathlib.Algebra.Homology.HomotopyCategory.Plus
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.CategoryTheory.Adjunction.FullyFaithfulLimits
+import Mathlib.CategoryTheory.FiberedCategory.Grothendieck
+import Mathlib.CategoryTheory.Galois.Examples
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.CategoryTheory.Limits.Indization.LocallySmall
+import Mathlib.CategoryTheory.Subobject.Classifier.Defs
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
 import P2M.Sol.S_CategoryTheory_Sheaf_preservesInjectiveObjects_sheafCompose_uliftFunctor
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_small_fppfCohomology_one_specInt_of_small_sections
 
 set_option autoImplicit false

@@ -1,6 +1,5 @@
 import Mathlib.NumberTheory.Padics.RingHoms
 import Mathlib.RingTheory.AdicCompletion.RingHom
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
 import P2M.Util
 
 namespace P2MW.S_W54_exists_padicInt_ringHom

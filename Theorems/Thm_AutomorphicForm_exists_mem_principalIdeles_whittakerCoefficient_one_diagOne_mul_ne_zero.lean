@@ -1,7 +1,6 @@
 import Definitions.Def_NumberField_AdelicBox
 import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
 import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicLevel
 import Definitions.Def_M4aHerbrand_IdeleClassVocab
 import P2M.Util
 import P2M.Sol.S_AutomorphicForm_exists_mem_principalIdeles_whittakerCoefficient_one_diagOne_mul_ne_zero

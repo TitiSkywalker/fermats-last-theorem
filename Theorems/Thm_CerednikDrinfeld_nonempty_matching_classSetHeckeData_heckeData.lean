@@ -1,7 +1,5 @@
 import Definitions.Def_ModularCurve_SSDegeneracyHecke
 import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Mathlib
-import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_nonempty_matching_classSetHeckeData_heckeData
 
 set_option autoImplicit false

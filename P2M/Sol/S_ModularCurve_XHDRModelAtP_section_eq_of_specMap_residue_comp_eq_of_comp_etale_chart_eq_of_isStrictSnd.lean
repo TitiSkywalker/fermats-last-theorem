@@ -1,11 +1,11 @@
+import Mathlib.AlgebraicGeometry.Morphisms.Etale
+import Mathlib.AlgebraicGeometry.QuasiAffine
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
 import Definitions.Def_ModularCurve_JHNeronObjectAtP
 import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_ModularCurve_ComponentGroup
-import Definitions.Def_AlgebraicCurve_SemistableCharts
 import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
-import P2M.Util
 namespace P2MW.S_ModularCurve_XHDRModelAtP_section_eq_of_specMap_residue_comp_eq_of_comp_etale_chart_eq_of_isStrictSnd
 
 set_option autoImplicit false

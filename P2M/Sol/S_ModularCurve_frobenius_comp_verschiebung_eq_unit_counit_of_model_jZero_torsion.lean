@@ -1,11 +1,17 @@
 import Definitions.Def_GaloisRep_Flat
 import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_HopfAlgebra_CartierDualInstances
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.LinearAlgebra.LinearIndependent.BaseChange
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RepresentationTheory.Invariants
+import Mathlib.RingTheory.GradedAlgebra.Noetherian
+import Definitions.Def_HopfAlgebra_CartierDual
 import Definitions.Def_GaloisRep_RatLocalizedAtResidue
 import Definitions.Def_HopfAlgebra_CartierDualMap
 import P2M.Sol.S_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
 import P2M.Sol.S_HopfAlgebra_toConv_id_pow_eq_one_baseChange
-import P2M.Util
 namespace P2MW.S_ModularCurve_frobenius_comp_verschiebung_eq_unit_counit_of_model_jZero_torsion
 
 open ModularCurve WithConv

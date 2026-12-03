@@ -2,6 +2,7 @@ import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
 import Definitions.Def_NumberField_TateGlobalZeta
 import Definitions.Def_LanglandsTunnell_CubicInduction_AdelicEpstein
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_AdelicEpstein_ideleNorm_det_centralScalarGL_mul
 
 set_option autoImplicit false

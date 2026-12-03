@@ -1,7 +1,16 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Lie.Derivation.Basic
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.NumberTheory.Padics.PadicIntegers
+import Mathlib.RingTheory.PiTensorProduct
 import Mathlib
 import Definitions.Def_PadicComplex_GaloisAction
 import P2M.Sol.S_IsGalois_exists_basis_baseChange_forall_apply_eq_self
-import P2M.Util
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.SimpUtil
 
 namespace P2MW.S_PadicComplex_exists_linearIndependent_forall_apply_eq_mul_smul_of_forall_mem_fixingSubgroup
 

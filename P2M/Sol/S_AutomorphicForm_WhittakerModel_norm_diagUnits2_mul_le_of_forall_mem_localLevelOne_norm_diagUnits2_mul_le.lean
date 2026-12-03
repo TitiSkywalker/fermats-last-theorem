@@ -25,6 +25,7 @@ import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
 import Definitions.Def_NumberField_AdelicLevel
 import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_WhittakerModel_norm_diagUnits2_mul_le_of_forall_mem_localLevelOne_norm_diagUnits2_mul_le
 
 set_option autoImplicit false

@@ -3,6 +3,7 @@ import Definitions.Def_PresheafOfModules_InternalHom
 import Definitions.Def_SheafOfModules_MonoidalV2
 import Definitions.Def_AlgebraicGeometry_ModulesTensorPowV2
 import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+import Definitions.Def_AlgebraicGeometry_ModulesTensorPow
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

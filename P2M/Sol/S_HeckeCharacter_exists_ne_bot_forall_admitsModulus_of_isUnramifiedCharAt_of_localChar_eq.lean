@@ -3,6 +3,7 @@ import Definitions.Def_NumberField_TateGlobalZeta
 import Definitions.Def_HeckeCharacter_FiniteOrder
 import Definitions.Def_AutomorphicForm_AdelicLsXi
 import P2M.Util
+import Lean
 namespace P2MW.S_HeckeCharacter_exists_ne_bot_forall_admitsModulus_of_isUnramifiedCharAt_of_localChar_eq
 
 set_option autoImplicit false

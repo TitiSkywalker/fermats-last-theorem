@@ -1,6 +1,4 @@
 import Mathlib.Topology.Algebra.Valued.WithVal
-import Mathlib.Topology.Algebra.UniformRing
-import Mathlib.Topology.Algebra.UniformMulAction
 
 set_option autoImplicit false
 

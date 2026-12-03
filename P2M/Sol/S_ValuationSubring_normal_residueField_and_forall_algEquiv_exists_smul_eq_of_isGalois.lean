@@ -3,11 +3,9 @@ import Mathlib.FieldTheory.Galois.Basic
 import Mathlib.RingTheory.Invariant.Basic
 import Mathlib.RingTheory.Invariant.Galois
 import Mathlib.RingTheory.Valuation.LocalSubring
-import Mathlib.RingTheory.Localization.Integral
-import Mathlib.RingTheory.Ideal.Pointwise
 import P2M.Sol.S_ValuationSubring_exists_isMaximal_valuation_lt_one_iff_and_exists_of_isMaximal_integralClosure
 import P2M.Sol.S_ValuationSubring_mem_iff_exists_integralClosure_valuation_eq_one_mul_eq_of_isAlgebraic
-import P2M.Util
+import Mathlib.Algebra.Ring.Action.ConjAct
 
 namespace P2MW.S_ValuationSubring_normal_residueField_and_forall_algEquiv_exists_smul_eq_of_isGalois
 

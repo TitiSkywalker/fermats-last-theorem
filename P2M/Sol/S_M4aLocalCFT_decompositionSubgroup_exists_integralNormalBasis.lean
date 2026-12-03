@@ -1,9 +1,6 @@
 import Mathlib.RingTheory.Valuation.RamificationGroup
 import Mathlib.FieldTheory.Fixed
 import Mathlib.FieldTheory.Galois.NormalBasis
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.Algebra.BigOperators.Pi
 import P2M.Util
 
 namespace P2MW.S_M4aLocalCFT_decompositionSubgroup_exists_integralNormalBasis

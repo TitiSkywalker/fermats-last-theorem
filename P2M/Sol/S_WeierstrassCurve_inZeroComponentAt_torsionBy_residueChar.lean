@@ -1,13 +1,11 @@
 import P2M.Sol.S_WeierstrassCurve_Affine_Point_eq_zero_of_prime_smul_eq_zero_of_isNode
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
+import Mathlib.Data.Num.Lemmas
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 import Theorems.Thm_WeierstrassCurve_exists_reduction_inZeroComponentAt
 import Theorems.Thm_WeierstrassCurve_inZeroComponentAt_sub
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_ZeroComponentAt
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
-import Mathlib.Algebra.Algebra.Rat
-import Mathlib.Algebra.Lie.OfAssociative
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_inZeroComponentAt_torsionBy_residueChar
 
 p2m_open "WeierstrassCurve P2MW.S_WeierstrassCurve_inZeroComponentAt_torsionBy_residueChar.WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point"

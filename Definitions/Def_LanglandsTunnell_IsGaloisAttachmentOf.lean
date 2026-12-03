@@ -3,6 +3,9 @@ import Definitions.Def_LanglandsTunnell_OctahedralDatum
 import Definitions.Def_LanglandsTunnell_ExplicitLift
 import Definitions.Def_LanglandsTunnell_RealizationDictionary
 import Definitions.Def_EllipticCurve_FrobeniusTrace
+import Definitions.Def_CuspForm_IntegralLattice
+import Definitions.Def_FLTPrelim_Ramification
+import Definitions.Def_FormalHecke_Eigensystem
 
 set_option autoImplicit false
 

@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
 import Definitions.Def_AutomorphicForm_FactorizableTestFn
 import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
+import Lean
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_exists_isArchFactorBiFinite_rightConv_ne_zero_and_norm_sub_le_of_isCompact
 

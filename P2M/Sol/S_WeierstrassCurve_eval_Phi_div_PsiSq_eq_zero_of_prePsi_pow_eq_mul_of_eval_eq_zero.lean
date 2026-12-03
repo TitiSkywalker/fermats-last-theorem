@@ -1,3 +1,11 @@
+import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.GroupTheory.MonoidLocalization.Order
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_WeierstrassCurve_Generic
 import P2M.Sol.S_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
@@ -6,7 +14,6 @@ import P2M.Sol.S_WeierstrassCurve_card_torsion_of_isAlgClosed
 import P2M.Sol.S_WeierstrassCurve_separable_prePsi_of_isUnit
 import P2M.Sol.S_WeierstrassCurve_separable_prePsi_of_isUnit_of_even
 import Theorems.Thm_WeierstrassCurve_prePsi_dvd_prePsi_of_dvd
-import P2M.Util
 
 namespace P2MW.S_WeierstrassCurve_eval_Phi_div_PsiSq_eq_zero_of_prePsi_pow_eq_mul_of_eval_eq_zero
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly

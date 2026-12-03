@@ -1,9 +1,9 @@
+import Mathlib.Algebra.Field.Action.ConjAct
+import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ClassSetHecke
+import Definitions.Def_QuaternionAlgebra_Order
 import Definitions.Def_Submodule_FiniteAdeleBox
 import Theorems.Thm_Submodule_finiteAdeleBox_ofFiniteIdele
-import P2M.Util
 namespace P2MW.S_QuaternionAlgebra_IsOrder_ofFiniteIdele_mul_le_zsmul_ofFiniteIdele_iff_inv_smul_mem_finiteAdeleBox
 
 set_option autoImplicit false

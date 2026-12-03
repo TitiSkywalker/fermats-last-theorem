@@ -5,15 +5,8 @@ RENAMED (suffix `Finsupp` / trailing prime) so they do not clash with Mathlib v4
 with its docstrings omitted, otherwise byte-identical unless a line is marked `-- [port]`.
 -/
 import Mathlib.RepresentationTheory.Rep.Basic
-import Mathlib.Algebra.Group.End
-import Mathlib.Algebra.GroupWithZero.Action.Basic
 import Mathlib.Algebra.Ring.AddAut
-import Mathlib.Algebra.Ring.Action.Submonoid
 import Mathlib.NumberTheory.RamificationInertia.Galois
-import Mathlib.RingTheory.Invariant.Galois
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
 
 set_option autoImplicit false
 

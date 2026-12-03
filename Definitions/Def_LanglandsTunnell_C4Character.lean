@@ -1,4 +1,7 @@
 import Definitions.Def_LanglandsTunnell_C8Character
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Definitions.Def_LanglandsTunnell_QuatH
 
 set_option autoImplicit false

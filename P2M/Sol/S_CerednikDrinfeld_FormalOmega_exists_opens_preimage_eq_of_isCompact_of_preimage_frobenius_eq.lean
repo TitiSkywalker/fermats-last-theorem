@@ -1,7 +1,12 @@
+import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.NumberTheory.SumTwoSquares
+import Mathlib.Topology.Category.Compactum
 import Mathlib
+import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 import P2M.Sol.S_CerednikDrinfeld_FormalOmega_fixedPoints_frobenius_levels
 import P2M.Sol.S_CerednikDrinfeld_FormalOmega_existsUnique_tmul_one_eq_of_map_frobenius_eq
-import P2M.Util
 
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_exists_opens_preimage_eq_of_isCompact_of_preimage_frobenius_eq
 

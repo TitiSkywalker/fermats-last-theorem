@@ -1,7 +1,7 @@
-import Definitions.Def_AlgebraicGeometry_GradedOAlgebraToProj
-import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import P2M.Util
+import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+import Mathlib.AlgebraicGeometry.Limits
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Definitions.Def_AlgebraicGeometry_ModulesTensorPow
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsFrameOn_isUnit_of_isFrameOn_smul
 
 set_option autoImplicit false

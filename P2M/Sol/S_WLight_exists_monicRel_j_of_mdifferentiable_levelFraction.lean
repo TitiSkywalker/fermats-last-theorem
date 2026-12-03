@@ -1,11 +1,8 @@
 import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
 import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 import Mathlib.Analysis.Meromorphic.NormalForm
-import Mathlib.Geometry.Manifold.Notation
 import P2M.Sol.S_WLight_levelOne_hauptmodul_package
 import P2M.Sol.S_WLight_frickeFunction_modularity_package
-import P2M.Util
 
 namespace P2MW.S_WLight_exists_monicRel_j_of_mdifferentiable_levelFraction
 

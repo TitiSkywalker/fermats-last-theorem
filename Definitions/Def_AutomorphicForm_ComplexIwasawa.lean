@@ -1,5 +1,6 @@
 import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Topology.Instances.NNReal.Lemmas
 import Mathlib.LinearAlgebra.Matrix.Notation
 
 noncomputable section

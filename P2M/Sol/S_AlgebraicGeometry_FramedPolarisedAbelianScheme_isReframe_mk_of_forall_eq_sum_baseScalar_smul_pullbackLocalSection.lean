@@ -1,6 +1,8 @@
 import Definitions.Def_AlgebraicGeometry_ThetaReframe
+import Definitions.Def_AlgebraicGeometry_ThetaGroupAction
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.ModelTheory.Basic
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_bijective_unit_app_of_le_opensRange
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_isReframe_mk_of_forall_eq_sum_baseScalar_smul_pullbackLocalSection
 
 set_option autoImplicit false

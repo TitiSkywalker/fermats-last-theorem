@@ -6,9 +6,6 @@ import P2M.Sol.S_HopfOrder_finite_sup_and_span_sup_eq_top
 import P2M.Sol.S_HopfOrder_le_integralClosure_of_finite
 import P2M.Sol.S_HopfOrder_exists_greatest_of_sup_closed_of_le_noetherian
 import P2M.Sol.S_HopfOrder_integralClosure_finite_of_etale
-import P2M.Util
-import Definitions.Def_HopfAlgebra_HopfOrderData
-import Definitions.Def_HopfAlgebra_FVectStructure
 
 namespace P2MW.S_HopfOrder_exists_isGreatest
 

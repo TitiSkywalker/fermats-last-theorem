@@ -1,6 +1,8 @@
 import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_ModularCurve_HeckeOperator
-import Definitions.Def_ModularCurve_CuspidalClass
+import Definitions.Def_ModularCurve_ArithmeticGalois
+import Definitions.Def_AlgebraicCurve_BaseChangeGalois
+import Definitions.Def_ModularCurve_LaurentCoeff
+import Definitions.Def_ModularCurve_X0
 
 set_option autoImplicit false
 

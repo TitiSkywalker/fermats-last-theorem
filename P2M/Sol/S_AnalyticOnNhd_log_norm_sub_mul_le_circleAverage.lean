@@ -1,6 +1,7 @@
+import Mathlib.Analysis.CStarAlgebra.Module.Constructions
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import P2M.Sol.S_AnalyticOnNhd_log_norm_le_circleAverage_log_norm
-import P2M.Util
 
 namespace P2MW.S_AnalyticOnNhd_log_norm_sub_mul_le_circleAverage
 

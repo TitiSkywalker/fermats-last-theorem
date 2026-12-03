@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JHNeronObjectAtP
 import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import P2M.Util
 namespace P2MW.S_ModularCurve_JHPlaceSpecialization_ord_eq_one_and_forall_ord_eq_zero_of_forall_sp_eq_imp_ord_nonneg_of_ord_eq_one
 
 set_option autoImplicit false

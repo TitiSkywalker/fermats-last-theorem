@@ -1,3 +1,11 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Order.Category.CompleteLat
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Order.SuccPred.Tree
 import Definitions.Def_Gamma0CoeffCohomologyEigen
 import Definitions.Def_CuspidalType_IsCuspidalOfType
 import Definitions.Def_ModularCurve_HeckeAlgebraHom
@@ -9,7 +17,6 @@ import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
 import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
 import Theorems.Thm_HeckeEis_isEigensystemH1_of_isEigensystemH1_of_isBaseChange
 import Theorems.Thm_HeckeEis_diagElem_comp_comp_red_heckeConj_eq_comp_red_comp_diagElem_of_ne_zero
-import P2M.Util
 namespace P2MW.S_HeckeEis_isEigensystemH1_steinberg_quotient_of_isEigensystemH1_steinberg_quotient_of_charP
 
 set_option autoImplicit false

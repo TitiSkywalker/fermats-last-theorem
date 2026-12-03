@@ -1,3 +1,6 @@
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Order
+import Mathlib.NumberTheory.Padics.PadicIntegers
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
@@ -5,7 +8,6 @@ import Theorems.Thm_MvPowerSeries_span_range_X_eq_ker_constantCoeff
 import Theorems.Thm_MvFormalGroup_finrank_quotient_span_nthSeries_pow_eq_pow
 import Theorems.Thm_MvFormalGroup_Hom_exists_finrank_quotient_span_range_map_eq_prime_pow_of_isComm
 import P2M.Sol.S_MvPowerSeries_finite_and_finrank_quotient_span_range_subst_eq_mul
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_exists_monoidHom_generalLinearGroup_finrank_kerAlgebra_eq_pow_of_hasHeight
 attribute [-instance] instTopologicallyFGOfFiniteType
 

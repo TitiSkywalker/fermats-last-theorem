@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
 import Definitions.Def_GroupCohomology_RepPi
 import Theorems.Thm_GroupCohomology_RepPi_nonempty_tateHneg1_obj_linearEquiv
-import P2M.Util
 namespace P2MW.S_GroupCohomology_RepPi_subsingleton_tateHneg1_obj
 
 set_option autoImplicit false

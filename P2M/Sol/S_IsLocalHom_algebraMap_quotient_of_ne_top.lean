@@ -1,7 +1,6 @@
 import Mathlib.RingTheory.LocalRing.RingHom.Basic
-import Mathlib.RingTheory.Ideal.Quotient.Operations
 import P2M.Util
-import Mathlib.RingTheory.LocalRing.Defs
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
 
 namespace P2MW.S_IsLocalHom_algebraMap_quotient_of_ne_top
 

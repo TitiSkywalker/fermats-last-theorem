@@ -1,6 +1,8 @@
 import Definitions.Def_CuspForm_AdelicLift
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Data.Rat.Star
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
-import P2M.Util
 namespace P2MW.S_CuspForm_IsAdelicLiftOf_levelZero_inv
 
 set_option autoImplicit false

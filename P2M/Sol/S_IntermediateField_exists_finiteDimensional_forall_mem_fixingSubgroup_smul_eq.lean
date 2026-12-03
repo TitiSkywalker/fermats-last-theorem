@@ -1,6 +1,12 @@
+import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
+import Mathlib.CategoryTheory.Limits.Shapes.ConcreteCategory
+import Mathlib.Data.FinEnum
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.LittleWedderburn
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import P2M.Sol.S_IntermediateField_exists_finiteDimensional_forall_mem_fixingSubgroup_apply_eq
-import P2M.Util
 namespace P2MW.S_IntermediateField_exists_finiteDimensional_forall_mem_fixingSubgroup_smul_eq
 
 set_option autoImplicit false

@@ -1,7 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
-import Mathlib.AlgebraicGeometry.Morphisms.Proper
-import Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme
-import Mathlib.RingTheory.Noetherian.Basic
 import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_OModulePresheaf_cechFinite_of_forall_integral
 

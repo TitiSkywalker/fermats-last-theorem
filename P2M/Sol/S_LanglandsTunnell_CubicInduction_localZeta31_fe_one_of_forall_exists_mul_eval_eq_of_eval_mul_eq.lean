@@ -2,6 +2,7 @@ import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
 import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_localZeta31_fe_one_of_forall_exists_mul_eval_eq_of_eval_mul_eq
 
 set_option autoImplicit false

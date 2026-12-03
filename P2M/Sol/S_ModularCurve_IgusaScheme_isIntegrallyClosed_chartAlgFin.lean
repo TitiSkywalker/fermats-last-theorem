@@ -1,7 +1,11 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Data.FinEnum
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib
 import Definitions.Def_ModularCurve_IgusaScheme
 import P2M.Sol.S_IsIntegrallyClosed_of_isIntegrallyClosedIn_of_faithfulSMul
-import P2M.Util
 namespace P2MW.S_ModularCurve_IgusaScheme_isIntegrallyClosed_chartAlgFin
 
 set_option synthInstance.maxHeartbeats 800000

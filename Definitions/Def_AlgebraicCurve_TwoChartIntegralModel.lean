@@ -1,10 +1,15 @@
-import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+import Mathlib.Algebra.DirectSum.Internal
+import Mathlib.Combinatorics.Matroid.Init
+import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+import Mathlib.Algebra.DirectSum.Algebra
+import Mathlib.AlgebraicGeometry.Morphisms.Separated
+import Mathlib.Data.Multiset.Fintype
+import Mathlib.FieldTheory.IsAlgClosed.Basic
+import Mathlib.FieldTheory.SplittingField.Construction
+import Mathlib.RingTheory.Finiteness.Prod
 import Mathlib.AlgebraicGeometry.Morphisms.Proper
-import Mathlib.AlgebraicGeometry.Limits
-import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import Mathlib.RingTheory.Localization.Integral
-import Mathlib.RingTheory.Polynomial.ScaleRoots
-import Mathlib.Algebra.Polynomial.Lifts
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Ring.Multiset
 
 set_option autoImplicit false
 

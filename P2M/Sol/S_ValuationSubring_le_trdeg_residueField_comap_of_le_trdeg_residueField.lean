@@ -1,6 +1,7 @@
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.Order.Category.PartOrdEmb
 import Mathlib
 import P2M.Sol.S_ValuationSubring_trdeg_residueField_le_trdeg
-import P2M.Util
 namespace P2MW.S_ValuationSubring_le_trdeg_residueField_comap_of_le_trdeg_residueField
 
 set_option autoImplicit false

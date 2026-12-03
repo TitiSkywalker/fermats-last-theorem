@@ -1,7 +1,5 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Definitions.Def_AlgebraicGeometry_ProjSpaceCover
-import Definitions.Def_AlgebraicGeometry_ProjTwistDatum
 import Definitions.Def_AlgebraicGeometry_HilbertFunctor
 import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_ProjSpace_isPullback_comp_and_comp_eq_map_of_isScalarTower

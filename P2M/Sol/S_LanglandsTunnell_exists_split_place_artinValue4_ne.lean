@@ -1,8 +1,18 @@
 import Definitions.Def_LanglandsTunnell_C4Character
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Ideal.Int
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 import Theorems.Thm_FrobeniusDensity_statement
-import Theorems.Thm_FrobeniusDensity_stabilizer_eq_zpowers_arithFrobAt
 import Theorems.Thm_LanglandsTunnell_exists_finset_forall_inertia_eq_bot
-import P2M.Util
 namespace P2MW.S_LanglandsTunnell_exists_split_place_artinValue4_ne
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow
 

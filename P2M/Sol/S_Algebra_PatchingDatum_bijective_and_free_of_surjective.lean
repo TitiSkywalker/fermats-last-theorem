@@ -1,12 +1,10 @@
 import Definitions.Def_Algebra_PatchingDatum
 import Mathlib.RingTheory.DiscreteValuationRing.Basic
 import Mathlib.RingTheory.LocalRing.ResidueField.Defs
-import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Theorems.Thm_Algebra_PatchingDatum_nonempty_patchingLevel_bot
 import Theorems.Thm_Algebra_PatchingLevel_free_and_ker_eq_span
 import P2M.Sol.S_RingHom_bijective_of_surjective_of_smul_eq
 import P2M.Sol.S_Module_Free_of_surjective_of_smul_eq
-import P2M.Util
 namespace P2MW.S_Algebra_PatchingDatum_bijective_and_free_of_surjective
 
 theorem solution

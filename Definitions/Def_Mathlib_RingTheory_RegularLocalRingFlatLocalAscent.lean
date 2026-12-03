@@ -1,3 +1,6 @@
+import Mathlib.Order.Category.Semilat
+import Mathlib.RingTheory.Regular.Flat
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_Mathlib_RingTheory_RegularLocalRingQuotientRegular
 import P2M.Sol.S_IsRegularLocalRing_isDomain

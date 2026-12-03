@@ -1,7 +1,7 @@
 import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
-import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 import Mathlib.FieldTheory.IntermediateField.Basic
 import P2M.Util
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
 
 namespace P2MW.S_AlgebraicCurve_isIntegral_adjoin_intermediateField_mk
 

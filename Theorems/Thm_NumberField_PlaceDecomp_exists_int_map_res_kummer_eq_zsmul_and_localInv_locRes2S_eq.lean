@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
 import Definitions.Def_GroupCohomology_LocalInvariant
 import Definitions.Def_NumberField_PlaceDecompositionAction
 import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass

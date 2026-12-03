@@ -1,6 +1,5 @@
 import Definitions.Def_NarrowRayClassGroup
 import Definitions.Def_HeckeCharacter_FiniteOrder
-import Definitions.Def_AutomorphicForm_AdelicLsXi
 import Definitions.Def_AutomorphicForm_HeckeEigenfunction
 import P2M.Util
 import P2M.Sol.S_LT_HeckeChar_exists_heckeCharOfRayClassChar

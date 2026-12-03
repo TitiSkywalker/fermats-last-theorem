@@ -1,6 +1,4 @@
 import Definitions.Def_WeierstrassCurve_ProjModel
-import Mathlib.AlgebraicGeometry.Morphisms.Finite
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 import P2M.Util
 import P2M.Sol.S_WeierstrassProjModel_isFinite_schemeKerStr_of_isPointsEval
 

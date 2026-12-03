@@ -3,7 +3,6 @@ import Definitions.Def_Gamma0UnitsChar
 import Definitions.Def_IharaIota
 import Theorems.Thm_HeckeEis_heckeOperatorHom_eq_of_kernelPair
 import Theorems.Thm_Ihara_ihara_hom_factor
-import P2M.Util
 namespace P2MW.S_HeckeEis_heckeOperatorHom_eq_of_levelRaisingKernel
 attribute [-instance] Ihara.instGroupIharaAmalgam Ihara.instNormalSpecialLinearGroupFinOfNatNatZAwayPrincipalCongruenceAway
 attribute [-simp] Ihara.coe_amalgamToGamma0Away Ihara.coe_vertexZero Ihara.coe_slToAway Ihara.iharaEdge_one Ihara.pairFamily_zero Ihara.iharaEdge_zero Ihara.pairFamily_one Ihara.wConj_coe Ihara.wConj_symm_coe Ihara.zAwayToZMod_algebraMap Ihara.gamma0AwayUnitsChar_coe Ihara.mennickeA_coe Ihara.mennickeU_coe Ihara.gamma0FinUnitsChar_coe Ihara.gamma0FinMap_apply

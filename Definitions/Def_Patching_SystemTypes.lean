@@ -1,12 +1,8 @@
 import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 import Mathlib.RingTheory.FiniteType
-import Mathlib.Topology.Algebra.Ring.Basic
 import Mathlib.RingTheory.Regular.RegularSequence
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.Order.Filter.Ultrafilter.Defs
-import Mathlib.Data.ENat.Lattice
+import Mathlib.LinearAlgebra.Dimension.Basic
 
 set_option autoImplicit false
 

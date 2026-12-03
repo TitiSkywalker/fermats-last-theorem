@@ -2,14 +2,8 @@ import Mathlib.RingTheory.DedekindDomain.SInteger
 import Mathlib.RingTheory.IntegralClosure.IntegralRestrict
 import Mathlib.NumberTheory.NumberField.InfinitePlace.Ramification
 import Mathlib.NumberTheory.NumberField.Units.Basic
-import Mathlib.NumberTheory.Divisors
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.GroupTheory.Torsion
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.GroupTheory.Perm.Cycle.Basic
 import P2M.Util
 import P2M.Sol.S_M4aHerbrand_sUnitQuot_fixedRank_eq
-import Definitions.Def_Compat_Mathlib430
 attribute [-simp] M4aHerbrand.IdeleGaloisDescent.mk.sizeOf_spec M4aHerbrand.IdeleGaloisDescent.mk.injEq
 
 set_option autoImplicit false

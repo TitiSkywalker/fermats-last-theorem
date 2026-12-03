@@ -1,6 +1,14 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Data.FinEnum
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.NumberTheory.Padics.PadicIntegers
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import P2M.Sol.S_Submodule_iInf_sup_pow_smul_top_eq_of_le_jacobson
-import P2M.Util
 namespace P2MW.S_Submodule_mem_of_forall_exists_sub_mem_pow_smul_top
 
 set_option autoImplicit false

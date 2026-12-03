@@ -2,8 +2,6 @@ import Definitions.Def_FullLevelTate_IsoHom
 import Definitions.Def_DrinfeldCurve_CoordRing
 import Definitions.Def_GaloisRep_TameCharacter
 import Mathlib.FieldTheory.Finite.Trace
-import Mathlib.RingTheory.Norm.Defs
-import Mathlib.Tactic.Module
 import P2M.Util
 namespace P2MW.S_FullLevelTate_Datum_isoHomGal_inertia_quadratic_of_specialization
 

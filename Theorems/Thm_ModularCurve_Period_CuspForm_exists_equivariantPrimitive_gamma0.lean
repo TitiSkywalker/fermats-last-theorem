@@ -1,4 +1,5 @@
-import Definitions.Def_ModularCurve_PeriodMapBundled
+import Definitions.Def_ModularCurve_PeriodMap
+import Mathlib.NumberTheory.ModularForms.Basic
 import P2M.Util
 import P2M.Sol.S_ModularCurve_Period_CuspForm_exists_equivariantPrimitive_gamma0
 

@@ -1,7 +1,6 @@
 import Definitions.Def_CerednikDrinfeld_QMModuli
 import Definitions.Def_CerednikDrinfeld_QMModuliProps
 import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
 import Definitions.Def_CerednikDrinfeld_ClassSetGraph
 import Definitions.Def_AlgebraicCurve_PlaceEvaluation
 import P2M.Util

@@ -4,11 +4,6 @@ import Theorems.Thm_ModularCurve_periodMap_eq_periodHom
 import Theorems.Thm_ModularCurve_existsPeriodMapLinear
 import Mathlib.NumberTheory.Modular
 import Mathlib.Analysis.Complex.AbsMax
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import Mathlib.Tactic.Module
-import Mathlib.Tactic.LinearCombination
-import P2M.Util
 namespace P2MW.S_ModularCurve_periodHomPair_injective
 
 set_option Elab.async false

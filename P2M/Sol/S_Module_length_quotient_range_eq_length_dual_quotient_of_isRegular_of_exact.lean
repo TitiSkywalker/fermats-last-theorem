@@ -1,7 +1,6 @@
 import Mathlib
 import P2M.Sol.S_Module_exists_surjective_linearMap_ext_of_exact_of_free
 import P2M.Sol.S_Module_subsingleton_ext_and_length_ext_eq_length_of_isWeaklyRegular_of_ofList_eq_maximalIdeal
-import P2M.Util
 
 namespace P2MW.S_Module_length_quotient_range_eq_length_dual_quotient_of_isRegular_of_exact
 

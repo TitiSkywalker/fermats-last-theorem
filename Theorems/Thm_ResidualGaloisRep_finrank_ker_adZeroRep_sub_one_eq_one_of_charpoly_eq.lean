@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_GaloisRep_AdZeroMatrixGlue
-import Definitions.Def_Deformations_TaylorWilesLocal
 import Definitions.Def_TaylorWiles_Primes
 import P2M.Util
 import P2M.Sol.S_ResidualGaloisRep_finrank_ker_adZeroRep_sub_one_eq_one_of_charpoly_eq

@@ -1,3 +1,6 @@
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Order.CompletePartialOrder
 import Mathlib
 import Definitions.Def_WeierstrassCurve_VeluOrderTwo
 

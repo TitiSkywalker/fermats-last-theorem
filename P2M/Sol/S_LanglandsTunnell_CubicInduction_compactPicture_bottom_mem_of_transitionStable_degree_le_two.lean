@@ -1,7 +1,5 @@
 import Mathlib.Algebra.MvPolynomial.PDeriv
 import Mathlib.Analysis.Complex.Basic
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.LinearAlgebra.Span.Defs
 import P2M.Util
 
 namespace P2MW.S_LanglandsTunnell_CubicInduction_compactPicture_bottom_mem_of_transitionStable_degree_le_two

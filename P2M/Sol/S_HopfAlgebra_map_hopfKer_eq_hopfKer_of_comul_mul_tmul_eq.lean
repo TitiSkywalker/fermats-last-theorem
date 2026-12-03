@@ -1,3 +1,7 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.RingTheory.WittVector.Isocrystal
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import Definitions.Def_HopfAlgebra_HopfKer
 import Definitions.Def_HopfAlgebra_HopfKerHopf
@@ -7,8 +11,6 @@ import P2M.Sol.S_Subalgebra_exists_algHom_comp_val_eq_of_isAlgClosed
 import P2M.Sol.S_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
 import P2M.Sol.S_IsReduced_of_finrank_le_natCard_algHom
 import P2M.Sol.S_Algebra_Etale_of_isReduced_of_perfectField
-import P2M.Sol.S_Algebra_Etale_natCard_algHom_eq_finrank_of_isAlgClosed
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_map_hopfKer_eq_hopfKer_of_comul_mul_tmul_eq
 
 set_option autoImplicit false

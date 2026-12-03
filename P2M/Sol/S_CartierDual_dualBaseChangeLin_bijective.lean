@@ -1,3 +1,7 @@
+import Mathlib.AlgebraicGeometry.Group.Affine
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import Definitions.Def_HopfAlgebra_CartierDual
 import Definitions.Def_FiniteFlat_ClosureHopf

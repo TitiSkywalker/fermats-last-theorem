@@ -1,6 +1,6 @@
 import Definitions.Def_ModularCurve_HeckeOperator
+import Definitions.Def_ModularCurve_ArithmeticGalois
 import Theorems.Thm_ModularCurve_coeffMap_qExpand
-import P2M.Util
 namespace P2MW.S_ModularCurve_arithmeticGalois_smul_heckeBetaBar
 
 open ModularCurve AlgebraicCurve AlgebraicCurve.SemilinearAut IntermediateField HahnSeries

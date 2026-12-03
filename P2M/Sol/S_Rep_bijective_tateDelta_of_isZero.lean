@@ -4,7 +4,6 @@ import Definitions.Def_GroupCohomology_TateSeam
 import Definitions.Def_GroupCohomology_TateShiftMaps
 import Theorems.Thm_Rep_exact_tateMap_tateDelta
 import Theorems.Thm_Rep_exact_tateDelta_tateMap
-import P2M.Util
 namespace P2MW.S_Rep_bijective_tateDelta_of_isZero
 
 set_option autoImplicit false

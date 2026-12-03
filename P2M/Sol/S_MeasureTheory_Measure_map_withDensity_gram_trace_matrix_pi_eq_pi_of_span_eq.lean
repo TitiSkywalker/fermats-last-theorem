@@ -1,8 +1,19 @@
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.Probability.Distributions.Gaussian.Basic
+import Mathlib.Probability.Kernel.IonescuTulcea.Traj
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RepresentationTheory.Invariants
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Topology.Category.LightProfinite.Basic
+import Mathlib.Topology.ContinuousMap.CompactlySupported
+import Mathlib.Topology.Hom.Open
+import Mathlib.Topology.Order.Hom.Esakia
 import Mathlib
 import P2M.Sol.S_MeasureTheory_Measure_gram_smul_map_volume_eq_of_span_eq
 import P2M.Sol.S_MeasureTheory_volume_setOf_mvPolynomial_eval_eq_zero
 import P2M.Sol.S_Algebra_exists_mvPolynomial_forall_eval_eq_norm_det_sum_smul
-import P2M.Util
 
 namespace P2MW.S_MeasureTheory_Measure_map_withDensity_gram_trace_matrix_pi_eq_pi_of_span_eq
 

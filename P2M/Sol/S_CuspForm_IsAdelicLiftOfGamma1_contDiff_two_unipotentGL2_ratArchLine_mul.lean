@@ -1,11 +1,11 @@
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.LinearAlgebra.SymplecticGroup
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib
 import Definitions.Def_CuspForm_AdelicLiftGamma1
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
 import Definitions.Def_NumberField_AdelicTraceProducer
 import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
-import P2M.Util
 namespace P2MW.S_CuspForm_IsAdelicLiftOfGamma1_contDiff_two_unipotentGL2_ratArchLine_mul
 
 set_option autoImplicit false

@@ -3,6 +3,7 @@ import Definitions.Def_FormalGroup_NSeries
 import Definitions.Def_WeierstrassCurve_FormalGroupLaw
 import P2M.Util
 import P2M.Sol.S_WeierstrassCurve_exists_isUnit_nthSeries_eq_mul_X_npow_of_variableChange
+import Definitions.Def_FormalGroup_DrinfeldBasis
 attribute [-instance] WeierstrassCurve.instIsCommFormalGroup
 attribute [-simp] FormalGroup.LawIso.mk.sizeOf_spec FormalGroup.LawHom.mk.sizeOf_spec FormalGroup.LawHom.mk.injEq FormalGroup.LawIso.mk.injEq FormalGroup.DrinfeldLevel.mk.sizeOf_spec FormalGroup.DrinfeldLevel.mk.injEq WeierstrassCurve.Affine.vcY_vcYInv WeierstrassCurve.Affine.vcXInv_vcX WeierstrassCurve.Affine.Point.vcFun_zero WeierstrassCurve.Affine.vcX_vcXInv WeierstrassCurve.Affine.vcYInv_vcY WeierstrassCurve.Affine.Point.vcInvFun_zero
 

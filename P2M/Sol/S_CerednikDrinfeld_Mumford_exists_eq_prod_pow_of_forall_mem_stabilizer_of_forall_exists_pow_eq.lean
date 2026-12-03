@@ -1,9 +1,9 @@
 import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Mathlib.GroupTheory.Abelianization.Defs
 import Mathlib.Algebra.Category.Grp.Injective
-import Mathlib.GroupTheory.QuotientGroup.Basic
 import Theorems.Thm_CerednikDrinfeld_Mumford_surjective_and_apply_eq_zero_iff_mem_closure_stabilizer_of_apply_eq_pathCycle
-import P2M.Util
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.RepresentationTheory.Continuous.TopRep
 namespace P2MW.S_CerednikDrinfeld_Mumford_exists_eq_prod_pow_of_forall_mem_stabilizer_of_forall_exists_pow_eq
 
 set_option autoImplicit false

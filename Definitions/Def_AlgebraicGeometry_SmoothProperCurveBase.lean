@@ -1,8 +1,8 @@
 import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 import Mathlib.AlgebraicGeometry.Morphisms.Proper
 import Mathlib.AlgebraicGeometry.Geometrically.Integral
-import Mathlib.AlgebraicGeometry.Fiber
 import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
 
 set_option autoImplicit false
 

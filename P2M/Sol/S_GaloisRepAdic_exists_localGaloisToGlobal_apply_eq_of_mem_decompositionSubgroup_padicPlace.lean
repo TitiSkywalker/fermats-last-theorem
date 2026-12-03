@@ -1,8 +1,13 @@
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Order.Category.FinBddDistLat
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.Etale.Finite
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import Mathlib
 import Definitions.Def_GaloisRep_Adic
 import Definitions.Def_GaloisRep_CompletionBridge
 import Theorems.Thm_ValuationSubring_decompositionSubgroup_padicPlace_le_closure_range_localGaloisToGlobal
-import P2M.Util
 namespace P2MW.S_GaloisRepAdic_exists_localGaloisToGlobal_apply_eq_of_mem_decompositionSubgroup_padicPlace
 
 set_option autoImplicit false

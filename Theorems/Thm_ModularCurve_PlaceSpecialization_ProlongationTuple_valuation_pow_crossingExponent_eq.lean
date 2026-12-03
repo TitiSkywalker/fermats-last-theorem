@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_NodeDepth
-import P2M.Util
 import P2M.Sol.S_ModularCurve_PlaceSpecialization_ProlongationTuple_valuation_pow_crossingExponent_eq
 set_option autoImplicit false
 

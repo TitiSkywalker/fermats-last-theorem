@@ -1,7 +1,9 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_X1HeckeModule
 import Theorems.Thm_AlgebraicCurve_SemilinearAut_pic0_correspondence_smul
-import P2M.Util
 namespace P2MW.S_ModularCurve_JOne_galois_smul_heckeAlgOne_smul
 
 set_option autoImplicit false

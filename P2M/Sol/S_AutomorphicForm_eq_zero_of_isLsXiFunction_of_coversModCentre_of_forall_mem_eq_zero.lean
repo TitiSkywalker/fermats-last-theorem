@@ -1,6 +1,7 @@
 import Definitions.Def_AutomorphicForm_AdelicLsXi
 import Definitions.Def_AutomorphicForm_SiegelCovering
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_eq_zero_of_isLsXiFunction_of_coversModCentre_of_forall_mem_eq_zero
 
 set_option autoImplicit false

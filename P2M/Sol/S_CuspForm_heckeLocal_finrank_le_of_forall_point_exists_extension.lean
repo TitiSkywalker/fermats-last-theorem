@@ -3,8 +3,6 @@ import Theorems.Thm_CuspForm_isReduced_heckeLocal_of_primeFactors_subset
 import Theorems.Thm_CuspForm_heckeLocal_residue_pi
 import Theorems.Thm_CuspForm_heckeLocal_adjoin_range_pi
 import Theorems.Thm_CuspForm_heckeLocal_exists_factor_algHom
-import Definitions.Def_CuspForm_HeckeLocal
-import P2M.Util
 namespace P2MW.S_CuspForm_heckeLocal_finrank_le_of_forall_point_exists_extension
 
 set_option autoImplicit false

@@ -1,6 +1,11 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.NumberTheory.Padics.PadicIntegers
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_flat_of_forall_isClosed_germ_mul_eq_zero_of_isDedekindDomain
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_flat_of_forall_isClosed_natCast_mem_nonZeroDivisors_stalk
 
 set_option autoImplicit false

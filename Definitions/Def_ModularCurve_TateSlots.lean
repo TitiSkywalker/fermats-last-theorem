@@ -1,4 +1,5 @@
 import Definitions.Def_ModularCurve_TateFormal
+import Definitions.Def_ModularCurve_X0
 import Mathlib.RingTheory.MvPowerSeries.Substitution
 
 set_option autoImplicit false

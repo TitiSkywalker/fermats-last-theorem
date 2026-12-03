@@ -1,6 +1,26 @@
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
+import Definitions.Def_ModularCurve_X0ModL
+import Mathlib.Algebra.Azumaya.Defs
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+import Mathlib
+import Theorems.Thm_ModularCurve_coeffMap_qExpand
+import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
+import Theorems.Thm_ModularCurve_coeff_jqModC_pow_of_lt
+import Theorems.Thm_ModularCurve_coeff_jqModC_pow_self
 import Theorems.Thm_ModularCurve_linearIndependent_coeffMap
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_mem_zmod_coeffMap_eq_of_coeff_pow_char_eq
 set_option autoImplicit false
 

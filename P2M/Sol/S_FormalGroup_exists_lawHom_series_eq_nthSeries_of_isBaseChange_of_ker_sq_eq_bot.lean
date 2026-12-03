@@ -1,11 +1,11 @@
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
 import Definitions.Def_FormalGroup_PointTransport
 
 import Definitions.Def_MvFormalGroup_OfFormalGroupV2
 import Theorems.Thm_MvFormalGroup_subst_nthSeries_eq_of_map_eq_and_exists_hom_of_ker_pow_eq_bot
-import P2M.Util
 namespace P2MW.S_FormalGroup_exists_lawHom_series_eq_nthSeries_of_isBaseChange_of_ker_sq_eq_bot
 
 set_option autoImplicit false

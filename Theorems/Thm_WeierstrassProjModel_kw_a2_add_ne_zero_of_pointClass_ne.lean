@@ -1,6 +1,5 @@
 import Definitions.Def_WeierstrassCurve_ProjModel
 import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Point
 import P2M.Util
 import P2M.Sol.S_WeierstrassProjModel_kw_a2_add_ne_zero_of_pointClass_ne
 

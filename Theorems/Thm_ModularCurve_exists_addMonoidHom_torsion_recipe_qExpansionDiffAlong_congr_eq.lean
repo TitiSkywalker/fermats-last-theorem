@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_AlgebraicCurve_Pic0Congr
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Definitions.Def_AlgebraicCurve_DifferentialPushPull
 import Definitions.Def_ModularCurve_QExpansionDiff
 import P2M.Util

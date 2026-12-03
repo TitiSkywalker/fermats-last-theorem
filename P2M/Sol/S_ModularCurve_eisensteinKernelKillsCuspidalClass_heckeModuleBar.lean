@@ -1,6 +1,9 @@
 import Definitions.Def_ModularCurve_HeckeModule
 import Definitions.Def_ModularCurve_Eisenstein
 import P2M.Util
+import Definitions.Def_ModularCurve_CuspidalClass
+import Lean
+import Mathlib.Tactic.ModCases
 namespace P2MW.S_ModularCurve_eisensteinKernelKillsCuspidalClass_heckeModuleBar
 
 set_option autoImplicit false

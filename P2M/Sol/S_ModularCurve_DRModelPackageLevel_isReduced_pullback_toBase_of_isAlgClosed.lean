@@ -1,9 +1,10 @@
+import Mathlib.Algebra.CharP.Subring
 import Mathlib
 import Definitions.Def_ModularCurve_DRModelPackageLevel
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
 import P2M.Sol.S_AlgebraicGeometry_isReduced_of_smooth_of_field
-import P2M.Util
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_isReduced_pullback_toBase_of_isAlgClosed
 set_option autoImplicit false
 set_option maxHeartbeats 3200000

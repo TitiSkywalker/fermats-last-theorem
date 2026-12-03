@@ -1,3 +1,9 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Analysis.Quaternion
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.FieldTheory.PerfectClosure
+import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90
 import Mathlib
 import Definitions.Def_Mathlib_RightActionInstances
 import Definitions.Def_DedekindDomain_Completion_BaseChange
@@ -5,7 +11,6 @@ import Definitions.Def_M4aLocalCFT_VocabDefs
 import Theorems.Thm_M4aLocalCFT_fieldUnitsDecomp_herbrandQuotient_eq_card
 import P2M.Sol.S_IsDedekindDomain_HeightOneSpectrum_isAdicComplete_adicCompletionIntegers
 import P2M.Sol.S_IsDedekindDomain_HeightOneSpectrum_finite_residueField_adicCompletionIntegers
-import P2M.Util
 namespace P2MW.S_NumberField_index_range_norm_dvd_two_of_finrank_eq_two
 
 set_option autoImplicit false

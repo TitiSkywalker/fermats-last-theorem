@@ -1,6 +1,5 @@
 import Definitions.Def_Gamma0HeckeOperatorHom
 import Mathlib.RingTheory.Int.Basic
-import Mathlib.RingTheory.PrincipalIdealDomain
 import P2M.Util
 namespace P2MW.S_HeckeEis_heckeOperatorHom_commute
 

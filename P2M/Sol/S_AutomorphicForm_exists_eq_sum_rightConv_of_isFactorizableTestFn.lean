@@ -3,19 +3,7 @@ import Definitions.Def_AutomorphicForm_RightConvolution
 import Theorems.Thm_AutomorphicForm_exists_integral_archEntries_mul_indicator_eq_mul_integral_of_isCompact_of_isOpen
 import Theorems.Thm_DixmierMalliavin_exists_eq_sum_integral_mul_comp_mul
 import Theorems.Thm_AutomorphicForm_IsFinTestFactor_exists_isCompact_isOpen_forall_mul_eq
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Matrix.Normed
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Definitions.Def_NumberField_AdelicBox
-import Mathlib.Algebra.Group.Pi.Units
-import Mathlib.Analysis.Normed.Ring.Units
-import Mathlib.Topology.Algebra.Constructions
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.MeasureTheory.Function.Jacobian
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.MeasureTheory.Measure.Haar.Basic
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_exists_eq_sum_rightConv_of_isFactorizableTestFn
 
 set_option autoImplicit false

@@ -1,5 +1,4 @@
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
-import Mathlib.LinearAlgebra.TensorProduct.Tower
 import P2M.Util
 
 namespace P2MW.S_Module_Flat_of_flat_of_faithfullyFlat_right

@@ -3,7 +3,6 @@ import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularCurve_SupersingularNodePlaces
 import Definitions.Def_ModularCurve_PlaceWidthChar
-import P2M.Util
 import P2M.Sol.S_ModularCurve_XZeroPM_ker_mem_minimalPrimes_span_of_map_jChartFin_eq_jGeomGen_gamma0_mul
 
 set_option autoImplicit false

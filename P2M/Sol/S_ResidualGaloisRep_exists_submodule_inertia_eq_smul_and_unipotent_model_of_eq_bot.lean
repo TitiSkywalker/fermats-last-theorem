@@ -1,10 +1,9 @@
+import Mathlib.Algebra.Category.GrpWithZero
 import Mathlib
 import Definitions.Def_GaloisRep_AdZero
 import Definitions.Def_GroupCohomology_TangentSpace
 import Definitions.Def_ExtEndgame_ProductionDatum
 import Definitions.Def_GaloisRep_LocalFlatClasses
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_HopfAlgebra_CartierDual
 import Definitions.Def_HopfAlgebra_HopfKer
 import Definitions.Def_HopfAlgebra_HopfKerHopf
@@ -14,7 +13,6 @@ import P2M.Sol.S_HopfAlgebra_exists_comp_antipode_convMul_eq_one
 import Theorems.Thm_CartierDual_exists_equiv_algHom_padicAlgCl_monoidHom_units
 import Theorems.Thm_CartierDual_nonempty_ringEquiv_baseChange
 import P2M.Sol.S_MonoidHom_forall_eq_one_imp_eq_zero_and_exists_ne_zero_forall_mem_apply_eq_one
-import P2M.Util
 namespace P2MW.S_ResidualGaloisRep_exists_submodule_inertia_eq_smul_and_unipotent_model_of_eq_bot
 
 set_option autoImplicit false

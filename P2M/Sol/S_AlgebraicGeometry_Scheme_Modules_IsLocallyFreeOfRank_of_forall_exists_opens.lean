@@ -1,3 +1,6 @@
+import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree
+import Mathlib.AlgebraicGeometry.Sites.Proetale
+import Mathlib.Combinatorics.Quiver.ReflQuiver
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ModulesLocallyFreeOfRank
 import P2M.Util

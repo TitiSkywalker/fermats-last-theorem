@@ -7,7 +7,6 @@ import Definitions.Def_AlgebraicGeometry_TwoChartCech
 import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
 import Theorems.Thm_AlgebraicCurve_mem_adeleSpace_iff_mem_repartitions
 import Theorems.Thm_AlgebraicCurve_exists_forall_adicValuation_sub_le_of_riemannGenusReachedAt
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_cechH1ToH1_bijective
 
 set_option autoImplicit false

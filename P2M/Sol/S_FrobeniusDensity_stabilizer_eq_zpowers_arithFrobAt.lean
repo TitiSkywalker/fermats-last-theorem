@@ -1,8 +1,7 @@
 import Definitions.Def_FrobeniusDensity_BadPrimes
 import Mathlib.NumberTheory.RamificationInertia.Galois
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.GroupTheory.GroupAction.Basic
 import P2M.Util
+import Mathlib.Algebra.Ring.Action.ConjAct
 namespace P2MW.S_FrobeniusDensity_stabilizer_eq_zpowers_arithFrobAt
 
 set_option autoImplicit false

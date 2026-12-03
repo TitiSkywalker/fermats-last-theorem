@@ -1,10 +1,6 @@
+import Mathlib.FieldTheory.IsRealClosed.Basic
 import Mathlib
 import P2M.Sol.S_ModularCurve_exists_modularForm_separate_and_localParameter_of_discreteTopology
-import P2M.Sol.S_UpperHalfPlane_finite_stabilizer_and_isCyclic_of_det_eq_one
-import P2M.Sol.S_UpperHalfPlane_two_dvd_natCard_stabilizer_of_neg_one_mem
-import P2M.Util
-import Mathlib.NumberTheory.ModularForms.Basic
-import Mathlib.Analysis.Meromorphic.Order
 
 namespace P2MW.S_ModularCurve_exists_modularForm_ne_zero_le_meromorphicOrderAt_of_discreteTopology
 

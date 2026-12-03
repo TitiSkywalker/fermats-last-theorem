@@ -1,11 +1,22 @@
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.CategoryTheory.Pi.Monoidal
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.ModelTheory.Graph
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Bialgebra.Equiv
+import Mathlib.RingTheory.WittVector.Isocrystal
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
 import Definitions.Def_GroupCohomology_TateDimensionShift
 import Definitions.Def_GroupCohomology_TateDimensionShiftMaps
 import Theorems.Thm_Rep_indBotMap_indBotMk
 import Theorems.Thm_Rep_indBotPi_indBotSigma
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
 namespace P2MW.S_Rep_shortExact_dimShiftDownSC_map_tensorRight
 
 set_option autoImplicit false

@@ -1,7 +1,9 @@
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import P2M.Sol.S_Module_Flat_isOpen_setOf_flat_localization_atPrime
 import P2M.Sol.S_Module_Flat_exists_fg_subalgebra_flat_localization_tensorProduct
-import P2M.Util
 
 namespace P2MW.S_Module_Flat_exists_fg_subalgebra_flat_tensorProduct
 

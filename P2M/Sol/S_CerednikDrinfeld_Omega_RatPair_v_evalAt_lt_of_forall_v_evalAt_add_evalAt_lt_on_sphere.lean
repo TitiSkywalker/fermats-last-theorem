@@ -1,7 +1,6 @@
 import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+import Mathlib.RepresentationTheory.Continuous.TopRep
 import P2M.Sol.S_CerednikDrinfeld_Omega_gaussNorm_add_eq_max_of_separated_poles
-import Mathlib
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Omega_RatPair_v_evalAt_lt_of_forall_v_evalAt_add_evalAt_lt_on_sphere
 
 set_option autoImplicit false

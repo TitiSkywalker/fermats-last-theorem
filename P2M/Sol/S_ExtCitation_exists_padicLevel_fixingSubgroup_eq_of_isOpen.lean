@@ -1,8 +1,9 @@
+import Mathlib.AlgebraicGeometry.Morphisms.FormallyUnramified
+import Mathlib.NumberTheory.FunctionField
 import Mathlib
 import Definitions.Def_ExtEndgame_ProductionDatum
 
 import Theorems.Thm_exists_finiteDimensional_comap_localGaloisToGlobal_iff
-import P2M.Util
 namespace P2MW.S_ExtCitation_exists_padicLevel_fixingSubgroup_eq_of_isOpen
 
 set_option autoImplicit false

@@ -1,9 +1,8 @@
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import Definitions.Def_ModularForm_AtkinLehnerDatum
 import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
-import Definitions.Def_ModularForm_HeckeOperator
 import Theorems.Thm_CuspForm_stableD
-import P2M.Util
 namespace P2MW.S_ModularForm_alSlash_coe_eq_coe_diamondLinH_slash_heckeDiagMatrix
 
 set_option autoImplicit false

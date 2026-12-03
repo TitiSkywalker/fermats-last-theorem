@@ -1,3 +1,6 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Data.Int.Star
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_ModularCurve_KatzLevelP
 import Definitions.Def_ModularCurve_WeierstrassGamma1Pow

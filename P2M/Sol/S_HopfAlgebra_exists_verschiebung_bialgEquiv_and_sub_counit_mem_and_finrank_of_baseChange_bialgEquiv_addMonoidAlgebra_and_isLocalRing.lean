@@ -1,3 +1,16 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.AffineMonoid.UniqueSums
+import Mathlib.Algebra.Group.UniqueProds.VectorSpace
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.ModelTheory.Graph
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import Mathlib
 import Definitions.Def_PDivisibleGroup_Basic
 import Definitions.Def_HopfAlgebra_CartierDual
@@ -6,7 +19,6 @@ import Definitions.Def_HopfAlgebra_CartierDualInstances
 import Theorems.Thm_HopfAlgebra_exists_bialgEquiv_forall_cartierDual_map_eq_pow_of_isReduced_cartierDual_zmodp
 import Theorems.Thm_HopfAlgebra_isReduced_cartierDual_of_isReduced_cartierDual_baseChange
 import Theorems.Thm_HopfAlgebra_isReduced_cartierDual_baseChange_addMonoidAlgebra
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_exists_verschiebung_bialgEquiv_and_sub_counit_mem_and_finrank_of_baseChange_bialgEquiv_addMonoidAlgebra_and_isLocalRing
 
 set_option autoImplicit false

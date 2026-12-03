@@ -1,3 +1,19 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Lie.Derivation.Basic
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.Coalgebra.CoassocSimps
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_GroupCohomology_Selmer
 import Definitions.Def_GroupCohomology_Kummer
@@ -7,7 +23,6 @@ import Theorems.Thm_groupCohomology_Kummer_kummerCocycle_conj
 import Theorems.Thm_groupCohomology_Kummer_kummerCocycle_pow_eq_one_of_mem_fixingSubgroup
 import Theorems.Thm_groupCohomology_Kummer_kummerCocycle_mul_of_mem_fixingSubgroup
 import Theorems.Thm_groupCohomology_Kummer_kummerCocycle_mul_eq_of_apply_eq
-import P2M.Util
 namespace P2MW.S_groupCohomology_finrank_continuousEquivariantHom_eq_finrank_invariants_linHom_dualTwist
 
 set_option autoImplicit false

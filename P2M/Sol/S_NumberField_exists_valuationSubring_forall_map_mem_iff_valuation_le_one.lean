@@ -1,7 +1,7 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
 import Mathlib
 import P2M.Sol.S_NumberField_exists_valuationSubring_eq_localization
 import Theorems.Thm_NumberField_existsUnique_heightOneSpectrum_forall_map_mem_iff_valuation_le_one
-import P2M.Util
 
 namespace P2MW.S_NumberField_exists_valuationSubring_forall_map_mem_iff_valuation_le_one
 attribute [-instance] AlgebraicClosure.Rat.isGalois

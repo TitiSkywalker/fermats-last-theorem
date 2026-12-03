@@ -3,6 +3,8 @@ import Definitions.Def_LanglandsTunnell_ArchEpsilon
 import Definitions.Def_LanglandsTunnell_HonestLDatum
 import Definitions.Def_NumberField_TateGlobalZeta
 import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+import Definitions.Def_AbstractHeckeOperator
+import Definitions.Def_AutomorphicForm_HeckeEigensystem
 
 set_option autoImplicit false
 

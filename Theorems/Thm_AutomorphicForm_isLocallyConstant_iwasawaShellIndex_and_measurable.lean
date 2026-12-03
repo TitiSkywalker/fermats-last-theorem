@@ -1,5 +1,4 @@
 import Definitions.Def_AutomorphicForm_IwasawaShellIndex
-import Definitions.Def_NumberField_AdelicHaar
 import P2M.Util
 import P2M.Sol.S_AutomorphicForm_isLocallyConstant_iwasawaShellIndex_and_measurable
 

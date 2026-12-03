@@ -1,6 +1,12 @@
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Data.FinEnum
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.HahnSeries.Multiplication
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_FLTPrelim_Modularity
 import P2M.Sol.S_Module_End_exists_forall_apply_eq_smul_of_pairwise_commute
 import Theorems.Thm_ModularForm_eq_zero_of_coeffHecke_eigen_of_apply_one_eq_zero
 import Theorems.Thm_ModularForm_coeffHecke_eigenvalue_eq_apply_of_apply_one_eq_one
@@ -11,10 +17,7 @@ import Theorems.Thm_CuspForm_heckeTLin_comm
 import Theorems.Thm_CuspForm_heckeTLin_heckeULin_comm
 import Theorems.Thm_CuspForm_heckeULin_comm
 import P2M.Sol.S_CuspForm_finiteDimensional_Gamma0
-import P2M.Sol.S_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
 import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
-import Theorems.Thm_CuspForm_qCoeff_zero
-import P2M.Util
 namespace P2MW.S_CuspForm_exists_isNormalizedEigenform_of_forall_heckeTLin_eq_smul
 
 theorem solution {N : ℕ} [NeZero N]

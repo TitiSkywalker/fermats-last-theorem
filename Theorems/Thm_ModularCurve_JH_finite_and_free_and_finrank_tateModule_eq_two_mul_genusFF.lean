@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XH
-import Definitions.Def_EllipticCurve_TateModule
 import Definitions.Def_AlgebraicCurve_Repartitions
 import P2M.Util
 import P2M.Sol.S_ModularCurve_JH_finite_and_free_and_finrank_tateModule_eq_two_mul_genusFF

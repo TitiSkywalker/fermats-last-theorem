@@ -1,7 +1,17 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
+import Mathlib.RingTheory.HopfAlgebra.Quotient
+import Mathlib.RingTheory.MvPolynomial
+import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
+import Mathlib.Topology.Algebra.Localization
+import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib
 import Theorems.Thm_IsLocalRing_flat_of_isScalarTower_of_flat_of_flat_quotient_maximalIdeal_map
 import P2M.Sol.S_Module_Flat_exists_fg_subalgebra_flat_localization_tensorProduct
-import P2M.Util
 
 namespace P2MW.S_Module_Flat_of_finitePresentation_of_forall_flat_residueField_tensorProduct
 

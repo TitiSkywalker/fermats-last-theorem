@@ -1,7 +1,6 @@
 import Mathlib
 import P2M.Sol.S_IsIntegrallyClosed_mem_minimalPrimes_of_mem_associatedPrimes
 import P2M.Sol.S_Ideal_isReduced_quotient_span_singleton_of_forall_mem_associatedPrimes
-import P2M.Util
 
 namespace P2MW.S_IsIntegrallyClosed_isReduced_quotient_span_singleton_of_forall_mem_minimalPrimes
 

@@ -1,6 +1,4 @@
 import Mathlib.NumberTheory.TsumDivisorsAntidiagonal
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.NumberTheory.Divisors
 import P2M.Util
 
 namespace P2MW.S_TateCurve_tsum_succ_prod_eq_tsum_divisors

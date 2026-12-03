@@ -1,12 +1,18 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Quandle
+import Mathlib.Algebra.Ring.Subring.Order
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.ModelTheory.Order
+import Mathlib.Order.Category.OmegaCompletePartialOrder
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib
 import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Definitions.Def_CerednikDrinfeld_MumfordVertexType
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
 import Definitions.Def_LatticeTreeBaseChange
 import Theorems.Thm_CerednikDrinfeld_BruhatTits_finite_setOf_dist_le
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_connected_and_colorable_two
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_BruhatTits_exists_pos_forall_mem_stabilizer_pow_eq_one
 
 set_option autoImplicit false

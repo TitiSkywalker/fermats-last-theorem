@@ -1,7 +1,5 @@
 import Definitions.Def_ModularCurve_X0
 import Definitions.Def_ModularCurve_PhiGen
-import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
-import Mathlib.RingTheory.Polynomial.RationalRoot
 import P2M.Util
 namespace P2MW.S_ModularCurve_PhiGen_PhiGenDescends_intCoeffs
 

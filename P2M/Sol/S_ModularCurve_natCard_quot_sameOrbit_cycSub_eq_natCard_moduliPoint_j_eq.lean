@@ -1,11 +1,11 @@
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
 import Mathlib
 import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
 import Definitions.Def_ModularCurve_ModuliPoint
 import Definitions.Def_ModularCurve_EMD
-import Definitions.Def_ModularCurve_GenusNumerics
 import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
 import Theorems.Thm_ModularCurve_natCard_moduliPoint_j_eq_eq_natCard_quot_addOrderOf_eq
-import P2M.Util
 namespace P2MW.S_ModularCurve_natCard_quot_sameOrbit_cycSub_eq_natCard_moduliPoint_j_eq
 
 set_option autoImplicit false

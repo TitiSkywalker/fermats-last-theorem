@@ -1,5 +1,4 @@
 import Definitions.Def_CerednikDrinfeld_OmegaOrdAt
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_Omega_coordSub_dvd_of_apply_eq_zero
 

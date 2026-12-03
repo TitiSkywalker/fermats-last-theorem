@@ -5,7 +5,6 @@ import Definitions.Def_SheafOfModules_Monoidal
 import Definitions.Def_AlgebraicGeometry_ModulesTensorPow
 import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_tensorHom_app_tensorSections
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_whiskerLeft_app_tensorSections
 
 universe u

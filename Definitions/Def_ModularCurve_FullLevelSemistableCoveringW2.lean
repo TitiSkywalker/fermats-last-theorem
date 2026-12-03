@@ -1,10 +1,6 @@
 import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_AlgebraicCurve_SemistableChartsComap
-import Definitions.Def_AlgebraicCurve_ConstantReduction
 import Definitions.Def_DrinfeldCurve_FunctionField
 import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ModularCurve_ArithmeticGalois
 
 set_option autoImplicit false
 

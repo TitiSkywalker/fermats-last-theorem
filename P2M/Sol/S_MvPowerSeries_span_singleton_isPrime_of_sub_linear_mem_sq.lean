@@ -1,6 +1,23 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Sub.Prod
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.NumberTheory.SumTwoSquares
+import Mathlib.RingTheory.FormalGroup.Basic
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.MvPowerSeries.Inverse
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import P2M.Sol.S_MvPowerSeries_exists_algEquiv_apply_X_eq
-import P2M.Util
 
 namespace P2MW.S_MvPowerSeries_span_singleton_isPrime_of_sub_linear_mem_sq
 

@@ -1,10 +1,12 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.Order.Category.PartOrdEmb
 import Mathlib
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_CuspForm_Gamma1HeckeOperators
 import Theorems.Thm_ModularForm_periodic_heckeU_comp_ofComplex
 import Theorems.Thm_UpperHalfPlane_qCoeff_heckeU
 import Theorems.Thm_UpperHalfPlane_qCoeff_comp_heckeDiagMatrix_smul
-import P2M.Util
 namespace P2MW.S_CuspForm_qCoeff_heckeTLinOne
 
 set_option autoImplicit false

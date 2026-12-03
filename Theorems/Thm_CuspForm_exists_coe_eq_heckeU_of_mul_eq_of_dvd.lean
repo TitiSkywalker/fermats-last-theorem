@@ -1,6 +1,6 @@
 import Definitions.Def_ModularForm_HeckeOperatorForms
-import P2M.Util
 import P2M.Sol.S_CuspForm_exists_coe_eq_heckeU_of_mul_eq_of_dvd
+import Definitions.Def_FreyPackage_ModMCarrier_Rescale
 attribute [-simp] FreyPackage.ModMCarrier.coe_rescaleLin_apply ModularForm.AtkinLehnerDatum.mk.injEq ModularForm.AtkinLehnerDatum.alGL_coe ModularForm.AtkinLehnerDatum.mk.sizeOf_spec ModularForm.AtkinLehnerDatum.sqUnitSL_coe ModularForm.AtkinLehnerDatum.det_sqUnit ModularForm.AtkinLehnerDatum.det_mat
 
 theorem CuspForm.exists_coe_eq_heckeU_of_mul_eq_of_dvd

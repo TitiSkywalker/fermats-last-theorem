@@ -1,6 +1,4 @@
 import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.GroupTheory.Commutator.Basic
-import Mathlib.GroupTheory.Subgroup.Center
 import P2M.Util
 import P2M.Sol.S_Ihara_exists_pow_prime_pow_eq_one_of_sl2_stem
 

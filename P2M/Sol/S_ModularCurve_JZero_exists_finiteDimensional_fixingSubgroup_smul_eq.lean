@@ -1,9 +1,9 @@
 import Definitions.Def_ModularCurve_ArithmeticGalois
-import Mathlib.Algebra.Ring.Action.Submonoid
 import Mathlib.FieldTheory.KrullTopology
 import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
-import P2M.Util
+import Mathlib.AlgebraicTopology.SimplicialComplex.Basic
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.Order.Category.Semilat
 namespace P2MW.S_ModularCurve_JZero_exists_finiteDimensional_fixingSubgroup_smul_eq
 set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 400000

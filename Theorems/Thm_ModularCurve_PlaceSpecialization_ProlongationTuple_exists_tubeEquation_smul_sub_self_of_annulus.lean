@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_ProlongationTuple
 import Definitions.Def_AlgebraicCurve_SemistableCharts
-import P2M.Util
 import P2M.Sol.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_tubeEquation_smul_sub_self_of_annulus
 set_option synthInstance.maxHeartbeats 400000
 open AlgebraicCurve IsLocalRing ModularCurve ModularCurve.PlaceSpecialization

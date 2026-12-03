@@ -1,13 +1,17 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.CategoryTheory.Action.Continuous
+import Mathlib.Data.Finset.Functor
+import Mathlib.NumberTheory.Padics.Complex
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_OfFormalGroupV2
 import Theorems.Thm_FormalGroup_exists_ringHom_evalSeries_eq
 import Theorems.Thm_FormalGroup_evalSeries_nthSeries
 import Theorems.Thm_FormalGroup_exists_nthSeries_eq_smul_add_sq_mul
-import Theorems.Thm_FormalGroup_coeff_one_nthSeries
-import Definitions.Def_FormalGroup_NSeries
 import Definitions.Def_FormalGroup_DrinfeldBasis
-import P2M.Util
 namespace P2MW.S_FormalGroup_IsDrinfeldBasisAdic_exists_natCast_eq_mul_prod_pow_sub_one_of_isAdicComplete
 
 set_option autoImplicit false

@@ -1,9 +1,15 @@
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_
+import Mathlib.GroupTheory.Nilpotent
+import Mathlib.ModelTheory.Order
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic.Polynomial.Basic
 import Mathlib
 import P2M.Sol.S_groupCohomology_natCard_H1_eq_natCard_H2_of_finite
 import P2M.Sol.S_groupCohomology_finite_H1_of_shortExact
 import P2M.Sol.S_groupCohomology_finite_H2_of_shortExact
 import P2M.Sol.S_groupCohomology_natCard_H2_mul_of_shortExact
-import P2M.Util
 
 namespace P2MW.S_groupCohomology_natCard_H1_eq_natCard_H2_of_shortExact_of_subsingleton_of_finite
 

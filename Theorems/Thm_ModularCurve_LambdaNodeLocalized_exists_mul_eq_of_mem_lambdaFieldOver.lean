@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_LambdaNodeLocalized
 import Definitions.Def_ModularCurve_LambdaNodeDescent
-import Definitions.Def_ModularCurve_NodeDescent
 import P2M.Util
 import P2M.Sol.S_ModularCurve_LambdaNodeLocalized_exists_mul_eq_of_mem_lambdaFieldOver
 set_option autoImplicit false

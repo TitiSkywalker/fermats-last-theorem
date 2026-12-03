@@ -2,8 +2,6 @@ import Definitions.Def_ModularCurve_X0
 import Definitions.Def_ModularCurve_PhiGen
 import Theorems.Thm_ModularCurve_coeffMap_qExpand
 import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import Mathlib.FieldTheory.Galois.Basic
-import P2M.Util
 namespace P2MW.S_ModularCurve_PhiGen_mem_range_coeffEmb_qExpand_of_mem_inter
 
 noncomputable section

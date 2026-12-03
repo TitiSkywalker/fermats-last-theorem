@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_ModularCurve_ResolvedModelSiteLevel
 import Theorems.Thm_ModularCurve_DRModelPackageLevel_bcMap_genericPoint_specializes_crossingPt
-import P2M.Util
+import Definitions.Def_ModularCurve_DRModelPackageCrossingFrame
 namespace P2MW.S_V3AsmLevel_edgePt_mem
 
 set_option autoImplicit false

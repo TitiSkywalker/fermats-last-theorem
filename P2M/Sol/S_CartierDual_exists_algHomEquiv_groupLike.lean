@@ -1,3 +1,5 @@
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Data.Finsupp.Pointwise
 import Mathlib
 import Definitions.Def_HopfAlgebra_CartierDual
 import P2M.Util

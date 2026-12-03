@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_idempotent_isSpecial_map_iff
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_isSpecial_of_forall_isSpecial_map_away
 
 set_option autoImplicit false

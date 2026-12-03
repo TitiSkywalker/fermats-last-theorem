@@ -1,3 +1,7 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.FieldTheory.IsRealClosed.Basic
 import Mathlib
 import Definitions.Def_AlgebraicCurve_SemistableCharts
 import Definitions.Def_ModularCurve_ArithmeticGalois

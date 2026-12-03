@@ -1,8 +1,9 @@
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.Order.SuccPred.Tree
 import Mathlib
 import Definitions.Def_CuspForm_EigenformCoefficientRing
 import Theorems.Thm_CuspForm_moduleFinite_heckeAlgebra_two
 import Theorems.Thm_CuspForm_IsNormalizedEigenform_exists_ringHom_heckeAlgebra
-import P2M.Util
 namespace P2MW.S_CuspForm_IsNormalizedEigenform_eigenCoeffRing_moduleFinite
 attribute [-simp] PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU
 

@@ -1,6 +1,10 @@
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.Topology.ContinuousMap.CompactlySupported
+import Mathlib.Topology.Hom.Open
+import Mathlib.Topology.Order.Hom.Esakia
 import Mathlib
 import Definitions.Def_ModularCurve_SSDegeneracyHecke
-import P2M.Util
 namespace P2MW.S_ModularCurve_SSLevelDatum_snd_eq_fst_atkinLehnerPerm
 
 set_option autoImplicit false

@@ -4,6 +4,7 @@ import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
 import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_CosetGraph_exists_iso_tree_apply_coe_eq_smul_stdVertex
+import Definitions.Def_LatticeTreeBaseChange
 attribute [-simp] LocalGL2.swapUnit_val LT.LatticeTree.IntegralHom.mk.sizeOf_spec LT.LatticeTree.Vertex.baseChange_mk LT.LatticeTree.vecMap_apply LT.LatticeTree.vecMap_refl LT.LatticeTree.IntegralHom.mk.injEq
 
 set_option autoImplicit false

@@ -1,6 +1,8 @@
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.ModelTheory.Basic
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import P2M.Sol.S_IsDedekindDomain_etale_quotient_map_span_of_forall_isUnramifiedAt
-import P2M.Util
 
 namespace P2MW.S_IsDedekindDomain_etale_quotient_map_span_of_separable_of_forall_isUnramifiedAt
 

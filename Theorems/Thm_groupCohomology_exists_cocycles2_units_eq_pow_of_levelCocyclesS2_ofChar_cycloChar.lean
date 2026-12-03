@@ -1,7 +1,5 @@
 import Mathlib
 import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
 import P2M.Util
 import P2M.Sol.S_groupCohomology_exists_cocycles2_units_eq_pow_of_levelCocyclesS2_ofChar_cycloChar
 attribute [-instance] AlgebraicClosure.Rat.isGalois

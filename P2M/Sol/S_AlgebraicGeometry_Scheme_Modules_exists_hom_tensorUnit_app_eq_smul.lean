@@ -1,6 +1,8 @@
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_exists_hom_tensorUnit_app_eq_smul
 
 set_option autoImplicit false

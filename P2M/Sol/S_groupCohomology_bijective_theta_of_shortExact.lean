@@ -1,3 +1,8 @@
+import Mathlib.Algebra.Lie.Derivation.Basic
+import Mathlib.CategoryTheory.Functor.Functorial
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
 import Mathlib
 import Definitions.Def_GroupCohomology_ContinuousH2
 import Definitions.Def_GroupCohomology_ContinuousH2Map
@@ -17,7 +22,6 @@ import Theorems.Thm_groupCohomology_cup_mem_levelCocycles2
 import Theorems.Thm_groupCohomology_cup_deltaCochain0_add_cup02_deltaCochain1_mem_levelCoboundaries2
 import Theorems.Thm_groupCohomology_cup20_deltaCochain1_sub_cup_deltaCochain0_mem_levelCoboundaries2
 import P2M.Sol.S_LinearMap_exact_dualMap_of_exact
-import P2M.Util
 namespace P2MW.S_groupCohomology_bijective_theta_of_shortExact
 
 set_option autoImplicit false

@@ -1,8 +1,13 @@
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Data.Int.Star
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_ModularCurve_CupPairing
 import P2M.Sol.S_ModularGroup_exists_apply_eq_sub_of_apply_neg_eq
 import Theorems.Thm_ModularCurve_CupPairing_pair_eq_cuspSum_div_of_isPrimitive
-import P2M.Util
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.SimpUtil
 namespace P2MW.S_ModularCurve_CupPairing_mult_mul_pair_eq_neg_finsum
 
 set_option autoImplicit false

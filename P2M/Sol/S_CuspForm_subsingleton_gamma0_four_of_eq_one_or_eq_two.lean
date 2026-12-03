@@ -1,8 +1,5 @@
 import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
 import Mathlib.NumberTheory.ModularForms.NormTrace
-import Mathlib.NumberTheory.ModularForms.Basic
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.NumberTheory.ModularForms.QExpansion
 import P2M.Util
 
 namespace P2MW.S_CuspForm_subsingleton_gamma0_four_of_eq_one_or_eq_two

@@ -1,7 +1,6 @@
 import Definitions.Def_FLTPrelim_Ramification
 import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow
 import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow_three_of_pow_four_eq_one
-import P2M.Util
 namespace P2MW.S_exists_inertiaSubgroupIn_rootOfUnity_pow_ne_one
 
 set_option autoImplicit false

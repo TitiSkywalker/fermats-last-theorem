@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_ArithmeticGalois
-import Mathlib.Algebra.Ring.Action.Submonoid
 import Mathlib.FieldTheory.KrullTopology
 import P2M.Util
 import P2M.Sol.S_MWFL_exists_finiteDimensional_fixingSubgroup_smul_eq_place

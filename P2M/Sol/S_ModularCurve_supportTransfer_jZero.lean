@@ -1,5 +1,7 @@
 import Mathlib
 import Definitions.Def_FreyPackage_MazurAttachmentApparatus
+import Definitions.Def_FreyPackage_LevelRaising
+import Definitions.Def_GaloisRep_GlobalUnramifiedAt
 import Definitions.Def_ModularCurve_SupportTransfer
 import Definitions.Def_ModularCurve_HeckeModule
 import Definitions.Def_ModularCurve_HeckeInputsAll

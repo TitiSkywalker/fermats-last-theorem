@@ -1,10 +1,11 @@
 import Definitions.Def_HeckeGalois_EichlerShimura
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Definitions.Def_ModularCurve_HeckeProj
 import Theorems.Thm_ModularCurve_heckeProj_surjective
 import Theorems.Thm_ModularCurve_exists_sub_C_mem_eisensteinIdeal
-import Mathlib.Data.ZMod.Basic
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import P2M.Util
 namespace P2MW.S_CuspForm_exists_ringHom_zmod_of_eisenstein_injective
 open ModularCurve
 

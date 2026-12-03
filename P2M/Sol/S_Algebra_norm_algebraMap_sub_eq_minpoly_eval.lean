@@ -1,5 +1,6 @@
 import Mathlib.RingTheory.Norm.Transitivity
 import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+import Mathlib.RingTheory.Kaehler.Polynomial
 import P2M.Util
 
 namespace P2MW.S_Algebra_norm_algebraMap_sub_eq_minpoly_eval

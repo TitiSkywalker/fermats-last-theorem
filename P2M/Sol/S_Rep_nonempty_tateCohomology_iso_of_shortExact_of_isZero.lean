@@ -7,7 +7,6 @@ import Theorems.Thm_Rep_exact_tateH0Map_tateDelta0
 import Theorems.Thm_Rep_exact_tateDelta0_map
 import Theorems.Thm_Rep_exact_tateDeltaNeg2_tateHneg1Map
 import Theorems.Thm_Rep_exact_map_tateDeltaNeg2
-import P2M.Util
 namespace P2MW.S_Rep_nonempty_tateCohomology_iso_of_shortExact_of_isZero
 
 set_option autoImplicit false

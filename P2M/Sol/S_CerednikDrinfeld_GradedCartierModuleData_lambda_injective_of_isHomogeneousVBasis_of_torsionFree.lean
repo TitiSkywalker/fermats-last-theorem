@@ -1,3 +1,6 @@
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.WittVector.Domain
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData

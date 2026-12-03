@@ -3,7 +3,6 @@ import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
 import Definitions.Def_ModularCurve_JZeroNeronAtPData
 import Definitions.Def_AlgebraicCurve_Repartitions
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import P2M.Util
 import P2M.Sol.S_ModularCurve_JZeroNeronObjectAtP_natCard_finPts_eq_natCard_sections_schemeKer
 
 set_option autoImplicit false

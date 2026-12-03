@@ -1,3 +1,8 @@
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.Data.FinEnum
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.ModelTheory.Basic
 import Mathlib
 import Definitions.Def_WeierstrassCurve_VeluPointMap
 

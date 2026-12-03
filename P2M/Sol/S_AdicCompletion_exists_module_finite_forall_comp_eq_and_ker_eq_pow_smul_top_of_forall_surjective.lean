@@ -1,6 +1,9 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Data.FinEnum
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.AdicCompletion.Completeness
 import Mathlib
 import P2M.Sol.S_IsAdicComplete_finite_and_surjective_and_apply_eq_zero_iff_of_forall_ker_le_pow_smul_top
-import P2M.Util
 namespace P2MW.S_AdicCompletion_exists_module_finite_forall_comp_eq_and_ker_eq_pow_smul_top_of_forall_surjective
 
 set_option autoImplicit false

@@ -1,6 +1,4 @@
 import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 set_option autoImplicit false
 

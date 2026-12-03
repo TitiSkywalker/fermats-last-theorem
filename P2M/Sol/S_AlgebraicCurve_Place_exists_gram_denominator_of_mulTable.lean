@@ -1,13 +1,20 @@
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
-import Mathlib.RingTheory.Adjoin.Polynomial.Basic
 import Mathlib.RingTheory.Trace.Basic
 import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.Algebra.Polynomial.BigOperators
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 import P2M.Util
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
+import Mathlib.Data.NNReal.Defs
+import Mathlib.NumberTheory.NumberField.Basic
+import Mathlib.RingTheory.DedekindDomain.Dvr
+import Mathlib.RingTheory.FractionalIdeal.Basic
+import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
+import Mathlib.Algebra.Algebra.Rat
+import Mathlib.Algebra.CharZero.AddMonoidHom
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Mathlib.Data.FunLike.Ring
+import Mathlib.RingTheory.DiscreteValuationRing.TFAE
+import Mathlib.RingTheory.LocalProperties.IntegrallyClosed
+import Mathlib.Topology.Algebra.IsUniformGroup.Defs
+import Mathlib.Topology.Algebra.Module.Basic
 
 namespace P2MW.S_AlgebraicCurve_Place_exists_gram_denominator_of_mulTable
 

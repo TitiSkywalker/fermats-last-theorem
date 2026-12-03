@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_LambdaSeries
-import Definitions.Def_ModularCurve_X0
 import P2M.Util
 import P2M.Sol.S_ModularCurve_qExpand_two_jq_mul_lambdaModC_sq
 attribute [-instance] ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.PhiGen.instNeZeroPhiGenCosetA

@@ -1,8 +1,5 @@
 import Definitions.Def_LanglandsTunnell_RSCarrier
 import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_HaarQuotient
 import P2M.Util
 import P2M.Sol.S_LanglandsTunnell_RankinSelberg_lintegral_eq_tsum_cellMass_mul_apply_torus_of_invariant
 

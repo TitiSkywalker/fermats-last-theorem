@@ -1,8 +1,20 @@
+import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
+import Mathlib.AlgebraicGeometry.EllipticCurve.IsomOfJ
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Topology.MetricSpace.Ultra.Pi
 import Mathlib
 import Definitions.Def_TateCurve_TateParameter
 import P2M.Sol.S_WeierstrassCurve_exists_variableChange_map_of_j_eq_of_sq_factored
 import Theorems.Thm_TateCurve_nnnorm_twistParam_curve_eq_one
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_exists_variableChange_tateCurve_galois_signBehavior_of_stabilizer
 
 open scoped NNReal WeierstrassCurve.Affine

@@ -1,6 +1,8 @@
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import Definitions.Def_CerednikDrinfeld_OmegaTubes
+import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+import Definitions.Def_CerednikDrinfeld_DrinfeldUpperHalfPlane
+import Definitions.Def_CerednikDrinfeld_MumfordQuotient
 
 set_option autoImplicit false
 

@@ -1,3 +1,10 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.RingTheory.WittVector.DiscreteValuationRing
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_CartierModule
@@ -6,7 +13,6 @@ import Definitions.Def_MvFormalGroup_CartierModuleWittAction
 import Theorems.Thm_MvFormalGroup_CartierModule_map_injective_of_finite_quotient
 import Theorems.Thm_MvFormalGroup_CartierModule_tangent_surjective
 import Theorems.Thm_MvFormalGroup_CartierModule_tangent_eq_zero_iff_exists_verschiebung_eq
-import P2M.Util
 namespace P2MW.S_MvFormalGroup_CartierModule_nonempty_basis_quotient_span_range_map_of_comp_eq_X_pow
 attribute [-simp] MvPowerSeries.blockPermEmbed_apply
 

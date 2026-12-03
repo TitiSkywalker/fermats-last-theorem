@@ -1,6 +1,5 @@
 import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_baseChange_of_isPullback
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_ClosedImmersionBySections_pullback_of_isPullback
 
 set_option autoImplicit false

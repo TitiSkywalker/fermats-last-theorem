@@ -1,5 +1,6 @@
 import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
 import P2M.Util
+import Lean
 import P2M.Sol.S_TwistedUnipotentTerm_isLocallyConstant_unipotentOrbitalFn_and_hasCompactSupport
 
 set_option autoImplicit false

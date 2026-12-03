@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_LaurentCoeff
 import Definitions.Def_AlgebraicCurve_Repartitions
 import P2M.Util
 import P2M.Sol.S_ModularCurve_genusFF_x1FunctionFieldC_eq_genusFF_laurentBaseChange_gamma1_of_isAlgClosed

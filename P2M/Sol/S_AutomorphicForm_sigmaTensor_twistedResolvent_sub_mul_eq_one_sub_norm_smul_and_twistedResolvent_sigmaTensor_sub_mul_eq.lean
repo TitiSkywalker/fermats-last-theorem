@@ -1,6 +1,7 @@
 import Definitions.Def_AutomorphicForm_TwistedOrbital
 import Definitions.Def_NumberField_AdelicLevel
 import P2M.Sol.S_Algebra_TensorProduct_algebraMap_norm_eq_prod_map_algEquiv
+import Lean
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_sigmaTensor_twistedResolvent_sub_mul_eq_one_sub_norm_smul_and_twistedResolvent_sigmaTensor_sub_mul_eq
 

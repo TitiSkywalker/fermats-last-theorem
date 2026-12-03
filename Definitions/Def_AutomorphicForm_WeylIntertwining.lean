@@ -1,4 +1,8 @@
 import Definitions.Def_AutomorphicForm_AdelicLsXi
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Tactic.ENatToNat
 import Definitions.Def_AutomorphicForm_ConstantTerm
 
 noncomputable section

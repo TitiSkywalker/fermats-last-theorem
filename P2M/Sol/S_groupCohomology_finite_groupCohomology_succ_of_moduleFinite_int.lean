@@ -1,7 +1,16 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.GroupTheory.FiniteAbelian.Basic
+import Mathlib.ModelTheory.Order
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
 import Theorems.Thm_Rep_card_smul_eq_zero_of_tateCohomology
-import P2M.Util
 
 namespace P2MW.S_groupCohomology_finite_groupCohomology_succ_of_moduleFinite_int
 attribute [-simp] Rep.coe_tateδneg2_apply

@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 
 set_option autoImplicit false
 

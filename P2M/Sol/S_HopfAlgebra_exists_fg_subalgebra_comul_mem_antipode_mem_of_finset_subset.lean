@@ -1,8 +1,9 @@
+import Mathlib.Order.Category.CompleteLat
+import Mathlib.RingTheory.PiTensorProduct
 import Mathlib
 import Definitions.Def_HopfAlgebra_HopfKerHopf
 import P2M.Sol.S_HopfAlgebra_antipode_antipode
 import P2M.Sol.S_Coalgebra_exists_finiteDimensional_le_comul_mem_span
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_exists_fg_subalgebra_comul_mem_antipode_mem_of_finset_subset
 

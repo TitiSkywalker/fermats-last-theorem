@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_LocalGL2_Kirillov
 import Theorems.Thm_LocalGL2_exists_mem_forall_diagonal_mul_sub_mem_span_and_mem_span
-import P2M.Util
 namespace P2MW.S_LocalGL2_Kirillov_exists_isBump
 
 set_option autoImplicit false

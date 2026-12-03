@@ -1,3 +1,5 @@
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
 import Mathlib
 import Definitions.Def_Dieudonne_DatumAndHonda
 import Definitions.Def_Dieudonne_WittVectorHom
@@ -5,7 +7,6 @@ import Definitions.Def_Dieudonne_WittHomColimit
 import Definitions.Def_Dieudonne_FontaineHodge
 import Definitions.Def_Dieudonne_UnipotentWittCovector
 import Definitions.Def_Dieudonne_FontaineFunctor
-import Definitions.Def_HopfAlgebra_CartierDual
 import Definitions.Def_PDivisibleGroup_Basic
 import Definitions.Def_MvFormalGroup_BasicV2
 import Definitions.Def_MvFormalGroup_EndRingV2
@@ -14,7 +15,6 @@ import Definitions.Def_MvFormalGroup_PointsV2
 import Definitions.Def_Deformation_SplitCoordinates
 import Theorems.Thm_Deformation_FontaineLift_isPadicLimit_wPartialSum_adicEval
 import Theorems.Thm_Deformation_PLoc_isPadicLimit_wPartialSum_wSeries_of_eventually_mem_span
-import P2M.Util
 namespace P2MW.S_Deformation_HondaSystem_SplitCoordinates_map_mem_fontaineFunctor_and_described
 
 set_option autoImplicit false

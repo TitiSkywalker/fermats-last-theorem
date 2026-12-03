@@ -2,6 +2,7 @@ import Definitions.Def_FLTPrelim_GaloisRep
 import Definitions.Def_FLTPrelim_Ramification
 import P2M.Util
 import P2M.Sol.S_WeierstrassCurve_smul_smul_sub_eq_of_mem_inertiaSubgroupIn_of_multiplicativeReduction
+import Definitions.Def_FLTPrelim_Modularity
 attribute [-instance] WeierstrassCurve.Affine.Point.instFinite
 
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point

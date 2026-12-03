@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_MultCoveringCharts
-import P2M.Util
 import P2M.Sol.S_ModularCurve_MultCovering_jpF_eq_jqFun
 
 set_option autoImplicit false

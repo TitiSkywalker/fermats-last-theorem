@@ -1,6 +1,11 @@
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.CategoryTheory.Sigma.Basic
+import Mathlib.Data.Sigma.Order
 import Mathlib
 import Definitions.Def_ModularCurve_DRResolvedModelPackageLevel
-import P2M.Util
 namespace P2MW.S_ModularCurve_DRResolvedModelPackageLevel_mem_support_comp_inl_one_of_not_mem_range
 
 set_option autoImplicit false

@@ -1,8 +1,18 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Order.Category.Semilat
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.PowerSeries.Ideal
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import P2M.Sol.S_IsLocalRing_exists_algHom_powerSeries_map_X_eq_of_mem_maximalIdeal
 import P2M.Sol.S_RingHom_surjective_of_isAdicComplete_of_le_map_sup_sq
 import P2M.Sol.S_MvPowerSeries_isAdicComplete_maximalIdeal
-import P2M.Util
 
 namespace P2MW.S_IsLocalRing_exists_powerSeries_algEquiv_apply_X_eq_of_maximalIdeal_eq_span_pair_of_ringKrullDim_eq_two
 

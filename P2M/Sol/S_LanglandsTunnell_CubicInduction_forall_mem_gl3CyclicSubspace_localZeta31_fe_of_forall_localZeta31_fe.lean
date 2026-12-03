@@ -3,6 +3,7 @@ import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
 import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
 import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_forall_mem_gl3CyclicSubspace_localZeta31_fe_of_forall_localZeta31_fe
 
 set_option autoImplicit false

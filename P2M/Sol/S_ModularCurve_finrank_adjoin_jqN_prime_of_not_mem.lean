@@ -4,12 +4,6 @@ import Definitions.Def_ModularCurve_PhiGen
 import Theorems.Thm_ModularCurve_coeffMap_qExpand
 import Theorems.Thm_ModularCurve_PhiGen_splits_of_prime
 import P2M.Sol.S_Polynomial_irreducible_of_transitive_ringAut
-import Theorems.Thm_ModularCurve_exists_phiIrreducible_evalSymm
-import Theorems.Thm_ModularCurve_dedekindPsi_prime
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import Mathlib.NumberTheory.Cyclotomic.Basic
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import P2M.Util
 namespace P2MW.S_ModularCurve_finrank_adjoin_jqN_prime_of_not_mem
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 

@@ -14,6 +14,7 @@ import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
 import Definitions.Def_NumberField_AdelicHaar
 import Definitions.Def_NumberField_AdelicBox
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_axis_continuation_bruhatEisenstein_centralScalar_mul_eq_of_isArchKFinite_family
 
 set_option autoImplicit false

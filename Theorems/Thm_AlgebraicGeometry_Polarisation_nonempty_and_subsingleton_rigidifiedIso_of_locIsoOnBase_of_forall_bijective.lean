@@ -1,7 +1,5 @@
 import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Polarisation_nonempty_and_subsingleton_rigidifiedIso_of_locIsoOnBase_of_forall_bijective
 
 set_option autoImplicit false

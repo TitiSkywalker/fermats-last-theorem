@@ -1,6 +1,6 @@
+import Mathlib.Algebra.Order.Ring.Cone
 import Mathlib
 import P2M.Sol.S_exteriorPower_iotaMulti_comp_eq_det_smul
-import P2M.Util
 namespace P2MW.S_exteriorPower_map_apply_eq_det_smul
 
 set_option autoImplicit false

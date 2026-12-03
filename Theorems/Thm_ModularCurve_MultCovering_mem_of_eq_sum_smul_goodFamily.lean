@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_MultCoveringCharts
 import Definitions.Def_ModularCurve_MultCoveringFamily
-import P2M.Util
 import P2M.Sol.S_ModularCurve_MultCovering_mem_of_eq_sum_smul_goodFamily
 
 set_option autoImplicit false

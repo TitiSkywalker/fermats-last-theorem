@@ -1,6 +1,5 @@
 import Definitions.Def_AlgebraicGeometry_ThetaGroupLaw
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_hom_app_pullbackLocalSection
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Polarisation_ThetaPt_ofScalar_act
 
 set_option autoImplicit false

@@ -1,9 +1,8 @@
+import Mathlib.Topology.Instances.ZMod
 import Mathlib
 import Definitions.Def_ModularCurve_FullLevelJacobian
 import Theorems.Thm_ModularCurve_FullLevel_levelAutBar_mul
 import Theorems.Thm_ModularCurve_FullLevel_levelAutBar_pow_inv_eq_levelAutBar_of_diag_conj
-import P2M.Sol.S_ModularCurve_surjective_specialLinearGroup_map_zmod
-import P2M.Util
 namespace P2MW.S_ModularCurve_FullLevel_gl2Laws_of_not_dvd
 
 open scoped MatrixGroups

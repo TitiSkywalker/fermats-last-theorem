@@ -1,9 +1,15 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Algebra.Ring.Subring.Order
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_KaehlerModule
 import P2M.Sol.S_AlgebraicGeometry_isReduced_of_smooth_of_field
 import P2M.Sol.S_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
-import P2M.Sol.S_IsRegularLocalRing_isDomain
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_SmoothOfRelativeDimension_exists_isAffineOpen_smooth_rank_eq_etaleCoordinates_of_point
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 

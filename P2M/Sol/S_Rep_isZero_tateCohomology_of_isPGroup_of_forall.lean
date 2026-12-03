@@ -1,3 +1,10 @@
+import Mathlib.Algebra.Ring.Subring.Order
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.GroupTheory.IndexNormal
+import Mathlib.ModelTheory.Order
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
 import Theorems.Thm_Rep_isZero_tateCohomology_of_subsingleton
@@ -5,7 +12,6 @@ import P2M.Sol.S_groupCohomology_nonempty_quotientToInvariants_iso_of_forall_isZ
 import Theorems.Thm_Rep_nonempty_tateCohomology_res_iso_res_dimShiftDownObj
 import Theorems.Thm_Rep_nonempty_tateCohomology_iso_dimShiftDownObj
 import Theorems.Thm_Rep_nonempty_tateCohomology_iso_add_two
-import P2M.Util
 namespace P2MW.S_Rep_isZero_tateCohomology_of_isPGroup_of_forall
 attribute [-simp] Rep.coe_tateδneg2_apply Representation.TateResCor.cosetDecomp_apply Rep.coe_tateHneg1Res_apply Representation.TateResCor.coe_tateHneg1Cores_apply Representation.TateResCor.tateH0Res_mk Rep.coe_tateHneg1Cores_apply Rep.tateH0Res_mk Representation.TateResCor.coe_cosetNormInvariants_apply Rep.tateH0Cores_mk Representation.TateResCor.coinvariantsCores_mk Representation.TateResCor.coinvariantsTransfer_mk Representation.TateResCor.tateH0Cores_mk Representation.TateResCor.coe_tateHneg1Res_apply
 

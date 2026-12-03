@@ -1,5 +1,4 @@
 import Definitions.Def_LanglandsTunnell_ArchParam
-import Mathlib.Analysis.MellinTransform
 import P2M.Util
 import P2M.Sol.S_LanglandsTunnell_principal_profile_sum_solves_whittaker_ode_weightOne
 

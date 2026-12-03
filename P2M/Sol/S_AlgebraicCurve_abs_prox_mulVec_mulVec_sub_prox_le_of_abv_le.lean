@@ -1,4 +1,9 @@
 import Definitions.Def_AlgebraicCurve_ChordalProximity
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Tactic.Monotonicity.Lemmas
 import P2M.Util
 namespace P2MW.S_AlgebraicCurve_abs_prox_mulVec_mulVec_sub_prox_le_of_abv_le
 

@@ -1,5 +1,4 @@
 import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Mathlib
 import P2M.Util
 import P2M.Sol.S_AutomorphicForm_exists_eq_archWeightCharReal_of_continuous
 

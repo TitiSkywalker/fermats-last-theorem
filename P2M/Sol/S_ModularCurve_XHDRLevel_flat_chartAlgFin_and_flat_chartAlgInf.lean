@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
 import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
-import P2M.Util
 namespace P2MW.S_ModularCurve_XHDRLevel_flat_chartAlgFin_and_flat_chartAlgInf
 
 set_option autoImplicit false

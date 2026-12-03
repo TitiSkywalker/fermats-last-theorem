@@ -1,6 +1,4 @@
 import Mathlib.NumberTheory.Padics.PadicIntegers
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.Localization.FractionRing
 import P2M.Util
 
 namespace P2MW.S_IsDiscreteValuationRing_exists_ringHom_padicInt_of_isFractionRing_rat

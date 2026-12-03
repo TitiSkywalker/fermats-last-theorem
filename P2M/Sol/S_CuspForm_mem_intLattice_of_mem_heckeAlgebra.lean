@@ -2,7 +2,6 @@ import Definitions.Def_CuspForm_HeckeAlgebra
 import Definitions.Def_CuspForm_IntegralStructure
 import Theorems.Thm_CuspForm_mem_intLattice_of_coe_eq_heckeT
 import Theorems.Thm_CuspForm_mem_intLattice_of_coe_eq_heckeU
-import P2M.Util
 namespace P2MW.S_CuspForm_mem_intLattice_of_mem_heckeAlgebra
 
 noncomputable section

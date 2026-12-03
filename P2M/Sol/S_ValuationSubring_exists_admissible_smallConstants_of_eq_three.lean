@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_FLTPrelim_Ramification
 import Theorems.Thm_ValuationSubring_exists_admissible_smallConstants_stable_of_eq_three
-import P2M.Util
 namespace P2MW.S_ValuationSubring_exists_admissible_smallConstants_of_eq_three
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 

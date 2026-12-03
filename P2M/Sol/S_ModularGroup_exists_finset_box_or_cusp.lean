@@ -1,6 +1,10 @@
+import Mathlib.Algebra.Category.Grp.FilteredColimits
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import P2M.Sol.S_ModularGroup_exists_bounds_smul_of_mem_fd_of_im_le
-import P2M.Util
 namespace P2MW.S_ModularGroup_exists_finset_box_or_cusp
 
 open scoped UpperHalfPlane MatrixGroups

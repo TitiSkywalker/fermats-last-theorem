@@ -1,6 +1,5 @@
 import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
 import Definitions.Def_CerednikDrinfeld_WalkOverlap
-import Mathlib.Algebra.BigOperators.Finprod
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_Mumford_finsum_walkOverlap_map_smulHom_eq_sum_stabWidth_mul_walkCycle_mul_walkCycle
 

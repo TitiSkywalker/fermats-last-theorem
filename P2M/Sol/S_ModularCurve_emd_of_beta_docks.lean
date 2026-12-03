@@ -1,6 +1,11 @@
 import Definitions.Def_ModularCurve_EMD
-import Mathlib.RingTheory.HahnSeries.PowerSeries
-import Mathlib.SetTheory.Cardinal.Finite
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import P2M.Util
 namespace P2MW.S_ModularCurve_emd_of_beta_docks
 

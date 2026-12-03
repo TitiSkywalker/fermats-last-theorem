@@ -1,12 +1,11 @@
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.Topology.Instances.ZMod
 import Mathlib
-import Definitions.Def_LanglandsTunnell_QuatH
-import Definitions.Def_LanglandsTunnell_LiftTraceSeed
-import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
-import Definitions.Def_AutomorphicForm_FormalBaseChange
+import Definitions.Def_AutomorphicForm_HeckeEigensystem
 import Definitions.Def_LanglandsTunnell_AnalyticGates
 import Theorems.Thm_LanglandsTunnell_towerDirichletDensity_add_of_orderOf_eq_eight
 import P2M.Sol.S_GL2F3_isConj_pow_three_of_orderOf_eq_eight
-import P2M.Util
 
 namespace P2MW.S_LanglandsTunnell_exists_inertia_eq_bot_isArithFrobAt_orderOf_eq_eight
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow

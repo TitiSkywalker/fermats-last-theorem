@@ -1,6 +1,5 @@
 import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
 import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
-import Mathlib.Analysis.Calculus.MeanValue
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_apply_mul_archComplexGLAt_eq_of_forall_archDerivAtComplex_eq_zero
 

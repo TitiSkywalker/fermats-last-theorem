@@ -1,7 +1,4 @@
 import Definitions.Def_FrobeniusDensity_DegOneAsymptotic
-import Mathlib.RingTheory.DedekindDomain.Factorization
-import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
-import Mathlib.Data.ZMod.QuotientRing
 
 set_option autoImplicit false
 

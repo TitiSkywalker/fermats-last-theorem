@@ -1,3 +1,7 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
 import Definitions.Def_GroupCohomology_TateSeam
@@ -5,12 +9,10 @@ import Definitions.Def_GroupCohomology_TateShiftMaps
 import Definitions.Def_GroupCohomology_TateDimensionShift
 import Theorems.Thm_Rep_nonempty_iso_indBot_trivial_of_isPGroup
 import Theorems.Thm_Rep_isZero_tateCohomology_ihom_indBot_trivial
-import Theorems.Thm_Rep_nonempty_tateCohomology_iso_of_iso
 import Theorems.Thm_Rep_exact_tateMap_tateMap
 import Theorems.Thm_Rep_exact_tateMap_tateDelta
 import Theorems.Thm_Rep_exact_tateDelta_tateMap
 import Theorems.Thm_Rep_card_smul_eq_zero_of_tateCohomology
-import P2M.Util
 namespace P2MW.S_Rep_isZero_tateCohomology_ihom_of_isPGroup
 
 set_option autoImplicit false

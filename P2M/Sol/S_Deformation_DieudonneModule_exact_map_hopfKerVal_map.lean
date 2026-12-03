@@ -1,3 +1,7 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
 import Mathlib
 import Definitions.Def_Dieudonne_DatumAndHonda
 import Definitions.Def_Dieudonne_WittVectorHom
@@ -5,7 +9,6 @@ import Definitions.Def_Dieudonne_WittHomColimit
 import Definitions.Def_HopfAlgebra_HopfKer
 import Definitions.Def_HopfAlgebra_HopfKerHopf
 import Theorems.Thm_Deformation_wittHomMap_eq_zero_iff_forall_coeff_mem_hopfKer
-import P2M.Util
 namespace P2MW.S_Deformation_DieudonneModule_exact_map_hopfKerVal_map
 
 set_option autoImplicit false

@@ -1,14 +1,17 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.RingTheory.AdicCompletion.Noetherian
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 import Mathlib
 import Definitions.Def_AdicCompletionGaloisAction
-import Definitions.Def_AdicCompletionRingFunctoriality
 import Definitions.Def_SemilocalAdicCompletion
 import Definitions.Def_AdicCompletionTensorRing
 import Definitions.Def_AdicCompletionLocalRing
 import Theorems.Thm_AdicCompletion_mem_nonZeroDivisors_algebraMap_of_mem_nonZeroDivisors_of_liesOver
 import P2M.Sol.S_IsLocalRing_ringKrullDim_adicCompletion_maximalIdeal_eq
 import P2M.Sol.S_IsRegularLocalRing_isDomain
-import P2M.Sol.S_AdicCompletion_isNoetherianRing_of_isNoetherianRing
-import P2M.Util
 
 namespace P2MW.S_AdicCompletion_isField_localization_atPrime_of_not_isMaximal_of_isSeparable
 

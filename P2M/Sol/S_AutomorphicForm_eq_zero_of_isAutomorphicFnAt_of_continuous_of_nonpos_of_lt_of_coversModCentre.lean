@@ -1,5 +1,6 @@
 import Definitions.Def_AutomorphicForm_CuspidalConstituent
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_eq_zero_of_isAutomorphicFnAt_of_continuous_of_nonpos_of_lt_of_coversModCentre
 
 set_option autoImplicit false

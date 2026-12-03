@@ -1,6 +1,6 @@
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
 import Mathlib
 import Definitions.Def_ModularCurve_DRModelPackageLevel
-import P2M.Util
 namespace P2MW.S_ModularCurve_DRLevel_exists_comp_pair_fibre_of_ringHom
 
 set_option autoImplicit false

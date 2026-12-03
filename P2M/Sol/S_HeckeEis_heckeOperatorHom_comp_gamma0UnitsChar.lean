@@ -1,7 +1,6 @@
 import Definitions.Def_Gamma0HeckeOperatorHom
 import Definitions.Def_Gamma0UnitsChar
 import Theorems.Thm_HeckeEis_heckeOperatorHom_eq_of_factorsThroughEntry
-import P2M.Util
 namespace P2MW.S_HeckeEis_heckeOperatorHom_comp_gamma0UnitsChar
 
 theorem solution (N : ℕ) {ℓ : ℕ} [NeZero ℓ] (A : Type*) [AddCommGroup A]

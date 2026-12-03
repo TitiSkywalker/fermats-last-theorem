@@ -1,5 +1,4 @@
 import Definitions.Def_CohCarrier_LevelPairing
-import Mathlib.RingTheory.Noetherian.Defs
 import P2M.Util
 import P2M.Sol.S_IharaTower_jDegL_smul_eq_res_smul_jDegL_of_generators_of_ordinary_refinement
 

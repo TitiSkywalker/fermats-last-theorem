@@ -3,6 +3,7 @@ import Definitions.Def_NumberField_StandardGlobalAddCharRat
 import Definitions.Def_NumberField_AdelicBox
 import Definitions.Def_NumberField_AdelicHaar
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_whittaker3_upperUnipotent3_mul_and_norm_whittaker3_unipotentSubgroup3_mul
 
 set_option autoImplicit false

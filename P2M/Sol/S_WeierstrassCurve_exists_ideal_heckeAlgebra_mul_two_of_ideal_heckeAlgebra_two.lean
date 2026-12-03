@@ -1,8 +1,17 @@
-import Definitions.Def_FLTPrelim_ModularRep
+import Definitions.Def_FLTPrelim_Modularity
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.Algebra.Module.Torsion.Basic
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.Tactic.ModCases
 import Definitions.Def_CuspForm_HeckeAlgebra
-import Mathlib.Algebra.MvPolynomial.CommRing
-import Mathlib.RingTheory.Ideal.Maps
-import P2M.Util
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.Bialgebra.Equiv
+import Mathlib.RingTheory.Coalgebra.CoassocSimps
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 namespace P2MW.S_WeierstrassCurve_exists_ideal_heckeAlgebra_mul_two_of_ideal_heckeAlgebra_two
 
 set_option autoImplicit false

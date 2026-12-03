@@ -1,7 +1,6 @@
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_Scheme_app_injective_and_range_eq_invariants_of_isBasis
 import P2M.Sol.S_AlgebraicGeometry_Scheme_app_basicOpen_injective_and_range_eq_invariants_of_flat
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Scheme_quotientInvariants_pullback_of_flat
 

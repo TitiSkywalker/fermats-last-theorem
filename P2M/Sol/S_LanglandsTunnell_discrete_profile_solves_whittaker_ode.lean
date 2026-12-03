@@ -1,8 +1,8 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.Complex.RealDeriv
 import P2M.Util
+import Mathlib.Topology.Metrizable.CompletelyMetrizable
 
 namespace P2MW.S_LanglandsTunnell_discrete_profile_solves_whittaker_ode
 

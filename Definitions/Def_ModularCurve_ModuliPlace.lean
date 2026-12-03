@@ -1,3 +1,4 @@
+import Mathlib.Data.Int.Star
 import Mathlib
 import Definitions.Def_ModularCurve_X0ModL
 import Definitions.Def_ModularCurve_QAdicPlaceMod

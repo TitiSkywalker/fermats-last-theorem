@@ -1,6 +1,4 @@
 import Definitions.Def_CohCarrier_Level
-import Mathlib.Algebra.Module.Hom
-import Mathlib.RingTheory.Noetherian.Basic
 import P2M.Util
 import P2M.Sol.S_CohCarrier_H1_moduleFinite
 

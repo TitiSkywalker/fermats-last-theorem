@@ -1,8 +1,8 @@
+import Mathlib.LinearAlgebra.RootSystem.Defs
 import Mathlib
 import Definitions.Def_HopfAlgebra_HopfKer
 import P2M.Sol.S_HopfAlgebra_exists_leftIntegral_sum_apply_mul_eq_counit
 import Theorems.Thm_HopfAlgebra_canMap_surjective_of_surjective
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_isHopfGalois_of_surjective
 
 set_option autoImplicit false

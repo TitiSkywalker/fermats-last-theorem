@@ -1,6 +1,5 @@
 import Definitions.Def_CerednikDrinfeld_QMRigidification
 import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
 import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
 import Definitions.Def_CerednikDrinfeld_HeckeTower
 import Definitions.Def_CerednikDrinfeld_ClassSetGraph

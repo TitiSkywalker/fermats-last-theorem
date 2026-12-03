@@ -1,10 +1,9 @@
+import Mathlib.AlgebraicGeometry.Morphisms.Etale
 import Mathlib
-import Definitions.Def_JacJ1Iface
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLawEndDegree
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Hom_finrank_comp_of_finrank_eq_const
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_endDegree_schemeHomOverComp_of_isFinite_of_flat
 
 set_option autoImplicit false

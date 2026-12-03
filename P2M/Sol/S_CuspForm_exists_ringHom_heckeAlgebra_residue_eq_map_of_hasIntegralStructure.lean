@@ -1,12 +1,10 @@
 import P2M.Sol.S_IsLocalRing_exists_fin_points_dvr_iInf_ker_eq_bot
 import Theorems.Thm_CuspForm_heckeLocal_residue_pi
-import Definitions.Def_CuspForm_HeckeLocal
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_CuspForm_IntegralStructure
-import Mathlib.RingTheory.Ideal.Quotient.Nilpotent
-import Mathlib.RingTheory.Nilpotent.Lemmas
-import Mathlib.RingTheory.LocalRing.Quotient
-import P2M.Util
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Order.Category.CompleteLat
+import Mathlib.Order.Category.FinBddDistLat
+import Mathlib.RingTheory.Etale.StandardEtale
 namespace P2MW.S_CuspForm_exists_ringHom_heckeAlgebra_residue_eq_map_of_hasIntegralStructure
 
 set_option autoImplicit false

@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_JHNeronObjectAtP
 import Definitions.Def_ModularCurve_JHPlaceSpecialization
 import Definitions.Def_AlgebraicCurve_AdelicIndex
-import P2M.Util
 import P2M.Sol.S_ModularCurve_JHPlaceSpecialization_ProlongationDatum_oneSidedDivisorLaw_and_oneSidedCuspLaw_of_isModel_of_unit
 
 set_option autoImplicit false

@@ -1,5 +1,4 @@
 import Definitions.Def_CuspForm_ModPForms
-import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_FLTPrelim_ModularRep
 import P2M.Util
 import P2M.Sol.S_WeierstrassCurve_exists_mem_modPCusp_isModPEigen_of_mem_modPMod_of_modRepIsIrreducible

@@ -1,8 +1,8 @@
+import Mathlib.Data.Int.Star
 import Definitions.Def_AlgebraicCurve_SemistableCharts
 import Definitions.Def_AlgebraicCurve_StandardAnnulus
 import Theorems.Thm_AlgebraicCurve_Annulus_exists_eq_mul_prod_param_sub_zpow
 import Theorems.Thm_AlgebraicCurve_Annulus_valuation_evalAt_param_sub_algebraMap
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_Annulus_residue_evalAt_eq_of_forall_isUnit_evalAt
 
 set_option autoImplicit false

@@ -1,6 +1,5 @@
 import Mathlib.Algebra.MvPolynomial.PDeriv
 import Mathlib.Analysis.Complex.Basic
-import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.RingTheory.MvPolynomial.Homogeneous
 import P2M.Util
 

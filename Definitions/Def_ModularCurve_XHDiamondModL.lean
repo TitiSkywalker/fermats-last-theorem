@@ -1,5 +1,7 @@
 import Mathlib
-import Definitions.Def_ModularCurve_XH
+import Definitions.Def_CohCarrier_Level
+import Definitions.Def_ModularCurve_X1
+import Definitions.Def_ModularCurve_ArithmeticGalois
 
 set_option autoImplicit false
 

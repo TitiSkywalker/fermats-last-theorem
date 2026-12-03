@@ -1,7 +1,13 @@
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.RepresentationTheory.Continuous.TopRep
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import Theorems.Thm_Padic_exists_eq_prime_pow_mul_one_add_prime_pow_mul_pow
 import Theorems.Thm_Padic_dvd_of_prime_zpow_mul_one_add_prime_zpow_eq_pow
-import P2M.Util
 
 namespace P2MW.S_Padic_index_range_powMonoidHom_units_of_ne_two
 

@@ -1,9 +1,7 @@
+import Mathlib.Topology.Category.Compactum
 import Mathlib
-import Definitions.Def_JacJ1Iface
 import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_ProjSpace
 import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_mul_comp_hom_eq_of_iso
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_smooth_irreducibleSpace_geometricFibre_iff_of_isPullback
 
 set_option autoImplicit false

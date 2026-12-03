@@ -1,7 +1,5 @@
 import Mathlib.RingTheory.PrincipalIdealDomain
 import Mathlib.RingTheory.Int.Basic
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.Algebra.Module.Submodule.Ker
 import P2M.Util
 
 namespace P2MW.S_Submodule_mem_of_forall_prime_exists_smul_mem

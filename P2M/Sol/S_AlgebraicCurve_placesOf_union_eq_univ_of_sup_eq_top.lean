@@ -1,12 +1,12 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.Order.Category.Semilat
 import Mathlib
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Definitions.Def_AlgebraicCurve_CurveModel
 import Definitions.Def_AlgebraicCurve_PlacesOf
 import Theorems.Thm_AlgebraicCurve_exists_closedPoint_range_stalk_eq
-import P2M.Sol.S_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
 import Theorems.Thm_AlgebraicCurve_exists_place_range_stalk_eq
 import P2M.Sol.S_AlgebraicCurve_eq_of_range_stalk_eq
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_placesOf_union_eq_univ_of_sup_eq_top
 
 set_option autoImplicit false

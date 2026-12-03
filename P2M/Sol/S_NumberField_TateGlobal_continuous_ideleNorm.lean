@@ -1,6 +1,8 @@
 import Definitions.Def_NumberField_TateGlobalZeta
 import Definitions.Def_NumberField_Completion_Finite
+import Definitions.Def_Mathlib_LinearAlgebra_Countable
 import P2M.Util
+import Lean
 namespace P2MW.S_NumberField_TateGlobal_continuous_ideleNorm
 
 set_option autoImplicit false

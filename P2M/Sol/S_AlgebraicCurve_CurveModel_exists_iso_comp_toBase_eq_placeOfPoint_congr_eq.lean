@@ -1,9 +1,9 @@
+import Mathlib.ModelTheory.Graph
 import Mathlib
 import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_Pic0Congr
+import Definitions.Def_AlgebraicCurve_RatFuncPlaces
 import P2M.Sol.S_AlgebraicGeometry_Scheme_exists_isOpenImmersion_of_functionField_iso
 import P2M.Sol.S_AlgebraicGeometry_Scheme_exists_iso_comp_eq_of_isOpenImmersion_of_isProper
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_CurveModel_exists_iso_comp_toBase_eq_placeOfPoint_congr_eq
 
 universe u v w

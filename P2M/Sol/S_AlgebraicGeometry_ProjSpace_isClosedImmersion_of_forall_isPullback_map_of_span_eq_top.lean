@@ -1,7 +1,10 @@
-import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
+import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Tactic.ENatToNat
+import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+import Definitions.Def_AlgebraicGeometry_ProjSpace
 
 import Theorems.Thm_AlgebraicGeometry_ProjSpace_isPullback_map
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_ProjSpace_isClosedImmersion_of_forall_isPullback_map_of_span_eq_top
 
 set_option autoImplicit false

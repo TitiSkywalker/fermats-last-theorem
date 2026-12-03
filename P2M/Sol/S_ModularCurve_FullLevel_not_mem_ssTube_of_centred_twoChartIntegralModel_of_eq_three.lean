@@ -1,15 +1,15 @@
 import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+import Mathlib.AlgebraicGeometry.RelativeGluing
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.CategoryTheory.SmallObject.Construction
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
+import Mathlib.RingTheory.GradedAlgebra.Noetherian
+import Mathlib.Topology.Category.Compactum
 import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
 import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 import Definitions.Def_ValuationSubring_ReduceAt
-import Mathlib
-import P2M.Util
 namespace P2MW.S_ModularCurve_FullLevel_not_mem_ssTube_of_centred_twoChartIntegralModel_of_eq_three
 
 set_option autoImplicit false

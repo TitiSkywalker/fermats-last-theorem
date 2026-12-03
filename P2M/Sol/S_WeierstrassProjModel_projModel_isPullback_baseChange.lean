@@ -2,8 +2,6 @@ import Definitions.Def_WeierstrassCurve_ProjModel
 import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
 import Theorems.Thm_WeierstrassProjModel_kw_bc_awayIsPushout_Y_univ
 import Theorems.Thm_WeierstrassProjModel_kw_bc_awayIsPushout_Z_univ
-import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Functor
-import P2M.Util
 namespace P2MW.S_WeierstrassProjModel_projModel_isPullback_baseChange
 
 set_option autoImplicit false

@@ -1,6 +1,11 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 import Mathlib
 import P2M.Sol.S_Ideal_isPrincipal_of_surjective_of_isDiscreteValuationRing_of_ker_eq_span_singleton_of_forall_mul_mem
-import P2M.Util
 
 namespace P2MW.S_Ideal_exists_eq_span_singleton_and_mem_nonZeroDivisors_of_forall_mul_mem_of_surjective_of_isDiscreteValuationRing
 

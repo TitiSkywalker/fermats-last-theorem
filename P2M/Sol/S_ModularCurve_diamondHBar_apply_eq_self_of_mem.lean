@@ -1,8 +1,9 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
 import Mathlib
 import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_ModularCurve_X0ModL
-import P2M.Util
 namespace P2MW.S_ModularCurve_diamondHBar_apply_eq_self_of_mem
 
 set_option autoImplicit false

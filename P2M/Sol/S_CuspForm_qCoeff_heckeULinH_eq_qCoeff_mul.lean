@@ -1,9 +1,16 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.Ring.FilteredColimits
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Ring.BooleanRing
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
 import Definitions.Def_FLTPrelim_Modularity
 import Theorems.Thm_CuspForm_stableU
 import Theorems.Thm_ModularFormClass_qCoeff_heckeU
-import P2M.Util
 namespace P2MW.S_CuspForm_qCoeff_heckeULinH_eq_qCoeff_mul
 
 set_option autoImplicit false

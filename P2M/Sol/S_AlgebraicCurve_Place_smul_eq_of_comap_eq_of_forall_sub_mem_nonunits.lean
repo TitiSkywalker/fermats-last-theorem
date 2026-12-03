@@ -1,7 +1,10 @@
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Theorems.Thm_AlgebraicCurve_Place_eq_of_comap_eq_of_forall_mem_nonunits_iff
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_Place_smul_eq_of_comap_eq_of_forall_sub_mem_nonunits
 
 set_option autoImplicit false

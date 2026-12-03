@@ -1,9 +1,8 @@
 import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+import Mathlib.Algebra.GCDMonoid.PUnit
+import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas
+import Mathlib.NumberTheory.SumTwoSquares
 import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import P2M.Util
 namespace P2MW.S_ModularCurve_FullLevel_algebraMap_mem_of_le_igusaRing_descent
 
 set_option autoImplicit false

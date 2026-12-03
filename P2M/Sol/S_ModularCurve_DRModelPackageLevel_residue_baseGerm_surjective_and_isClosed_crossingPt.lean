@@ -1,6 +1,6 @@
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import Definitions.Def_ModularCurve_DRModelPackageLevelCrossingFrame
-import P2M.Util
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_residue_baseGerm_surjective_and_isClosed_crossingPt
 
 set_option autoImplicit false

@@ -3,6 +3,7 @@ import Definitions.Def_CuspForm_PrimitiveFormGamma1
 import Definitions.Def_AutomorphicForm_DihedralWeightOneLift
 import Definitions.Def_CuspForm_AdelicLift
 import Definitions.Def_CuspForm_Newforms
+import Definitions.Def_FreyPackage_LevelRaising
 import Definitions.Def_AutomorphicForm_CuspidalConstituent
 import Definitions.Def_RatIdele_Normalizer
 import Definitions.Def_AdelicDock_LocalEmbedding

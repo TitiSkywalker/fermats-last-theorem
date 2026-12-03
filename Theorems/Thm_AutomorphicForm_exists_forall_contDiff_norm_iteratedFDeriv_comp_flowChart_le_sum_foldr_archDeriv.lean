@@ -1,7 +1,6 @@
 import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
 import Definitions.Def_NumberField_PrincipalLevel
 import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
 import P2M.Util
 import P2M.Sol.S_AutomorphicForm_exists_forall_contDiff_norm_iteratedFDeriv_comp_flowChart_le_sum_foldr_archDeriv
 

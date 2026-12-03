@@ -1,8 +1,6 @@
 import Definitions.Def_M4aLocalCFT_VocabDefs
 import P2M.Sol.S_M4aLocalCFT_herbrandQuotient_eq_one_of_cohTrivial_finiteIndex
 import Theorems.Thm_M4aLocalCFT_unitsDecomp_exists_cohTrivial_finiteIndex
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import P2M.Util
 namespace P2MW.S_M4aLocalCFT_unitsDecomp_herbrandQuotient_eq_one
 
 set_option autoImplicit false

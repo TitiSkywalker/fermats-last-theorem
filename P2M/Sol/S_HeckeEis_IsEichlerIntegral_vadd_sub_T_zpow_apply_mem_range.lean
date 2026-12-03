@@ -1,3 +1,5 @@
+import Mathlib.Data.Seq.Defs
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
 import Mathlib
 import Definitions.Def_HeckeEis_BinaryFormRep
 import Definitions.Def_Gamma0CoeffCohomology
@@ -6,7 +8,6 @@ import Definitions.Def_HeckeEis_EichlerIntegral
 import Theorems.Thm_HeckeEis_coeff_single_one_eq_eval_of_mem_binaryForm
 import P2M.Sol.S_UpperHalfPlane_apply_add_eq_apply_of_hasDerivAt_of_isZeroAtImInfty
 import Theorems.Thm_HeckeEis_mem_range_binaryFormRepSL_T_zpow_sub_one
-import P2M.Util
 namespace P2MW.S_HeckeEis_IsEichlerIntegral_vadd_sub_T_zpow_apply_mem_range
 
 set_option autoImplicit false

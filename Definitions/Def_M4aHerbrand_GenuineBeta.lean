@@ -1,4 +1,5 @@
 import Definitions.Def_M4aHerbrand_ArchSemilocal
+import Mathlib.NumberTheory.NumberField.AdeleRing
 import Definitions.Def_M4aHerbrand_FiniteConorm
 
 noncomputable section

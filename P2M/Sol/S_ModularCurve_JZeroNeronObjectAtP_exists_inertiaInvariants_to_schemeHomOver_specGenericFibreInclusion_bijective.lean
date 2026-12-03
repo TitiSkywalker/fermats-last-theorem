@@ -1,7 +1,10 @@
+import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
+import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.Computability.TuringMachine.Computable
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronObjectAtP_NeronExtension
 import P2M.Sol.S_AlgebraicGeometry_Scheme_exists_specMap_fixedField_comp_eq_of_forall_comp_eq
-import P2M.Util
 namespace P2MW.S_ModularCurve_JZeroNeronObjectAtP_exists_inertiaInvariants_to_schemeHomOver_specGenericFibreInclusion_bijective
 
 set_option autoImplicit false

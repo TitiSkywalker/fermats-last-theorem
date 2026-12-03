@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
-import P2M.Util
 import P2M.Sol.S_ModularCurve_XHDRModelAtP_qExpFrobeniusPlaceModL_qExpFrobeniusPlaceModL_eq_diamondActionModL_smul_of_mem_ssPlacesQExp
 
 set_option autoImplicit false

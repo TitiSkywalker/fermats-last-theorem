@@ -1,7 +1,6 @@
 import Definitions.Def_M4aHerbrand_FiniteConorm
 import Definitions.Def_DedekindDomain_FiniteAdeleRing_TensorRestrictedProduct
 import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_Equiv
-import Mathlib.RingTheory.Flat.TorsionFree
 
 noncomputable section
 

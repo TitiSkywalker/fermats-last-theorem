@@ -1,8 +1,10 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.ModelTheory.Order
 import Mathlib
 import P2M.Sol.S_MvPowerSeries_exists_algEquiv_apply_X_eq
 import P2M.Sol.S_MvPowerSeries_span_singleton_isPrime_of_sub_linear_mem_sq
 import P2M.Sol.S_MvPowerSeries_exists_eq_X_sub_subst_mul_of_subst_eq_zero
-import P2M.Util
 
 namespace P2MW.S_MvPowerSeries_exists_eq_mul_of_sub_mul_prod_linear_mem_pow_of_det_ne_zero
 

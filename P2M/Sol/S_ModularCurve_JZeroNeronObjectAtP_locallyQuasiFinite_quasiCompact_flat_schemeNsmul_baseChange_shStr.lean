@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Order.Floor.Div
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
 import Definitions.Def_ModularCurve_JZeroNeronObjectAtP_NeronExtension
@@ -6,7 +7,6 @@ import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_locallyQuasiFinite_pu
 import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_locallyQuasiFinite_of_locallyQuasiFinite_kernel
 import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
 import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
-import P2M.Util
 namespace P2MW.S_ModularCurve_JZeroNeronObjectAtP_locallyQuasiFinite_quasiCompact_flat_schemeNsmul_baseChange_shStr
 
 set_option autoImplicit false

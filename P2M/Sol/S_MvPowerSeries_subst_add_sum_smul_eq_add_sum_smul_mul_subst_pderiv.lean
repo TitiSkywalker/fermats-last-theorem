@@ -1,8 +1,8 @@
+import Mathlib.CategoryTheory.MarkovCategory.Positive
 import Mathlib
 import Definitions.Def_FormalGroup_NSeries
 import P2M.Sol.S_MvPowerSeries_coeff_sumElim_single_subst_add_sum_X_mul_eq
 import P2M.Sol.S_MvPowerSeries_coeff_sumElim_zero_subst_add_sum_X_mul_eq
-import P2M.Util
 namespace P2MW.S_MvPowerSeries_subst_add_sum_smul_eq_add_sum_smul_mul_subst_pderiv
 
 set_option autoImplicit false

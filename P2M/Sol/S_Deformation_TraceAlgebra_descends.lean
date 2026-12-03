@@ -1,3 +1,5 @@
+import Mathlib.AlgebraicTopology.SimplicialComplex.Basic
+import Mathlib.RingTheory.PiTensorProduct
 import Mathlib
 import Definitions.Def_Deformations_TraceAlgebra
 import Definitions.Def_Deformations_ClosedSubalgebra
@@ -5,7 +7,6 @@ import Definitions.Def_Deformations_MatrixRepresentation
 import Definitions.Def_Representation_AbsolutelyIrreducible
 import Theorems.Thm_Representation_span_range_eq_top_of_isAbsolutelyIrreducible_matrix
 import P2M.Sol.S_Matrix_span_eq_top_of_map_span_eq_top
-import P2M.Util
 namespace P2MW.S_Deformation_TraceAlgebra_descends
 
 universe u

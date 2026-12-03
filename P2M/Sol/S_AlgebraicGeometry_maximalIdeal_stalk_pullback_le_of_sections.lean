@@ -1,6 +1,7 @@
+import Mathlib.ModelTheory.Graph
+import Mathlib.Topology.Category.Compactum
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_maximalIdeal_stalk_pullback_le_of_sections_of_isAffine
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_maximalIdeal_stalk_pullback_le_of_sections
 
 set_option autoImplicit false

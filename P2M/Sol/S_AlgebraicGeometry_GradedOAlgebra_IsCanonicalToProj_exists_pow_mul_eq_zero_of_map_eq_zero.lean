@@ -1,9 +1,15 @@
 import Definitions.Def_AlgebraicGeometry_GradedOAlgebraToProj
+import Definitions.Def_AlgebraicGeometry_GradedOAlgebraSectionRing
+import Mathlib.Algebra.Lie.Graded
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.LinearAlgebra.TensorPower.Basic
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.Topology.Category.Compactum
 import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_tensorSections_monoidalV2
 import P2M.Sol.S_AlgebraicGeometry_Proj_basicOpen_mul_eq_basicOpen_awayToSection
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_exists_pow_mul_eq_zero_of_map_eq_zero
 
 set_option autoImplicit false

@@ -2,7 +2,6 @@ import Mathlib
 import P2M.Sol.S_groupCohomology_mem_coboundaries1_of_restrict_of_isUnit_index
 import P2M.Sol.S_groupCohomology_cocycles1_conj_apply_sub_eq
 import P2M.Sol.S_groupCohomology_exists_cocycles1_restrict_eq_add_of_isUnit_index
-import P2M.Util
 
 namespace P2MW.S_groupCohomology_exists_linearEquiv_H1_of_forall_iff_of_isUnit_index
 

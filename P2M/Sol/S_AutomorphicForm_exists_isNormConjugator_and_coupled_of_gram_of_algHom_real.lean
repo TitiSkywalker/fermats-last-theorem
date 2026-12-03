@@ -1,5 +1,6 @@
 import Definitions.Def_AutomorphicForm_SplitFibreIntegral
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_exists_isNormConjugator_and_coupled_of_gram_of_algHom_real
 
 set_option autoImplicit false

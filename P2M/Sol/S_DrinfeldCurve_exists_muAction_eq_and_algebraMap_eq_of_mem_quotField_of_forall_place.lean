@@ -1,3 +1,4 @@
+import Mathlib.AlgebraicGeometry.FunctionField
 import Mathlib
 import Definitions.Def_DrinfeldCurve_CoordRing
 import Definitions.Def_DrinfeldCurve_FunctionField
@@ -5,7 +6,6 @@ import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
 import Theorems.Thm_DrinfeldCurve_isDedekindDomain_coordRing
 import Theorems.Thm_DrinfeldCurve_algebraMap_mem_quotField_iff_forall_muAction_eq_and_exists_of_mem_quotField
-import P2M.Util
 namespace P2MW.S_DrinfeldCurve_exists_muAction_eq_and_algebraMap_eq_of_mem_quotField_of_forall_place
 
 set_option autoImplicit false

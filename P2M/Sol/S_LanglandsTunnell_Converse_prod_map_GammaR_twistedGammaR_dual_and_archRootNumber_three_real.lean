@@ -1,5 +1,7 @@
 import Definitions.Def_LanglandsTunnell_ArchBaseChange
+import Definitions.Def_LanglandsTunnell_ConverseData
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_Converse_prod_map_GammaR_twistedGammaR_dual_and_archRootNumber_three_real
 
 set_option autoImplicit false

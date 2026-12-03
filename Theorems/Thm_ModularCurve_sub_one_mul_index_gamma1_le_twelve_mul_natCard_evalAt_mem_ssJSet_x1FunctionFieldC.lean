@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_ModularCurve_JqCoeff
 import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Definitions.Def_AlgebraicCurve_PlaceEvaluation
 import P2M.Util
 import P2M.Sol.S_ModularCurve_sub_one_mul_index_gamma1_le_twelve_mul_natCard_evalAt_mem_ssJSet_x1FunctionFieldC

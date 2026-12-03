@@ -1,3 +1,14 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Lie.Derivation.Basic
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Algebra.Ring.Subring.Order
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
@@ -6,7 +17,6 @@ import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
 import Definitions.Def_CerednikDrinfeld_OmegaModuliPackage
 import P2M.Sol.S_Module_Invertible_of_projective_of_forall_finrank_eq_one
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_omegaPackage_padic_existsUnique_map_pullbackFst_eq_and_map_pullbackSnd_eq_of_isNoetherianRing
 
 set_option autoImplicit false

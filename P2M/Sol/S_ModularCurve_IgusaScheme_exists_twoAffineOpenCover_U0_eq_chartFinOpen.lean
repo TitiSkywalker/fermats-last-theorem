@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_ModularCurve_IgusaScheme
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
 import Theorems.Thm_ModularCurve_IgusaScheme_exists_chartFinOpen_inf_chartInfOpen_eq_basicOpen_and_mul_eq_one
-import P2M.Util
 namespace P2MW.S_ModularCurve_IgusaScheme_exists_twoAffineOpenCover_U0_eq_chartFinOpen
 
 set_option autoImplicit false

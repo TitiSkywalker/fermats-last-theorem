@@ -1,8 +1,8 @@
+import Mathlib.Algebra.Field.Action.ConjAct
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
 import Mathlib
 import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_GaloisRep_Residual
 import Theorems.Thm_GaloisRep_exists_finiteFlat_quotient_of_equivariant_surjection
-import P2M.Util
 namespace P2MW.S_GaloisRepAdic_isFlatAt_ofResidualGaloisRep_of_isFlatAt_baseChangeAlong
 
 set_option autoImplicit false

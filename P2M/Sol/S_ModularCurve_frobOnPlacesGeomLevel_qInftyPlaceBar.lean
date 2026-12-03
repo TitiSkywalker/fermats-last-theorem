@@ -1,6 +1,6 @@
 import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
 import Definitions.Def_ModularCurve_QAdicPlace
-import P2M.Util
 namespace P2MW.S_ModularCurve_frobOnPlacesGeomLevel_qInftyPlaceBar
 
 set_option autoImplicit false

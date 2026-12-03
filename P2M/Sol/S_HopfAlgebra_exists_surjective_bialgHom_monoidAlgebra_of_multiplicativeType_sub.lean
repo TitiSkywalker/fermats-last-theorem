@@ -1,6 +1,7 @@
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_HopfAlgebra_CartierDual
 import Definitions.Def_HopfAlgebra_CartierDualInstances
 import Definitions.Def_HopfAlgebra_CartierDualMap
@@ -11,7 +12,6 @@ import Theorems.Thm_CartierDual_exists_bialgEquiv_monoidAlgebra_of_points
 import Theorems.Thm_CartierDual_exists_bialgEquiv_bidual
 import P2M.Sol.S_HopfAlgebra_point_eq_one_of_pow_eq_one_of_sub_counit_mem_maximalIdeal
 import P2M.Sol.S_HopfAlgebra_exists_quotientFlag_of_galoisStableChain
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_exists_surjective_bialgHom_monoidAlgebra_of_multiplicativeType_sub
 
 set_option autoImplicit false

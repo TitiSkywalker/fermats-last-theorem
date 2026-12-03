@@ -1,3 +1,4 @@
+import Mathlib.AlgebraicGeometry.Morphisms.Etale
 import Mathlib
 import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
 import Definitions.Def_MvPolynomial_CrossingResolutionScheme

@@ -4,6 +4,7 @@ import Definitions.Def_AutomorphicForm_ArchDerivCasimir
 import Definitions.Def_AutomorphicForm_FactorizableTestFn
 import Definitions.Def_AutomorphicForm_RightConvolution
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_iterate_raise_iterate_lower_eq_smul_of_archCasimirAt_eq_smul
 
 set_option autoImplicit false

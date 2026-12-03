@@ -1,7 +1,6 @@
 import Definitions.Def_TaylorWiles_Primes
 import Theorems.Thm_Matrix_hasDistinctRationalEigenvalues_pow
 import Theorems.Thm_Matrix_hasDistinctRationalEigenvalues_of_isConj
-import P2M.Util
 namespace P2MW.S_TaylorWiles_exists_isTaylorWilesPrime_of_statement
 
 open NumberField FrobeniusDensity

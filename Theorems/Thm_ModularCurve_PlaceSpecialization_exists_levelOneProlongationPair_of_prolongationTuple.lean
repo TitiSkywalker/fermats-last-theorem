@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_ProlongationTuple
 import Definitions.Def_ModularCurve_LevelOneProlongationPair
-import P2M.Util
 import P2M.Sol.S_ModularCurve_PlaceSpecialization_exists_levelOneProlongationPair_of_prolongationTuple
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000

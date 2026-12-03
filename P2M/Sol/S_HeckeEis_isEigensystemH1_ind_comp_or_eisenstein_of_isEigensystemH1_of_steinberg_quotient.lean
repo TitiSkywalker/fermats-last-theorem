@@ -1,10 +1,13 @@
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_Gamma0CoeffCohomologyEigen
 import Definitions.Def_CuspidalType_IsCuspidalOfType
 import Theorems.Thm_HeckeEis_isEigensystemH1_of_isEigensystemH1_of_surjective
 import Theorems.Thm_HeckeEis_isEigensystemH1_or_of_isEigensystemH1_of_injective
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
 namespace P2MW.S_HeckeEis_isEigensystemH1_ind_comp_or_eisenstein_of_isEigensystemH1_of_steinberg_quotient
 
 set_option autoImplicit false

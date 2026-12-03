@@ -1,7 +1,9 @@
 import Definitions.Def_LanglandsTunnell_ArchBessel
 import Theorems.Thm_LanglandsTunnell_ArchBessel_mellin_besselKernel_eq_mul_Gamma_mul_Gamma
-import Mathlib
-import P2M.Util
+import Mathlib.Analysis.Distribution.TestFunction
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.Analysis.MellinInversion
+import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
 namespace P2MW.S_LanglandsTunnell_ArchBessel_eq_mul_cpow_mul_besselKernel_of_continuousOn_of_mellin_eq_mul_GammaR_mul_GammaR
 
 set_option autoImplicit false

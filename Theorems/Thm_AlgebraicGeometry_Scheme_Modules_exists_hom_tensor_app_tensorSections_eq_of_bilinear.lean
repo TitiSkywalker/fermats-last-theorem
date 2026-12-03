@@ -2,7 +2,6 @@ import Mathlib
 import Definitions.Def_SheafOfModules_MonoidalV2
 import Definitions.Def_AlgebraicGeometry_ModulesTensorPowV2
 import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_exists_hom_tensor_app_tensorSections_eq_of_bilinear
 
 set_option autoImplicit false

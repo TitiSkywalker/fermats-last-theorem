@@ -2,7 +2,6 @@ import Definitions.Def_TateCurve_QSeries
 import P2M.Sol.S_WeierstrassCurve_nnnorm_twistParam_eq_one
 import Theorems.Thm_TateCurve_nnnorm_c4
 import Theorems.Thm_TateCurve_nnnorm_Delta
-import P2M.Util
 namespace P2MW.S_TateCurve_nnnorm_twistParam_curve_eq_one
 
 open scoped NNReal

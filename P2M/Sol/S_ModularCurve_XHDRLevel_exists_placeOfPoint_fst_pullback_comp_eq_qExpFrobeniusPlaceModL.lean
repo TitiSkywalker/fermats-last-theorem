@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
-import P2M.Util
 namespace P2MW.S_ModularCurve_XHDRLevel_exists_placeOfPoint_fst_pullback_comp_eq_qExpFrobeniusPlaceModL
 
 set_option autoImplicit false

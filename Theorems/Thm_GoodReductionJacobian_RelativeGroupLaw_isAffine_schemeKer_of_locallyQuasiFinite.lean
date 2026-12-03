@@ -1,5 +1,4 @@
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Mathlib
 import P2M.Util
 import P2M.Sol.S_GoodReductionJacobian_RelativeGroupLaw_isAffine_schemeKer_of_locallyQuasiFinite
 

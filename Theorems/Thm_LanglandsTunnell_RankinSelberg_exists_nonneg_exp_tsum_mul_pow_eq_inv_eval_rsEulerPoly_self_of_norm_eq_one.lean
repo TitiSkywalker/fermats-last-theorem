@@ -1,6 +1,4 @@
 import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
 import P2M.Util
 import P2M.Sol.S_LanglandsTunnell_RankinSelberg_exists_nonneg_exp_tsum_mul_pow_eq_inv_eval_rsEulerPoly_self_of_norm_eq_one
 

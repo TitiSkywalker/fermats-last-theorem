@@ -1,11 +1,13 @@
+import Mathlib.Algebra.Category.CoalgCat.ComonEquivalence
+import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+import Mathlib.Order.Category.OmegaCompletePartialOrder
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RingTheory.Bialgebra.Convolution
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib
 import Theorems.Thm_AlgebraicGeometry_pullback_lift_comp_eq_specMap_lift_comp_comp_fromSpec_of_chart
 import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_AlgebraicGeometry_OModulePresheafEulerChar
-import Definitions.Def_Dieudonne_ModpRealization
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_rid_map_counit_coaction_eq_of_points_formula
 
 set_option autoImplicit false

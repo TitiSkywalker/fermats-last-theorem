@@ -1,7 +1,6 @@
 import Definitions.Def_ModularCurve_HeckeOperator
 import Definitions.Def_ModularCurve_CuspidalClass
 import Theorems.Thm_ModularCurve_heckePic0Bar_cuspidalClass_of_heckeDivBar
-import P2M.Util
 namespace P2MW.S_ModularCurve_heckePic0Bar_cuspidalClass_self
 
 open AlgebraicCurve ModularCurve

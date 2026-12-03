@@ -2,6 +2,7 @@ import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
 import Definitions.Def_AutomorphicForm_FactorizableTestFn
 import Definitions.Def_AutomorphicForm_ArchSpherical
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_integral_prod_conj_eq_and_eq_conj_mul_of_conj_invariant_of_flat
 
 set_option autoImplicit false

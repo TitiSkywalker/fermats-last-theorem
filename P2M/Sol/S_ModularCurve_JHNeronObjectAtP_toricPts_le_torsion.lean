@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JHNeronObjectAtP
 import Theorems.Thm_ModularCurve_JHNeronObjectAtP_toricPoint_convMul_and_injective_and_mem_toricPts_iff_and_natCard
-import P2M.Util
 namespace P2MW.S_ModularCurve_JHNeronObjectAtP_toricPts_le_torsion
 
 set_option autoImplicit false

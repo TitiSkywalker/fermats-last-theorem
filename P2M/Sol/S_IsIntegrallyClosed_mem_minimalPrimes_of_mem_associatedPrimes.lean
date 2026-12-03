@@ -1,6 +1,10 @@
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import Mathlib
 import P2M.Sol.S_IsIntegrallyClosed_height_eq_one_of_mem_associatedPrimes
-import P2M.Util
 
 namespace P2MW.S_IsIntegrallyClosed_mem_minimalPrimes_of_mem_associatedPrimes
 

@@ -1,7 +1,7 @@
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
 import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_eq_of_inEdgeChart_of_line_eq
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_finset_forall_map_eq_iff_of_map_eq
 
 set_option autoImplicit false

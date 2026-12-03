@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_Isogeny_ConditionalCurrency
 import Theorems.Thm_AlgebraicCurve_SemilinearAut_pushforwardAlong_smul
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_Pic0_pushforwardAlongHom_smul
 
 set_option autoImplicit false

@@ -1,3 +1,5 @@
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
 import Mathlib
 import Definitions.Def_NumberField_Completion_HenselianLocalRing
 import Definitions.Def_DedekindDomain_Completion_BaseChange
@@ -5,9 +7,7 @@ import Definitions.Def_M4aLocalCFT_VocabDefs
 import Theorems.Thm_M4aLocalCFT_unitsDecomp_cohTrivial_of_inertia_eq_bot
 import Definitions.Def_M4aHerbrand_GenuineDescent
 import Theorems.Thm_M4aHerbrand_adeleBaseChange_local_rigidity
-import Definitions.Def_M4aHerbrand_AdeleBaseChange
 import Definitions.Def_LanglandsTunnell_ArtinFrobenius
-import P2M.Util
 import Definitions.Def_Compat_Mathlib430
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext

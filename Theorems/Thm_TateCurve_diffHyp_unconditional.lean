@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_TateCurve_XMultIdentities
 import Definitions.Def_TateCurve_KeystoneVocab
-import P2M.Util
 import P2M.Sol.S_TateCurve_diffHyp_unconditional
 attribute [-simp] WeierstrassCurve.Affine.Point.netCol_one WeierstrassCurve.Affine.Point.xOrZero_zero WeierstrassCurve.Affine.Point.netPairing_zero_right WeierstrassCurve.Affine.Point.netW20_some WeierstrassCurve.Affine.Point.netCol_zero WeierstrassCurve.Affine.Point.netPairing_zero_left WeierstrassCurve.Affine.Point.xOrZero_some WeierstrassCurve.Affine.Point.netW20_zero
 

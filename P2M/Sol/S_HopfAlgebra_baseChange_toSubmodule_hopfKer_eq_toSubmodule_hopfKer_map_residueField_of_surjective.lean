@@ -1,7 +1,8 @@
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.AlgebraicGeometry.Properties
 import Mathlib
 import Definitions.Def_HopfAlgebra_HopfKer
 import Theorems.Thm_HopfAlgebra_exists_retraction_hopfKer_and_rankAtStalk_mul_finrank_of_surjective
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_baseChange_toSubmodule_hopfKer_eq_toSubmodule_hopfKer_map_residueField_of_surjective
 
 set_option autoImplicit false

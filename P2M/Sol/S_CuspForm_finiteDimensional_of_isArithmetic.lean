@@ -1,7 +1,5 @@
 import Mathlib.NumberTheory.ModularForms.CuspFormSubmodule
 import P2M.Sol.S_ModularForm_finiteDimensional_of_isArithmetic
-import P2M.Util
-import Mathlib.NumberTheory.ModularForms.QExpansion
 
 namespace P2MW.S_CuspForm_finiteDimensional_of_isArithmetic
 

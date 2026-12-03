@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_GroupCohomology_Kummer
 import Theorems.Thm_groupCohomology_Kummer_exists_kummerClass_eq
-import P2M.Util
 namespace P2MW.S_groupCohomology_Kummer_kummerHom_surjective
 
 set_option autoImplicit false

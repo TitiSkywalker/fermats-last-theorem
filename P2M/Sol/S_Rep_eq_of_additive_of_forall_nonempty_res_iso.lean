@@ -2,7 +2,6 @@ import Mathlib
 import P2M.Sol.S_Rep_exists_isIrreducible_forall_additive_eq_sum
 import P2M.Sol.S_Rep_finrank_hom_eq_add_of_shortExact_of_card_coprime
 import P2M.Sol.S_Rep_eq_zero_of_forall_sum_mul_finrank_hom_res_eq_zero
-import P2M.Util
 
 namespace P2MW.S_Rep_eq_of_additive_of_forall_nonempty_res_iso
 

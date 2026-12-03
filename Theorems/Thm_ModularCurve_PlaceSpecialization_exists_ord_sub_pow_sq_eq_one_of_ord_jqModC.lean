@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import P2M.Util
 import P2M.Sol.S_ModularCurve_PlaceSpecialization_exists_ord_sub_pow_sq_eq_one_of_ord_jqModC
 set_option autoImplicit false
 

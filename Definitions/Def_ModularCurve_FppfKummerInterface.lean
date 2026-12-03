@@ -1,5 +1,10 @@
-import Mathlib.Algebra.Exact
+import Mathlib.Algebra.Exact.Basic
+import Mathlib.LinearAlgebra.Quotient.Basic
 import Mathlib.GroupTheory.Index
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 
 set_option autoImplicit false
 

@@ -1,8 +1,13 @@
 import Mathlib.RingTheory.Norm.Basic
-import Mathlib.RingTheory.Trace.Basic
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Combinatorics.Matroid.Init
+import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+import Mathlib.RingTheory.Trace.Defs
+import Mathlib.Algebra.Order.BigOperators.Ring.Multiset
+import Mathlib.Data.Multiset.Fintype
+import Mathlib.LinearAlgebra.Matrix.BilinearForm
+import Mathlib.LinearAlgebra.Trace
 import Mathlib.RingTheory.Derivation.Basic
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import P2M.Util
 
 namespace P2MW.S_Algebra_trace_inv_mul_derivation_eq_inv_norm_mul_derivation_norm

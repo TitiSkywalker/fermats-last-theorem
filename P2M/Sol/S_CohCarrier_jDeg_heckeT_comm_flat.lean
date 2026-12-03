@@ -1,6 +1,5 @@
 import Definitions.Def_CohCarrier_Level
 import Mathlib.Algebra.Field.ZMod
-import Mathlib.GroupTheory.QuotientGroup.Basic
 import P2M.Util
 namespace P2MW.S_CohCarrier_jDeg_heckeT_comm_flat
 

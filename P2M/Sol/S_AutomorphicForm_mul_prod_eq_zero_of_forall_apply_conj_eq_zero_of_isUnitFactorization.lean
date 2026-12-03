@@ -2,6 +2,7 @@ import Definitions.Def_AutomorphicForm_TwistedOrbital
 import Definitions.Def_NumberField_AdelicHaar
 import Definitions.Def_AdelicDock_LocalEmbedding
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_mul_prod_eq_zero_of_forall_apply_conj_eq_zero_of_isUnitFactorization
 
 set_option autoImplicit false

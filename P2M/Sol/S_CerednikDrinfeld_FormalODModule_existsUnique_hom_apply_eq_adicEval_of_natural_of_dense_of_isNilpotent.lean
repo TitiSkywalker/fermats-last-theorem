@@ -1,8 +1,10 @@
+import Mathlib.Data.Int.Star
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Order.Category.Semilat
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 import Definitions.Def_MvFormalGroup_PointsV2
 import Theorems.Thm_CerednikDrinfeld_FormalODModule_existsUnique_hom_apply_eq_adicEval_of_natural_of_isNilpotent
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_existsUnique_hom_apply_eq_adicEval_of_natural_of_dense_of_isNilpotent
 
 set_option autoImplicit false

@@ -1,5 +1,4 @@
 import Definitions.Def_AlgebraicCurve_SemistableModel
-import Definitions.Def_AlgebraicCurve_SemistableCharts
 import Definitions.Def_ModularCurve_UVCrossingModel
 import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_forall_mem_iff_not_exists_or_of_isPrime_of_ne_nodeIdeal_of_nodeChart

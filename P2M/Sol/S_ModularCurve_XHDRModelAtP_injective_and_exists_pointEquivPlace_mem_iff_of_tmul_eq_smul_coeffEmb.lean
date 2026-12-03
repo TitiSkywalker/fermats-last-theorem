@@ -1,9 +1,11 @@
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.ModelTheory.Graph
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_XH
 import P2M.Sol.S_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
 import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
-import P2M.Util
 namespace P2MW.S_ModularCurve_XHDRModelAtP_injective_and_exists_pointEquivPlace_mem_iff_of_tmul_eq_smul_coeffEmb
 
 set_option autoImplicit false

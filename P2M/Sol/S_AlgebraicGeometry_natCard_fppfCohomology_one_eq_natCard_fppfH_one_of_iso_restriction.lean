@@ -1,8 +1,9 @@
 import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
 import Definitions.Def_AlgebraicGeometry_FppfCohomologyLES
 import Mathlib.CategoryTheory.Sites.EpiMono
-import Mathlib.Algebra.Category.Grp.EpiMono
 import P2M.Util
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.SimpUtil
 namespace P2MW.S_AlgebraicGeometry_natCard_fppfCohomology_one_eq_natCard_fppfH_one_of_iso_restriction
 
 set_option autoImplicit false

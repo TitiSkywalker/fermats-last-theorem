@@ -1,7 +1,7 @@
+import Mathlib.ModelTheory.Graph
 import Mathlib
 import Definitions.Def_ModularCurve_X1
 import P2M.Sol.S_ModularCurve_XOneP_exists_intCast_sub_mem_maximalIdeal_of_isCyclotomicExtension
-import P2M.Util
 namespace P2MW.S_ModularCurve_XOneP_exists_ringHom_zmod_castHom_comp_eq_algebraMap_of_isCyclotomicExtension
 
 set_option autoImplicit false

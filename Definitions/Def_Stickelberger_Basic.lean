@@ -1,6 +1,5 @@
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Module.LinearMap.End
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 set_option autoImplicit false
 

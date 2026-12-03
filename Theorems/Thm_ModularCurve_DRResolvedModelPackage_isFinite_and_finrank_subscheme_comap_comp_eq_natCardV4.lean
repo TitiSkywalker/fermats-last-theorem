@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
-import Definitions.Def_AlgebraicCurve_RelCartier
 import P2M.Util
 import P2M.Sol.S_ModularCurve_DRResolvedModelPackage_isFinite_and_finrank_subscheme_comap_comp_eq_natCardV4
 

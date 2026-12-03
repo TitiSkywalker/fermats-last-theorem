@@ -1,8 +1,9 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.Data.Seq.Defs
+import Mathlib.ModelTheory.Order
 import Mathlib
 import Definitions.Def_ModularCurve_NodeDepth
-import Definitions.Def_ModularCurve_ComponentGroup
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import P2M.Util
 namespace P2MW.S_ModularCurve_comp_surjective_of_forall_exists_eq_crossingCoord
 
 set_option autoImplicit false

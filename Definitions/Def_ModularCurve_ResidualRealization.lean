@@ -1,7 +1,4 @@
 import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Mathlib.LinearAlgebra.Determinant
 
 set_option autoImplicit false
 

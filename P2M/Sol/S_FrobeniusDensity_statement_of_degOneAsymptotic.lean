@@ -2,11 +2,6 @@ import P2M.Sol.S_FrobeniusDensity_weight_eq
 import P2M.Sol.S_FrobeniusDensity_sum_moebius_mul_pos
 import P2M.Sol.S_FrobeniusDensity_ncard_conj_gen_ne_zero_iff
 import Theorems.Thm_FrobeniusDensity_ncard_degreeOne_primesOver_eq_ncard_frobFixed
-import Definitions.Def_FrobeniusDensity_BadPrimes
-import Definitions.Def_FrobeniusDensity_DegOneAsymptotic
-import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import P2M.Util
 namespace P2MW.S_FrobeniusDensity_statement_of_degOneAsymptotic
 
 set_option autoImplicit false

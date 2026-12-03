@@ -1,7 +1,6 @@
 import Definitions.Def_HeckeCharacter_FiniteOrder
 import Definitions.Def_AutomorphicForm_HeckeEigenfunction
 import Definitions.Def_AdelicDock_LocalEmbedding
-import Mathlib.NumberTheory.Padics.RingHoms
 import P2M.Util
 import P2M.Sol.S_HeckeCharacter_exists_isFiniteOrderHeckeChar_rat_apply_uniformizerIdele_eq_apply_localUnit_eq_inv
 

@@ -1,7 +1,6 @@
 import Mathlib
 import P2M.Sol.S_AlgebraicGeometry_Scheme_quotient_baseChange_of_finiteLocallyFree_of_isPullback
 import Theorems.Thm_AlgebraicGeometry_Scheme_exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_isAffineOpen_preimage_eq_of_invariant
 

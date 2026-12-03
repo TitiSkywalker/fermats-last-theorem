@@ -1,9 +1,9 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
 import Mathlib
 import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawProd
 import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_geometricallyIntegral
-import P2M.Util
 namespace P2MW.S_GoodReductionJacobian_abelianSchemePropertyBundle_prodStr
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 

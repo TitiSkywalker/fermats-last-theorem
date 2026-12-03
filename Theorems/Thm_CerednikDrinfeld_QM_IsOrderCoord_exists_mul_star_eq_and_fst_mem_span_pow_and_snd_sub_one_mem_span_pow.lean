@@ -1,5 +1,4 @@
 import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_QM_IsOrderCoord_exists_mul_star_eq_and_fst_mem_span_pow_and_snd_sub_one_mem_span_pow
 

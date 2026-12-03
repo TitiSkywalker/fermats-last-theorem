@@ -1,13 +1,8 @@
 import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Push
 import Definitions.Def_FLTPrelim_FreyPackage
 import P2M.Util
+import Mathlib.LinearAlgebra.Dual.Lemmas
 namespace P2MW.S_FreyPackage_freyCurve_rational_p_torsion_eq_zero
 
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point

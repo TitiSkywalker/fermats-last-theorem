@@ -1,9 +1,12 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.Data.Seq.Defs
+import Mathlib.Geometry.Manifold.Instances.Real
+import Mathlib.GroupTheory.FiniteIndexNormalSubgroup
 import Definitions.Def_ModularCurve_PeriodOf
 import Definitions.Def_CohCarrier_Level
-import Definitions.Def_ModularForm_HeckeOperator
 import Theorems.Thm_ModularCurve_periodAlongOf_smul_sub_periodAlongOf_eq_periodOf
-import Mathlib
-import P2M.Util
 namespace P2MW.S_CuspForm_exists_linearEquiv_gamma_inf_gamma0_gammaH_slash_heckeDiagMatrix_and_periodOf_eq
 
 set_option autoImplicit false

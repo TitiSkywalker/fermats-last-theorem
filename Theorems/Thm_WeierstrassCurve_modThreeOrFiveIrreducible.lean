@@ -3,8 +3,6 @@ import Definitions.Def_FLTPrelim_FreyPackage
 import Definitions.Def_FLTPrelim_GaloisRep
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_FLTPrelim_ModularRep
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_FLTPrelim_CofixedLine
 import P2M.Util
 import P2M.Sol.S_WeierstrassCurve_modThreeOrFiveIrreducible
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly

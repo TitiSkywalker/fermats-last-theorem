@@ -1,3 +1,6 @@
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import Mathlib
 import Definitions.Def_GroupCohomology_ContinuousH2
 import Definitions.Def_GroupCohomology_ContinuousH2Map
@@ -10,7 +13,6 @@ import Theorems.Thm_groupCohomology_unitsInflate2_mem_levelCoboundaries2
 import Theorems.Thm_groupCohomology_mem_coboundaries2_of_unitsInflate2_mem_levelCoboundaries2
 import Theorems.Thm_groupCohomology_carryFun_mem_cocycles2
 import Theorems.Thm_groupCohomology_carry_H2pi_eq_zero_iff
-import P2M.Util
 namespace P2MW.S_groupCohomology_smul_kummerCocycle_mem_levelCoboundaries2_iff_exists_norm_eq
 
 set_option autoImplicit false

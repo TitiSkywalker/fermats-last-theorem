@@ -4,7 +4,6 @@ import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
 import Definitions.Def_ModularCurve_JqCoeff
 import Definitions.Def_ModularCurve_JWidth
 import Definitions.Def_ModularCurve_QExpansionDiff
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import P2M.Util
 import P2M.Sol.S_ModularCurve_jWidth_mul_ord_eq_ord_aeval_of_coe_eq_hasseRootFn_pow
 attribute [-instance] ModularCurve.instIsElliptic_tateLaurent ModularCurve.PhiGen.instNeZeroPhiGenCosetA

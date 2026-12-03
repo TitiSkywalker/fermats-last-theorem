@@ -1,7 +1,18 @@
+import Mathlib.Algebra.Group.Translate
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.GroupTheory.MonoidLocalization.Order
+import Mathlib.GroupTheory.MonoidLocalization.UniqueFactorization
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.Etale.QuasiFinite
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Topology.Algebra.Localization
 import Mathlib
 import Definitions.Def_HopfAlgebra_HopfTower
 import P2M.Sol.S_Module_Flat_exists_ne_zero_flat_localization_tensorProduct
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_faithfullyFlat_of_isReduced_of_isAlgClosed
 

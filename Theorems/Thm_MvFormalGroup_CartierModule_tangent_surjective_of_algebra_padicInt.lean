@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
 import P2M.Util
 import P2M.Sol.S_MvFormalGroup_CartierModule_tangent_surjective_of_algebra_padicInt
 attribute [-simp] MvPowerSeries.blockPermEmbed_apply

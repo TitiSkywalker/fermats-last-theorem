@@ -1,7 +1,9 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Order.PUnit
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.ModelTheory.Graph
 import Mathlib
 import Theorems.Thm_Representation_finrank_invariants_linHom_modP_add_torsion_eq_of_finiteIndex
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
 namespace P2MW.S_Representation_finrank_invariants_linHom_eq_of_finiteIndex_of_torsionFree
 
 set_option autoImplicit false

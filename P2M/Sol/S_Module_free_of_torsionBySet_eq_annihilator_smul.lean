@@ -1,22 +1,13 @@
 import Mathlib.LinearAlgebra.FreeModule.PID
 import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.Dimension.Finite
 import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.RingTheory.Ideal.Maps
-import Mathlib.RingTheory.Ideal.Operations
 import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 import P2M.Util
-import Mathlib.RingTheory.Ideal.Cotangent
+import Mathlib.RingTheory.Ideal.Over
+import Mathlib.RingTheory.LocalRing.RingHom.Basic
 import Mathlib.RingTheory.Length
 import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.MvPowerSeries.Basic
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Defs
-import Mathlib.RingTheory.TensorProduct.Basic
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
+import Mathlib.Data.Fintype.Order
 
 namespace P2MW.S_Module_free_of_torsionBySet_eq_annihilator_smul
 

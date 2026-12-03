@@ -1,7 +1,6 @@
 import Definitions.Def_ModularCurve_PDPairing
 import Definitions.Def_CohCarrier_Level
 import Theorems.Thm_CohCarrier_heckeT_top_apply_eq_heckeOperatorHom
-import P2M.Util
 namespace P2MW.S_ModularCurve_PDPairing_heckeT0_apply_eq_heckeT_top_apply
 
 set_option autoImplicit false

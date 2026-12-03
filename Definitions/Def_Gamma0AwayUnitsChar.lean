@@ -1,7 +1,6 @@
 import Definitions.Def_Gamma0Away
 import Definitions.Def_Gamma0UnitsChar
 import Definitions.Def_IharaAmalgamMap
-import Mathlib.Data.ZMod.Basic
 
 namespace Ihara
 

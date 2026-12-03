@@ -1,11 +1,9 @@
-import Mathlib.NumberTheory.RamificationInertia.HilbertTheory
+import Mathlib.NumberTheory.RamificationInertia.Galois
+import Mathlib.Order.Northcott
+import Mathlib.RingTheory.Invariant.Galois
+import Mathlib.RingTheory.RamificationInertia.Basic
 import Mathlib.RingTheory.Frobenius
-import Mathlib.FieldTheory.Normal.Closure
-import Mathlib.GroupTheory.Perm.Sign
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Data.ZMod.QuotientGroup
 import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
-import Mathlib.NumberTheory.NumberField.Basic
 import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
 import P2M.Util
 namespace P2MW.S_NumberField_exists_equiv_orbitRel_zpowers_quotient_fixingSubgroup_primeFibre_of_isArithFrobAt

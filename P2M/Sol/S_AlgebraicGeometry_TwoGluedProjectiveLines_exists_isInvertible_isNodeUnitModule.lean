@@ -1,3 +1,5 @@
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.RingTheory.PiTensorProduct
 import Mathlib
 import Definitions.Def_AlgebraicCurve_CurveModel
 import Definitions.Def_AlgebraicCurve_RatFuncPlaces
@@ -7,7 +9,6 @@ import Definitions.Def_AlgebraicGeometry_RelPicardPullback
 import Definitions.Def_AlgebraicGeometry_TwoGluedProjectiveLinesNodeUnitModule
 import Theorems.Thm_AlgebraicGeometry_TwoGluedProjectiveLines_isNodeUnitModule_one_unit
 import Theorems.Thm_AlgebraicGeometry_TwoGluedProjectiveLines_pointAt_comp_eq_pointAt_comp
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_TwoGluedProjectiveLines_exists_isInvertible_isNodeUnitModule
 
 set_option autoImplicit false

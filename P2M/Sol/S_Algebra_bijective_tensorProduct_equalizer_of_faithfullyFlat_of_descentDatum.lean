@@ -1,6 +1,8 @@
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RingTheory.PiTensorProduct
 import Mathlib
 import P2M.Sol.S_Module_FaithfullyFlat_isBaseChange_eqLocus_of_descentDatum
-import P2M.Util
 
 namespace P2MW.S_Algebra_bijective_tensorProduct_equalizer_of_faithfullyFlat_of_descentDatum
 

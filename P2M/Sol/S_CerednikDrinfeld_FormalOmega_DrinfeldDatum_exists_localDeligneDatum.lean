@@ -1,7 +1,7 @@
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
 import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_inEdgeChart_and_line_eq
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_DrinfeldDatum_exists_localDeligneDatum
 
 set_option autoImplicit false

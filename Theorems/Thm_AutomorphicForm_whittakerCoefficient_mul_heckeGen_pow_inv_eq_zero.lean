@@ -1,6 +1,5 @@
 import Definitions.Def_AutomorphicForm_WhittakerCoefficient
 import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_AdelicLsXi
 import Definitions.Def_NumberField_AdelicBox
 import Definitions.Def_AdelicDock_LocalEmbedding
 import Definitions.Def_LocalLanglands_HeckeCosetLocal

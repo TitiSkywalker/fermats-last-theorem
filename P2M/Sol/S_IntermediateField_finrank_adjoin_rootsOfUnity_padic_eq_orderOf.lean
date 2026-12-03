@@ -1,9 +1,9 @@
+import Mathlib.Algebra.Ring.Subring.Order
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
 import Mathlib
 import P2M.Sol.S_IntermediateField_finrank_adjoin_rootsOfUnity_eq_card_rootSet
 import Theorems.Thm_ExtCitation_LocalLevel_exists_eq_pow_card_pow_of_mem_rootSet
 import Theorems.Thm_IntermediateField_exists_frobenius_adjoin_rootsOfUnity_padic
-import Definitions.Def_ExtCitation_LocalLevelResidues
-import P2M.Util
 namespace P2MW.S_IntermediateField_finrank_adjoin_rootsOfUnity_padic_eq_orderOf
 
 set_option autoImplicit false

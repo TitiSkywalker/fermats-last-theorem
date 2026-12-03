@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_GaloisRep_LocalConditions
 import P2M.Util
 import P2M.Sol.S_GaloisRepAdic_isFlatAt_of_ordinary_of_unitKummer_decomposition
 attribute [-instance] instIsScalarTowerTensorProduct_definitions

@@ -1,5 +1,4 @@
 import Definitions.Def_WeierstrassCurve_PeuRamifiee
-import Definitions.Def_FLTPrelim_FreyPackage
 import P2M.Util
 import P2M.Sol.S_FreyCurve_isPeuRamifieeAt_odd_of_integralForm
 

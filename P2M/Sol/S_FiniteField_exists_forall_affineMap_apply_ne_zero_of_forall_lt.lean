@@ -1,6 +1,5 @@
 import Mathlib
 import P2M.Sol.S_FiniteField_exists_forall_affineMap_ne_zero
-import P2M.Util
 
 namespace P2MW.S_FiniteField_exists_forall_affineMap_apply_ne_zero_of_forall_lt
 

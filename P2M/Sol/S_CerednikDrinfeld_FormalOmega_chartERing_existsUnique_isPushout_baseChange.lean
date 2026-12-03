@@ -1,6 +1,7 @@
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import P2M.Sol.S_Algebra_isPushout_of_forall_existsUnique_algHom_comp_eq
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_chartERing_existsUnique_isPushout_baseChange
 
 set_option autoImplicit false

@@ -1,14 +1,9 @@
 import Mathlib.RingTheory.LocalRing.Quotient
 import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.Artinian.Module
-import Mathlib.RingTheory.Ideal.Over
-import Mathlib.RingTheory.Finiteness.Basic
 import Mathlib.RingTheory.Localization.AtPrime.Basic
 import Mathlib.RingTheory.Filtration
-import Mathlib.Tactic.Module
 import Definitions.Def_CohCarrier_LevelPairing
 import Theorems.Thm_IharaLemma_eq_zero_of_mem_cornerSubmodule_of_intertwining_nilpotent
-import P2M.Util
 namespace P2MW.S_IharaTower_jDegL_heckeT_eq_unitRoot_smul_of_ordinary_refinement
 
 set_option autoImplicit false

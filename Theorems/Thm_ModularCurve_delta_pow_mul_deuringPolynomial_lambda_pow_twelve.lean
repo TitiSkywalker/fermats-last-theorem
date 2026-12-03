@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_LambdaSeries
 import Definitions.Def_Polynomial_DeuringPolynomial
-import Definitions.Def_ModularCurve_X0
 import P2M.Util
 import P2M.Sol.S_ModularCurve_delta_pow_mul_deuringPolynomial_lambda_pow_twelve
 attribute [-instance] ModularCurve.instIsElliptic_tateLaurent ModularCurve.instIsElliptic_tateBase ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.PhiGen.instNeZeroPhiGenCosetA

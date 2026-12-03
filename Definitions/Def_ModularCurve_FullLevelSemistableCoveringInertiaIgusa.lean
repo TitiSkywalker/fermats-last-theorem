@@ -1,4 +1,7 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringNaturality
+import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
+import Definitions.Def_DrinfeldCurve_FunctionField
+import Definitions.Def_GaloisRep_TameCharacter
+import Definitions.Def_ModularCurve_FullLevelSemistableCovering
 
 set_option autoImplicit false
 

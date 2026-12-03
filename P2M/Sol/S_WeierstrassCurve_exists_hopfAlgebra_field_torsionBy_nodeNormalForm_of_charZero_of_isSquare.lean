@@ -1,8 +1,8 @@
+import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
 import Mathlib
 import Definitions.Def_GaloisRep_Flat
 import Theorems.Thm_WeierstrassCurve_exists_equiv_torsionBy_nodeNormalForm_rootsOfUnity_of_isSquare
 import P2M.Sol.S_MonoidAlgebra_exists_equiv_withConv_algHom_rootsOfUnity_zmod
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_exists_hopfAlgebra_field_torsionBy_nodeNormalForm_of_charZero_of_isSquare
 
 set_option maxHeartbeats 6400000

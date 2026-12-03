@@ -4,7 +4,6 @@ import Definitions.Def_Gamma0CoeffCohomology
 import Definitions.Def_HeckeEis_EichlerIntegral
 import Theorems.Thm_HeckeEis_eichlerShimuraMap_add
 import Theorems.Thm_HeckeEis_eichlerShimuraMap_smul
-import P2M.Util
 namespace P2MW.S_HeckeEis_existsEichlerShimuraMapLinear
 
 set_option autoImplicit false

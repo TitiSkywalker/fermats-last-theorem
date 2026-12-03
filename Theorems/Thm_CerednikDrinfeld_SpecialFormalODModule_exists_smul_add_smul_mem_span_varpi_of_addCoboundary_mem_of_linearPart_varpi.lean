@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_TwoCocycle
-import Definitions.Def_MvFormalGroup_EndRingV2
 import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_SpecialFormalODModule_exists_smul_add_smul_mem_span_varpi_of_addCoboundary_mem_of_linearPart_varpi

@@ -17,6 +17,7 @@ import Definitions.Def_NumberField_AdelicHeight
 import Definitions.Def_AutomorphicForm_CarrierPins
 import Mathlib.Analysis.Meromorphic.NormalForm
 import P2M.Util
+import Lean
 namespace P2MW.S_AutomorphicForm_IsSlabProfile_apply_eq_one_of_mem_principalIdeles_of_apply_ne_zero
 
 set_option autoImplicit false

@@ -1,9 +1,14 @@
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
 import Mathlib
 import Definitions.Def_GroupCohomology_CyclicCarry
 import P2M.Sol.S_ExtCitation_LocalLevel_natCard_H2_units_eq_natCard_of_isCyclic
+import Definitions.Def_ClassGroup_ModP
+import Definitions.Def_EllipticCurve_FrobeniusTrace
+import Definitions.Def_ExtEndgame_ProductionDatum
+import Definitions.Def_GroupCohomology_SelmerAdm
+import Definitions.Def_Stickelberger_Basic
 import Theorems.Thm_groupCohomology_exists_carry_H2pi_eq
 import Theorems.Thm_groupCohomology_carry_H2pi_eq_zero_iff
-import P2M.Util
 
 namespace P2MW.S_IntermediateField_exists_forall_norm_ne_of_isCyclic_padic
 attribute [-simp] IsLocalRing.principalUnits_zero

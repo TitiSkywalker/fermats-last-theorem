@@ -1,8 +1,15 @@
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.HahnSeries.Multiplication
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.HopfAlgebra.Quotient
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_HopfAlgebra_HopfKer
 import Theorems.Thm_HopfAlgebra_isHopfGalois_iff_ker_le_span_of_surjective
 import Theorems.Thm_HopfAlgebra_hopfKer_baseChange_toSubmodule_eq_range_baseChange
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_isHopfGalois_of_isHopfGalois_baseChange_of_flat
 
 set_option maxHeartbeats 1600000

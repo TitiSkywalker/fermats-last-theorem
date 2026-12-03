@@ -2,8 +2,6 @@ import Mathlib
 import Definitions.Def_GaloisRep_Flat
 import Definitions.Def_TateCurve_TateParameter
 import Definitions.Def_TateCurve_TorsionParametrization
-import Definitions.Def_FLTPrelim_GaloisRep
-import P2M.Util
 import P2M.Sol.S_TateCurve_exists_finiteFlat_prolongation_torsion_padicInt_of_dvd_valuation_of_eq_three
 attribute [-instance] PadicInt.KummerCarrier.instFreeA PadicInt.KummerCarrier.instFiniteA
 

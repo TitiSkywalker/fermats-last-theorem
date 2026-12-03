@@ -1,8 +1,10 @@
 import Definitions.Def_GaloisRep_Flat
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Tactic.ENatToNat
 import Definitions.Def_FiniteFlat_ClosureHopf
 import Definitions.Def_FieldTheory_RatAlgClosureGalois
 import P2M.Sol.S_HopfAlgebra_exists_finiteFlat_bialgHom_surjective_comp_of_avg_descent
-import P2M.Util
 
 namespace P2MW.S_HopfAlgebra_exists_finiteFlat_quotient_of_forall_fixing_smul_mem
 

@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_EllipticCurve_TateModule
 import P2M.Util
 import P2M.Sol.S_TateModule_exists_basis_toMatrix_eq_map_toZMod_of_card_torsionBy
+import Lean
 
 set_option autoImplicit false
 

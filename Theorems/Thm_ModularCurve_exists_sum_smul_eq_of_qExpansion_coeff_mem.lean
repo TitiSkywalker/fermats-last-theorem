@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularForm_HeckeOperator
 import P2M.Util
 import P2M.Sol.S_ModularCurve_exists_sum_smul_eq_of_qExpansion_coeff_mem
 attribute [-instance] WeierstrassCurve.Affine.Point.instFinite

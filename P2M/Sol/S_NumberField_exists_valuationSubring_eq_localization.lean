@@ -1,13 +1,8 @@
 import Definitions.Def_FieldTheory_RatAlgClosureGalois
 import Mathlib.NumberTheory.NumberField.Basic
 import Mathlib.RingTheory.DedekindDomain.AdicValuation
-import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
+import Mathlib.Algebra.Lie.Basic
 import P2M.Util
-import Mathlib.RingTheory.Valuation.ValuationSubring
 
 namespace P2MW.S_NumberField_exists_valuationSubring_eq_localization
 

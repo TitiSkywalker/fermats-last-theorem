@@ -1,8 +1,9 @@
 import Definitions.Def_CuspForm_Petersson
+import Mathlib.Algebra.Order.Ring.StandardPart
+import Mathlib.RingTheory.SimpleRing.Principal
 import Definitions.Def_ModularForm_HeckeOperatorForms
 import Definitions.Def_FreyPackage_ModMCarrier_Rescale
 import Definitions.Def_AutomorphicForm_ModularFundamentalDomain
-import Definitions.Def_FLTPrelim_Modularity
 import Theorems.Thm_CuspForm_petersson_add_left
 import Theorems.Thm_CuspForm_petersson_smul_left
 import Theorems.Thm_CuspForm_petersson_conj_symm
@@ -11,7 +12,6 @@ import Theorems.Thm_CuspForm_petersson_self_eq_zero_iff
 import Theorems.Thm_CuspForm_petersson_heckeTLin
 import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
 import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
-import P2M.Util
 namespace P2MW.S_CuspForm_norm_lt_of_heckeTLin_eq_smul
 
 set_option autoImplicit false

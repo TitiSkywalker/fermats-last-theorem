@@ -2,6 +2,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.RingTheory.Artinian.Module
 import P2M.Util
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
 
 namespace P2MW.S_Module_End_exists_ne_zero_forall_apply_eq_smul_of_forall_sub_smul_mem
 set_option autoImplicit false

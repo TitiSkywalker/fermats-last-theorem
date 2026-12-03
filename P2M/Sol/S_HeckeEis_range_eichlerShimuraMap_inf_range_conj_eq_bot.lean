@@ -1,12 +1,19 @@
+import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
+import Mathlib.Analysis.LocallyConvex.WeakOperatorTopology
+import Mathlib.Analysis.Normed.Field.Instances
+import Mathlib.CategoryTheory.Galois.IsFundamentalgroup
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
+import Mathlib.ModelTheory.Graph
+import Mathlib.NumberTheory.ModularForms.Bounds
+import Mathlib.Topology.UniformSpace.Uniformizable
 import Mathlib
 import Definitions.Def_HeckeEis_BinaryFormRep
 import Definitions.Def_Gamma0CoeffCohomology
 import Definitions.Def_HeckeEis_EichlerIntegral
 import Theorems.Thm_HeckeEis_exists_isEichlerIntegral_isParabolicCocycle
-import Theorems.Thm_HeckeEis_IsEichlerIntegral_slash
 import P2M.Sol.S_Complex_integral_modularFundamentalDomain_eq_boundary_of_hasFDerivAt
 import P2M.Sol.S_ModularCurve_gammaFundamentalSet_boundary_sidePairing_of_slash_eq_add
-import P2M.Util
 namespace P2MW.S_HeckeEis_range_eichlerShimuraMap_inf_range_conj_eq_bot
 
 set_option linter.unusedSectionVars false

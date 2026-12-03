@@ -1,7 +1,9 @@
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import Mathlib.Tactic.ENatToNat
 import Mathlib
 import Definitions.Def_NumberField_PlaceDecompositionAction
 import Theorems.Thm_NumberField_PlaceDecomp_natCard_decomp_eq_ramificationIdx_mul_inertiaDeg
-import P2M.Util
+import Definitions.Def_Mathlib_Algebra_Algebra_Hom
 namespace P2MW.S_NumberField_PlaceDecomp_natCard_decomp_eq_ramificationIdx_mul_inertiaDeg_mul_natCard_decomp
 
 set_option autoImplicit false

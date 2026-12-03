@@ -1,9 +1,10 @@
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.RingTheory.PiTensorProduct
 import Mathlib
 import Definitions.Def_WeierstrassCurve_RationalEnd
 import P2M.Sol.S_Polynomial_exists_frobenius_iterate_eq_rational_of_comp_rational_eq_rational
 import Theorems.Thm_WeierstrassCurve_surjective_of_mem_rationalHomSet
 import P2M.Sol.S_WeierstrassCurve_Psi2Sq_ne_zero_of_isElliptic
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_exists_frobenius_comp_rational_of_comp_eq_of_mem_rationalHomSet
 
 open Polynomial

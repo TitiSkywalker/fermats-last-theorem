@@ -5,7 +5,6 @@ import Theorems.Thm_Rep_tateMap_add
 import Theorems.Thm_Rep_tateMap_id
 import Theorems.Thm_Rep_tateMap_comp
 import Theorems.Thm_Rep_card_smul_eq_zero_of_tateCohomology
-import P2M.Util
 namespace P2MW.S_Rep_isZero_tateCohomology_of_bijective_card_nsmul
 
 set_option autoImplicit false

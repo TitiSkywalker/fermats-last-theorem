@@ -1,9 +1,14 @@
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 import Mathlib
-import Definitions.Def_ModularCurve_JqCoeff
 import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_ModPFormFn
-import P2M.Sol.S_Submodule_span_fixedPoints_semilinear_eq_top
 import P2M.Util
+import P2M.Sol.S_Submodule_span_fixedPoints_semilinear_eq_top
 namespace P2MW.S_ModularCurve_exists_coeffEmb_basis_of_forall_coeffMap_mem
 
 set_option autoImplicit false

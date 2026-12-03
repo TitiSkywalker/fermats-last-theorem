@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_ProlongationTuple
 import Definitions.Def_AlgebraicCurve_PlaceDepth
-import P2M.Util
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_hasValuation_jQFun_pow_of_isInftySide
 set_option autoImplicit false
 

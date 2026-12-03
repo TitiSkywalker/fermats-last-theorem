@@ -1,6 +1,13 @@
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.AlgebraicGeometry.Properties
+import Mathlib.CategoryTheory.FiberedCategory.BasedCategory
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.Order.Category.PartOrdEmb
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib
 import P2M.Sol.S_Module_Grassmannian_exists_chart_equiv_linearMap
-import P2M.Util
 
 namespace P2MW.S_Module_Grassmannian_adjoin_eq_top_of_isOpenImmersion_of_opensRange_eq
 

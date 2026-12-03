@@ -1,7 +1,7 @@
+import Mathlib.ModelTheory.Graph
 import Mathlib
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 import P2M.Sol.S_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_finset_of_twoCharts
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_exists_isAffineOpen_forall_mem_of_finset
 
 set_option autoImplicit false

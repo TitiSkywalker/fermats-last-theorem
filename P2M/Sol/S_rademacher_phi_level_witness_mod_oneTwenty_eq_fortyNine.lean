@@ -3,8 +3,30 @@ import Theorems.Thm_dedekindSum_add_dedekindSum
 import Theorems.Thm_dedekindSum_one_left
 import Theorems.Thm_dedekindSum_natCast_sub_one
 import Mathlib.RingTheory.Coprime.Lemmas
-import Mathlib.Tactic
-import P2M.Util
+import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+import Mathlib.Tactic.Linarith.NNRealPreprocessor
+import Mathlib.Tactic.Measurability.Init
+import Mathlib.Tactic.NormNum.Irrational
+import Mathlib.Tactic.NormNum.IsCoprime
+import Mathlib.Tactic.NormNum.IsSquare
+import Mathlib.Tactic.NormNum.LegendreSymbol
+import Mathlib.Tactic.NormNum.ModEq
+import Mathlib.Tactic.NormNum.NatFib
+import Mathlib.Tactic.NormNum.NatLog
+import Mathlib.Tactic.NormNum.NatSqrt
+import Mathlib.Tactic.NormNum.Ordinal
+import Mathlib.Tactic.NormNum.Parity
+import Mathlib.Tactic.NormNum.Prime
+import Mathlib.Tactic.NormNum.RealSqrt
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Data.Nat.Fib.Basic
+import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+import Mathlib.NumberTheory.Real.Irrational
+import Mathlib.Tactic.Algebra.AlgebraNF
+import Mathlib.Tactic.NormNum.PowMod
+import Mathlib.Tactic.ReduceModChar.Ext
 namespace P2MW.S_rademacher_phi_level_witness_mod_oneTwenty_eq_fortyNine
 
 theorem solution (j : ℕ) : 12 * ((((24 * j + 10 : ℕ) + 5 : ℤ) : ℚ) * (1 - ((120 * j + 49 : ℕ) : ℚ)) / (12 * ((120 * j + 49 : ℕ) : ℚ)) + dedekindSum 5 1 - dedekindSum 5 (120 * j + 49)) = ((Nat.gcd ((120 * j + 49) - 1) 12 : ℕ) : ℚ) * (-(4 * (j : ℤ) + 2)) ∧ Nat.Coprime (2 * j + 1) (10 * j + 4) := by

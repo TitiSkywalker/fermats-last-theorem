@@ -1,3 +1,14 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.ModelTheory.Order
+import Mathlib.RingTheory.HopfAlgebra.Quotient
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
 import Definitions.Def_CuspForm_ModPForms
 import Definitions.Def_CuspForm_HeckeAlgebra
@@ -7,10 +18,7 @@ import Theorems.Thm_CuspForm_intLattice_fg
 import Theorems.Thm_CuspForm_mem_intLattice_of_mem_heckeAlgebra
 import Theorems.Thm_CuspForm_HasIntegralStructure_eq_zero_of_forall_mem_intLattice
 import Theorems.Thm_CuspForm_HasIntegralStructure_moduleFinite_heckeAlgebra
-import Theorems.Thm_ModularFormClass_qCoeff_heckeT
-import P2M.Sol.S_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
 import P2M.Sol.S_E34D_exists_ringHom_algebraicClosure_ker_eq
-import P2M.Util
 namespace P2MW.S_WeierstrassCurve_exists_mem_modPCusp_isModPEigen_pow_mul_apOfModel_of_ideal_heckeAlgebra
 
 set_option autoImplicit false

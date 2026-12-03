@@ -1,6 +1,5 @@
 import Definitions.Def_M4aHerbrand_GenuineBeta
 import Definitions.Def_M4aHerbrand_FiniteTensorEquiv
-import Mathlib.LinearAlgebra.TensorProduct.Prod
 
 noncomputable section
 

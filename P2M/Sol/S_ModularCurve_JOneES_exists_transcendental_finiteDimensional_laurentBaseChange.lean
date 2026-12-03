@@ -1,7 +1,9 @@
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.RingTheory.GradedAlgebra.Noetherian
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
 import Definitions.Def_ModularCurve_X1
 import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_qExpFunctionFieldC
-import P2M.Util
 namespace P2MW.S_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
 
 set_option autoImplicit false

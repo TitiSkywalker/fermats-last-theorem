@@ -1,4 +1,5 @@
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+import Mathlib.RingTheory.Bialgebra.Equiv
 
 set_option autoImplicit false
 

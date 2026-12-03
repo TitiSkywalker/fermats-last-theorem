@@ -1,4 +1,11 @@
 import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Topology.Algebra.ProperAction.Basic
+import Mathlib.Topology.Category.TopCommRingCat
+import Std.Tactic.BVDecide.Normalize.Prop
 
 set_option autoImplicit false
 

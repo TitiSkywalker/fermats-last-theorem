@@ -1,6 +1,9 @@
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
 import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
-import Definitions.Def_ModularCurve_AtPPackage
+import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+import Mathlib.Combinatorics.Matroid.Init
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.MeasureTheory.Integral.Bochner.L1
 
 open scoped Classical in
 section

@@ -1,7 +1,6 @@
 import Mathlib
 
 import Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
-import Mathlib.Algebra.Module.Submodule.RestrictScalars
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

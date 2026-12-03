@@ -1,3 +1,5 @@
+import Mathlib.Algebra.Lie.SemiDirect
+import Mathlib.CategoryTheory.Triangulated.HomologicalFunctor
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_RiemannForm
 import Definitions.Def_AlgebraicGeometry_ThetaGroup
@@ -5,7 +7,6 @@ import Definitions.Def_JacJ1Iface
 import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Theorems.Thm_AlgebraicGeometry_RiemannForm_schemeNsmul_mul_and_translation_comp_schemeNsmul
 import Theorems.Thm_AlgebraicGeometry_RiemannForm_isConstScalar_pullback_map
-import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_RiemannForm_thetaGroup_isLevelPairingValue_of_isScalarElt_commutatorElement_levelLift
 
 set_option autoImplicit false

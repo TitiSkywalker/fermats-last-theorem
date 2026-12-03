@@ -6,7 +6,6 @@ import Definitions.Def_FiniteFlat_ClosureHopfAlgebra
 import Definitions.Def_HopfAlgebra_CharacterClosure
 import Theorems.Thm_CartierDual_dualBaseChangeLin_bijective
 import Theorems.Thm_HopfAlgebra_characterGenericFibre_eq_and_isComulStable_and_isAntipodeStable
-import P2M.Util
 namespace P2MW.S_HopfAlgebra_exists_characterClosure_points_equiv
 
 set_option autoImplicit false

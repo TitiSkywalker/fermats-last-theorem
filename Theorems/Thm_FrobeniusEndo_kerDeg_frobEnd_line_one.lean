@@ -1,6 +1,5 @@
 import Definitions.Def_EllipticCurve_FrobeniusEndo
 import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
-import Mathlib.Algebra.Polynomial.Derivative
 import P2M.Util
 import P2M.Sol.S_FrobeniusEndo_kerDeg_frobEnd_line_one
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly

@@ -1,8 +1,12 @@
+import Mathlib.Algebra.CharP.Pi
+import Mathlib.Algebra.GroupWithZero.Action.ConjAct
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Probability.Kernel.Defs
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 import Mathlib
 import Definitions.Def_CohCarrier_Level
 import Definitions.Def_ModularForm_AtkinLehnerDatum
 import Theorems.Thm_ModularForm_AtkinLehnerDatum_exists_mem_Gamma0_alGL_mul_eq
-import P2M.Util
 namespace P2MW.S_CuspForm_exists_GammaH_coe_eq_alSlash_of_forall_unitsMap_atkinLehnerFactor_eq_one
 
 set_option autoImplicit false

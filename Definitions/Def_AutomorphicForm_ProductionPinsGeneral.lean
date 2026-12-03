@@ -1,5 +1,7 @@
 import Definitions.Def_AutomorphicForm_ProductionPinsCompact
 import Definitions.Def_AutomorphicForm_ArithCuspRealization
+import Definitions.Def_AbstractHeckeOperator
+import Definitions.Def_AutomorphicForm_SmoothCuspRealization
 import Definitions.Def_AutomorphicForm_SiegelCovering
 
 set_option autoImplicit false

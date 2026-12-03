@@ -1,12 +1,17 @@
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.GroupWithZero.Action.ConjAct
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Data.NNRat.BigOperators
 import Mathlib
 import Definitions.Def_ModularCurve_SiegelFunction
 import Definitions.Def_ModularCurve_X0
 import Theorems.Thm_ModularCurve_SiegelUnit_prod_siegelFun_pow_specialLinearGroup_smul
 import Theorems.Thm_ModularCurve_SiegelUnit_exists_isIntegral_hasSum_prod_siegelFun_pow
 import P2M.Sol.S_ModularCurve_qParam_coeff_unique
-import P2M.Sol.S_ModularCurve_hasSum_qParam_mul
 import Theorems.Thm_ModularCurve_hasSum_coeff_etaProd_pow
-import P2M.Util
 namespace P2MW.S_ModularCurve_SiegelUnit_isIntegral_qExpansion_slash_S_coeff_of_coe_eq_prod_siegelFun_pow_mul_discriminant_pow
 
 set_option autoImplicit false

@@ -1,5 +1,4 @@
 import Definitions.Def_ModularCurve_TateFormal
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
 import P2M.Util
 import P2M.Sol.S_ModularCurve_tsum_lambertTerm_eq
 attribute [-instance] ModularCurve.instIsElliptic_tateBase

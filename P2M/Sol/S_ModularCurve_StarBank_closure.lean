@@ -1,6 +1,5 @@
 import Definitions.Def_ModularCurve_PhiGen
 import Definitions.Def_ModularCurve_JqCoeff
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 import P2M.Util
 namespace P2MW.S_ModularCurve_StarBank_closure
 

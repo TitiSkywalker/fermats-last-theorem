@@ -1,9 +1,12 @@
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+import Mathlib.Data.Int.Star
+import Mathlib.RepresentationTheory.Invariants
 import Mathlib
 import Definitions.Def_ModularCurve_LaurentCoeff
 import Definitions.Def_FLTPrelim_Ramification
 import P2M.Sol.S_ValuationSubring_ratCast_mem_iff_padicValRat_nonneg
 import Theorems.Thm_ValuationSubring_exists_uniform_pow_mul_mem_of_liesOverPrime
-import P2M.Util
 namespace P2MW.S_ModularCurve_exists_isLeast_padicValRat_coeff_of_mul_coeffEmb_coeff_mem
 
 set_option autoImplicit false

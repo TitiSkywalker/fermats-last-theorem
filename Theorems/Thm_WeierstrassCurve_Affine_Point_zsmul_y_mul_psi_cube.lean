@@ -1,5 +1,4 @@
 import Definitions.Def_EllipticCurve_DivisionPolynomialOmega
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 import P2M.Util
 import P2M.Sol.S_WeierstrassCurve_Affine_Point_zsmul_y_mul_psi_cube
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly

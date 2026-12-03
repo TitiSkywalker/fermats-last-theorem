@@ -1,7 +1,12 @@
+import Mathlib.Algebra.Lie.BaseChange
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
 import Mathlib
 import Definitions.Def_TwoChartCech_GluedLines
 import Theorems.Thm_CommRing_Pic_exists_surjective_hom_pic_twoAffineLinesGluedAt_eq_one_iff_const
-import P2M.Util
 namespace P2MW.S_TwoChartCech_exists_linearEquiv_gluedLinesM0_of_invertible
 
 set_option autoImplicit false

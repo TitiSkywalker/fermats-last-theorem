@@ -1,7 +1,22 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.Order.SuccPred.Tree
+import Mathlib.RingTheory.FilteredAlgebra.Basic
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.RingTheory.WittVector.Isocrystal
+import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import Mathlib.Topology.Algebra.Ring.Compact
+import Mathlib.Topology.Algebra.Valued.ValuativeRel
+import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib
 import Definitions.Def_TwoChartCech_GluedLines
 import Theorems.Thm_TwoChartCech_finrank_H0_gluedLinesSections_eq_one_and_subsingleton_H1
-import P2M.Util
 namespace P2MW.S_TwoChartCech_finrank_H0_sub_finrank_H1_gluedLinesSections
 
 set_option autoImplicit false

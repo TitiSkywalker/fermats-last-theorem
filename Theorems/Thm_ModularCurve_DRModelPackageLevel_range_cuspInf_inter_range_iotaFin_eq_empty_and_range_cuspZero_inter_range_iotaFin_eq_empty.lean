@@ -1,8 +1,8 @@
+import Mathlib.RingTheory.Spectrum.Prime.IsOpenComapC
 import Mathlib
 import Definitions.Def_ModularCurve_DRModelPackageLevel
 import Definitions.Def_ModularCurve_ModularUnit
 import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import P2M.Util
 import P2M.Sol.S_ModularCurve_DRModelPackageLevel_range_cuspInf_inter_range_iotaFin_eq_empty_and_range_cuspZero_inter_range_iotaFin_eq_empty
 set_option autoImplicit false
 set_option maxHeartbeats 800000

@@ -1,8 +1,9 @@
 import Mathlib.NumberTheory.ModularForms.JacobiTheta.TwoVariable
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Summable
 import Mathlib.Analysis.Normed.Group.Tannery
 import P2M.Util
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.RingTheory.Nilpotent.Defs
 
 namespace P2MW.S_jacobiTheta_two_eq_tprod
 

@@ -1,6 +1,10 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.AlgebraicGeometry.Fiber
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
+import Mathlib.Topology.Category.TopCat.GrothendieckTopology
 import Mathlib
 import P2M.Sol.S_Module_Flat_of_finitePresentation_of_forall_flat_residueField_tensorProduct
-import P2M.Util
 
 namespace P2MW.S_AlgebraicGeometry_flat_of_locallyOfFinitePresentation_of_forall_flat_pullback_snd_fibre
 

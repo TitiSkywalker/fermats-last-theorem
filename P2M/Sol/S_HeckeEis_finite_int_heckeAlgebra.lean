@@ -1,3 +1,9 @@
+import Mathlib.Algebra.Azumaya.Basic
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.RingTheory.TotallySplit
 import Mathlib
 import Definitions.Def_HeckeEis_BinaryFormRep
 import Definitions.Def_Gamma0HeckeOperatorHom
@@ -13,8 +19,6 @@ import Theorems.Thm_HeckeEis_eichlerShimuraMap_injective
 import Theorems.Thm_HeckeEis_eichlerShimuraMap_heckeTLin
 import Theorems.Thm_HeckeEis_coeffH1par_map_heckeT_comm
 import Theorems.Thm_HeckeEis_exists_coeffH1par_linearMap_coeffHeckeFun
-import Theorems.Thm_HeckeEis_binaryFormAlphaAdj_comp_binaryFormRepSL_heckeConj
-import P2M.Util
 namespace P2MW.S_HeckeEis_finite_int_heckeAlgebra
 
 set_option autoImplicit false

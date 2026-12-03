@@ -1,5 +1,4 @@
 import Definitions.Def_CerednikDrinfeld_QMIsogeny
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
 import P2M.Util
 import P2M.Sol.S_CerednikDrinfeld_QM_forall_commute_and_forall_exists_eq_blk_and_blk_eq_zero_iff_of_centraliser_of_isMaximalOrder
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul

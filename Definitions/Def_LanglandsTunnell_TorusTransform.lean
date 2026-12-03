@@ -5,6 +5,7 @@ import Definitions.Def_AutomorphicForm_CarrierPins
 import Definitions.Def_NumberField_AdelicBox
 import Definitions.Def_NumberField_NormPowChar
 import Definitions.Def_LocalLanglands_HeckeCosetLocal
+import Definitions.Def_LocalLanglands_CartanDecomposition
 import Definitions.Def_M4aHerbrand_IdeleClassVocab
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Probability.ConditionalProbability

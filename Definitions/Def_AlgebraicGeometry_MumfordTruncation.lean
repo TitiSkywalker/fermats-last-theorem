@@ -2,6 +2,7 @@ import Mathlib.LinearAlgebra.Prod
 import Mathlib.LinearAlgebra.Quotient.Basic
 import Mathlib.RingTheory.Finiteness.Cardinality
 import Mathlib.Algebra.Module.Projective
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
 
 set_option autoImplicit false
 

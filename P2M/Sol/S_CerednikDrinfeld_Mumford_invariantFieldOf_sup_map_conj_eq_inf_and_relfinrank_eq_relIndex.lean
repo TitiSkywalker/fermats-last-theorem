@@ -1,7 +1,5 @@
 import Mathlib.FieldTheory.Relrank
 import Mathlib.FieldTheory.Galois.IsGaloisGroup
-import Mathlib.Algebra.Ring.Action.End
-import Mathlib.Tactic.Group
 import Definitions.Def_CerednikDrinfeld_MumfordQuotient
 import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Mumford_invariantFieldOf_sup_map_conj_eq_inf_and_relfinrank_eq_relIndex

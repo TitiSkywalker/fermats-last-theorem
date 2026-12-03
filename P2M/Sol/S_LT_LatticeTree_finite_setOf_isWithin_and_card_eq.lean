@@ -1,6 +1,5 @@
 import Definitions.Def_LatticeTreeBaseChange
 import Theorems.Thm_LT_LatticeTree_exists_act_stdVertex_eq
-import P2M.Util
 namespace P2MW.S_LT_LatticeTree_finite_setOf_isWithin_and_card_eq
 
 set_option autoImplicit false

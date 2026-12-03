@@ -1,3 +1,12 @@
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Algebra.Quaternion
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Order.Category.Semilat
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.PowerSeries.Substitution
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib
 import P2M.Sol.S_PowerSeries_summable_and_norm_tsum_coeff_mul_pow_le
 import P2M.Sol.S_PowerSeries_tsum_coeff_mul_mul_pow_eq_of_norm_lt
@@ -5,7 +14,6 @@ import P2M.Sol.S_PowerSeries_coeff_zero_taylorShift
 import P2M.Sol.S_PowerSeries_taylorShift_mul
 import P2M.Sol.S_PowerSeries_taylorShift_X_sub_C
 import P2M.Sol.S_PowerSeries_exists_eq_X_sub_C_mul_of_tsum_eq_zero
-import P2M.Util
 
 namespace P2MW.S_PowerSeries_norm_tsum_coeff_mul_pow_le_mul_prod
 

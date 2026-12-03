@@ -4,6 +4,7 @@ import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
 import Definitions.Def_NumberField_StandardGlobalAddCharRat
 import Definitions.Def_NumberField_AdelicBox
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_CubicInduction_forall_isCompact_norm_whittaker3_le_of_forall_isCompact_orth3
 
 set_option autoImplicit false

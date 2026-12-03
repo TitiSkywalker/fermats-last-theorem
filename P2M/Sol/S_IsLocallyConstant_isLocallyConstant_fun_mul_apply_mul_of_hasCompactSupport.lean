@@ -1,7 +1,6 @@
 import Mathlib.Topology.Algebra.Group.Basic
 import Mathlib.Topology.LocallyConstant.Basic
 import P2M.Sol.S_IsLocallyConstant_exists_nhds_one_forall_apply_mul_mul_eq_of_hasCompactSupport
-import P2M.Util
 
 namespace P2MW.S_IsLocallyConstant_isLocallyConstant_fun_mul_apply_mul_of_hasCompactSupport
 

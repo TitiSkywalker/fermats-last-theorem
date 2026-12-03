@@ -1,3 +1,7 @@
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
+import Mathlib.Data.FinEnum
+import Mathlib.ModelTheory.Basic
+import Std.Sat.CNF.Basic
 import Mathlib
 import Definitions.Def_AlgebraicCurve_ConstantReduction
 

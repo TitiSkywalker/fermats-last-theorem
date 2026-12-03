@@ -1,6 +1,4 @@
 import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.Data.ZMod.Basic
 import P2M.Util
 
 namespace P2MW.S_groupCohomology_subsingleton_H1_of_isUnit_card

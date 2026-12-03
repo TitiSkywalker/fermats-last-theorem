@@ -1,10 +1,11 @@
+import Mathlib.Algebra.Order.Ring.Cone
+import Mathlib.RepresentationTheory.Continuous.TopRep
 import Mathlib
 import Definitions.Def_CohCarrier_Level
 import Definitions.Def_ModularCurve_CupPairing
 import Theorems.Thm_ModularCurve_CupPairing_exists_isPrimitive
 import Theorems.Thm_ModularCurve_CupPairing_pair_eq_cuspSum_div_of_isPrimitive
 import Theorems.Thm_ModularCurve_CupPairing_cuspSum_eq_sum_finsum_of_le
-import P2M.Util
 namespace P2MW.S_ModularCurve_CupPairing_mult_mul_pair_coresAdd_eq
 
 set_option autoImplicit false

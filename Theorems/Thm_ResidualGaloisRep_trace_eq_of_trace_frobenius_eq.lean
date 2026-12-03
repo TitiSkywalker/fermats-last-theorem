@@ -1,5 +1,5 @@
 import Mathlib
-import Definitions.Def_GaloisRep_Adic
+import Definitions.Def_GaloisRep_Residual
 import P2M.Util
 import P2M.Sol.S_ResidualGaloisRep_trace_eq_of_trace_frobenius_eq
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal Deep.NTSupply.instNormalRayClassSubgroup NumberField.NormResidueChar.fintype_G NumberField.NormResidueChar.finite_G

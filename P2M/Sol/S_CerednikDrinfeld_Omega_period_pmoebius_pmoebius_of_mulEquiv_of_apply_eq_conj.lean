@@ -1,7 +1,5 @@
 import Definitions.Def_CerednikDrinfeld_DrinfeldUpperHalfPlane
 import Theorems.Thm_CerednikDrinfeld_Omega_crossRatio_pmoebius
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
-import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_Omega_period_pmoebius_pmoebius_of_mulEquiv_of_apply_eq_conj
 
 set_option autoImplicit false

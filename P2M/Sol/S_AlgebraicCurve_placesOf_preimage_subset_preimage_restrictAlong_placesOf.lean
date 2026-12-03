@@ -1,10 +1,13 @@
+import Mathlib.CategoryTheory.GradedObject
+import Mathlib.CategoryTheory.Groupoid.Discrete
+import Mathlib.CategoryTheory.Groupoid.Grpd.Basic
+import Mathlib.CategoryTheory.Groupoid.VertexGroup
+import Mathlib.CategoryTheory.Limits.SmallComplete
+import Mathlib.CategoryTheory.Monoidal.Cartesian.Normal
 import Mathlib
 import Definitions.Def_AlgebraicCurve_PlacesOf
 import Definitions.Def_AlgebraicCurve_Correspondence
 import Theorems.Thm_AlgebraicCurve_exists_place_range_stalk_eq
-import Theorems.Thm_AlgebraicCurve_exists_closedPoint_range_stalk_eq
-import P2M.Sol.S_AlgebraicCurve_eq_of_range_stalk_eq
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_placesOf_preimage_subset_preimage_restrictAlong_placesOf
 
 set_option autoImplicit false

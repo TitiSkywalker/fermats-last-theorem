@@ -1,13 +1,10 @@
 import Mathlib.RingTheory.Regular.RegularSequence
-import Mathlib.RingTheory.Ideal.Colon
 import Mathlib.RingTheory.MvPowerSeries.Basic
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.RingTheory.MvPowerSeries.Inverse
 import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 import Mathlib.RingTheory.Noetherian.Nilpotent
-import Mathlib.Algebra.Polynomial.Div
 import P2M.Sol.S_Ideal_colon_span_eq_sup_span_det_of_isWeaklyRegular
-import P2M.Util
 
 namespace P2MW.S_MvPowerSeries_quotient_mk_det_mem_of_ne_bot
 

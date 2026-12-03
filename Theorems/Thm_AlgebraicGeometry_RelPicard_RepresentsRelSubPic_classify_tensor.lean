@@ -3,8 +3,6 @@ import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
 import Definitions.Def_AlgebraicGeometry_RelSubPicPresheaf
 import Definitions.Def_AlgebraicGeometry_RelSubPicGroup
-import Definitions.Def_JacJ1Iface
-import P2M.Util
 import P2M.Sol.S_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_classify_tensor
 
 set_option autoImplicit false

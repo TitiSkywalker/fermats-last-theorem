@@ -2,9 +2,6 @@ import Mathlib
 import Definitions.Def_GaloisRep_DeformationRingData
 import Definitions.Def_GaloisRep_LocalConditions
 import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FLTPrelim_Ramification
-import Mathlib.RingTheory.Ideal.Cotangent
-import Mathlib.RingTheory.Length
 import P2M.Util
 import P2M.Sol.S_GaloisRep_DeformationRingData_length_cotangent_le_add_of_ordinaryCondition_of_flatCondition
 attribute [-instance] groupCohomology.Kummer.instMulDistribMulActionRootsOfUnity AlgebraicClosure.Rat.isGalois instIsScalarTowerTensorProduct_definitions

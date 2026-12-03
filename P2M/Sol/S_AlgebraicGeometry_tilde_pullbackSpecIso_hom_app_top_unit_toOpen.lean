@@ -1,3 +1,4 @@
+import Mathlib.Data.FinEnum
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ModulesTildePullback
 import P2M.Util

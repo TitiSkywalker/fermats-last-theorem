@@ -1,7 +1,7 @@
+import Mathlib.CategoryTheory.Bicategory.Span.Basic
 import Mathlib
 import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_of_forall_isRegularLocalRing_of_isAlgClosed
 import P2M.Sol.S_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
-import P2M.Util
 
 namespace P2MW.S_IsRegularLocalRing_localization_atPrime_tensor_of_isAlgClosed
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply

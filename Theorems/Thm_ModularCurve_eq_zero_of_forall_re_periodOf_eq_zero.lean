@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodOf
-import P2M.Util
 import P2M.Sol.S_ModularCurve_eq_zero_of_forall_re_periodOf_eq_zero
 
 set_option autoImplicit false

@@ -1,8 +1,8 @@
+import Mathlib.LinearAlgebra.SymplecticGroup
 import Mathlib
 import Definitions.Def_AutomorphicForm_SmoothCuspRealization
 import Definitions.Def_AdelicDock_LocalEmbedding
 import Theorems.Thm_HeckeIntegralSeam_heckeCosetSum_eq_of_isHeckeCosetSystem
-import P2M.Util
 namespace P2MW.S_AutomorphicForm_exists_forall_isHeckeCosetEigenfunctionAt_finTranslateSum_of_levelOne_invariant
 
 set_option autoImplicit false

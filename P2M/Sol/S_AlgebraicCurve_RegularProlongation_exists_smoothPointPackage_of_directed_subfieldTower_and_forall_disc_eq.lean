@@ -1,9 +1,19 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.Order.Category.Semilat
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.Tactic.Monotonicity.Lemmas
 import Mathlib
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
+import Definitions.Def_AlgebraicCurve_RegularProlongation
+import Definitions.Def_AlgebraicCurve_ConstantReduction
+import Definitions.Def_AlgebraicCurve_PlaceEvaluation
 import Theorems.Thm_AlgebraicCurve_Place_evalAt_mul
 import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
 import P2M.Sol.S_RingHom_formallySmooth_and_formallyUnramified_of_directed_union
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_exists_smoothPointPackage_of_directed_subfieldTower_and_forall_disc_eq
 
 set_option autoImplicit false

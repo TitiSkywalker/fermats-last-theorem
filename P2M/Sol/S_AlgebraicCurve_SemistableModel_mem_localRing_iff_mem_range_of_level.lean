@@ -1,10 +1,8 @@
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
 import Mathlib
 import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_Repartitions
 import Definitions.Def_AlgebraicCurve_SemistableModel
 import P2M.Sol.S_IsLocalRing_mem_range_algebraMap_of_flat_of_isLocalHom
-import P2M.Util
 namespace P2MW.S_AlgebraicCurve_SemistableModel_mem_localRing_iff_mem_range_of_level
 
 set_option autoImplicit false

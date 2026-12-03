@@ -2,5 +2,7 @@ import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import P2M.Util
 import P2M.Sol.S_AlgebraicCurve_Place_ord_ofHeightOneSpectrum_ne_zero_iff
 import Definitions.Def_AlgebraicCurve_RatFuncPlaces
+import Lean
+import Mathlib
 
 open AlgebraicCurve

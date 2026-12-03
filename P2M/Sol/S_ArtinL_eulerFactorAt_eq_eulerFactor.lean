@@ -1,7 +1,9 @@
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.RingTheory.WittVector.Isocrystal
 import Mathlib
 import Definitions.Def_ArtinL_EulerFactor
 import Theorems.Thm_ValuationSubring_exists_algEquiv_smul_eq_of_liesOverPrime
-import P2M.Util
 namespace P2MW.S_ArtinL_eulerFactorAt_eq_eulerFactor
 
 set_option autoImplicit false

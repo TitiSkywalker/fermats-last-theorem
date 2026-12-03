@@ -2,7 +2,6 @@ import Definitions.Def_ModularCurve_X0
 import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
 import Theorems.Thm_ModularCurve_qExpansion_E4_eq_map_eisenstein4
 import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
-import P2M.Util
 namespace P2MW.S_ModularCurve_eisenstein4_cube_sub_mk_sq
 
 set_option autoImplicit false

@@ -3,6 +3,7 @@ import Definitions.Def_LanglandsTunnell_JLConverse
 import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
 import Definitions.Def_AutomorphicForm_ArchWeightChar
 import P2M.Util
+import Lean
 namespace P2MW.S_LanglandsTunnell_Converse_ArchDatumR_exists_twist_sign_W_eq_sign_det_mul
 
 set_option autoImplicit false

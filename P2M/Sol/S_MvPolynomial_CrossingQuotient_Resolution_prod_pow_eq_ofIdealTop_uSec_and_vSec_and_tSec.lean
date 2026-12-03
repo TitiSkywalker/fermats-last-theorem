@@ -1,8 +1,12 @@
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.MvPolynomial.Comap
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.CategoryTheory.Preadditive.Mat
+import Mathlib.ModelTheory.Basic
 import Mathlib
 import Definitions.Def_MvPolynomial_CrossingResolutionScheme
 import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
 import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_ofIdealTop_mul
-import P2M.Util
 namespace P2MW.S_MvPolynomial_CrossingQuotient_Resolution_prod_pow_eq_ofIdealTop_uSec_and_vSec_and_tSec
 set_option autoImplicit false
 universe u

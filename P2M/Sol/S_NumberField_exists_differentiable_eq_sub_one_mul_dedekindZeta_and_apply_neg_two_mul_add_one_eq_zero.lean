@@ -1,6 +1,5 @@
 import Mathlib
 import P2M.Sol.S_NumberField_exists_completedDedekindZeta_package
-import P2M.Util
 
 namespace P2MW.S_NumberField_exists_differentiable_eq_sub_one_mul_dedekindZeta_and_apply_neg_two_mul_add_one_eq_zero
 

@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_DRModelPackageLevelCrossingFrame
-import P2M.Util
 import P2M.Sol.S_ModularCurve_DRModelPackageLevel_bcMap_genericPoint_specializes_or
 
 set_option autoImplicit false

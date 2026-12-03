@@ -1,6 +1,5 @@
 import Mathlib
 import Definitions.Def_ModularCurve_X1HeckeModule
-import Definitions.Def_EllipticCurve_TateModule
 import Definitions.Def_CuspForm_Gamma1HeckeOperators
 import P2M.Util
 import P2M.Sol.S_ModularCurve_exists_map_eq_charpoly_heckeTLinOne_and_charpoly_tateHeckeRepOne_jOne_eq_map_sq

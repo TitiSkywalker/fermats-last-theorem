@@ -1,10 +1,10 @@
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib
 import Definitions.Def_CuspForm_HeckeAlgebra
 import Definitions.Def_CuspForm_IntegralLattice
 import Definitions.Def_PowerSeries_FormalHeckeOperators
-import Definitions.Def_ModularForm_EisensteinChiNegThree
 import Theorems.Thm_EisensteinWeightOne_three_dvd_coeff_mul_e1Chi3_sub
-import P2M.Util
 namespace P2MW.S_CuspForm_exists_isMaximal_three_mem_heckeT_sub_mem
 
 open EisensteinWeightOne

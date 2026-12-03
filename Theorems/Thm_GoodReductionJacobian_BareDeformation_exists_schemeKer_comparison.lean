@@ -1,3 +1,5 @@
+import Definitions.Def_CerednikDrinfeld_QMModuli
+import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
 import Definitions.Def_GoodReductionJacobian_BareDeformation
 import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel

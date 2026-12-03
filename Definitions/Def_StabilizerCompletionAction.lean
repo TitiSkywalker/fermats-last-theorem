@@ -1,4 +1,7 @@
 import Definitions.Def_AdicCompletionRingFunctoriality
+import Mathlib.Algebra.EuclideanDomain.Field
+import Mathlib.GroupTheory.GroupAction.Ring
+import Mathlib.Algebra.DirectSum.Internal
 
 universe u₁ u₂ u₃
 

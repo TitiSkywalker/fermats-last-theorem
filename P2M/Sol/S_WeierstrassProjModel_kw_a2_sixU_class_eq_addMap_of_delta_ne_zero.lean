@@ -1,10 +1,13 @@
+import Mathlib.Algebra.Category.GrpWithZero
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Point
+import Mathlib.CategoryTheory.Sites.Types
+import Mathlib.Combinatorics.SimpleGraph.Extremal.Turan
 import Definitions.Def_WeierstrassCurve_ProjModel
 import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
 import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
 import Theorems.Thm_WeierstrassProjModel_kw_a2_checks_addXYZ_crossXZ
 import Theorems.Thm_WeierstrassProjModel_kw_a2_checks_crossYZ
-import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
-import P2M.Util
 namespace P2MW.S_WeierstrassProjModel_kw_a2_sixU_class_eq_addMap_of_delta_ne_zero
 
 set_option autoImplicit false

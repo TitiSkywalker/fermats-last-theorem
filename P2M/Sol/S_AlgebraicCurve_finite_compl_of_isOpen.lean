@@ -1,6 +1,9 @@
+import Mathlib.Algebra.Quandle
+import Mathlib.CategoryTheory.GradedObject
+import Mathlib.CategoryTheory.Groupoid.Discrete
 import Mathlib
 import P2M.Sol.S_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
-import P2M.Util
+import Definitions.Def_AlgebraicCurve_CurveModel
 
 namespace P2MW.S_AlgebraicCurve_finite_compl_of_isOpen
 

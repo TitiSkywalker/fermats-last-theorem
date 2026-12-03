@@ -1,7 +1,6 @@
 import Mathlib
 import Definitions.Def_CuspForm_HeckeAlgebra
 import Definitions.Def_ModularCurve_MazurPrincipleCore
-import Definitions.Def_FLTPrelim_Modularity
 
 set_option autoImplicit false
 

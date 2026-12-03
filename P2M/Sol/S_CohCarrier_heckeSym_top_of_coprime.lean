@@ -1,6 +1,5 @@
 import Definitions.Def_CohCarrier_Lower
 import Theorems.Thm_CohCarrier_heckeT_apply_eq_sumEquiv
-import P2M.Util
 namespace P2MW.S_CohCarrier_heckeSym_top_of_coprime
 
 set_option autoImplicit false

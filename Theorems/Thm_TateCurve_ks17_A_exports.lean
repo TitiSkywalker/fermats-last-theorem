@@ -3,6 +3,8 @@ import Definitions.Def_TateCurve_XMultIdentities
 import Definitions.Def_TateCurve_KeystoneVocab
 import P2M.Util
 import P2M.Sol.S_TateCurve_ks17_A_exports
+import Theorems.Thm_TateCurve_defectCoeff_one
+import Theorems.Thm_TateCurve_equation_pointX_pointY_of_defectCoeff_eq_zero
 
 open scoped NNReal
 open TateCurve FLT.DivisorConvolution FLT.DivisorConvolution.BesgeCertificate Finset

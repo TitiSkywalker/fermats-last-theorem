@@ -1,7 +1,9 @@
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Order.Extension.Well
+import Mathlib.Order.Grade
 import Mathlib
 import P2M.Sol.S_Algebra_exists_le_height_eq_one_of_comap_one_div_traceDual_le_of_free_of_isIntegrallyClosed
 import P2M.Sol.S_Algebra_isUnramifiedAt_iff_not_le_comap_one_div_traceDual_of_free_of_isIntegrallyClosed
-import P2M.Util
 
 namespace P2MW.S_Algebra_isUnramifiedAt_of_forall_le_height_eq_one_of_free_of_isIntegrallyClosed
 

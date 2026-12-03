@@ -1,7 +1,6 @@
 import Mathlib.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem
 import Mathlib.RingTheory.MvPolynomial.Homogeneous
 import Mathlib.RingTheory.MvPowerSeries.Rename
-import Mathlib.Algebra.Algebra.Subalgebra.Operations
 
 set_option autoImplicit false
 

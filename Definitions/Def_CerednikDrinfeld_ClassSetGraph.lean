@@ -1,4 +1,9 @@
 import Definitions.Def_QuaternionAlgebra_ClassSetHecke
+import Definitions.Def_QuaternionAlgebra_Order
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Data.FinEnum
+import Mathlib.ModelTheory.Basic
+import Mathlib.Order.CompletePartialOrder
 import Definitions.Def_CerednikDrinfeld_Ribbon
 
 set_option autoImplicit false

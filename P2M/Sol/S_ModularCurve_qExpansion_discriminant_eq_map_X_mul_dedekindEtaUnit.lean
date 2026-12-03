@@ -1,7 +1,6 @@
 import Definitions.Def_ModularCurve_X0
 import P2M.Sol.S_ModularCurve_qExpansion_discriminant_eq_X_mul_tprod
-import Mathlib.RingTheory.PowerSeries.PiTopology
-import P2M.Util
+import Mathlib.Analysis.Normed.Algebra.Spectrum
 namespace P2MW.S_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
 
 set_option autoImplicit false
