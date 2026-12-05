@@ -2277,6 +2277,9 @@ theorem rho₁_apply {y f : modularFunctionFieldBar (1 * q)} (hy : y ∈ R.R₁.
 theorem rho₂_apply {y f : modularFunctionFieldBar (1 * q)} (hy : y ∈ R.R₂.integers) (hf : f ∈ R.R₂.integers) (x : R.order K₁ y f) :
     ResTwo.val R (R.rho₂ K₁ hy hf x) = R.R₂.residue (R.orderToIntegers₂ K₁ hy hf x) := rfl
 
+
+noncomputable instance _root_.instShortcutAlgebraLaurentSeriesClosedc5eefe {A : ValuationSubring (AlgebraicClosure ℚ)} : Algebra (IsLocalRing.ResidueField ↥A) (LaurentSeries (IsLocalRing.ResidueField ↥A)) := inferInstance
+
 private theorem _root_.ModularCurve.PlaceSpecialization.LevelOneProlongationPair.surjective_of_finite_of_gen_mem_range
     {S : Type*} [CommRing S] [Algebra (R.gaussBase K₁) S]
     {T : Type*} [Field T] [Algebra (R.gaussBase K₁) T] [Algebra (ResidueField (R.gaussBase K₁)) T]

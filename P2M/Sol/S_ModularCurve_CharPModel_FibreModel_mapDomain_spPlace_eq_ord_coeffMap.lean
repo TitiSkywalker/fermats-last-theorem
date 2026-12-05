@@ -264,6 +264,9 @@ section ModularSetup
 
 open ModularCurve ModularCurve.CharPModel ModularCurve.CharPReduction
 
+
+instance _root_.instShortcutAlgebraInstMembershipCloseda2e88e (A : ValuationSubring (AlgebraicClosure ℚ)) (E₁ : IntermediateField (IsLocalRing.ResidueField ↥A) (LaurentSeries (IsLocalRing.ResidueField ↥A))) : Algebra (IsLocalRing.ResidueField ↥A) ↥E₁ := inferInstance
+
 theorem transport_prolongation (N : ℕ) [NeZero N] (A : ValuationSubring (AlgebraicClosure ℚ))
     (E₁ E₂ : IntermediateField (IsLocalRing.ResidueField A)
       (LaurentSeries (IsLocalRing.ResidueField A)))
