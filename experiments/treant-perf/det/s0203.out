@@ -1,0 +1,11 @@
+/data/liguchan/Lean/projects/fermats-last-theorem-fork: 10324 modules, total 1.4311e+15 instructions:u over 10324; 0 failed under sync elaboration (excluded): -
+/data/liguchan/Lean/Treant/local/flt-fork-e2e/work: 10324 modules, total 1.3274e+15 instructions:u over 10324; 0 failed under sync elaboration (excluded): -
+10324 modules in common
+local/flt-fork-e2e/det/s0203-base: modules=10324 total=1.4311e+15 (+0.00%)
+local/flt-fork-e2e/det/s0203: modules=10324 total=1.3274e+15 (-7.25%)
+top 5 changed modules, local/flt-fork-e2e/det/s0203 vs local/flt-fork-e2e/det/s0203-base:
+  -1.2138e+12 (-64.03%)  P2M.Sol.S_ModularCurve_FullLevel_exists_chartPole_otherPole_levelField_of_fixedField_of_algEquiv_framed
+  -9.8603e+11 (-50.78%)  P2M.Sol.S_ModularCurve_FullLevel_Diamond_exists_chartPole_otherPole_levelField_of_fixedField_of_algEquiv_linkedScalars_of_eq_three_of_dvd
+  -8.9595e+11 (-35.11%)  P2M.Sol.S_GoodReductionJacobian_BareDeformation_exists_d_eq_unitPullback_hom_obstruction_cocycle_comp_sub_map_tmul_sub_baseChange_of_local_lifts_factor_bare
+  -8.2832e+11 (-68.42%)  P2M.Sol.S_ModularCurve_exists_mul_eq_of_height_one_of_natCast_mem
+  -7.5878e+11 (-54.72%)  P2M.Sol.S_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_exists_red_ne_zero_and_coeffEmb_modularUnitSeries_inv_sub_algebraMap_mem_nonunits_of_isStrictTypeOne

@@ -1,0 +1,28 @@
+55776 modules in common
+/data/liguchan/Lean/Treant/local/flt-fork-e2e/det/base: modules=60475 total=3.1298e+15 (+0.00%) imports=6.1822e+14 (+0.00%) elab=2.5116e+15 (+0.00%)
+/data/liguchan/Lean/Treant/local/flt-fork-e2e/det/final: modules=55776 total=2.9779e+15 (-4.85%) imports=5.8693e+14 (-5.06%) elab=2.3909e+15 (-4.80%)
+per-module peak RSS (single-thread, wait4 ru_maxrss) over the same modules:
+  /data/liguchan/Lean/Treant/local/flt-fork-e2e/det/base: max=28.58 GiB (Theorems.Thm_FreyPackage_no_frey_package) p50=6.79 GiB p99=10.73 GiB sum=380887.89 GiB (+0.00%)
+  /data/liguchan/Lean/Treant/local/flt-fork-e2e/det/final: max=27.37 GiB (Theorems.Thm_FLT_fermatLastTheorem) p50=6.75 GiB p99=10.38 GiB sum=364436.46 GiB (-4.32%)
+top 20 changed modules, /data/liguchan/Lean/Treant/local/flt-fork-e2e/det/final vs /data/liguchan/Lean/Treant/local/flt-fork-e2e/det/base:
+  -1.5745e+12 (-78.87%)  P2M.Sol.S_ModularCurve_CharPModel_FibreModel_mapDomain_spPlace_eq_ord_coeffMap
+  -1.3261e+12 (-53.82%)  P2M.Sol.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_cuspidal
+  -1.2859e+12 (-76.42%)  P2M.Sol.S_LanglandsTunnell_RankinSelberg_matFourier22_kirillov_det_mul_coefficient_eq_of_cuspidal
+  -1.2131e+12 (-64.00%)  P2M.Sol.S_ModularCurve_FullLevel_exists_chartPole_otherPole_levelField_of_fixedField_of_algEquiv_framed
+  -1.0086e+12 (-33.96%)  P2M.Sol.S_ModularCurve_PlaceSpecialization_exists_isChartAt_of_not_isAffineGeomPlace
+  -9.9391e+11 (-30.40%)  P2M.Sol.S_ModularCurve_PlaceSpecialization_ProlongationTuple_cuspLawInfty_of_sp_eq_spPlace_of_cuspChart
+  -9.8635e+11 (-50.80%)  P2M.Sol.S_ModularCurve_FullLevel_Diamond_exists_chartPole_otherPole_levelField_of_fixedField_of_algEquiv_linkedScalars_of_eq_three_of_dvd
+  -8.9418e+11 (-35.04%)  P2M.Sol.S_GoodReductionJacobian_BareDeformation_exists_d_eq_unitPullback_hom_obstruction_cocycle_comp_sub_map_tmul_sub_baseChange_of_local_lifts_factor_bare
+  -8.2988e+11 (-68.55%)  P2M.Sol.S_ModularCurve_exists_mul_eq_of_height_one_of_natCast_mem
+  -7.5957e+11 (-54.78%)  P2M.Sol.S_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_exists_red_ne_zero_and_coeffEmb_modularUnitSeries_inv_sub_algebraMap_mem_nonunits_of_isStrictTypeOne
+  -7.4087e+11 (-69.59%)  P2M.Sol.S_ModularCurve_SSLevelDatum_finrank_heckeTorsion_ribbonComponentGroup_le_finrank_quotient_of_addEquiv_prod_characterLattice
+  -7.3662e+11 (-60.38%)  P2M.Sol.S_ModularCurve_coe_mem_modularLocalized_or_coe_inv_mem_modularLocalized
+  -7.2695e+11 (-94.47%)  Definitions.Def_LocalGL2_Kirillov
+  -6.9056e+11 (-67.76%)  P2M.Sol.S_ModularCurve_SSLevelDatum_finrank_quotient_eq_finrank_heckeTorsion_ribbonComponentGroup_of_addEquiv_prod_characterLattice
+  -6.4556e+11 (-41.70%)  P2M.Sol.S_CerednikDrinfeld_exists_twoLevelSemistableSpecialization_jointConstruction_ssPlaces_heckeTransport_canonical_levelPrimeIntertwine_correspondence_arithFrobC_restrictAlong_placeWidthChar
+  -6.4266e+11 (-97.15%)  P2M.Sol.S_TwoChartCech_exists_linearEquiv_gluedLinesSections_of_invertible
+  -6.3029e+11 (-42.63%)  P2M.Sol.S_AlgebraicGeometry_RiemannForm_exists_cocycle_oneProdTranslation_of_rigidified_of_forall_torsion_nonempty_iso
+  -6.2412e+11 (-76.89%)  P2M.Sol.S_ModularCurve_MultCovering_ord_nodeSrc_zeroChart_residue_eq_neg_ord_nodeTgt_of_hasseExp_eq_jWidth_mul
+  -6.1586e+11 (-79.81%)  P2M.Sol.S_LanglandsTunnell_exists_admitsModulus_gaussSumFn_ne_zero
+  -6.0997e+11 (-96.20%)  P2M.Sol.S_LanglandsTunnell_RankinSelberg_integral_matFourier22_mul_eq_integral_mul_matFourier22
+only in /data/liguchan/Lean/Treant/local/flt-fork-e2e/det/base: 4699 modules (Definitions.Def_AlgebraicGeometry_ResolvedModelGlueFibre, Definitions.Def_AutomorphicForm_FundamentalDomainVolume, Definitions.Def_ClassGroup_GaloisAction, Definitions.Def_DedekindDomain_IntegralClosure, Definitions.Def_HeckeGalois_MazurCase1BundleNoBT1, ...)

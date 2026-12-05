@@ -1,0 +1,2 @@
+dead_modules      ok        0 files       69s  0/60475 modules deleted (0 bytes, 0 restored, 1 builds)
+	Command being timed: "./treant-5496ac8 optimize --config optimize.toml --copy-build -w 100% --report report.json --step dead_modules"

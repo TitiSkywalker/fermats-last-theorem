@@ -1,0 +1,4 @@
+'fermat_last_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'flt_pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'flt_mathlib' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0

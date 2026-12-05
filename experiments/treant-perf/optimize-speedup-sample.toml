@@ -1,0 +1,19 @@
+# speedup_trials alone, on a 200-module sample, for the cost estimate (not part of the run).
+# Phase A: --only 'no/such/**' extracts the corpus (tactic spans) and trials nothing.
+# Phase B: --only <each sampled file> reuses that extraction and runs the trials.
+project = "/data/liguchan/Lean/Treant/local/flt-fork-e2e/work"
+work_dir = "/data/liguchan/Lean/Treant/local/flt-fork-e2e/speedup-tree"
+roots = ["FinalCheck.lean"]
+keep = ["fermat_last_theorem", "flt_pinned", "flt_mathlib"]
+extract_cache = "/data/liguchan/.cache/treant-flt-fork-e2e"
+workers = "100%"
+copy_build = true
+line = "performance"
+steps = ["speedup_trials"]
+
+[step.speedup_trials]
+enabled = true
+repeats = 3
+timeout_factor = 3.0
+timeout_extra = 60
+file_budget = 3600

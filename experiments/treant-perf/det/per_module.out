@@ -1,0 +1,28 @@
+55776 modules common; 50845 cheaper, 4931 costlier; 4699 only in base
+-1.5194e+14 instructions in total
+drops
+     2.00T ->   421.7G    -78.9%  P2M.Sol.S_ModularCurve_CharPModel_FibreModel_mapDomain_spPlace_eq_ord_coeffMap
+     2.46T ->    1.14T    -53.8%  P2M.Sol.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_cuspidal
+     1.68T ->   396.8G    -76.4%  P2M.Sol.S_LanglandsTunnell_RankinSelberg_matFourier22_kirillov_det_mul_coefficient_eq_of_cuspidal
+     1.90T ->   682.3G    -64.0%  P2M.Sol.S_ModularCurve_FullLevel_exists_chartPole_otherPole_levelField_of_fixedField_of_algEquiv_framed
+     2.97T ->    1.96T    -34.0%  P2M.Sol.S_ModularCurve_PlaceSpecialization_exists_isChartAt_of_not_isAffineGeomPlace
+     3.27T ->    2.28T    -30.4%  P2M.Sol.S_ModularCurve_PlaceSpecialization_ProlongationTuple_cuspLawInfty_of_sp_eq_spPlace_of_cuspChart
+     1.94T ->   955.3G    -50.8%  P2M.Sol.S_ModularCurve_FullLevel_Diamond_exists_chartPole_otherPole_levelField_of_fixedField_of_algEquiv_linkedScalars_of_eq_three_of_dvd
+     2.55T ->    1.66T    -35.0%  P2M.Sol.S_GoodReductionJacobian_BareDeformation_exists_d_eq_unitPullback_hom_obstruction_cocycle_comp_sub_map_tmul_sub_baseChange_of_local_lifts_factor_bare
+     1.21T ->   380.8G    -68.5%  P2M.Sol.S_ModularCurve_exists_mul_eq_of_height_one_of_natCast_mem
+     1.39T ->   627.1G    -54.8%  P2M.Sol.S_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_exists_red_ne_zero_and_coeffEmb_modularUnitSeries_inv_sub_algebraMap_mem_nonunits_of_isStrictTypeOne
+     1.06T ->   323.7G    -69.6%  P2M.Sol.S_ModularCurve_SSLevelDatum_finrank_heckeTorsion_ribbonComponentGroup_le_finrank_quotient_of_addEquiv_prod_characterLattice
+     1.22T ->   483.3G    -60.4%  P2M.Sol.S_ModularCurve_coe_mem_modularLocalized_or_coe_inv_mem_modularLocalized
+rises
+    138.2G ->   182.7G    +32.2%  P2M.Sol.S_ModularCurve_FullLevel_exists_ssTube_of_residue_evalAt_mem_ssJSet_of_eq_two
+    138.2G ->   182.7G    +32.2%  P2M.Sol.S_ModularCurve_FullLevel_exists_ssTube_of_residue_evalAt_mem_ssJSet
+    138.2G ->   182.7G    +32.2%  P2M.Sol.S_ModularCurve_FullLevel_exists_ssTube_of_residue_evalAt_mem_ssJSet_of_eq_three
+    166.5G ->   210.2G    +26.2%  P2M.Sol.S_ModularCurve_FullLevel_exists_rational_integral_cuspRegular_evalAt_ne_of_isRational_of_ne
+    881.4G ->   922.1G     +4.6%  P2M.Sol.S_ModularCurve_finrankAlong_inclusion_qExpFunctionFieldC_residueField_eq_of_not_dvd
+    525.3G ->   558.0G     +6.2%  P2M.Sol.S_ModularCurve_FullLevel_valuationSubring_eq_of_gaussType_of_coprime_level
+    524.4G ->   556.6G     +6.1%  P2M.Sol.S_ModularCurve_valuationSubring_eq_of_gaussType_laurentBaseChange_xHFunctionField_of_not_dvd
+    306.4G ->   337.8G    +10.2%  P2M.Sol.S_ModularCurve_FullLevel_le_of_mem_minimalPrimes_span_of_isPrime_chartAlgFin_of_coprime_level
+    305.5G ->   336.8G    +10.2%  P2M.Sol.S_ModularCurve_le_of_mem_minimalPrimes_span_of_isPrime_chartAlgFin_xHFunctionField_of_not_dvd
+     1.32T ->    1.35T     +2.1%  P2M.Sol.S_ModularCurve_DRModelPackageLevel_ptsSp_symm_abq_reduction_pair_eq_toPic0Pair_of_isGluedSpecialization
+    438.8G ->   465.5G     +6.1%  P2M.Sol.S_HopfAlgebra_evalQuot_bijective_of_forall_exists_comp_eq
+     16.5G ->    39.6G   +139.6%  Definitions.Def_Mathlib_RingTheory_Localization_BaseChange

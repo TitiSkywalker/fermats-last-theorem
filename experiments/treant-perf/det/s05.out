@@ -1,0 +1,12 @@
+/data/liguchan/Lean/projects/fermats-last-theorem-fork: 38305 modules, total 2.8225e+15 instructions:u over 38305; 0 failed under sync elaboration (excluded): -
+/data/liguchan/Lean/Treant/local/flt-fork-e2e/work: 38305 modules, total 2.6910e+15 instructions:u over 38305; 0 failed under sync elaboration (excluded): -
+38305 modules in common
+local/flt-fork-e2e/det/s05-base: modules=38305 total=2.8225e+15 (+0.00%)
+local/flt-fork-e2e/det/s05: modules=38305 total=2.6910e+15 (-4.66%)
+per-module peak RSS (single-thread, wait4 ru_maxrss) over the same modules:
+  local/flt-fork-e2e/det/s05-base: max=28.35 GiB (P2M.Sol.S_FLT_fermatLastTheorem) p50=6.81 GiB p99=9.98 GiB sum=261677.45 GiB (+0.00%)
+  local/flt-fork-e2e/det/s05: max=27.38 GiB (P2M.Sol.S_FreyPackage_fermatLastTheoremFor_of_five_le) p50=6.75 GiB p99=9.70 GiB sum=247466.17 GiB (-5.43%)
+top 3 changed modules, local/flt-fork-e2e/det/s05 vs local/flt-fork-e2e/det/s05-base:
+  -1.3261e+12 (-53.82%)  P2M.Sol.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_cuspidal
+  -1.2858e+12 (-76.41%)  P2M.Sol.S_LanglandsTunnell_RankinSelberg_matFourier22_kirillov_det_mul_coefficient_eq_of_cuspidal
+  -1.2129e+12 (-63.99%)  P2M.Sol.S_ModularCurve_FullLevel_exists_chartPole_otherPole_levelField_of_fixedField_of_algEquiv_framed

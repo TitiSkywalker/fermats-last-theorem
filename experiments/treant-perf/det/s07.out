@@ -1,0 +1,9 @@
+2 modules in common
+local/flt-fork-e2e/det/s07-base: modules=2 total=4.1468e+12 (+0.00%)
+local/flt-fork-e2e/det/s07: modules=2 total=2.3821e+12 (-42.56%)
+per-module peak RSS (single-thread, wait4 ru_maxrss) over the same modules:
+  local/flt-fork-e2e/det/s07-base: max=7.21 GiB (P2M.Sol.S_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_orderLawFixed) p50=7.02 GiB p99=7.21 GiB sum=14.23 GiB (+0.00%)
+  local/flt-fork-e2e/det/s07: max=7.21 GiB (P2M.Sol.S_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_orderLawFixed) p50=7.00 GiB p99=7.21 GiB sum=14.21 GiB (-0.13%)
+top 2 changed modules, local/flt-fork-e2e/det/s07 vs local/flt-fork-e2e/det/s07-base:
+  -1.4957e+12 (-78.01%)  P2M.Sol.S_ModularCurve_CharPModel_FibreModel_mapDomain_spPlace_eq_ord_coeffMap
+  -2.6902e+11 (-12.07%)  P2M.Sol.S_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_orderLawFixed

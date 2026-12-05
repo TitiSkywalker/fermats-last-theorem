@@ -1,0 +1,29 @@
+{
+ "workspace": "/data/liguchan/Lean/Treant/local/flt-fork-e2e/speedup-tree",
+ "treant": "treant-rs 0.1.0",
+ "config_hash": "fd23167cd2f914a3c69774440fed54ccbe35088ddd4e4fa1f5dae11fcc97fe53",
+ "steps": [
+  {
+   "name": "speedup_trials",
+   "ok": true,
+   "summary": "0 candidates, 0 screened out, 0 tried, 0 kept in 0 files (0 restored); by operator: none; /data/liguchan/Lean/Treant/local/flt-fork-e2e/speedup-tree/.lake/treant/speedup/kept.jsonl",
+   "changed": [],
+   "result": {
+    "candidates": 0,
+    "screened": 0,
+    "tried": 0,
+    "kept": 0,
+    "files_changed": [],
+    "restored": [],
+    "by_operator": {},
+    "capped": {},
+    "ok": true
+   },
+   "error": null,
+   "seconds": 5511.469477353,
+   "builds": 1,
+   "lines_removed": 0,
+   "lines_added": 0
+  }
+ ]
+}

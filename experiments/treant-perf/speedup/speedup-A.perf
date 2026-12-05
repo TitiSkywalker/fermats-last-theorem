@@ -1,0 +1,13 @@
+# started on Sat Dec  5 16:37:13 2026
+
+
+ Performance counter stats for '/data/liguchan/Lean/Treant/local/flt-fork-e2e/treant-c4aa840 optimize --config /data/liguchan/Lean/Treant/local/flt-fork-e2e/optimize-speedup-sample.toml --copy-build -w 160 --only zz-no-such-file/** --report /data/liguchan/Lean/Treant/local/flt-fork-e2e/speedup-A.json':
+
+1,480,048,212,322,260      instructions:u                                                        
+
+    5609.646923027 seconds time elapsed
+
+  482098.739923000 seconds user
+  118449.999147000 seconds sys
+
+

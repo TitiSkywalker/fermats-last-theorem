@@ -1,0 +1,17 @@
+[2026-12-05T08:38:10Z INFO  treant_optim::base] extract plan: speedup_trials: asks tactic_spans (core,occurrences,needs,tactics); a cache miss extracts tactic_spans (core,occurrences,needs,tactics)
+[2026-12-05T08:38:10Z INFO  treant_optim::pipeline] == speedup_trials (step 1/1)
+[2026-12-05T08:38:11Z INFO  treant_optim::base] analyzing /data/liguchan/Lean/Treant/local/flt-fork-e2e/speedup-tree (tactic_spans (core,occurrences,needs,tactics))
+[2026-12-05T08:38:11Z INFO  treant_project::builder] lake build (default targets)
+[2026-12-05T08:39:59Z INFO  treant_project::builder] import graph: 55779 files
+[2026-12-05T08:39:59Z INFO  treant_project::builder] 3 file(s) outside every library left out of extraction (e.g. ["lakefile.lean", "verification/comparator/Challenge.lean", "verification/comparator/Solution.lean"])
+[2026-12-05T08:40:00Z INFO  treant_project::builder] streaming: 55776 files in 47 chunk(s), cache /data/liguchan/.cache/treant-flt-fork-e2e
+[2026-12-05T08:40:14Z INFO  treant_lean::extractor] extraction cache (tactic_spans (core,occurrences,needs,tactics)): 10257 files unchanged, 45519 to extract
+[2026-12-05T10:07:36Z INFO  treant_lean::extractor] Extracted 55776 files in 5242.3s (sum of per-file times 829131.5s, speedup 158.16x on 160 workers)
+[2026-12-05T10:09:58Z INFO  treant_project::builder] forest: 660975 declarations, 3966624 edges
+[2026-12-05T10:10:03Z INFO  treant_optim::base] speedup_trials    ok        0 files     5511s  0 candidates, 0 screened out, 0 tried, 0 kept in 0 files (0 restored); by operator: none; /data/liguchan/Lean/Treant/local/flt-fork-e2e/speedup-tree/.lake/treant/speedup/kept.jsonl
+[2026-12-05T10:10:06Z INFO  treant_optim::optimizer] 
+    workspace: /data/liguchan/Lean/Treant/local/flt-fork-e2e/speedup-tree
+    speedup_trials    ok        0 files     5511s  0 candidates, 0 screened out, 0 tried, 0 kept in 0 files (0 restored); by operator: none; /data/liguchan/Lean/Treant/local/flt-fork-e2e/speedup-tree/.lake/treant/speedup/kept.jsonl
+workspace: /data/liguchan/Lean/Treant/local/flt-fork-e2e/speedup-tree
+speedup_trials    ok        0 files     5511s  0 candidates, 0 screened out, 0 tried, 0 kept in 0 files (0 restored); by operator: none; /data/liguchan/Lean/Treant/local/flt-fork-e2e/speedup-tree/.lake/treant/speedup/kept.jsonl
+summary: /data/liguchan/Lean/Treant/local/flt-fork-e2e/speedup-tree/.lake/treant/pipeline/summary.md

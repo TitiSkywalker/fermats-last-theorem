@@ -1,0 +1,258 @@
+project = "/data/liguchan/Lean/projects/fermats-last-theorem-fork"
+work_dir = "/data/liguchan/Lean/Treant/local/flt-fork-e2e/work"
+roots = ["FinalCheck.lean"]
+keep = ["fermat_last_theorem", "flt_pinned", "flt_mathlib"]
+only = []
+part_of = ""
+extract_cache = "/data/liguchan/.cache/treant-flt-fork-e2e"
+workers = "100%"  # 256 cores
+copy_build = true
+line = "performance"
+steps = ["dead_modules", "dead_commands", "dead_theorems", "proof_mutation", "merge", "imports", "dead_modules", "instances", "kernel"]
+stop_on_failure = false
+report = ""
+
+[step.dead_modules]
+enabled = true
+build_timeout = 21600
+max_rounds = 10
+
+[step.dead_commands]
+enabled = true
+build_timeout = 21600
+
+[step.dead_theorems]
+enabled = true
+kinds = ["theorem", "def"]
+build_timeout = 21600
+max_rounds = 40
+
+[step.library_dups]
+enabled = false
+stage = ""
+only = []
+probe_mode = "server"
+heartbeats = 20000
+escalate = []
+import_heartbeats = 20000
+file_timeout = 3600
+side_goals = 1
+glue = []
+instances = true
+exclude_files = ""
+known_exact = ""
+
+[step.alias_merge]
+enabled = false
+only = []
+wrappers = true
+duplicates = true
+reverse = true
+library = false
+rounds = 3
+jobs = 0
+compile_cap = 30
+gate_ratio = 1.5
+max_ratio = 2.5
+gate_cap = 8
+timeout = 2400
+build_timeout = 21600
+
+[step.collapse]
+enabled = false
+only = []
+rounds = 4
+binder_collapse = true
+eliminate = true
+have_alias = true
+tuple_inline = true
+collapse_compiles = 25
+eliminate_compiles = 35
+alias_compiles = 10
+tuple_compiles = 6
+compile_cap = 80
+gate_cap = 16
+gate_ratio = 1.5
+max_ratio = 2.5
+jobs = 0
+timeout = 2400
+build_timeout = 21600
+
+[step.dead_haves]
+enabled = false
+stage = ""
+only = []
+build_timeout = 10800
+incr_snapshots = true
+
+[step.have_elim]
+enabled = false
+only = []
+rounds = 8
+compile_cap = 60
+gate_cap = 16
+gate_ratio = 1.5
+max_ratio = 2.5
+jobs = 0
+timeout = 2400
+build_timeout = 21600
+
+[step.local_rewrites]
+enabled = false
+only = []
+families = ["inline_haves", "unused_have", "redundant_line", "calc_rw", "skeleton", "subtree_closer", "golf"]
+jobs = 0
+compile_cap = 60
+gate_cap = 16
+gate_ratio = 1.5
+max_ratio = 2.5
+batch_size = 40
+skeleton_limit = 40
+subtree_limit = 8
+min_body = 40
+timeout = 2400
+build_timeout = 21600
+hashes = true
+theorems = []
+closers = ["simp", "simp_all", "simpa", "grind", "simp<;>grind", "aesop"]
+checker = "inproc"
+heartbeats = 0
+
+[step.proof_rules]
+enabled = false
+only = []
+precheck = true
+build_timeout = 21600
+extra_rules = []
+style = "explicit"
+
+[step.simp_hoist]
+enabled = false
+only = []
+min_uses = 3
+scoped = true
+resolve = true
+precheck = true
+jobs = 0
+compile_cap = 24
+gate_ratio = 1.5
+max_ratio = 2.5
+gate_cap = 8
+timeout = 2400
+build_timeout = 21600
+
+[step.text_rules]
+enabled = false
+only = []
+rules = ["simp_only", "mp", "by_exact", "cdot", "binder_types", "sig_binder_types", "open_prefix", "open_add", "rename_locals"]
+rename_style = "hA"
+rename_min_len = 4
+open_add_min_uses = 4
+open_add_max = 6
+theorem_to_lemma = false
+strip_comments = false
+docstrings = "keep"
+module_docs = "keep"
+precheck = ["binder_types", "sig_binder_types"]
+log_failures = false
+iterations = 4
+bisect_budget = 6
+jobs = 0
+compile_cap = 60
+gate_ratio = 1.5
+max_ratio = 2.5
+timeout = 2400
+build_timeout = 21600
+
+[step.proof_mutation]
+enabled = true
+mutations = []
+only = []
+min_heartbeats = 1200
+profile_timeout = 7200
+build_timeout = 10800
+precheck = true
+incr_snapshots = true
+
+[step.speedup_trials]
+enabled = false
+operators = []
+repeats = 3
+timeout_factor = 3.0
+timeout_extra = 60
+budget = 0
+file_budget = 3600
+calls = ""
+only = []
+build_timeout = 21600
+precheck = true
+
+[step.modularize]
+enabled = false
+libraries = []
+build_timeout = 21600
+
+[step.merge]
+enabled = true
+shared = []
+build_timeout = 21600
+
+[step.imports]
+enabled = true
+kinds = []
+demote = true
+keep_order = false
+keep_downstream = []
+build_timeout = 21600
+
+[step.instances]
+enabled = true
+top = 20
+max_rounds = 5
+
+[step.kernel]
+enabled = true
+top = 20
+max_rounds = 3
+
+# steps (run a slice with --from/--to, one step with --step)
+#  1. dead_modules
+#  2. dead_commands
+#  3. dead_theorems
+#  4. proof_mutation  (--stage prune)
+#  5. merge
+#  6. imports
+#  7. dead_modules
+#  8. instances
+#  9. kernel
+# extract plan (the components each step reads; a cache miss extracts the rest's too):
+#  1. dead_modules     - / proof_trees (core,occurrences,needs,tactics,used_fvars,goals)
+#  2. dead_commands    forest (core,occurrences,needs) / proof_trees (core,occurrences,needs,tactics,used_fvars,goals)
+#  3. dead_theorems    forest (core,occurrences,needs) / proof_trees (core,occurrences,needs,tactics,used_fvars,goals)
+#  4. proof_mutation   proof_trees (core,occurrences,needs,tactics,used_fvars,goals) / proof_trees (core,occurrences,needs,tactics,used_fvars,goals)
+#  5. merge            forest (core,occurrences,needs) / forest (core,occurrences,needs)
+#  6. imports          forest (core,occurrences,needs) / forest (core,occurrences,needs)
+#  7. dead_modules     - / -
+#  8. instances        - / -
+#  9. kernel           - / -
+# config hash: 9b83b5ca55f1eaccd093410364a77923e1efcfd10c73405b00ffbae0d49e7d10
+# methods and their sub-stages:
+#   dead_modules
+#   dead_commands
+#   dead_theorems
+#   library_dups: candidates, probe, collect
+#   alias_merge
+#   collapse
+#   dead_haves: candidates, gate
+#   have_elim
+#   local_rewrites
+#   proof_rules
+#   simp_hoist
+#   text_rules
+#   proof_mutation: prune
+#   speedup_trials
+#   modularize
+#   merge
+#   imports
+#   instances
+#   kernel

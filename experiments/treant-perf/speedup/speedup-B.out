@@ -1,0 +1,28 @@
+[2026-12-05T10:15:29Z INFO  treant_optim::pipeline] kept the earlier record 01-speedup_trials as 01-speedup_trials~2
+[2026-12-05T10:15:32Z INFO  treant_optim::base] extract plan: speedup_trials: asks tactic_spans (core,occurrences,needs,tactics); a cache miss extracts tactic_spans (core,occurrences,needs,tactics)
+[2026-12-05T10:15:32Z INFO  treant_optim::pipeline] == speedup_trials (step 1/1)
+[2026-12-05T10:15:41Z INFO  treant_optim::base] analyzing /data/liguchan/Lean/Treant/local/flt-fork-e2e/speedup-tree (tactic_spans (core,occurrences,needs,tactics))
+[2026-12-05T10:15:42Z INFO  treant_project::builder] lake build (default targets)
+[2026-12-05T10:17:35Z INFO  treant_project::builder] import graph: 55779 files
+[2026-12-05T10:17:36Z INFO  treant_project::builder] 3 file(s) outside every library left out of extraction (e.g. ["lakefile.lean", "verification/comparator/Challenge.lean", "verification/comparator/Solution.lean"])
+[2026-12-05T10:17:36Z INFO  treant_project::builder] streaming: 55776 files in 47 chunk(s), cache /data/liguchan/.cache/treant-flt-fork-e2e
+[2026-12-05T10:18:04Z INFO  treant_lean::extractor] extraction cache (tactic_spans (core,occurrences,needs,tactics)): 55776 files unchanged, 0 to extract
+[2026-12-05T10:18:07Z INFO  treant_lean::extractor] Extracted 55776 files in 2.3s (sum of per-file times 0.0s, speedup 0.00x on 160 workers)
+[2026-12-05T10:18:37Z INFO  treant_project::builder] forest: 660975 declarations, 3966624 edges
+[2026-12-05T10:18:41Z INFO  treant_optim_tree::speedup::trials] speedup: screening 2130 candidates (82 files)
+[2026-12-05T10:32:12Z INFO  treant_optim_tree::speedup::trials] speedup: screen: 726 of 2130 candidates go on to be compiled; 1404 screen-failed; baselines of 63 files (3 runs each)
+[2026-12-05T10:34:09Z WARN  treant_optim_tree::speedup::trials] speedup: P2M/Sol/S_LanglandsTunnell_Converse_ArchDatumR_exists_W_eq_fderivWithin_mul.lean: 134 candidates × 67s baseline exceed the file budget (3600s); trying the first 53, skipping 81
+[2026-12-05T10:34:09Z INFO  treant_optim_tree::speedup::trials] speedup: 645 trials
+[2026-12-05T10:47:55Z INFO  treant_optim_tree::speedup::trials] speedup: 645/645 trials; re-measuring 302 promising ones (2 runs each)
+[2026-12-05T11:01:31Z INFO  treant_optim_tree::gate] speedup: pre-check: 48 files compiled, 0 restored
+[2026-12-05T11:01:31Z INFO  treant_optim_tree::gate] speedup: running lake build, round 1 (48 remaining)
+lake build: 8829/9222 jobs (95%)
+lake build: 8829/8933 jobs (98%)
+[2026-12-05T12:03:47Z INFO  treant_optim_tree::speedup] speedup: 159 kept in 48 files -> /data/liguchan/Lean/Treant/local/flt-fork-e2e/speedup-tree/.lake/treant/speedup/kept.jsonl
+[2026-12-05T12:04:55Z INFO  treant_optim::base] speedup_trials    ok       48 files     6527s  2130 candidates, 1404 screened out, 2130 tried, 159 kept in 48 files (0 restored); by operator: drop-simp-arg: 1987 tried/540 compiled/101 kept, nlinarith-linarith: 41 tried/20 compiled/20 kept, simpa-term: 102 tried/46 compiled/38 kept; 1 files over the per-file budget (81 candidates skipped); /data/liguchan/Lean/Treant/local/flt-fork-e2e/speedup-tree/.lake/treant/speedup/kept.jsonl
+[2026-12-05T12:04:58Z INFO  treant_optim::optimizer] 
+    workspace: /data/liguchan/Lean/Treant/local/flt-fork-e2e/speedup-tree
+    speedup_trials    ok       48 files     6527s  2130 candidates, 1404 screened out, 2130 tried, 159 kept in 48 files (0 restored); by operator: drop-simp-arg: 1987 tried/540 compiled/101 kept, nlinarith-linarith: 41 tried/20 compiled/20 kept, simpa-term: 102 tried/46 compiled/38 kept; 1 files over the per-file budget (81 candidates skipped); /data/liguchan/Lean/Treant/local/flt-fork-e2e/speedup-tree/.lake/treant/speedup/kept.jsonl
+workspace: /data/liguchan/Lean/Treant/local/flt-fork-e2e/speedup-tree
+speedup_trials    ok       48 files     6527s  2130 candidates, 1404 screened out, 2130 tried, 159 kept in 48 files (0 restored); by operator: drop-simp-arg: 1987 tried/540 compiled/101 kept, nlinarith-linarith: 41 tried/20 compiled/20 kept, simpa-term: 102 tried/46 compiled/38 kept; 1 files over the per-file budget (81 candidates skipped); /data/liguchan/Lean/Treant/local/flt-fork-e2e/speedup-tree/.lake/treant/speedup/kept.jsonl
+summary: /data/liguchan/Lean/Treant/local/flt-fork-e2e/speedup-tree/.lake/treant/pipeline/summary.md
