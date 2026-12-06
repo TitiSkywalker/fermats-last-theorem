@@ -22,12 +22,12 @@ Eight operations in the order they ran. Because this project is 60,475 library m
 | operation | what it does | edits | instructions | peak RSS mean | peak RSS p99 | peak RSS max | build disk |
 |---|---|---|---|---|---|---|---|
 | dead_modules | deletes modules no kept file reaches | 0 of 60,475 modules | 0 | — | — | — | — |
-| dead_commands | deletes inert commands (`#check`, …) | 5,603 commands in 2,167 files | −0.26% of its 2,167 modules (0.02% of the project) | — | — | — | — |
-| dead_theorems | deletes theorems and definitions nothing kept reaches | 69,174 declarations in 8,989 files | **−7.20% of its 10,324 modules (3.2% of the project)** | — | — | — | — |
-| merge | folds thin wrapper modules into what they wrap | 4,699 wrappers merged; 16,740 files | −3.66% of the project (the 4,699 modules that go); the 12,041 survivors +0.07% | — | — | — | — |
-| imports | gives each file the exact set of imported modules it uses | 1,323,294 import lines in 48,548 files | −1.09% of its 38,305 modules (0.9% of the project) | — | — | — | — |
+| dead_commands | deletes inert commands (`#check`, …) | 5,603 commands in 2,167 files | 258.7T → 258.0T (−0.26% of its 2,167 modules; 0.02% of the project) | — | — | — | — |
+| dead_theorems | deletes theorems and definitions nothing kept reaches | 69,174 declarations in 8,989 files | 1.431P → 1.327P (−7.25% of its 10,324 modules; 3.2% of the project) | — | — | — | — |
+| merge | folds thin wrapper modules into what they wrap | 4,699 wrappers merged; 16,740 files | 1.282P → 1.233P (−3.81% on the 12,041 survivors; −7.33% counting the 4,699 modules that go) | — | — | — | — |
+| imports | gives each file the exact set of imported modules it uses | 1,323,294 import lines in 48,548 files | 2.823P → 2.691P (−4.66% of its 38,305 modules; 0.9% of the project) | — | — | — | — |
 | dead_modules (second pass) | deletes what the import edits orphaned | 0 of 55,776 modules | 0 | — | — | — | — |
-| instances | adds shortcut instances for slow, repeated typeclass searches | 2 shortcuts in 2 files | **−42.56% of its 2 modules (0.06% of the project)** | — | — | — | — |
+| instances | adds shortcut instances for slow, repeated typeclass searches | 2 shortcuts in 2 files | 4.147T → 2.382T (−42.56% of its 2 modules; 0.06% of the project) | — | — | — | — |
 | kernel | re-proves slowly checked `rfl`s | 0 fixed of 62 slow checks in 20 modules | 0 | — | 10.38 GiB (−3.3%) | 27.37 GiB (−4.2%) | 400.0 GB (−10.5%) |
 
 Memory and disk were measured at base and final only. `speedup_trials` and `modularize` are not in this run; `speedup_trials` was estimated on a sample (below).
