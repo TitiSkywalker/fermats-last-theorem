@@ -7,7 +7,7 @@
 **The optimized tree needs 4.85% fewer instructions and 4.32% less aggregated RSS to elaborate than `3a5151899`, over the 55,776 modules both trees have, with the same root statements and base axioms. The build disk drops by 10.5%.**
 
 | tree | instructions | peak RSS p99 | peak RSS max | aggregated RSS | build disk |
-|---|---|---|---|---|
+|---|---|---|---|---|---|
 | `3a5151899` (base) | 3.1298P | 10.73 GiB | 28.58 GiB | 372.0 TiB | 447 GB |
 | **final (`treant/08-kernel`)** | **2.9779P (−4.85%)** | **10.38 GiB** | **27.37 GiB** | **355.9 TiB (−4.32%)** | **400 GB** |
 
@@ -20,14 +20,14 @@ Over those modules import loading falls 5.06% and elaboration 4.80%. Peak RSS is
 Eight operations in the order they ran. Because this project is 60,475 library modules and a whole-tree run is about 430 core-hours, each step's effect was measured over the modules it edited, against the tree before it; the whole-project figures in the table above are the authoritative total. A step's edits also make every module that imports an edited file cheaper through its smaller `.olean`, which only the whole-project figure counts.
 
 | operation | what it does | edits | instructions | peak RSS p99 | peak RSS max | aggregated RSS | build disk |
-|---|---|---|---|---|---|---|
-| dead_modules | deletes modules no kept file reaches | 0 of 60,475 modules | 0 | — | — | — |
-| dead_commands | deletes inert commands (`#check`, …) | 5,603 commands in 2,167 files | −0.26% of its 2,167 modules (0.02% of the project) | — | — | — |
-| dead_theorems | deletes theorems and definitions nothing kept reaches | 69,174 declarations in 8,989 files | **−7.20% of its 10,324 modules (3.2% of the project)** | — | — | — |
-| merge | folds thin wrapper modules into what they wrap | 4,699 wrappers merged; 16,740 files | −3.66% of the project (the 4,699 modules that go); the 12,041 survivors +0.07% | — | — | — |
-| imports | gives each file the exact set of imported modules it uses | 1,323,294 import lines in 48,548 files | −1.09% of its 38,305 modules (0.9% of the project) | — | — | — |
-| dead_modules (second pass) | deletes what the import edits orphaned | 0 of 55,776 modules | 0 | — | — | — |
-| instances | adds shortcut instances for slow, repeated typeclass searches | 2 shortcuts in 2 files | **−42.56% of its 2 modules (0.06% of the project)** | — | — | — |
+|---|---|---|---|---|---|---|---|
+| dead_modules | deletes modules no kept file reaches | 0 of 60,475 modules | 0 | — | — | — | |
+| dead_commands | deletes inert commands (`#check`, …) | 5,603 commands in 2,167 files | −0.26% of its 2,167 modules (0.02% of the project) | — | — | — | |
+| dead_theorems | deletes theorems and definitions nothing kept reaches | 69,174 declarations in 8,989 files | **−7.20% of its 10,324 modules (3.2% of the project)** | — | — | — | |
+| merge | folds thin wrapper modules into what they wrap | 4,699 wrappers merged; 16,740 files | −3.66% of the project (the 4,699 modules that go); the 12,041 survivors +0.07% | — | — | — | |
+| imports | gives each file the exact set of imported modules it uses | 1,323,294 import lines in 48,548 files | −1.09% of its 38,305 modules (0.9% of the project) | — | — | — | |
+| dead_modules (second pass) | deletes what the import edits orphaned | 0 of 55,776 modules | 0 | — | — | — | |
+| instances | adds shortcut instances for slow, repeated typeclass searches | 2 shortcuts in 2 files | **−42.56% of its 2 modules (0.06% of the project)** | — | — | — | |
 | kernel | re-proves slowly checked `rfl`s | 0 fixed of 62 slow checks in 20 modules | 0 | 10.38 GiB | 27.37 GiB | 355.9 TiB | 400 GB |
 
 Memory and disk were measured at base and final only. `speedup_trials` and `modularize` are not in this run; `speedup_trials` was estimated on a sample (below).
