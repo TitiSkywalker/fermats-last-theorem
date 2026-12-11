@@ -102,3 +102,7 @@ The experiment artifacts (per-step patches and reports, measurement tables, conf
 ## The project's own README
 
 The project's original README is [here](https://github.com/TitiSkywalker/fermats-last-theorem/blob/3a5151899/README.md), the text this branch replaces.
+
+## License
+
+This fork is licensed under the Apache License, Version 2.0 (see [LICENSE](LICENSE)), the license of the upstream project. The modifications made in this fork are Copyright 2026 Guchan Li and are released under the same license; [NOTICE](NOTICE) keeps the upstream copyright and attribution notices and describes the modifications.

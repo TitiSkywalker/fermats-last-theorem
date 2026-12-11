@@ -78,3 +78,16 @@ per-file notices are reproduced. The notices below cover the works as a whole.
 
 The Lean 4 toolchain (https://github.com/leanprover/lean4) and the other Lake packages listed in lake-manifest.json
 are dependencies fetched at build time and are not distributed in this repository.
+
+--------------------------------------------------------------------------------
+Modifications
+Copyright 2026 Guchan Li
+
+The modifications made in this fork, on its main branch and on its treant/* branches, are Copyright 2026 Guchan
+Li and are licensed under the Apache License, Version 2.0 (see LICENSE). They were produced with Treant, an
+optimizer for Lean projects, starting from https://github.com/anthropics/fermats-last-theorem as carried by
+commit 3a5151899 of this fork, and consist of deleting unused modules, commands and declarations, rewriting
+proofs, converting files to Lean `module` files, merging modules, changing imports, adding instance shortcuts
+and other changes recorded in the documentation and experiment artifacts of this fork. Every modified file is
+identified, with its changes, by this repository's git history and by the per-stage diffs and reports under
+experiments/treant-perf/. The original copyright and licence notices above are retained unchanged.
